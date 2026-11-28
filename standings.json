@@ -5019,14 +5019,14 @@
     },
     {
      "pos": 2,
-     "team": "ΠΑΟΚ",
-     "logo": "",
-     "paok": true,
+     "team": "ΣΥΚΕΩΝ ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ 1",
+     "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
+     "paok": false,
      "cells": [
-      "7",
-      "4",
-      "3",
-      "+61",
+      "6",
+      "5",
+      "1",
+      "+315",
       "11"
      ]
     },
@@ -5045,15 +5045,15 @@
     },
     {
      "pos": 4,
-     "team": "ΣΥΚΕΩΝ ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ 1",
-     "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
-     "paok": false,
+     "team": "ΠΑΟΚ",
+     "logo": "",
+     "paok": true,
      "cells": [
-      "5",
-      "5",
-      "0",
-      "+315",
-      "10"
+      "7",
+      "4",
+      "3",
+      "+61",
+      "11"
      ]
     },
     {
@@ -5071,6 +5071,19 @@
     },
     {
      "pos": 6,
+     "team": "ΣΤΑΥΡΟΥΠΟΛΗ ΕΚ",
+     "logo": "https://paokalendar.gr/crests/53ad44874cf80e36.png",
+     "paok": false,
+     "cells": [
+      "7",
+      "0",
+      "7",
+      "-392",
+      "7"
+     ]
+    },
+    {
+     "pos": 7,
      "team": "ΠΡΩΤΕΥΣ ΘΕΣΣΑΛΟΝΙΚΗΣ ΑΣ",
      "logo": "https://paokalendar.gr/crests/08671264f06a8f49.png",
      "paok": false,
@@ -5080,32 +5093,6 @@
       "4",
       "-173",
       "6"
-     ]
-    },
-    {
-     "pos": 7,
-     "team": "ΣΤΑΥΡΟΥΠΟΛΗ ΕΚ",
-     "logo": "https://paokalendar.gr/crests/53ad44874cf80e36.png",
-     "paok": false,
-     "cells": [
-      "6",
-      "0",
-      "6",
-      "-392",
-      "6"
-     ]
-    },
-    {
-     "pos": 8,
-     "team": "ΠΥΡΓΟΣ Α.Μ.Σ. ΧΑΛΑΣΤΡΑΣ",
-     "logo": "https://paokalendar.gr/crests/676fe6c5837b82e8.png",
-     "paok": false,
-     "cells": [
-      "0",
-      "0",
-      "0",
-      "0",
-      "0"
      ]
     }
    ]

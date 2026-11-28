@@ -936,6 +936,18 @@
    "rows": [
     {
      "pos": 1,
+     "team": "ΟΛΥΜΠΙΑΚΟΣ ΣΦΠ",
+     "logo": "https://apps.basket.gr/clubs/7/logo",
+     "paok": false,
+     "cells": [
+      "8",
+      "7-1",
+      "253",
+      "15"
+     ]
+    },
+    {
+     "pos": 2,
      "team": "ΑΘΗΝΑΙΚΟΣ QUALCO",
      "logo": "https://apps.basket.gr/clubs/51/logo",
      "paok": false,
@@ -944,18 +956,6 @@
       "7-0",
       "239",
       "14"
-     ]
-    },
-    {
-     "pos": 2,
-     "team": "ΟΛΥΜΠΙΑΚΟΣ ΣΦΠ",
-     "logo": "https://apps.basket.gr/clubs/7/logo",
-     "paok": false,
-     "cells": [
-      "7",
-      "6-1",
-      "205",
-      "13"
      ]
     },
     {
@@ -1000,10 +1000,10 @@
      "logo": "https://apps.basket.gr/clubs/1776/logo",
      "paok": false,
      "cells": [
-      "7",
-      "3-4",
-      "-117",
-      "10"
+      "8",
+      "3-5",
+      "-165",
+      "11"
      ]
     },
     {

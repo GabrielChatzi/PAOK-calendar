@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:event-cc9839465bba@paok-calendar
-DTSTAMP:20261123T215032Z
+DTSTAMP:20261128T184208Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261116
 SUMMARY:🥊 ΜΜΑ: «Φορτωμένος» μετάλλια επέστρ
@@ -36,5 +36,18 @@ DESCRIPTION:ΠΑΟΚ Kick Boxing\n🥇🥈🥉 Παναγιώτης Κού
 URL:https://acpaok.gr/%ce%bc%ce%bc%ce%b1-%cf%86%ce%bf%cf%81%cf%84%cf%89%ce%
  bc%ce%ad%ce%bd%ce%bf%cf%82-%ce%bc%ce%b5%cf%84%ce%ac%ce%bb%ce%bb%ce%b9%ce%b
  1-%ce%b5%cf%80%ce%ad%cf%83%cf%84%cf%81%ce%b5%cf%88%ce%b5/
+END:VEVENT
+BEGIN:VEVENT
+UID:event-a1841ce1c9f1@paok-calendar
+DTSTAMP:20261128T184208Z
+DTSTART;VALUE=DATE:20261202
+DTEND;VALUE=DATE:20261209
+SUMMARY:🥊 Με το εθνόσημο στο στήθος στο Παγκ
+ όσμιο Πρωτάθλημα MMA ο Παναγιώτης Κούσογλ
+ ου
+DESCRIPTION:ΠΑΟΚ Kick Boxing
+URL:https://acpaok.gr/%ce%bc%ce%b5-%cf%84%ce%bf-%ce%b5%ce%b8%ce%bd%cf%8c%cf
+ %83%ce%b7%ce%bc%ce%bf-%cf%83%cf%84%ce%bf-%cf%83%cf%84%ce%ae%ce%b8%ce%bf%cf
+ %82-%cf%83%cf%84%ce%bf-%cf%80%ce%b1%ce%b3%ce%ba%cf%8c%cf%83%ce%bc%ce%b9/
 END:VEVENT
 END:VCALENDAR

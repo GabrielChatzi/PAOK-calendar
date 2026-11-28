@@ -1866,12 +1866,12 @@
      "logo": "https://koecdn.twic.pics/media/yno-logo-1762525447-m9yd11ip.jpg",
      "paok": false,
      "cells": [
-      "9",
-      "5",
+      "10",
+      "6",
       "0",
       "4",
-      "110-101",
-      "15"
+      "120-109",
+      "18"
      ]
     },
     {
@@ -1890,6 +1890,20 @@
     },
     {
      "pos": 9,
+     "team": "ΓΣ ΠΕΡΙΣΤΕΡΙΟΥ MEDITERRANEAN COLLEGE",
+     "logo": "https://koecdn.twic.pics/media/peristeri3-1771358253-dRhtXJk1.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "3",
+      "0",
+      "6",
+      "111-150",
+      "9"
+     ]
+    },
+    {
+     "pos": 10,
      "team": "ΝΟ ΧΙΟΥ ΑΥΡΑ",
      "logo": "https://koecdn.twic.pics/media/logo-1u6opn9-1757681672-ImWgfrk6.jpg",
      "paok": false,
@@ -1903,45 +1917,31 @@
      ]
     },
     {
-     "pos": 10,
+     "pos": 11,
      "team": "ΠΑΛΑΙΟ ΦΑΛΗΡΟ",
      "logo": "https://koecdn.twic.pics/media/faliro-1757496864-n863Il8C.jpg",
      "paok": false,
      "cells": [
-      "9",
+      "10",
       "2",
       "1",
-      "6",
-      "101-155",
-      "7"
-     ]
-    },
-    {
-     "pos": 11,
-     "team": "ΝΟ ΧΑΝΙΩΝ",
-     "logo": "https://koecdn.twic.pics/media/xanion-1757572705-KVq2UMey.jpg",
-     "paok": false,
-     "cells": [
-      "9",
-      "2",
-      "1",
-      "6",
-      "99-147",
+      "7",
+      "109-165",
       "7"
      ]
     },
     {
      "pos": 12,
-     "team": "ΓΣ ΠΕΡΙΣΤΕΡΙΟΥ MEDITERRANEAN COLLEGE",
-     "logo": "https://koecdn.twic.pics/media/peristeri3-1771358253-dRhtXJk1.png",
+     "team": "ΝΟ ΧΑΝΙΩΝ",
+     "logo": "https://koecdn.twic.pics/media/xanion-1757572705-KVq2UMey.jpg",
      "paok": false,
      "cells": [
-      "8",
+      "10",
       "2",
-      "0",
-      "6",
-      "94-138",
-      "6"
+      "1",
+      "7",
+      "111-164",
+      "7"
      ]
     },
     {
@@ -2060,6 +2060,20 @@
     },
     {
      "pos": 6,
+     "team": "ΝΟ ΧΑΝΙΩΝ",
+     "logo": "https://koecdn.twic.pics/media/xanion-1757497102-pCIxwRHQ.jpg",
+     "paok": false,
+     "cells": [
+      "11",
+      "5",
+      "1",
+      "5",
+      "114-148",
+      "16"
+     ]
+    },
+    {
+     "pos": 7,
      "team": "ΑΛΙΜΟΣ ΝΑΣ",
      "logo": "https://koecdn.twic.pics/media/alimos-1757618338-HykYQxju.jpg",
      "paok": false,
@@ -2070,20 +2084,6 @@
       "5",
       "152-117",
       "15"
-     ]
-    },
-    {
-     "pos": 7,
-     "team": "ΝΟ ΧΑΝΙΩΝ",
-     "logo": "https://koecdn.twic.pics/media/xanion-1757497102-pCIxwRHQ.jpg",
-     "paok": false,
-     "cells": [
-      "10",
-      "4",
-      "1",
-      "5",
-      "101-142",
-      "13"
      ]
     },
     {
@@ -2134,11 +2134,11 @@
      "logo": "https://koecdn.twic.pics/media/pekev-1789898708-1ZgUQCyK.jpeg",
      "paok": false,
      "cells": [
-      "10",
+      "11",
       "1",
       "1",
-      "8",
-      "86-151",
+      "9",
+      "92-164",
       "4"
      ]
     },

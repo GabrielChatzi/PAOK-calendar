@@ -427,6 +427,30 @@
    "edited": true
   },
   {
+   "id": "a1841ce1c9f1",
+   "sport": "kickboxing",
+   "title": "Με το εθνόσημο στο στήθος στο Παγκόσμιο Πρωτάθλημα MMA ο Παναγιώτης Κούσογλου",
+   "start": "2026-12-02",
+   "end": "2026-12-08",
+   "time": "",
+   "venue": "",
+   "athletes": "",
+   "results": "",
+   "para": false,
+   "url": "https://acpaok.gr/%ce%bc%ce%b5-%cf%84%ce%bf-%ce%b5%ce%b8%ce%bd%cf%8c%cf%83%ce%b7%ce%bc%ce%bf-%cf%83%cf%84%ce%bf-%cf%83%cf%84%ce%ae%ce%b8%ce%bf%cf%82-%cf%83%cf%84%ce%bf-%cf%80%ce%b1%ce%b3%ce%ba%cf%8c%cf%83%ce%bc%ce%b9/",
+   "posts": [
+    {
+     "title": "Με το εθνόσημο στο στήθος στο Παγκόσμιο Πρωτάθλημα MMA ο Παναγιώτης Κούσογλου!",
+     "url": "https://acpaok.gr/%ce%bc%ce%b5-%cf%84%ce%bf-%ce%b5%ce%b8%ce%bd%cf%8c%cf%83%ce%b7%ce%bc%ce%bf-%cf%83%cf%84%ce%bf-%cf%83%cf%84%ce%ae%ce%b8%ce%bf%cf%82-%cf%83%cf%84%ce%bf-%cf%80%ce%b1%ce%b3%ce%ba%cf%8c%cf%83%ce%bc%ce%b9/",
+     "date": "2026-11-28"
+    }
+   ],
+   "source": "acpaok",
+   "medals": [],
+   "team": [],
+   "medalsV": 2
+  },
+  {
    "id": "e8c3d5a79a86",
    "sport": "swimming",
    "title": "33α ΑΛΕΞΑΝΔΡΕΙΑ 2026: Ο ΠΑΟΚ Infotrust διοργανώνει την κορυφαία κολυμβητική συνάντηση της Βόρειας Ελλάδας",
@@ -570,6 +594,9 @@
   "e8c3d5a79a86": {
    "time": "2026-12-04-2026-12-06",
    "result": ""
+  },
+  "a1841ce1c9f1": {
+   "time": "2026-12-02-2026-12-08"
   }
  }
 }

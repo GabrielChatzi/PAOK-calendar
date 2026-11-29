@@ -23,6 +23,7 @@ import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
 import { createRequire } from "node:module";
 import { MONO_CRESTS } from "./crests.mjs";
+import { logo } from "./logo.mjs";
 
 // Το Playwright φορτώνεται μόνο όταν χρειάζεται (τα tests του πλάνου τρέχουν και χωρίς αυτό).
 export async function chromium() {
@@ -41,16 +42,6 @@ const FONTS = ["greek", "latin"].flatMap((s) => [
   font("S", 900, `sofia-sans-extra-condensed-${s}-900-normal.woff2`),
 ]).join("") + font("GV", 400, "great-vibes-latin-400-normal.woff2");
 
-async function logo(src, base) {
-  if (!src) return "";
-  let buf;
-  if (/^https?:/.test(src)) {
-    const r = await fetch(src, { headers: { "User-Agent": "Mozilla/5.0" } });
-    buf = Buffer.from(await r.arrayBuffer());
-  } else buf = fs.readFileSync(path.resolve(base, src));
-  const t = buf[0] === 0x89 ? "png" : buf[0] === 0x47 ? "gif" : buf[0] === 0x3c ? "svg+xml" : buf[0] === 0x52 ? "webp" : "jpeg";
-  return `data:image/${t};base64,${buf.toString("base64")}`;
-}
 const UP = (t) => String(t || "").normalize("NFD").replace(/\p{M}/gu, "").toUpperCase();
 const HOME = '<svg viewBox="0 0 48 48" width="22" height="22"><path d="M4 22c0-4 9-7 20-7s20 3 20 7v12c0 4-9 7-20 7S4 38 4 34z" fill="none" stroke="currentColor" stroke-width="4"/><ellipse cx="24" cy="23" rx="12" ry="3.5" fill="currentColor"/><path d="M8 6v12M40 6v12" stroke="currentColor" stroke-width="3"/><rect x="5" y="4" width="6" height="4" fill="currentColor"/><rect x="37" y="4" width="6" height="4" fill="currentColor"/></svg>';
 const AWAY = '<svg viewBox="0 0 48 48" width="22" height="22"><path d="M44 21c0-2-2-3-4-3H30L19 4h-5l6 14H10l-4-5H2l3 11-3 11h4l4-5h10l-6 14h5l11-14h10c2 0 4-1 4-3z" fill="currentColor"/></svg>';
@@ -119,8 +110,9 @@ secs ? `<div class="ktop kick">${spec.kick || "ΑΠΟΤΕΛΕΣΜΑΤΑ"}</div><
 
 // Βγάζει τις εικόνες ενός JSON (βλ. πάνω). base: ο φάκελος για τα σχετικά "logo".
 export async function render(spec, outDir, { browser, base = outDir, kinds = ["post", "story"] } = {}) {
+  const missing = [];
   const rowsOf = async (matches) => { const rows = []; for (const m of matches) {
-    const src = await logo(m.logo, base).catch(() => "");
+    const src = await logo(m.logo, base).catch((e) => { missing.push(m.opponent); console.error(`  ! ${e.message}`); return ""; });
     const ini = UP(m.opponent).split(/\s+/).map((w) => w[0]).join("").slice(0, 3);
     const r = m.us > m.them ? ["W", "ΝΙΚΗ"] : m.us < m.them ? ["L", "ΗΤΤΑ"] : ["D", "ΙΣΟΠΑΛΙΑ"];
     rows.push(`<div class="m ${r[0]}"><div class="lg">${src ? `<img src="${src}">` : `<span class="ini">${ini}</span>`}</div><div class="tx">
@@ -145,6 +137,7 @@ export async function render(spec, outDir, { browser, base = outDir, kinds = ["p
     files.push(out);
   }
   if (own) await browser.close();
+  files.missing = missing;  // αντίπαλοι χωρίς σήμα (η πηγή δεν έδωσε εικόνα)
   return files;
 }
 

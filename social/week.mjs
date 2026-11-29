@@ -714,15 +714,19 @@ async function main() {
       const hash = crypto.createHash("sha1").update(json + fs.readFileSync(path.join(HERE, `${c.kind}.mjs`))).digest("hex").slice(0, 10);
       const target = path.join(out, "img", name);
       if (!fs.existsSync(target)) {
+        let keep = true;
         const old = prev && path.join(prev, "img", name);
         if (old && fs.existsSync(old) && fs.existsSync(`${old}.hash`) && fs.readFileSync(`${old}.hash`, "utf8") === hash) {
           fs.copyFileSync(old, target);
         } else {
           browser ||= await (await chromium()).launch();
           const r = c.kind === "results" ? renderResults : renderFixtures;
-          await r(spec, path.join(out, "img"), { browser, kinds: [kind] });
+          const made = await r(spec, path.join(out, "img"), { browser, kinds: [kind] });
+          // Χωρίς κάποιο σήμα (η πηγή δεν απάντησε με εικόνα): χωρίς .hash, για να ξαναβγεί στο επόμενο τρέξιμο
+          // αντί να μείνει έτσι όσο δεν αλλάζουν τα δεδομένα.
+          if (made.missing?.length) { console.error(`  ! ${name}: χωρίς σήμα για ${made.missing.join(", ")}`); keep = false; }
         }
-        fs.writeFileSync(`${target}.hash`, hash);
+        if (keep) fs.writeFileSync(`${target}.hash`, hash);
       }
       it.images.push(name);
     }

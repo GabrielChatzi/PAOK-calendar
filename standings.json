@@ -18,12 +18,12 @@
      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
      "paok": false,
      "cells": [
+      "12",
       "11",
-      "10",
       "0",
       "1",
-      "24-5",
-      "30"
+      "28-5",
+      "33"
      ]
     },
     {
@@ -172,11 +172,11 @@
      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png",
      "paok": false,
      "cells": [
-      "10",
+      "11",
       "1",
       "4",
-      "5",
-      "10-13",
+      "6",
+      "10-17",
       "7"
      ]
     },
@@ -1296,11 +1296,11 @@
      "logo": "https://images.dataproject.com/eope/TeamLogo/100/40/TeamLogo_118.jpg",
      "paok": true,
      "cells": [
+      "8",
       "7",
-      "6",
       "1",
-      "18-8",
-      "13"
+      "21-8",
+      "15"
      ]
     },
     {
@@ -1400,11 +1400,11 @@
      "logo": "",
      "paok": false,
      "cells": [
-      "7",
+      "8",
       "2",
-      "5",
-      "9-18",
-      "9"
+      "6",
+      "9-21",
+      "10"
      ]
     },
     {

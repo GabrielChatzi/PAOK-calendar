@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:basketball-u16b-ek-0WXygzA7BIHXKqVpumhFVw@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261129T120053Z
 DTSTART;TZID=Europe/Athens:20261004T113000
 DTEND;TZID=Europe/Athens:20261004T133000
 SUMMARY:🏀 ΠΑΟΚ 59-56 ΜΑΛΑΚΟΠΗΣ ΑΟ
@@ -38,7 +38,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=0WXygzA7BIHXKqVpumhF
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-JscCzt01AxPI2Siq-6wiLQ@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261129T120053Z
 DTSTART;TZID=Europe/Athens:20261018T113000
 DTEND;TZID=Europe/Athens:20261018T133000
 SUMMARY:🏀 ΠΑΟΚ 51-31 ΑΜΣ ΤΟ ΠΑΝΟΡΑΜΑ
@@ -50,7 +50,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=JscCzt01AxPI2Siq-6wi
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-hvm4DdDIDQqizgvZ3QmHIQ@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261129T120053Z
 DTSTART;TZID=Europe/Athens:20261105T184500
 DTEND;TZID=Europe/Athens:20261105T204500
 SUMMARY:🏀 ΠΑΟΚ 44-57 ΠΑΝΟΡΑΜΑ ΑΣ 1
@@ -62,7 +62,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=hvm4DdDIDQqizgvZ3QmH
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-bBxCaPOn8rhNnvxXvloHNA@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261129T120053Z
 DTSTART;TZID=Europe/Athens:20261108T110000
 DTEND;TZID=Europe/Athens:20261108T130000
 SUMMARY:🏀 ΠΑΟΚ 73-63 ΠΥΛΑΙΑΣ ΑΕ
@@ -74,7 +74,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=bBxCaPOn8rhNnvxXvloH
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-p4K9sJpe4xTiprCQdgBVrw@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261129T120053Z
 DTSTART;TZID=Europe/Athens:20261115T113000
 DTEND;TZID=Europe/Athens:20261115T133000
 SUMMARY:🏀 ΠΑΟΚ 52-57 ΜΕΝ ΤΟΥΜΠΑΣ
@@ -86,18 +86,19 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=p4K9sJpe4xTiprCQdgBV
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-xp_ECILs3f9I0gFI5C5-4w@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261129T120053Z
 DTSTART;TZID=Europe/Athens:20261129T113000
 DTEND;TZID=Europe/Athens:20261129T133000
-SUMMARY:🏀 ΠΑΟΚ – ΑΝΑΤΟΛΙΑ ΣΑΑΚ
+SUMMARY:🏀 ΠΑΟΚ 57-68 ΑΝΑΤΟΛΙΑ ΣΑΑΚ
 LOCATION:AIRDOME SKG BASKETBALL
-DESCRIPTION:Παίδων (ΕΚΑΣΘ) – 8η αγωνιστική
+DESCRIPTION:Παίδων (ΕΚΑΣΘ) – 8η αγωνιστική\nΤελ
+ ικό σκορ: ΠΑΟΚ 57-68 ΑΝΑΤΟΛΙΑ ΣΑΑΚ
 URL:https://ekasth.gr/champs/matchcenter8/game.html?id=xp_ECILs3f9I0gFI5C5-
  4w
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-64QaQyKgchzBu6fhCImpLw@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261129T120053Z
 DTSTART;TZID=Europe/Athens:20261220T113000
 DTEND;TZID=Europe/Athens:20261220T133000
 SUMMARY:🏀 ΠΑΟΚ – ΣΕΒΑΣΜΟΣ ΑΣ 1
@@ -108,7 +109,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=64QaQyKgchzBu6fhCImp
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-7mhjd8bYOuQwA5sDTIgJLA@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261129T120053Z
 DTSTART;TZID=Europe/Athens:20270221T113000
 DTEND;TZID=Europe/Athens:20270221T133000
 SUMMARY:🏀 ΠΑΟΚ – ΑΡΕΤΣΟΥ ΑΟ

@@ -9799,6 +9799,7 @@
      "venue": "AIRDOME SKG BASKETBALL",
      "competition": "Παίδων (ΕΚΑΣΘ)",
      "round": "8η αγωνιστική",
+     "score": "57-68",
      "url": "https://ekasth.gr/champs/matchcenter8/game.html?id=xp_ECILs3f9I0gFI5C5-4w",
      "awayLogo": "https://paokalendar.gr/crests/541bd9770cbd296d.png"
     },
@@ -9952,6 +9953,19 @@
      "rows": [
       {
        "pos": 1,
+       "team": "ΑΝΑΤΟΛΙΑ ΣΑΑΚ",
+       "logo": "https://paokalendar.gr/crests/541bd9770cbd296d.png",
+       "paok": false,
+       "cells": [
+        "7",
+        "6",
+        "1",
+        "+102",
+        "13"
+       ]
+      },
+      {
+       "pos": 2,
        "team": "ΠΑΝΟΡΑΜΑ ΑΣ 1",
        "logo": "https://paokalendar.gr/crests/44e72a40b38b3daf.png",
        "paok": false,
@@ -9964,7 +9978,7 @@
        ]
       },
       {
-       "pos": 2,
+       "pos": 3,
        "team": "ΜΕΝ ΤΟΥΜΠΑΣ",
        "logo": "https://paokalendar.gr/crests/cd081952bbf0f43b.png",
        "paok": false,
@@ -9974,19 +9988,6 @@
         "2",
         "+67",
         "12"
-       ]
-      },
-      {
-       "pos": 3,
-       "team": "ΑΝΑΤΟΛΙΑ ΣΑΑΚ",
-       "logo": "https://paokalendar.gr/crests/541bd9770cbd296d.png",
-       "paok": false,
-       "cells": [
-        "6",
-        "5",
-        "1",
-        "+91",
-        "11"
        ]
       },
       {
@@ -10008,11 +10009,11 @@
        "logo": "",
        "paok": true,
        "cells": [
-        "6",
+        "7",
         "3",
-        "3",
-        "-16",
-        "9"
+        "4",
+        "-27",
+        "10"
        ]
       },
       {
@@ -14136,6 +14137,20 @@
       },
       {
        "pos": 4,
+       "team": "ΑΚΡΙΤΕΣ ΣΥΚΕΩΝ (1)",
+       "logo": "https://paokalendar.gr/crests/",
+       "paok": false,
+       "cells": [
+        "6",
+        "5",
+        "0",
+        "1",
+        "37-6",
+        "15"
+       ]
+      },
+      {
+       "pos": 5,
        "team": "ΑΓΙΟΣ ΝΙΚΟΛΑΟΣ",
        "logo": "",
        "paok": false,
@@ -14149,7 +14164,7 @@
        ]
       },
       {
-       "pos": 5,
+       "pos": 6,
        "team": "ΑΚΑΔ. ΠΟΔ. ΘΕΣΣΑΛΟΝΙΚΗΣ 2020 (1)",
        "logo": "",
        "paok": false,
@@ -14163,7 +14178,7 @@
        ]
       },
       {
-       "pos": 6,
+       "pos": 7,
        "team": "ΑΚΑΔ. ΑΙΟΛΟΣ 2014",
        "logo": "",
        "paok": false,
@@ -14177,7 +14192,7 @@
        ]
       },
       {
-       "pos": 7,
+       "pos": 8,
        "team": "ΜΠΕΜΠΗΔΕΣ 2000 (1)",
        "logo": "",
        "paok": false,
@@ -14191,7 +14206,7 @@
        ]
       },
       {
-       "pos": 8,
+       "pos": 9,
        "team": "ΣΚΙΟΥΡΟΙ (1)",
        "logo": "https://paokalendar.gr/crests/79c866141c19bde5.png",
        "paok": false,
@@ -14201,20 +14216,6 @@
         "0",
         "1",
         "39-11",
-        "12"
-       ]
-      },
-      {
-       "pos": 9,
-       "team": "ΑΚΡΙΤΕΣ ΣΥΚΕΩΝ (1)",
-       "logo": "https://paokalendar.gr/crests/",
-       "paok": false,
-       "cells": [
-        "5",
-        "4",
-        "0",
-        "1",
-        "33-5",
         "12"
        ]
       },
@@ -14262,20 +14263,6 @@
       },
       {
        "pos": 13,
-       "team": "ΟΛΥΜΠΙΑΚΟΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "5",
-        "4",
-        "0",
-        "1",
-        "19-9",
-        "12"
-       ]
-      },
-      {
-       "pos": 14,
        "team": "ΕΘΝΙΚΟΣ ΕΥΟΣΜΟΥ",
        "logo": "",
        "paok": false,
@@ -14289,7 +14276,7 @@
        ]
       },
       {
-       "pos": 15,
+       "pos": 14,
        "team": "ΟΜΟΝΟΙΑ ΣΤΑΥΡΟΥΠΟΛΗΣ",
        "logo": "",
        "paok": false,
@@ -14303,7 +14290,7 @@
        ]
       },
       {
-       "pos": 16,
+       "pos": 15,
        "team": "ΠΑΣ ΑΡΣΑΚΛΗ",
        "logo": "",
        "paok": false,
@@ -14313,6 +14300,20 @@
         "0",
         "1",
         "13-5",
+        "12"
+       ]
+      },
+      {
+       "pos": 16,
+       "team": "ΟΛΥΜΠΙΑΚΟΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "6",
+        "4",
+        "0",
+        "2",
+        "20-13",
         "12"
        ]
       },
@@ -17961,5 +17962,5 @@
    ]
   }
  },
- "updated": "2026-11-29T12:05+02:00"
+ "updated": "2026-11-29T14:05+02:00"
 }

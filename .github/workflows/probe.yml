@@ -9,27 +9,44 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
+      - run: sudo apt-get install -y -qq poppler-utils >/dev/null
       - run: |
           mkdir -p probe
           python3 - <<'PY'
-          import urllib.request, urllib.parse, json, re
-          UA = {"User-Agent": "PAOKalendar/1.0 (https://paokalendar.gr)"}
-          def api(host, **q):
-              u = f"https://{host}/w/api.php?" + urllib.parse.urlencode({"format": "json", **q})
-              return json.load(urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=30))
+          import urllib.request, re, html, subprocess
+          UA = {"User-Agent": "Mozilla/5.0 (PAOKalendar; +https://paokalendar.gr)"}
+          def get(u):
+              return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
+          def text(b):
+              t = b.decode("utf-8", "replace")
+              t = re.sub(r"(?s)<(script|style).*?</\1>", " ", t)
+              t = re.sub(r"<br\s*/?>|</p>|</div>|</li>|</tr>", "\n", t)
+              return re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
           out = open("probe/result.txt", "w")
-          for n in [l.strip() for l in open("missing.txt") if l.strip()]:
-              name = re.sub(r"\(\d\)|\b\d{4}\b", "", n).strip()
+          pages = ["https://koe.org.gr/sports/water-polo",
+                   "https://koe.org.gr/article/i-klirosi-tis-a-fasis-tou-protathlimatos-paidon-k16-se-oles-tis-katigories"]
+          pdfs = set()
+          for p in pages:
               try:
-                  r = api("el.wikipedia.org", action="query", list="search", srsearch=name + " ποδόσφαιρο", srlimit=3)
-                  titles = [x["title"] for x in r["query"]["search"]]
-                  imgs = []
-                  if titles:
-                      p = api("el.wikipedia.org", action="query", prop="pageimages", piprop="original", titles="|".join(titles))
-                      imgs = [(v["title"], v.get("original", {}).get("source", "")) for v in p["query"]["pages"].values()]
-                  out.write(f"{n} :: {imgs}\n")
+                  b = get(p)
+                  s = b.decode("utf-8", "replace")
+                  links = sorted(set(re.findall(r'href="([^"]+)"', s)))
+                  out.write(f"===== {p}\nLINKS:\n" + "\n".join(l for l in links if "article" in l or ".pdf" in l.lower() or "upload" in l.lower() or "file" in l.lower()) + "\n")
+                  t = text(b)
+                  i = t.find("ΥΔΑΤΟΣΦΑΙΡΙΣΗ") if "article" in p else 0
+                  out.write("TEXT:\n" + re.sub(r"\n\s*\n+", "\n", t[max(0,i-200):i+6000]) + "\n")
+                  for l in links:
+                      if ".pdf" in l.lower() or "/storage/" in l or "/uploads/" in l:
+                          pdfs.add(l if l.startswith("http") else "https://koe.org.gr" + l)
               except Exception as e:
-                  out.write(f"{n} :: ERR {e}\n")
+                  out.write(f"===== {p} ERR {e}\n")
+          for i, u in enumerate(sorted(pdfs)):
+              try:
+                  open(f"probe/f{i}.pdf", "wb").write(get(u))
+                  t = subprocess.run(["pdftotext", "-layout", f"probe/f{i}.pdf", "-"], capture_output=True, text=True).stdout
+                  out.write(f"===== PDF {u}\n{t[:20000]}\n")
+              except Exception as e:
+                  out.write(f"===== PDF {u} ERR {e}\n")
           PY
       - run: |
           git config user.name "github-actions[bot]"

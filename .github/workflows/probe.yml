@@ -23,20 +23,22 @@ jobs:
               t = re.sub(r"<br\s*/?>|</p>|</div>|</li>|</tr>", "\n", t)
               return re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
           out = open("probe/result.txt", "w")
-          pages = ["https://koe.org.gr/sports/water-polo",
-                   "https://koe.org.gr/article/i-klirosi-tis-a-fasis-tou-protathlimatos-paidon-k16-se-oles-tis-katigories"]
+          pages = ["https://koe.org.gr/article/i-klirosi-tis-protis-fasis-tou-protathlimatos-efivon-k18",
+                   "https://koe.org.gr/article/oi-treis-omiloi-tis-protis-fasis-tou-protathlimatos-neon-gunaikon",
+                   "https://koe.org.gr/sports/water-polo/articles?page=2",
+                   "https://koe.org.gr/sports/water-polo/articles?page=3"]
           pdfs = set()
           for p in pages:
               try:
                   b = get(p)
                   s = b.decode("utf-8", "replace")
                   links = sorted(set(re.findall(r'href="([^"]+)"', s)))
-                  out.write(f"===== {p}\nLINKS:\n" + "\n".join(l for l in links if "article" in l or ".pdf" in l.lower() or "upload" in l.lower() or "file" in l.lower()) + "\n")
+                  out.write(f"===== {p}\nLINKS:\n" + "\n".join(l for l in links if "koe.org.gr" in l or l.startswith("/")) + "\n")
                   t = text(b)
                   i = t.find("ΥΔΑΤΟΣΦΑΙΡΙΣΗ") if "article" in p else 0
                   out.write("TEXT:\n" + re.sub(r"\n\s*\n+", "\n", t[max(0,i-200):i+6000]) + "\n")
                   for l in links:
-                      if ".pdf" in l.lower() or "/storage/" in l or "/uploads/" in l:
+                      if ".pdf" in l.lower():
                           pdfs.add(l if l.startswith("http") else "https://koe.org.gr" + l)
               except Exception as e:
                   out.write(f"===== {p} ERR {e}\n")

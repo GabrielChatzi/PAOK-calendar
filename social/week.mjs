@@ -147,11 +147,16 @@ export function matchLine(m, names) {
 
 // ---------------------------------------------------------------- το πλάνο
 
+// Μπλοκ: «Σαββατοκύριακο» = η αγωνιστική (Παρασκευή–Δευτέρα), «εβδομάδα» = Τρίτη–Πέμπτη (ευρωπαϊκά,
+// κύπελλα, εμβόλιμες). Ως τις 30.11.2026 η Παρασκευή ήταν στην εβδομάδα (Σάββατο–Δευτέρα το Σαββατοκύριακο).
+const FRIDAY_WEEKEND_FROM = "2026-12-01";
 export function blockKey(day) {
   const w = weekday(day);
-  if (w === 6) return { key: day, kind: "weekend" };
-  if (w === 0) return { key: addDays(day, -1), kind: "weekend" };
-  if (w === 1) return { key: addDays(day, -2), kind: "weekend" };
+  const fri = day >= FRIDAY_WEEKEND_FROM;
+  if (w === 5 && fri) return { key: day, kind: "weekend" };
+  if (w === 6) return { key: fri ? addDays(day, -1) : day, kind: "weekend" };
+  if (w === 0) return { key: addDays(day, fri ? -2 : -1), kind: "weekend" };
+  if (w === 1) return { key: addDays(day, fri ? -3 : -2), kind: "weekend" };
   return { key: addDays(day, 2 - w), kind: "midweek" };
 }
 
@@ -208,20 +213,22 @@ export function plan(matches, today, { names = { teams: {}, venues: {}, tv: {} }
   };
 
   // Αποτελέσματα: το ίδιο βράδυ, 30' μετά τον τελευταίο αγώνα, αν αυτός τελειώνει ως τις 21:00· αλλιώς
-  // το επόμενο πρωί στις 08:30. Πρόγραμμα: το πρωί στις 09:00 της πρώτης μέρας του μπλοκ (Τρίτη /
-  // Σάββατο), μετά τα αποτελέσματα του προηγούμενου. Το Σαββατοκύριακο ανεβαίνει από την Παρασκευή το
-  // βράδυ, 30' μετά τα αποτελέσματα της εβδομάδας, όταν αυτά βγαίνουν Παρασκευή βράδυ.
+  // το επόμενο πρωί στις 08:30. Πρόγραμμα: το πρωί στις 09:00, της Τρίτης για την εβδομάδα και της πρώτης
+  // μέρας με αγώνα για το Σαββατοκύριακο (Παρασκευή ή Σάββατο), μετά τα αποτελέσματα του προηγούμενου. Το
+  // Σαββατοκύριακο ανεβαίνει από το προηγούμενο βράδυ, 30' μετά τα αποτελέσματα της εβδομάδας, όταν αυτά
+  // βγαίνουν εκείνο το βράδυ.
   const resultsAt = (b) => {
     const last = b.days.at(-1), end = dayEnd(last);
     return end <= RESULTS_SAME_DAY ? [last, hhmm(roundUp(end + 30))] : [addDays(last, 1), "08:30"];
   };
   const scheduleAt = (b) => {
     const prev = [...blocks.values()].filter((x) => x.key < b.key).at(-1);
+    const first = b.kind === "weekend" ? b.days[0] : b.key;
     if (b.kind === "weekend" && prev) {
       const [d, t] = resultsAt(prev);
-      if (d === addDays(b.key, -1) && minutes(t) >= 12 * 60) return [d, hhmm(minutes(t) + 30)];
+      if (d === addDays(first, -1) && minutes(t) >= 12 * 60) return [d, hhmm(minutes(t) + 30)];
     }
-    return [b.key, "09:00"];
+    return [first, "09:00"];
   };
 
   for (const b of blocks.values()) {
@@ -332,8 +339,8 @@ export function academyPlan(matches, today, { names = { teams: {}, venues: {}, t
   for (const [key, days] of blocks) {
     const first = days[0], last = days.at(-1);
     const all = days.flatMap((d) => byDay.get(d));
-    // Όπως το κανονικό πρόγραμμα: Σάββατο 09:00 (μέσα στο carousel του κανονικού, όταν υπάρχει).
-    const pday = key;
+    // Όπως το κανονικό πρόγραμμα: 09:00 της πρώτης μέρας (μέσα στο carousel του κανονικού, όταν υπάρχει).
+    const pday = first;
     const posted = pday < from && last >= today;   // όπως στο plan(): ανέβηκε, παρακολουθούμε τις αλλαγές
     if ((pday >= from && pday <= to) || posted) {
       items.push({ type: "post", what: "academySchedule", block: key, track: `academy-${key}`, day: pday, time: "09:00",

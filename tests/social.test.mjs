@@ -17,6 +17,31 @@ test("Μπλοκ: η Δευτέρα πάει με το Σαββατοκύρια�
   assert.deepEqual(blockKey("2026-11-13"), { key: "2026-11-10", kind: "midweek" });
 });
 
+test("Από 01.12.2026: Σαββατοκύριακο Παρασκευή–Δευτέρα (η αγωνιστική), εβδομάδα Τρίτη–Πέμπτη", () => {
+  assert.deepEqual(blockKey("2026-12-04"), { key: "2026-12-04", kind: "weekend" });
+  assert.deepEqual(blockKey("2026-12-05"), { key: "2026-12-04", kind: "weekend" });
+  assert.deepEqual(blockKey("2026-12-07"), { key: "2026-12-04", kind: "weekend" });
+  assert.deepEqual(blockKey("2026-12-10"), { key: "2026-12-08", kind: "midweek" });
+  // Αγωνιστική από Παρασκευή: πρόγραμμα Παρασκευή 09:00 (ή Πέμπτη βράδυ μετά τα αποτελέσματα της εβδομάδας).
+  const ms = [
+    M("basketball", "2026-12-08T19:00:00+02:00", "ΠΑΟΚ", "Bosna"),
+    M("volley", "2026-12-10T18:00:00+02:00", "ΠΑΟΚ", "Άρης"),
+    M("football", "2026-12-11T20:00:00+02:00", "ΠΑΟΚ", "Ολυμπιακός"),
+    M("basketball", "2026-12-13T13:00:00+02:00", "Ολυμπιακός", "ΠΑΟΚ"),
+  ];
+  const p = plan(ms, "2026-12-08", { names: NAMES });
+  const sched = p.items.find((i) => i.what === "schedule" && i.block === "2026-12-11");
+  const res = p.items.find((i) => i.what === "results" && i.block === "2026-12-08");
+  assert.equal(`${res.day} ${res.time}`, "2026-12-10 21:00");
+  assert.equal(`${sched.day} ${sched.time}`, "2026-12-10 21:30");
+  assert.equal(sched.lines.length, 2);
+  // Χωρίς αγώνα την Παρασκευή: πρόγραμμα Σάββατο 09:00 (ή Παρασκευή βράδυ).
+  const p2 = plan([M("basketball", "2026-12-08T19:00:00+02:00", "ΠΑΟΚ", "Bosna"),
+    M("football", "2026-12-12T20:00:00+02:00", "ΠΑΟΚ", "Ολυμπιακός")], "2026-12-08", { names: NAMES });
+  const s2 = p2.items.find((i) => i.what === "schedule" && i.block === "2026-12-11");
+  assert.equal(`${s2.day} ${s2.time}`, "2026-12-12 09:00");
+});
+
 test("Αποτελέσματα το ίδιο βράδυ ως τις 21:00 (αλλιώς 08:30), πρόγραμμα το πρωί μετά από αυτά", () => {
   const ms = [
     M("basketball", "2026-11-07T17:30:00+02:00", "ΠΑΟΚ", "Vikos Falcons"),

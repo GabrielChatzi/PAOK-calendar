@@ -1,7 +1,7 @@
 // Οι κανόνες του πλάνου social (social/week.mjs), χωρίς εικόνες.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blockKey, cleanTeam, plan, row } from "../social/week.mjs";
+import { blockKey, cleanTeam, plan, row, weekGrid } from "../social/week.mjs";
 
 const NAMES = { teams: { "football:Ολυμπιακός": { name: "Ολυμπιακός", logo: "olympiakos.png" } }, venues: {}, tv: { "ΣΚΑΪ / SPORT FM TV 1": "ΣΚΑΪ" } };
 const M = (section, start, home, away, extra = {}) => ({
@@ -220,4 +220,18 @@ test("Ενδιάμεσα: Τετάρτη ⬜ / Πέμπτη ⬛ ανάμεσα �
   // Ό,τι αποφασίστηκε μένει, και όσα πέρασε η ώρα τους σημειώνονται ως ανεβασμένα.
   const kept = addPairs([], null, { today: "2026-12-10", to: "2026-12-16", now: "2026-12-10T12:00", prev: out });
   assert.deepEqual(kept.map((e) => `${e.day} ${e.grid} ${e.posted || false}`), ["2026-12-09 ⬜ true", "2026-12-10 ⬛ false"]);
+});
+
+test("Όσα πέρασε η ώρα τους μένουν στο πλάνο για 24 ώρες (π.χ. αποτελέσματα 08:30, ενημέρωση 10:00)", () => {
+  const ms = [
+    M("football", "2026-11-29T21:00:00+02:00", "ΑΕΚ", "ΠΑΟΚ", { score: "3-2" }),
+    M("basketball", "2026-12-01T19:00:00+02:00", "ΠΑΟΚ", "Άρης"),
+  ];
+  const last = { day: "2026-11-28", time: "09:00", what: "schedule" };
+  const g = (today, now) => weekGrid(ms, [], today, now, { names: NAMES, last });
+  const res = (p) => p.items.find((i) => i.what === "results" && i.day === "2026-11-30");
+  const a = res(g("2026-11-30", "2026-11-30T10:01"));
+  assert.ok(a && a.posted && a.cards.length, "μένει με τις εικόνες του μετά τις 08:30");
+  assert.ok(res(g("2026-12-01", "2026-12-01T08:00")), "μένει ως τις 08:30 της επόμενης μέρας");
+  assert.equal(res(g("2026-12-01", "2026-12-01T08:31")), undefined, "μετά από 24 ώρες φεύγει");
 });

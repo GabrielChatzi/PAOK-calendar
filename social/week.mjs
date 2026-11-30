@@ -607,12 +607,13 @@ export function readme(p) {
     "Φτιάχνεται μόνο του μετά από κάθε ενημέρωση του προγράμματος (social.yml), οπότε δείχνει πάντα τις τελευταίες ώρες και αλλαγές. " +
     "Στο iPhone (Safari): πάτα μια εικόνα, κράτα το δάχτυλο πάνω της → «Προσθήκη στις Φωτογραφίες».", ""];
   let cur = "";
-  for (const it of p.items.filter((i) => !i.posted || (i.day === p.today && i.images?.length))) {
+  for (const it of p.items.filter((i) => !i.posted || (i.images?.length && at(i) > p.keepFrom))) {
     if (it.day !== cur) {
       cur = it.day;
       lines.push(`## ${DAYS[weekday(it.day)]} ${ddmm(it.day)}${it.day === p.today ? " (σήμερα)" : ""}`, "");
     }
     lines.push(`### ${it.time} · ${TYPE[it.type]}${it.grid ? ` ${it.grid}` : ""}: ${it.title}`, "");
+    if (it.posted) lines.push("⏰ Πέρασε η ώρα του. Αν δεν το ανέβασες, ανέβασέ το τώρα (μένει εδώ για 24 ώρες).", "");
     if (it.how) lines.push(it.how, "");
     if (it.note) lines.push(it.note, "");
     if (it.missing?.length) {
@@ -650,15 +651,20 @@ export function weekGrid(main, acad, today, now, { names, prevItems = [], last =
     if (past) lead = { day: past.day, time: past.time, what: past.what };
   }
   const gone = (i) => grid(i) && lead && at(i) <= at(lead);
+  // Όσα πέρασε η ώρα τους μένουν στο πλάνο (με εικόνες και λεζάντα) για 24 ώρες ακόμα: το «πέρασε η ώρα» δεν
+  // σημαίνει ότι ανέβηκαν (π.χ. αποτελέσματα στις 08:30 και ενημέρωση του πλάνου στις 10:00).
+  const keepFrom = `${addDays(now.slice(0, 10), -1)}T${now.slice(11, 16)}`;
+  const recent = (i) => at(i) > keepFrom;
   for (const i of p.items) if (i.type === "post" && gone(i)) i.posted = true;
   for (const a of ac) if (gone(a)) a.posted = true;
   const opts = { today, to: p.to, now, gameDays, prev: prevItems };
-  const merged = mergeAcademy(p.items, ac.filter((a) => !a.posted || a.what === "academySchedule"));
+  const merged = mergeAcademy(p.items, ac.filter((a) => !a.posted || a.what === "academySchedule" || recent(a)));
   const kept = addPairs(merged, lead, { ...opts, keptOnly: true });   // ζευγάρια που έχουν ήδη αποφασιστεί
   p.items = gridOrder([...merged, ...kept], lead);
   p.items.push(...addPairs(p.items, lead, { ...opts, prev: [] }).filter((e) => !kept.some((k) => k.week === e.week)));
-  p.items = p.items.filter((i) => !(i.type === "post" && i.posted && i.what === "results"));
+  p.items = p.items.filter((i) => !(i.type === "post" && i.posted && i.what === "results" && !recent(i)));
   p.lead = lead;
+  p.keepFrom = keepFrom;
   return p;
 }
 
@@ -690,7 +696,7 @@ async function main() {
   p.items.push(...changeStories(p.items, prevItems, now, data.matches, names));
   // Έχει ήδη ανέβει: μόνο για τις αλλαγές. Όσα πέρασε η ώρα τους σήμερα κρατούν τις εικόνες τους, γιατί το
   // «πέρασε η ώρα» δεν σημαίνει ότι ανέβηκαν (π.χ. ενημέρωση στις 20:07 για post των 20:00).
-  for (const it of p.items) if (it.posted && it.day !== today) it.cards = [];
+  for (const it of p.items) if (it.posted && !(at(it) > p.keepFrom)) it.cards = [];
   const order = { post: 0, reel: 1, story: 2 };
   p.items.sort((a, b) => a.day.localeCompare(b.day) || a.time.localeCompare(b.time) || order[a.type] - order[b.type]);
 

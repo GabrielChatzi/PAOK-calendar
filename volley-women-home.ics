@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:volley-women-dp19-739@paok-calendar
-DTSTAMP:20261129T165645Z
+DTSTAMP:20261130T000053Z
 DTSTART;TZID=Europe/Athens:20261017T190000
 DTEND;TZID=Europe/Athens:20261017T210000
 SUMMARY:🏐 ΠΑΟΚ 3-1 Α.Σ. Ελπίς
@@ -37,7 +37,7 @@ URL:https://eope-web.dataproject.com/MatchStatistics.aspx?mID=739&ID=19
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-women-dp19-756@paok-calendar
-DTSTAMP:20261129T165645Z
+DTSTAMP:20261130T000053Z
 DTSTART;TZID=Europe/Athens:20261101T190000
 DTEND;TZID=Europe/Athens:20261101T210000
 SUMMARY:🏐 ΠΑΟΚ 3-2 Ζ.Α.Ο.Ν.
@@ -48,7 +48,7 @@ URL:https://eope-web.dataproject.com/MatchStatistics.aspx?mID=756&ID=19
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-women-acpaok-ea8ee8259c82@paok-calendar
-DTSTAMP:20261129T165645Z
+DTSTAMP:20261130T000053Z
 DTSTART;TZID=Europe/Athens:20261114T190000
 DTEND;TZID=Europe/Athens:20261114T210000
 SUMMARY:🏐 ΠΑΟΚ 3-0 Ο.Φ.Α. Απολλώνιος
@@ -59,7 +59,7 @@ URL:https://eope-web.dataproject.com/MatchStatistics.aspx?mID=765&ID=19
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-women-dp19-772@paok-calendar
-DTSTAMP:20261129T165645Z
+DTSTAMP:20261130T000053Z
 DTSTART;TZID=Europe/Athens:20261118T180000
 DTEND;TZID=Europe/Athens:20261118T200000
 SUMMARY:🏐 ΠΑΟΚ 3-0 Α.Ο. Μαρκοπούλου
@@ -70,14 +70,13 @@ URL:https://eope-web.dataproject.com/MatchStatistics.aspx?mID=772&ID=19
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-women-acpaok-cf956ceaf98f@paok-calendar
-DTSTAMP:20261129T165645Z
+DTSTAMP:20261130T000053Z
 DTSTART;TZID=Europe/Athens:20261129T170000
 DTEND;TZID=Europe/Athens:20261129T190000
 SUMMARY:🏐 ΠΑΟΚ 3-0 Α.Σ.Π. Θέτις
 LOCATION:Mikra
 DESCRIPTION:Volley League Γυναικών – 8η Αγωνιστική\nΤ
- ελικό σκορ: ΠΑΟΚ 3-0 Α.Σ.Π. Θέτις\nTV: ΕΡΤ2 ΣΠΟ
- Ρ HD
+ ελικό σκορ: ΠΑΟΚ 3-0 Α.Σ.Π. Θέτις
 URL:https://eope-web.dataproject.com/MatchStatistics.aspx?mID=785&ID=19
 END:VEVENT
 END:VCALENDAR

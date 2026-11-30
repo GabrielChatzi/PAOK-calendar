@@ -24,11 +24,13 @@ import crypto from "node:crypto";
 import { fileURLToPath } from "node:url";
 import { chromium, render as renderFixtures } from "./fixtures.mjs";
 import { render as renderResults } from "./results.mjs";
+import { render as renderStandings } from "./standings.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TZ = "Europe/Athens";
 const RAW = "https://raw.githubusercontent.com/GabrielChatzi/PAOK-calendar/social";
 const DATA_URL = "https://raw.githubusercontent.com/GabrielChatzi/PAOK-calendar/data/matches.json";
+const STANDINGS_URL = "https://raw.githubusercontent.com/GabrielChatzi/PAOK-calendar/data/standings.json";
 
 export const LABEL = {
   football: "Ποδόσφαιρο Ανδρών", "football-women": "Ποδόσφαιρο Γυναικών",
@@ -429,11 +431,9 @@ export function gridOrder(items, before = null) {
 // Ενδιάμεσα: κάθε εβδομάδα ένα ζευγάρι Reel + post με θέμα, σε διαφορετικές μέρες, στο κενό ανάμεσα σε
 // δύο post διαφορετικού χρώματος, ώστε να κρατά η σκακιέρα (μετά από ⬛ πρώτα ⬜ και μετά ⬛, μετά από ⬜
 // ανάποδα). Κανονικά Τετάρτη–Πέμπτη, ανάμεσα στο ⬛ πρόγραμμα και τα ⬜ αποτελέσματα της εβδομάδας· όταν η
-// εβδομάδα κλείνει νωρίς, Πέμπτη–Παρασκευή μετά τα αποτελέσματα. Το Reel είναι ⬜ τις ζυγές εβδομάδες
-// (από 30.11) και ⬛ τις μονές, ανεξάρτητα από το θέμα του post.
+// εβδομάδα κλείνει νωρίς, Πέμπτη–Παρασκευή μετά τα αποτελέσματα. Το Reel είναι ⬛ τις ζυγές εβδομάδες
+// (από 30.11· το Reel της 23.11 ήταν ⬜) και ⬜ τις μονές, ανεξάρτητα από το θέμα του post.
 export const THEMES = [
-  ["Βαθμολογίες", "Οι βαθμολογίες όλων των τμημάτων που παίζουν σε πρωτάθλημα, μία κάρτα ανά τμήμα.",
-    "Πού βρίσκεται ο ΠΑΟΚ σε κάθε άθλημα; 📊"],
   ["Πού θα τους δεις", "Τα κανάλια όλων των αγώνων του Σαββατοκύριακου.",
     "Όλα τα ματς του Σαββατοκύριακου και πού θα τα δεις 📺"],
   ["Φόρμα", "Τα τελευταία 5 αποτελέσματα κάθε τμήματος (Ν-Ι-Η).",
@@ -444,6 +444,9 @@ export const THEMES = [
     "Οι σκόρερ του ΠΑΟΚ σε όλα τα τμήματα ⚽🏀🤾"],
   ["Σαν σήμερα", "Ένας τίτλος ή ένας αγώνας από το αρχείο των σεζόν.",
     "Σαν σήμερα στην ιστορία του ΠΑΟΚ 🏆"],
+  // Οι βαθμολογίες ανέβηκαν ήδη στις 30.11 (χειροκίνητο post στο grid.json), γι' αυτό είναι τελευταίες.
+  ["Βαθμολογίες", "Οι βαθμολογίες όλων των τμημάτων που παίζουν σε πρωτάθλημα: εξώφυλλο με τη θέση του ΠΑΟΚ και μία κάρτα ανά τμήμα (βγαίνουν αυτόματα).",
+    "Πού βρίσκεται ο ΠΑΟΚ σε κάθε άθλημα; 📊"],
 ];
 const MONTHLY = ["Ο μήνας του ΠΑΟΚ", "Απολογισμός του μήνα που πέρασε: νίκες, ισοπαλίες, ήττες σε όλα τα τμήματα.",
   "Ο μήνας του ΠΑΟΚ σε όλα τα τμήματα 🗓️"];
@@ -466,7 +469,7 @@ export function addPairs(items, lead, { today, to, now, gameDays = new Set(), pr
   const out = [];
   for (let mon = monday(today); mon <= to; mon = addDays(mon, 7)) {
     const wk = weekOf(mon);
-    const reelColor = wk % 2 === 0 ? "⬜" : "⬛";
+    const reelColor = wk % 2 === 0 ? "⬛" : "⬜";
     const [title, how, line] = themeOf(mon);
     const [rTitle, rHow, rCap] = REELS[((wk % REELS.length) + REELS.length) % REELS.length];
     const make = (day, time, c) => c === reelColor
@@ -630,9 +633,25 @@ export function readme(p) {
 // Όλο το πλάνο της εβδομάδας με τη σκακιέρα του grid. Το τελευταίο post που ανέβηκε (από όπου συνεχίζει
 // η εναλλαγή): --last, αλλιώς το τελευταίο post ή Reel του προηγούμενου πλάνου που έχει περάσει η ώρα του,
 // αλλιώς το πλάνο της προηγούμενης εβδομάδας. Ό,τι έχει περάσει η ώρα του θεωρείται ότι ανέβηκε.
-export function weekGrid(main, acad, today, now, { names, prevItems = [], last = null } = {}) {
+export function weekGrid(main, acad, today, now, { names, prevItems = [], last = null, moves = {}, manual = [] } = {}) {
   const gameDays = new Set(main.map((m) => local(new Date(m.start)).day));
   const p = plan(main, today, { names });
+  // social/grid.json «moves»: post που ανεβαίνει σε άλλη ώρα από το πλάνο, π.χ.
+  // {"2026-11-30T08:30 results": "2026-11-30T12:30"}.
+  for (const it of p.items) {
+    const to = it.type === "post" && moves[`${it.day}T${it.time} ${it.what}`];
+    if (to) [it.day, it.time] = [to.slice(0, 10), to.slice(11, 16)];
+  }
+  // social/grid.json «posts»: επιπλέον post εκτός πλάνου (π.χ. οι βαθμολογίες για να κρατήσει η σκακιέρα),
+  // {"at": "2026-11-30T12:00", "title": "Βαθμολογίες", "grid": "⬛"}. Μετρά στο grid με το χρώμα του.
+  for (const m of manual) {
+    const [day, time] = [m.at.slice(0, 10), m.at.slice(11, 16)];
+    if (day < p.from || day > p.to) continue;
+    const [title, how, line] = THEMES.find((t) => t[0] === m.title) || [m.title, m.how || "", m.caption || m.title];
+    p.items.push({ type: "post", what: "extra", extra: true, manual: true, day, time, grid: m.grid, title, how,
+      caption: `${line}\n\nΌλα σε μία εφαρμογή: ${SITE} (link στο bio)\n\n${TAGS}`, cards: [],
+      note: `${m.grid === "⬛" ? "⬛ Σκούρο" : "⬜ Ανοιχτό"} σχέδιο.` });
+  }
   const grid = (i) => (i.type === "post" || i.type === "reel") && i.day && i.time;
   const ac = academyPlan(acad, today, { names });
   // Από πού συνεχίζει η σκακιέρα: το πιο πρόσφατο από το --last (ή social/grid.json), το τελευταίο post ή Reel
@@ -642,7 +661,8 @@ export function weekGrid(main, acad, today, now, { names, prevItems = [], last =
     ...prevItems.filter((i) => grid(i) && (i.what === "schedule" || i.what === "results") && at(i) <= now),
     // Τα ενδιάμεσα (Reel + post) μετρούν με το χρώμα τους.
     ...prevItems.filter((i) => i.extra && at(i) <= now).map((i) => ({ ...i, what: i.grid === "⬛" ? "schedule" : "results" })),
-    ...[...p.items.filter((i) => i.type === "post"), ...ac.map(asPost)].filter((i) => at(i) <= now)].filter(Boolean);
+    ...[...p.items.filter((i) => i.type === "post").map((i) => i.extra ? { ...i, what: i.grid === "⬛" ? "schedule" : "results" } : i),
+      ...ac.map(asPost)].filter((i) => at(i) <= now)].filter(Boolean);
   let lead = cands.sort((x, y) => at(x).localeCompare(at(y))).at(-1);
   lead &&= { day: lead.day, time: lead.time, what: lead.what };
   if (!lead) {
@@ -666,6 +686,21 @@ export function weekGrid(main, acad, today, now, { names, prevItems = [], last =
   p.lead = lead;
   p.keepFrom = keepFrom;
   return p;
+}
+
+// Οι βαθμολογίες των κανονικών τμημάτων (το πρωτάθλημα, ο πρώτος πίνακας κάθε τμήματος): εξώφυλλο με τη
+// θέση του ΠΑΟΚ σε καθένα και μία κάρτα ανά τμήμα.
+export function standingsCards(st, day) {
+  const keys = Object.keys(LABEL).filter((k) => k !== "basketball-amea" && st[k]?.[0]?.rows?.some((r) => r.paok));
+  const tab = (k) => st[k][0];
+  const league = (t) => t.title.replace(/\s*\(ενημέρωση[^)]*\)/, "");
+  const cover = { kind: "standings", file: `vathmologies-${day}-0`, spec: { cover: true, date: ddmm(day), file: `vathmologies-${day}-0`,
+    list: keys.map((k) => { const r = tab(k).rows.find((x) => x.paok); return { label: LABEL[k], league: league(tab(k)), pos: r.pos, pts: r.cells.at(-1) }; }) } };
+  return [cover, ...keys.map((k, i) => {
+    const t = tab(k), file = `vathmologies-${day}-${i + 1}`;
+    return { kind: "standings", file, spec: { file, label: LABEL[k], league: league(t), columns: t.columns,
+      rows: t.rows.map((r) => ({ pos: r.pos, team: r.paok ? "ΠΑΟΚ" : cleanTeam(r.team), logo: r.logo, paok: r.paok, cells: r.cells })) } };
+  })];
 }
 
 async function main() {
@@ -692,7 +727,16 @@ async function main() {
   const conf = (() => { try { return JSON.parse(fs.readFileSync(path.join(HERE, "grid.json"), "utf8")); } catch { return {}; } })();
   if (!args.last && conf.last) { args.last = conf.last.split(" ")[0]; process.argv.push("--last", ...conf.last.split(" ")); }
   const last = args.last && { ...pick(args.last), what: process.argv.join(" ").match(/--last\s+\S+\s+(schedule|results)/)?.[1] || "schedule" };
-  const p = weekGrid(main, acad, today, now, { names, prevItems, last });
+  const p = weekGrid(main, acad, today, now, { names, prevItems, last, moves: conf.moves || {}, manual: conf.posts || [] });
+  const stSrc = args.standings || STANDINGS_URL;
+  const st = await (async () => { try { return /^https?:/.test(stSrc) ? await (await fetch(stSrc)).json() : JSON.parse(fs.readFileSync(stSrc, "utf8")); } catch { return null; } })();
+  for (const it of p.items) {
+    if (!(it.extra && it.type === "post" && it.title === "Βαθμολογίες")) continue;
+    if (st && it.grid === "⬛") {
+      it.cards = standingsCards(st, it.day);
+      it.note = "⬛ Σκούρο σχέδιο. Carousel: εξώφυλλο με τη θέση του ΠΑΟΚ σε κάθε τμήμα και μία κάρτα ανά βαθμολογία.";
+    } else it.note = `${it.note || ""} Οι εικόνες βγαίνουν αυτόματα μόνο στο σκούρο σχέδιο (⬛).`.trim();
+  }
   p.items.push(...changeStories(p.items, prevItems, now, data.matches, names));
   // Έχει ήδη ανέβει: μόνο για τις αλλαγές. Όσα πέρασε η ώρα τους σήμερα κρατούν τις εικόνες τους, γιατί το
   // «πέρασε η ώρα» δεν σημαίνει ότι ανέβηκαν (π.χ. ενημέρωση στις 20:07 για post των 20:00).
@@ -712,7 +756,7 @@ async function main() {
     it.images = [];
     for (const c of it.cards) {
       const kind = c.story ? "story" : "post";
-      const spec = { day: c.day, date: c.date, file: c.file, matches: c.matches, ...(c.sections && { sections: c.sections }),
+      const spec = c.kind === "standings" ? c.spec : { day: c.day, date: c.date, file: c.file, matches: c.matches, ...(c.sections && { sections: c.sections }),
         ...(c.academy && { academy: true }),
         ...(c.kick && { kick: c.kick }) };
       const name = `${c.file}-${c.kind === "results" ? "apotelesmata-" : ""}${kind}.png`;
@@ -726,7 +770,7 @@ async function main() {
           fs.copyFileSync(old, target);
         } else {
           browser ||= await (await chromium()).launch();
-          const r = c.kind === "results" ? renderResults : renderFixtures;
+          const r = c.kind === "results" ? renderResults : c.kind === "standings" ? renderStandings : renderFixtures;
           const made = await r(spec, path.join(out, "img"), { browser, kinds: [kind] });
           // Χωρίς κάποιο σήμα (η πηγή δεν απάντησε με εικόνα): χωρίς .hash, για να ξαναβγεί στο επόμενο τρέξιμο
           // αντί να μείνει έτσι όσο δεν αλλάζουν τα δεδομένα.

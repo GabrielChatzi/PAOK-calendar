@@ -37,13 +37,14 @@ jobs:
         run: |
           git fetch --depth=1 origin +refs/heads/data:refs/remotes/origin/data
           git show origin/data:matches.json > "$RUNNER_TEMP/matches.json"
+          git show origin/data:standings.json > "$RUNNER_TEMP/standings.json"
           mkdir -p "$RUNNER_TEMP/prev"
           if git fetch --depth=1 origin +refs/heads/social:refs/remotes/origin/social 2>/dev/null; then
             git archive origin/social | tar -x -C "$RUNNER_TEMP/prev"
           fi
 
       - name: Πλάνο και εικόνες
-        run: node social/week.mjs --matches "$RUNNER_TEMP/matches.json" --out "$RUNNER_TEMP/out" --prev "$RUNNER_TEMP/prev"
+        run: node social/week.mjs --matches "$RUNNER_TEMP/matches.json" --standings "$RUNNER_TEMP/standings.json" --out "$RUNNER_TEMP/out" --prev "$RUNNER_TEMP/prev"
 
       - name: Αποθήκευση στον κλάδο social
         run: |

@@ -141,14 +141,19 @@ ACADEMY = {
                              "short": "Κορασίδες", "group": "Μπάσκετ Κοριτσιών", "league": "Κορασίδων (ΕΚΑΣΘ)"},
     "basketball-women-u16b": {"emoji": "🏀", "name": "Κορασίδες 2", "sport": "Μπάσκετ", "women": True, "academy": True,
                               "short": "Κορασίδες 2", "group": "Μπάσκετ Κοριτσιών", "league": "Κορασίδων (ΕΚΑΣΘ)"},
-    # Πόλο: τα πρωταθλήματα υποδομής της ΚΟΕ ξεκινούν τον Δεκέμβριο (βλ. koe_watch.py). Μέχρι τότε οι αγώνες
-    # (π.χ. φιλικά τουρνουά) από το manual.json και τη φόρμα «Νέος αγώνας». Όταν μπει πηγή της ΚΟΕ, κράτα
-    # αυτό το κλειδί για τους Εφήβους και βγάλε το "table": False.
+    # Πόλο υποδομής: πρόγραμμα από τις ειδικές προκηρύξεις της ΚΟΕ (koe_matches), όταν βγουν· μέχρι τότε (και για
+    # φιλικά τουρνουά) το manual.json και η φόρμα «Νέος αγώνας». Βαθμολογία δεν δίνει η ΚΟΕ: "table": False.
     "waterpolo-u18": {"emoji": "🤽", "name": "Έφηβοι", "sport": "Πόλο", "women": False, "academy": True,
-                      "short": "Έφηβοι", "group": "Πόλο Αγοριών", "table": False},
-    # Παίδες Κ16: Α' φάση της ΚΟΕ 15-17/1/2027 στην Πάτρα (κλήρωση 25/11). Μέχρι το πρόγραμμα, manual.json.
+                      "short": "Έφηβοι", "group": "Πόλο Αγοριών", "table": False,
+                      "league": "Πανελλήνιο Πρωτάθλημα Εφήβων Κ18"},
+    # Παίδες Κ16: Α' φάση 15-17/1/2027 στην Πάτρα (κλήρωση 25/11).
     "waterpolo-u16": {"emoji": "🤽", "name": "Παίδες", "sport": "Πόλο", "women": False, "academy": True,
-                      "short": "Παίδες Κ16", "group": "Πόλο Αγοριών", "table": False},
+                      "short": "Παίδες Κ16", "group": "Πόλο Αγοριών", "table": False,
+                      "league": "Πανελλήνιο Πρωτάθλημα Παίδων Κ16"},
+    # Νέες Γυναίκες Κ20: Α' φάση 19-20/12/2026 στην Πάτρα (προκήρυξη 23/11).
+    "waterpolo-women-u20": {"emoji": "🤽", "name": "Νέες Γυναίκες Κ20", "sport": "Πόλο", "women": True, "academy": True,
+                            "short": "Νέες Κ20", "group": "Πόλο Κοριτσιών", "table": False,
+                            "league": "Πανελλήνιο Πρωτάθλημα Νέων Γυναικών Κ20"},
 }
 SECTIONS.update(ACADEMY)
 
@@ -2033,6 +2038,124 @@ def epesth_matches(section: str, today: dt.date | None = None) -> list[Match]:
     return out
 
 
+# ---- Πόλο υποδομής: Κολυμβητική Ομοσπονδία Ελλάδος (koe.org.gr)
+# Κάθε φάση έχει «Ειδική προκήρυξη» (σελίδα /page/eidiki-prokirixi-…) με ένα PDF που στο τέλος γράφει το
+# «ΑΓΩΝΙΣΤΙΚΟ ΠΡΟΓΡΑΜΜΑ» κάθε ομίλου: α/α, αγωνιστική, μέρα, ώρα, ομάδα 1, ομάδα 2. Οι σελίδες βρίσκονται από το
+# κουτί «Εγκύκλιοι, προκηρύξεις» της σελίδας «Υδατοσφαίριση», που δείχνει μόνο τις 3 τελευταίες: όσες βρεθούν
+# κρατιούνται στο docs/koe.json. Σκορ και βαθμολογίες δεν δίνει η ΚΟΕ σε μορφή που διαβάζεται· μπαίνουν από
+# τη σελίδα του αγώνα (κουτί «Διαχειριστής»).
+KOE = "https://koe.org.gr/"
+KOE_STATE = OUT_DIR / "koe.json"
+# Ανά τμήμα: ποια προκήρυξη (λέξεις στο όνομα της σελίδας ή στον τίτλο, χωρίς τόνους, λατινικά ή ελληνικά).
+KOE_TEAMS = {
+    "waterpolo-women-u20": re.compile(r"(?=.*(?:K|Κ)20)(?=.*(?:GINAIK|GUNAIK|ΓΥΝΑΙΚ))"),
+    "waterpolo-u18": re.compile(r"(?=.*(?:K|Κ)18)(?=.*(?:EFIV|EFIB|ΕΦΗΒ))"),
+    "waterpolo-u16": re.compile(r"(?=.*(?:K|Κ)16)(?=.*(?:PAID|ΠΑΙΔ))"),
+}
+# Τα ονόματα της ΚΟΕ είναι κεφαλαία με τα αρχικά του σωματείου· όπως στα υπόλοιπα τμήματα πόλο.
+KOE_NAMES = {
+    "ΝΕ ΠΑΤΡΩΝ": "ΝΕ Πατρών", "ΝΟ ΠΑΤΡΩΝ": "ΝΟ Πατρών", "ΑΛΙΜΟΣ ΝΑΣ": "Άλιμος", "ΑΝΟ ΓΛΥΦΑΔΑΣ": "Γλυφάδα",
+    "ΝΟ ΛΑΡΙΣΗΣ": "ΝΟ Λάρισας", "ΟΛΥΜΠΙΑΚΟΣ ΣΦΠ": "Ολυμπιακός", "ΟΛΥΜΠΙΑΚΟΣ": "Ολυμπιακός",
+    "ΕΘΝΙΚΟΣ ΟΦΠΦ": "Εθνικός Πειραιά", "ΝΟ ΒΟΥΛΙΑΓΜΕΝΗΣ": "Βουλιαγμένη", "ΠΑΝΙΩΝΙΟΣ ΓΣΣ": "Πανιώνιος",
+    "ΝΟ ΧΑΝΙΩΝ": "ΝΟ Χανίων", "ΝΓΣ ΗΡΑΚΛΗΣ": "Ηρακλής", "ΓΣ Ν. ΗΡΑΚΛΗΣ": "Ηρακλής", "ΗΡΑΚΛΗΣ": "Ηρακλής",
+    "ΗΛΥΣΙΑΚΟΣ ΑΟ": "Ηλυσιακός", "ΗΛΥΣΙΑΚΟΣ": "Ηλυσιακός", "ΠΑΝΑΘΗΝΑΙΚΟΣ ΑΟ": "Παναθηναϊκός",
+    "ΠΑΟ": "Παναθηναϊκός", "Π. ΦΑΛΗΡΟ": "Παλαιό Φάληρο", "ΟΦΘ": "ΟΦ Θεσσαλονίκης",
+    "Ο. Φ. ΘΑΛΑΣΣΗΣ": "ΟΦ Θεσσαλονίκης", "ΟΥΚ ΒΟΛΟΥ": "ΟΥΚ Βόλου", "ΟΥΚ": "ΟΥΚ Βόλου",
+    "ΑΡΗΣ ΘΕΣ.": "Άρης", "ΑΡΗΣ ΘΕΣ/ΚΗΣ": "Άρης", "ΝΟΠ": "ΝΟ Πατρών", "ΝΕΠ": "ΝΕ Πατρών", "ΑΝΟΓ": "Γλυφάδα",
+    "ΝΟΒ": "Βουλιαγμένη", "ΠΕΡΙΣΤΕΡΙ": "Περιστέρι",
+}
+KOE_GROUP = re.compile(r"^\s*(\d+)\s*ΟΣ\s+ΟΜΙΛΟΣ\s*/\s*([^:]+?)\s*:?\s*$")
+KOE_ROW = re.compile(r"^\s*(\d+)\s+(\d+)\s*η\s+\S+\s+(\d{1,2})/(\d{1,2})\s+(\d{1,2})[:.](\d{2})\s+(.+?)\s{2,}(.+?)\s*$")
+
+
+def koe_name(raw: str) -> str:
+    raw = re.sub(r"\s+", " ", raw).strip()
+    return PAOK if is_paok(raw) else KOE_NAMES.get(raw, raw)
+
+
+def koe_pdf_fixtures(text: str, today: dt.date | None = None) -> list[dict]:
+    """Οι αγώνες του ΠΑΟΚ στο «ΑΓΩΝΙΣΤΙΚΟ ΠΡΟΓΡΑΜΜΑ» μιας ειδικής προκήρυξης (κείμενο του pdftotext -layout)."""
+    start = season_start_year(today or dt.date.today())
+    head = plain(text[:3000])
+    phase = re.search(r"\b([ΑΒΓΔ])\W{0,2}\s*ΦΑΣΗ", head)
+    phase = f"{phase.group(1)}' φάση" if phase else ("Τελική φάση" if "ΤΕΛΙΚΗ ΦΑΣΗ" in head else "")
+    i = plain(text).find("ΑΓΩΝΙΣΤΙΚΟ ΠΡΟΓΡΑΜΜΑ")
+    if i < 0:
+        return []
+    out, group, city, venue = [], "", "", ""
+    for line in text[i:].splitlines():
+        g = KOE_GROUP.match(plain(line))
+        if g:
+            group, city, venue = f"{g.group(1)}ος όμιλος", g.group(2).strip(), ""
+            continue
+        m = KOE_ROW.match(line)
+        if not m:
+            if group and not venue and plain(line).strip().startswith("ΚΟΛΥΜΒΗΤΗΡΙΟ"):
+                venue = re.sub(r"\s+", " ", line).strip()
+            continue
+        _, rnd, d, mo, hh, mm, home, away = m.groups()
+        if not (is_paok(home) or is_paok(away)):
+            continue
+        year = start if int(mo) >= 7 else start + 1
+        out.append({"phase": phase, "group": group, "round": int(rnd), "day": dt.date(year, int(mo), int(d)),
+                    "time": dt.time(int(hh) % 24, int(mm)), "venue": venue or city,
+                    "home": koe_name(home), "away": koe_name(away)})
+    return out
+
+
+def koe_pages(section: str) -> list[str]:
+    """Οι ειδικές προκηρύξεις του τμήματος: όσες είναι τώρα στη σελίδα «Υδατοσφαίριση» και όσες βρέθηκαν πριν."""
+    state = json.loads(KOE_STATE.read_text(encoding="utf-8")) if KOE_STATE.exists() else {}
+    pages = dict(state.get("pages", {}))
+    try:
+        listing = fetch(KOE + "sports/water-polo")
+        for url, text in re.findall(r'<a[^>]+href="(https://koe\.org\.gr/page/[^"#?]+)"[^>]*>(.*?)</a>', listing, re.S):
+            title = clean(html.unescape(re.sub(r"<[^>]+>", " ", text)))
+            if "prokirixi" in url and len(title) >= len(pages.get(url, "")):
+                pages[url] = title
+    except Exception as e:
+        print(f"  ! ΚΟΕ: σελίδα υδατοσφαίρισης: {e}", file=sys.stderr)
+    if pages != state.get("pages"):
+        KOE_STATE.write_text(json.dumps({"pages": pages}, ensure_ascii=False, indent=1, sort_keys=True),
+                             encoding="utf-8")
+    want = KOE_TEAMS[section]
+    return sorted(u for u, t in pages.items() if want.search(plain(u.rsplit("/", 1)[-1] + " " + t).upper()))
+
+
+def koe_matches(section: str, today: dt.date | None = None) -> list[Match]:
+    """Οι αγώνες του ΠΑΟΚ από τις ειδικές προκηρύξεις της ΚΟΕ. Τίποτα ακόμα (δεν έχει βγει προκήρυξη με
+    πρόγραμμα) δεν είναι αποτυχία: μένουν η φόρμα και το manual.json. Αν δεν κατέβει μια προκήρυξη ή το PDF
+    της, αποτυχία, ώστε να μείνουν οι προηγούμενοι αγώνες."""
+    comp = SECTIONS[section].get("league") or SECTIONS[section]["name"]
+    found: dict[str, Match] = {}
+    errors = []
+    for page in koe_pages(section):
+        try:
+            pdfs = [html.unescape(u) for u in re.findall(r'href="(https://koe\.org\.gr/uploads/docs/[^"]+\.pdf)"',
+                                                          fetch(page), re.I)]
+        except Exception as e:
+            errors.append(f"{page}: {e}")
+            continue
+        for pdf in pdfs:
+            try:
+                fixtures = koe_pdf_fixtures(epesth_pdf_text(pdf), today)
+            except Exception as e:
+                errors.append(f"{urllib.parse.unquote(pdf).rsplit('/', 1)[-1]}: {e}")
+                continue
+            for f in fixtures:
+                home = f["home"] == PAOK
+                opp = f["away"] if home else f["home"]
+                uid = f"{section}-koe-{short_hash(str(season_start_year(f['day'])), f['phase'], plain(opp))}"
+                # Νεότερο PDF (π.χ. τροποποίηση) για τον ίδιο αγώνα: μετρά το τελευταίο.
+                found[uid] = Match(
+                    section=section, uid=uid, day=f["day"], time=f["time"], home=f["home"], away=f["away"],
+                    paok_home=home, venue=f["venue"], competition=comp, url=page,
+                    round=", ".join(x for x in (f["phase"], f["group"], f"{f['round']}η αγωνιστική") if x))
+    if errors:
+        raise RuntimeError("; ".join(errors))
+    return list(found.values())
+
+
 # ---- ΕΠΣ Μακεδονίας (ποδόσφαιρο υποδομών): το πρόγραμμα βγαίνει κάθε εβδομάδα σε ανακοίνωση
 # («Πρόγραμμα αγώνων υποδομών …», article.asp?code=…) και τα αποτελέσματα της τελευταίας αγωνιστικής στη σελίδα
 # βαθμολογίας κάθε κατηγορίας. Δεν υπάρχει όλο το πρόγραμμα της σεζόν σε ένα σημείο, οπότε κρατάμε όσα βρίσκουμε
@@ -2547,7 +2670,11 @@ def manual_matches(section: str, official: list[Match]) -> list[Match]:
             continue
         day = dt.date.fromisoformat(e["date"])
         paok_home = is_paok(e["home"])
-        same = [m for m in official if abs((m.day - day).days) <= 1 and m.paok_home == paok_home]
+        opp = plain(e["away"] if paok_home else e["home"])
+        # Ίδια μέρα (±1) και έδρα, ή ίδιος αντίπαλος στις ίδιες μέρες (±3, π.χ. όμιλος τουρνουά που μπήκε στη
+        # μέρα της κλήρωσης πριν βγει το πρόγραμμα).
+        same = [m for m in official if (abs((m.day - day).days) <= 1 and m.paok_home == paok_home)
+                or (abs((m.day - day).days) <= 3 and plain(m.away if m.paok_home else m.home) == opp)]
         if same:
             # "fix_time": η ώρα της καταχώρισης διορθώνει λάθος ώρα της πηγής (π.χ. το ESPN μία ώρα αργότερα).
             if e.get("fix_time") and e.get("time"):
@@ -2835,9 +2962,8 @@ SOURCES: dict[str, list[tuple[str, Callable[[], list[Match]]]]] = {
     "football-women-u17": [("ΕΠΟ Υποδομών Κ17", lambda: strip_age(epo_matches(56, "football-women-u17", required=True), "Κ17"))],
     # ΑμεΑ: μόνο οι αγώνες της φόρμας και του manual.json.
     **{key: [] for key in AMEA},
-    # Πόλο υποδομής: μέχρι να βγει το πρόγραμμα της ΚΟΕ, μόνο η φόρμα και το manual.json.
-    "waterpolo-u18": [],
-    "waterpolo-u16": [],
+    # Πόλο υποδομής: οι ειδικές προκηρύξεις της ΚΟΕ (μαζί με τη φόρμα και το manual.json).
+    **{key: [("koe.org.gr", lambda key=key: koe_matches(key))] for key in KOE_TEAMS},
 }
 
 

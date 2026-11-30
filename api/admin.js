@@ -60,6 +60,7 @@ const EMOJI = {
   "football-u14": "⚽", "football-u13": "⚽", "football-u13b": "⚽", "football-u12": "⚽", "football-women-u17": "⚽", "football-women-u15": "⚽", "football-women-u15b": "⚽", "football-women-u12": "⚽",
   "basketball-u18": "🏀", "basketball-u16": "🏀", "basketball-u16b": "🏀", "basketball-women-u18": "🏀", "basketball-women-u16": "🏀", "basketball-women-u16b": "🏀",
   "basketball-amea": "🏀",
+  "waterpolo-u18": "🤽", "waterpolo-u16": "🤽", "waterpolo-women-u20": "🤽",
 };
 const KEEP_DAYS = 4;
 

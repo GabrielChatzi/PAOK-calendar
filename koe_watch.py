@@ -39,9 +39,9 @@ def plain(text: str) -> str:
 
 
 def articles(page: str) -> list[tuple[str, str]]:
-    """(διεύθυνση, τίτλος) των ανακοινώσεων της σελίδας, χωρίς διπλά."""
+    """(διεύθυνση, τίτλος) των ανακοινώσεων και των προκηρύξεων (/page/…) της σελίδας, χωρίς διπλά."""
     out: dict[str, str] = {}
-    for url, text in re.findall(r'<a[^>]+href="(https://koe\.org\.gr/article/[^"#?]+)"[^>]*>(.*?)</a>', page, re.S):
+    for url, text in re.findall(r'<a[^>]+href="(https://koe\.org\.gr/(?:article|page)/[^"#?]+)"[^>]*>(.*?)</a>', page, re.S):
         title = re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", text))).strip()
         if len(title) > len(out.get(url, "")):
             out[url] = title

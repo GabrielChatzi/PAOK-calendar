@@ -322,6 +322,83 @@ class Epsm(unittest.TestCase):
         self.assertEqual((by["6η αγωνιστική"].day, by["6η αγωνιστική"].time), (dt.date(2026, 11, 28), None))
 
 
+class Koe(unittest.TestCase):
+    """Πόλο υποδομής από τις ειδικές προκηρύξεις της ΚΟΕ (κείμενο του pdftotext -layout)."""
+    PDF = """                              ΕΙΔΙΚΗ ΠΡΟΚΗΡΥΞΗ                Α΄ ΦΑΣΗ
+                           ΑΓΩΝΩΝ ΥΔΑΤΟΣΦΑΙΡΙΣΗΣ Κολυµβητική
+                                                          ΝΕΩΝ  ΓΥΝΑΙΚΩΝ
+  2.1 Α΄ Φάση 19 - 20 / 12 / 2026 (12 Ομάδες)
+       1ος - ΠΑΤΡΑ (4)     2ος - ΑΤΤΙΚΗ (4)                 3ος - ΑΤΤΙΚΗ (4)
+           ΠΑΟΚ          ΟΛΥΜΠΙΑΚΟΣ ΣΦΠ                       ΝΟ ΧΑΝΙΩΝ
+                           ΑΓΩΝΙΣΤΙΚΟ ΠΡΟΓΡΑΜΜΑ
+1ος ΟΜΙΛΟΣ / ΠΑΤΡΑΣ:
+ΚΟΛΥΜΒΗΤΗΡΙΟ ΠΕΠΑΝΟΣ
+ Α/Α Αγων        Ημνία    Ώρα            Ομάδα 1            Ομάδα 2
+   1    1 η    Σαβ 19/12 12:30      ΝΕ ΠΑΤΡΩΝ         ΑΝΟ ΓΛΥΦΑΔΑΣ
+   2    1η     Σαβ 19/12 14:00      ΠΑΟΚ              ΑΛΙΜΟΣ ΝΑΣ
+   3    2 η    Σαβ 19/12 18:30      ΝΕ ΠΑΤΡΩΝ         ΑΛΙΜΟΣ ΝΑΣ
+   4    2η     Σαβ 19/12 20:00      ΠΑΟΚ              ΑΝΟ ΓΛΥΦΑΔΑΣ
+   5    3 η    Κυρ 20/12 09:30      ΑΛΙΜΟΣ ΝΑΣ        ΑΝΟ ΓΛΥΦΑΔΑΣ
+   6    3η     Κυρ 20/12 11:00      ΝΕ ΠΑΤΡΩΝ         ΠΑΟΚ
+2ος ΟΜΙΛΟΣ / ΑΤΤΙΚΗ:
+ ΚΟΛΥΜΒΗΤΗΡΙΟ ΠΕΙΡΑΙΑ
+   7     1 η   Σαβ 19/12    16:00   ΟΛΥΜΠΙΑΚΟΣ ΣΦΠ    ΝΟ ΒΟΥΛΙΑΓΜΕΝΗΣ
+"""
+    PAGE = ('<a href="https://koe.org.gr/uploads/docs/&epsilon;&iota;&delta;-&kappa;20-2026-27pdf-5b7db.pdf">'
+            'ΕΙΔΙΚΗ ΠΡΟΚΗΡΥΞΗ</a>')
+    LISTING = ('<a href="https://koe.org.gr/page/eidiki-prokirixi-agonon-idatosfairisis-neon-ginaikon-k20-a-fasi-2027">'
+               'ΝΕΩΝ ΓΥΝΑΙΚΩΝ K20/ΠΡΩΤΑΘΛΗΜΑ «2027»</a>'
+               '<a href="https://koe.org.gr/page/water-polo-league-2-2027">WATER POLO LEAGUE 2 "2027"</a>')
+
+    def test_fixtures(self):
+        import build_calendars as b
+        rows = b.koe_pdf_fixtures(self.PDF, dt.date(2026, 11, 30))
+        self.assertEqual([(r["round"], r["day"], r["time"], r["home"], r["away"]) for r in rows], [
+            (1, dt.date(2026, 12, 19), dt.time(14), b.PAOK, "Άλιμος"),
+            (2, dt.date(2026, 12, 19), dt.time(20), b.PAOK, "Γλυφάδα"),
+            (3, dt.date(2026, 12, 20), dt.time(11), "ΝΕ Πατρών", b.PAOK)])
+        self.assertEqual((rows[0]["phase"], rows[0]["group"], rows[0]["venue"]),
+                         ("Α' φάση", "1ος όμιλος", "ΚΟΛΥΜΒΗΤΗΡΙΟ ΠΕΠΑΝΟΣ"))
+        self.assertEqual(b.koe_pdf_fixtures("ΕΙΔΙΚΗ ΠΡΟΚΗΡΥΞΗ χωρίς πρόγραμμα"), [])
+
+    def test_matches(self):
+        import build_calendars as b
+        import tempfile
+        from pathlib import Path
+        pages = {"https://koe.org.gr/sports/water-polo": self.LISTING,
+                 "https://koe.org.gr/page/eidiki-prokirixi-agonon-idatosfairisis-neon-ginaikon-k20-a-fasi-2027": self.PAGE}
+        with tempfile.TemporaryDirectory() as d:
+            state = Path(d) / "koe.json"
+            with mock.patch.object(b, "KOE_STATE", state), mock.patch.object(b, "fetch", lambda u: pages[u]), \
+                    mock.patch.object(b, "epesth_pdf_text", lambda u: self.PDF):
+                ms = b.koe_matches("waterpolo-women-u20", dt.date(2026, 11, 30))
+                self.assertEqual(b.koe_matches("waterpolo-u18"), [])  # δεν έχει βγει προκήρυξη Εφήβων
+            self.assertIn("neon-ginaikon-k20", state.read_text(encoding="utf-8"))
+        self.assertEqual(len(ms), 3)
+        m = min(ms, key=lambda m: m.start())
+        self.assertEqual((m.home, m.away, m.round, m.competition),
+                         (b.PAOK, "Άλιμος", "Α' φάση, 1ος όμιλος, 1η αγωνιστική", "Πανελλήνιο Πρωτάθλημα Νέων Γυναικών Κ20"))
+        self.assertTrue(m.uid.startswith("waterpolo-women-u20-koe-"))
+        self.assertIn("waterpolo-women-u20", b.SOURCES)
+
+    def test_manual_replaced(self):
+        """Ο όμιλος που μπήκε στο manual.json στη μέρα της κλήρωσης φεύγει όταν βγει το πρόγραμμα."""
+        import build_calendars as b
+        import json
+        import tempfile
+        from pathlib import Path
+        official = [b.Match(section="waterpolo-u16", uid="x", day=dt.date(2027, 1, 16), time=dt.time(18),
+                            home=b.PAOK, away="ΝΟ Λάρισας", paok_home=True)]
+        with tempfile.TemporaryDirectory() as d:
+            p = Path(d) / "manual.json"
+            p.write_text(json.dumps([{"section": "waterpolo-u16", "date": "2027-01-15", "home": "ΝΟ Λάρισας",
+                                      "away": "ΠΑΟΚ"}, {"section": "waterpolo-u16", "date": "2027-01-15",
+                                                         "home": "ΝΟ Πατρών", "away": "ΠΑΟΚ"}]), encoding="utf-8")
+            with mock.patch.object(b, "MANUAL_PATH", p):
+                left = b.manual_matches("waterpolo-u16", official)
+        self.assertEqual([m.home for m in left], ["ΝΟ Πατρών"])
+
+
 class KoeWatch(unittest.TestCase):
     def test_relevant(self):
         import koe_watch as k
@@ -329,6 +406,9 @@ class KoeWatch(unittest.TestCase):
         self.assertTrue(k.relevant("https://koe.org.gr/article/to-programma-ton-korasidon", "ΥΔΑΤΟΣΦΑΙΡΙΣΗ"))
         self.assertFalse(k.relevant("https://koe.org.gr/article/x", "ΠΑΓΚΟΣΜΙΟ ΠΡΩΤΑΘΛΗΜΑ ΝΕΑΝΙΔΩΝ Κ18: αναχώρησε η αποστολή"))
         self.assertFalse(k.relevant("https://koe.org.gr/article/x", "Κλήση 19 αθλητριών"))
+        page = ('<a href="https://koe.org.gr/page/eidiki-prokirixi-agonon-idatosfairisis-neon-ginaikon-k20-a-fasi-2027">'
+                'ΝΕΩΝ ΓΥΝΑΙΚΩΝ K20/ΠΡΩΤΑΘΛΗΜΑ «2027»</a>')
+        self.assertTrue(all(k.relevant(u, t) for u, t in k.articles(page)) and k.articles(page))
 
 
 class Crests(unittest.TestCase):

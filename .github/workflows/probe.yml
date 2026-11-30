@@ -13,7 +13,7 @@ jobs:
       - run: |
           mkdir -p probe
           python3 - <<'PY'
-          import urllib.request, re, html, subprocess
+          import urllib.request, urllib.parse, re, html, subprocess
           UA = {"User-Agent": "Mozilla/5.0 (PAOKalendar; +https://paokalendar.gr)"}
           def get(u):
               return urllib.request.urlopen(urllib.request.Request(u, headers=UA), timeout=60).read()
@@ -23,9 +23,7 @@ jobs:
               t = re.sub(r"<br\s*/?>|</p>|</div>|</li>|</tr>", "\n", t)
               return re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
           out = open("probe/result.txt", "w")
-          pages = ["https://koe.org.gr/page/eidiki-prokirixi-agonon-idatosfairisis-neon-ginaikon-k20-a-fasi-2027",
-                   "https://koe.org.gr/agonistikes",
-                   "https://results.koe.org.gr"]
+          pages = ["https://koe.org.gr/page/eidiki-prokirixi-agonon-idatosfairisis-neon-ginaikon-k20-a-fasi-2027"]
           pdfs = set()
           for p in pages:
               try:
@@ -38,14 +36,14 @@ jobs:
                   out.write("TEXT:\n" + re.sub(r"\n\s*\n+", "\n", t[max(0,i-200):i+15000]) + "\n")
                   for l in links:
                       if ".pdf" in l.lower():
-                          pdfs.add(l if l.startswith("http") else "https://koe.org.gr" + l)
+                          l = urllib.parse.quote(html.unescape(l), safe=":/"); pdfs.add(l if l.startswith("http") else "https://koe.org.gr" + l)
               except Exception as e:
                   out.write(f"===== {p} ERR {e}\n")
           for i, u in enumerate(sorted(pdfs)):
               try:
                   open(f"probe/f{i}.pdf", "wb").write(get(u))
                   t = subprocess.run(["pdftotext", "-layout", f"probe/f{i}.pdf", "-"], capture_output=True, text=True).stdout
-                  out.write(f"===== PDF {u}\n{t[:20000]}\n")
+                  out.write(f"===== PDF {u}\n{t[:40000]}\n")
               except Exception as e:
                   out.write(f"===== PDF {u} ERR {e}\n")
           PY

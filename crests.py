@@ -374,6 +374,10 @@ def main() -> int:
             for row in t.get("rows", []):
                 note(row.get("team", ""), row.get("logo", ""), key)
     found = find_missing(missing, known) if missing else {}
+    # Τα δικά μας σήματα (crests_manual.json) υπερισχύουν.
+    manual_path = Path(__file__).resolve().parent / "crests_manual.json"
+    if manual_path.exists():
+        found.update({k: v for k, v in json.loads(manual_path.read_text(encoding="utf-8")).items() if k != "_" and v})
 
     def swap(url: str) -> str:
         if not url or not re.match(r"https?://", url) or url.startswith(SITE):

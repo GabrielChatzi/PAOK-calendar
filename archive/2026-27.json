@@ -6202,12 +6202,12 @@
        "logo": "",
        "paok": false,
        "cells": [
-        "10",
-        "3",
+        "11",
+        "4",
         "4",
         "3",
-        "46-48",
-        "13"
+        "51-51",
+        "16"
        ]
       },
       {
@@ -6230,11 +6230,11 @@
        "logo": "",
        "paok": false,
        "cells": [
-        "10",
+        "11",
         "3",
         "1",
-        "6",
-        "44-70",
+        "7",
+        "47-75",
         "10"
        ]
       },
@@ -12872,7 +12872,8 @@
      "competition": "Κ15 League 1 (ΕΠΣΜ)",
      "round": "6η αγωνιστική",
      "score": "11-3",
-     "url": "https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A15+LEAGUE+1"
+     "url": "https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A15+LEAGUE+1",
+     "awayLogo": "https://paokalendar.gr/crests/175edf6005c951b2.png"
     },
     {
      "uid": "football-u14-epsm-3e3c69261ed3",
@@ -13541,7 +13542,7 @@
       {
        "pos": 35,
        "team": "ΟΛΥΜΠΙΑΚΟΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
-       "logo": "",
+       "logo": "https://paokalendar.gr/crests/175edf6005c951b2.png",
        "paok": false,
        "cells": [
         "6",
@@ -14348,7 +14349,7 @@
       {
        "pos": 16,
        "team": "ΟΛΥΜΠΙΑΚΟΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
-       "logo": "",
+       "logo": "https://paokalendar.gr/crests/175edf6005c951b2.png",
        "paok": false,
        "cells": [
         "6",
@@ -18071,5 +18072,5 @@
    ]
   }
  },
- "updated": "2026-12-01T08:05+02:00"
+ "updated": "2026-12-01T09:26+02:00"
 }

@@ -3402,28 +3402,28 @@
    "rows": [
     {
      "pos": 1,
-     "team": "ΧΑΝΘ",
-     "logo": "https://paokalendar.gr/crests/ea7f77b7613d9057.gif",
-     "paok": false,
-     "cells": [
-      "6",
-      "5",
-      "1",
-      "17-4",
-      "11"
-     ]
-    },
-    {
-     "pos": 2,
      "team": "ΠΑΟΚ",
      "logo": "",
      "paok": true,
      "cells": [
-      "5",
-      "5",
+      "6",
+      "6",
       "0",
-      "14-2",
-      "10"
+      "15-2",
+      "12"
+     ]
+    },
+    {
+     "pos": 2,
+     "team": "ΧΑΝΘ",
+     "logo": "https://paokalendar.gr/crests/ea7f77b7613d9057.gif",
+     "paok": false,
+     "cells": [
+      "7",
+      "5",
+      "2",
+      "17-7",
+      "12"
      ]
     },
     {
@@ -3432,11 +3432,11 @@
      "logo": "https://paokalendar.gr/crests/c712331b07c14a6d.gif",
      "paok": false,
      "cells": [
-      "6",
+      "7",
       "4",
-      "2",
-      "13-8",
-      "10"
+      "3",
+      "15-11",
+      "11"
      ]
     },
     {
@@ -3445,11 +3445,11 @@
      "logo": "https://paokalendar.gr/crests/ab51bab042c507d3.jpg",
      "paok": false,
      "cells": [
-      "5",
-      "3",
+      "6",
+      "4",
       "2",
-      "12-6",
-      "8"
+      "15-8",
+      "10"
      ]
     },
     {
@@ -3458,11 +3458,11 @@
      "logo": "https://paokalendar.gr/crests/650b5739185c662d.jpg",
      "paok": false,
      "cells": [
-      "5",
+      "6",
       "3",
-      "2",
-      "10-9",
-      "8"
+      "3",
+      "11-12",
+      "9"
      ]
     },
     {
@@ -3471,15 +3471,28 @@
      "logo": "https://paokalendar.gr/crests/a6cf7459614a4108.gif",
      "paok": false,
      "cells": [
-      "5",
-      "2",
+      "6",
       "3",
-      "3-7",
-      "7"
+      "3",
+      "6-7",
+      "9"
      ]
     },
     {
      "pos": 7,
+     "team": "ΑΕΝ ΠΑΝΟΡΑΜΑΤΟΣ",
+     "logo": "https://paokalendar.gr/crests/4365a4ed96c7e519.gif",
+     "paok": false,
+     "cells": [
+      "6",
+      "2",
+      "4",
+      "6-13",
+      "8"
+     ]
+    },
+    {
+     "pos": 8,
      "team": "ΠΕΡΣΕΑΣ",
      "logo": "https://paokalendar.gr/crests/1838d2be1f8aa90d.gif",
      "paok": false,
@@ -3492,29 +3505,16 @@
      ]
     },
     {
-     "pos": 8,
-     "team": "ΑΕΝ ΠΑΝΟΡΑΜΑΤΟΣ",
-     "logo": "https://paokalendar.gr/crests/4365a4ed96c7e519.gif",
-     "paok": false,
-     "cells": [
-      "5",
-      "1",
-      "4",
-      "3-12",
-      "6"
-     ]
-    },
-    {
      "pos": 9,
      "team": "ΠΗΓΑΣΟΣ ΠΟΛΙΧΝΗΣ",
      "logo": "https://paokalendar.gr/crests/130b4d39e358485d.gif",
      "paok": false,
      "cells": [
-      "5",
+      "6",
       "0",
-      "5",
-      "0-15",
-      "5"
+      "6",
+      "0-18",
+      "6"
      ]
     }
    ]
@@ -3683,11 +3683,11 @@
      "logo": "https://paokalendar.gr/crests/130b4d39e358485d.gif",
      "paok": false,
      "cells": [
-      "5",
-      "5",
+      "6",
+      "6",
       "0",
-      "15-0",
-      "10"
+      "18-0",
+      "12"
      ]
     },
     {
@@ -3696,15 +3696,28 @@
      "logo": "",
      "paok": true,
      "cells": [
+      "6",
       "5",
-      "5",
-      "0",
-      "15-3",
-      "10"
+      "1",
+      "15-6",
+      "11"
      ]
     },
     {
      "pos": 3,
+     "team": "ΔΕΚΑ",
+     "logo": "https://paokalendar.gr/crests/cd37e2be09885246.jpg",
+     "paok": false,
+     "cells": [
+      "6",
+      "4",
+      "2",
+      "14-7",
+      "10"
+     ]
+    },
+    {
+     "pos": 4,
      "team": "ΜΑΚΕΔΟΝΙΚΟΣ",
      "logo": "https://paokalendar.gr/crests/efadf5b8da59bd89.jpg",
      "paok": false,
@@ -3717,42 +3730,29 @@
      ]
     },
     {
-     "pos": 4,
-     "team": "ΔΕΚΑ",
-     "logo": "https://paokalendar.gr/crests/cd37e2be09885246.jpg",
-     "paok": false,
-     "cells": [
-      "5",
-      "3",
-      "2",
-      "11-7",
-      "8"
-     ]
-    },
-    {
      "pos": 5,
-     "team": "ΧΑΝΘ",
-     "logo": "https://paokalendar.gr/crests/ea7f77b7613d9057.gif",
-     "paok": false,
-     "cells": [
-      "5",
-      "1",
-      "4",
-      "6-14",
-      "6"
-     ]
-    },
-    {
-     "pos": 6,
      "team": "ΗΡΑΚΛΗΣ",
      "logo": "https://paokalendar.gr/crests/dfe52c5f35b6e400.jpg",
      "paok": false,
      "cells": [
-      "5",
-      "1",
+      "6",
+      "2",
       "4",
-      "3-12",
-      "6"
+      "6-14",
+      "8"
+     ]
+    },
+    {
+     "pos": 6,
+     "team": "ΧΑΝΘ",
+     "logo": "https://paokalendar.gr/crests/ea7f77b7613d9057.gif",
+     "paok": false,
+     "cells": [
+      "6",
+      "1",
+      "5",
+      "8-17",
+      "7"
      ]
     },
     {
@@ -3761,11 +3761,11 @@
      "logo": "https://paokalendar.gr/crests/7cbdd29c28a19fa5.jpg",
      "paok": false,
      "cells": [
-      "5",
+      "6",
       "0",
-      "5",
-      "3-15",
-      "5"
+      "6",
+      "3-18",
+      "6"
      ]
     }
    ]

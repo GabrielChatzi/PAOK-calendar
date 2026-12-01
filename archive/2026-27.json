@@ -15016,11 +15016,12 @@
      "home": "Πανιώνιος",
      "away": "ΠΑΟΚ",
      "paokHome": false,
-     "venue": "Κλειστό Γυμναστήριο «Α. Βαρίκας»",
-     "competition": "Volley League γυναικών",
-     "round": "9η αγωνιστική",
-     "url": "https://acpaok.gr/%cf%8c%cf%80%ce%bf%cf%85-%ce%ba%ce%b1%ce%b9-%ce%b1%ce%bd-%cf%80%ce%b1%ce%af%ce%b6%ce%b5%ce%b9%cf%82-%cf%83-%ce%b1%ce%ba%ce%bf%ce%bb%ce%bf%cf%85%ce%b8%ce%ac%ce%bc%ce%b5-31-03-05-04/",
-     "homeLogo": "https://www.volleyleague.gr/media/bearleague/logos/bl17603494571792.gif"
+     "venue": "Andreas Varikas",
+     "competition": "Volley League Γυναικών",
+     "round": "9η Αγωνιστική",
+     "url": "https://eope-web.dataproject.com/MatchStatistics.aspx?mID=791&ID=19",
+     "homeLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_120.jpg",
+     "awayLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_118.jpg"
     }
    ],
    "standings": [
@@ -15980,11 +15981,12 @@
      "uid": "football-u16-sl2-1926271021",
      "nt": "5d54e062f0",
      "section": "football-u16",
-     "start": "2026-12-06T18:00:00+02:00",
-     "timeKnown": false,
+     "start": "2026-12-05T15:00:00+02:00",
+     "timeKnown": true,
      "home": "Πανσερραϊκός",
      "away": "ΠΑΟΚ",
      "paokHome": false,
+     "venue": "ΑΘΛΗΤΙΚΟ ΚΕΝΤΡΟ ΟΜΟΝΟΙΑΣ ΣΕΡΡΩΝ",
      "competition": "Super League 2 Κ19",
      "round": "7η Αγωνιστική",
      "homeLogo": "https://paokalendar.gr/crests/cb6f27cd2b720060.png"
@@ -16318,7 +16320,7 @@
      "uid": "football-women-u17-epo56-645ac15d415a",
      "nt": "30e070b890",
      "section": "football-women-u17",
-     "start": "2026-12-06T15:00:00+02:00",
+     "start": "2026-12-05T15:00:00+02:00",
      "timeKnown": true,
      "home": "Α.Ο. ΛΕΟΝΤΕΣ",
      "away": "ΠΑΟΚ",
@@ -16983,76 +16985,76 @@
        "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14110420042832.gif",
        "paok": false,
        "cells": [
-        "5",
-        "5",
+        "6",
+        "6",
         "0",
-        "15-4",
-        "13"
+        "18-4",
+        "16"
        ]
       },
       {
        "pos": 2,
-       "team": "Φλοίσβος Members Paron",
-       "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1718776924122.gif",
-       "paok": false,
-       "cells": [
-        "5",
-        "4",
-        "1",
-        "14-5",
-        "13"
-       ]
-      },
-      {
-       "pos": 3,
        "team": "Πανιώνιος Betsson",
        "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl17603494571792.gif",
        "paok": false,
        "cells": [
+        "6",
         "5",
-        "4",
         "1",
-        "12-5",
-        "11"
+        "15-6",
+        "14"
        ]
       },
       {
-       "pos": 4,
-       "team": "Α.Ο.Φοίνικας Σύρου",
-       "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl151506935980.gif",
-       "paok": false,
-       "cells": [
-        "5",
-        "4",
-        "1",
-        "13-7",
-        "11"
-       ]
-      },
-      {
-       "pos": 5,
+       "pos": 3,
        "team": "Ολυμπιακός Σ.Φ.Π. ONEX",
        "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl166625673654.gif",
        "paok": false,
        "cells": [
-        "5",
-        "3",
+        "6",
+        "4",
         "2",
-        "11-6",
-        "10"
+        "14-6",
+        "13"
        ]
       },
       {
-       "pos": 6,
+       "pos": 4,
+       "team": "Φλοίσβος Members Paron",
+       "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1718776924122.gif",
+       "paok": false,
+       "cells": [
+        "6",
+        "4",
+        "2",
+        "15-8",
+        "13"
+       ]
+      },
+      {
+       "pos": 5,
        "team": "Ο.Φ.Η.",
        "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1568216313930.gif",
        "paok": false,
        "cells": [
-        "5",
-        "3",
+        "6",
+        "4",
         "2",
-        "10-6",
-        "9"
+        "13-6",
+        "12"
+       ]
+      },
+      {
+       "pos": 6,
+       "team": "Α.Ο.Φοίνικας Σύρου",
+       "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl151506935980.gif",
+       "paok": false,
+       "cells": [
+        "6",
+        "4",
+        "2",
+        "15-10",
+        "12"
        ]
       },
       {
@@ -17061,50 +17063,50 @@
        "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14724677852741.gif",
        "paok": true,
        "cells": [
-        "5",
+        "6",
         "3",
-        "2",
-        "10-9",
+        "3",
+        "10-12",
         "9"
        ]
       },
       {
        "pos": 8,
-       "team": "Α.Ο.Π.Κηφισιάς",
-       "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14424751662839.gif",
-       "paok": false,
-       "cells": [
-        "5",
-        "1",
-        "4",
-        "8-13",
-        "5"
-       ]
-      },
-      {
-       "pos": 9,
        "team": "Α.Ο.Καλαμάτα 80 Affidea",
        "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl16909759871795.gif",
        "paok": false,
        "cells": [
-        "5",
-        "1",
+        "6",
+        "2",
         "4",
-        "5-13",
-        "3"
+        "8-13",
+        "6"
        ]
       },
       {
-       "pos": 10,
+       "pos": 9,
        "team": "Ν.Ο.Π.Ε. Ρεθύμνου",
        "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl17901894601105.gif",
        "paok": false,
        "cells": [
-        "5",
-        "1",
+        "6",
+        "2",
         "4",
-        "4-13",
-        "3"
+        "7-15",
+        "5"
+       ]
+      },
+      {
+       "pos": 10,
+       "team": "Α.Ο.Π.Κηφισιάς",
+       "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14424751662839.gif",
+       "paok": false,
+       "cells": [
+        "6",
+        "1",
+        "5",
+        "8-16",
+        "5"
        ]
       },
       {
@@ -17113,10 +17115,10 @@
        "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1599421873423.gif",
        "paok": false,
        "cells": [
-        "5",
+        "6",
         "1",
-        "4",
-        "5-14",
+        "5",
+        "5-17",
         "2"
        ]
       },
@@ -17126,10 +17128,10 @@
        "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl13607973882903.gif",
        "paok": false,
        "cells": [
-        "5",
+        "6",
         "0",
-        "5",
-        "3-15",
+        "6",
+        "3-18",
         "1"
        ]
       }
@@ -18045,7 +18047,7 @@
      "uid": "waterpolo-women-u20-koe-c4144546fb41",
      "nt": "cc1819340b",
      "section": "waterpolo-women-u20",
-     "start": "2026-12-19T20:00:00+02:00",
+     "start": "2026-12-19T21:00:00+02:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
      "away": "Γλυφάδα",
@@ -18073,5 +18075,5 @@
    ]
   }
  },
- "updated": "2026-12-01T14:05+02:00"
+ "updated": "2026-12-01T16:05+02:00"
 }

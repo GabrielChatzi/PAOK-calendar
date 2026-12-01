@@ -1099,76 +1099,76 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14110420042832.gif",
      "paok": false,
      "cells": [
-      "5",
-      "5",
+      "6",
+      "6",
       "0",
-      "15-4",
-      "13"
+      "18-4",
+      "16"
      ]
     },
     {
      "pos": 2,
-     "team": "Φλοίσβος Members Paron",
-     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1718776924122.gif",
-     "paok": false,
-     "cells": [
-      "5",
-      "4",
-      "1",
-      "14-5",
-      "13"
-     ]
-    },
-    {
-     "pos": 3,
      "team": "Πανιώνιος Betsson",
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl17603494571792.gif",
      "paok": false,
      "cells": [
+      "6",
       "5",
-      "4",
       "1",
-      "12-5",
-      "11"
+      "15-6",
+      "14"
      ]
     },
     {
-     "pos": 4,
-     "team": "Α.Ο.Φοίνικας Σύρου",
-     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl151506935980.gif",
-     "paok": false,
-     "cells": [
-      "5",
-      "4",
-      "1",
-      "13-7",
-      "11"
-     ]
-    },
-    {
-     "pos": 5,
+     "pos": 3,
      "team": "Ολυμπιακός Σ.Φ.Π. ONEX",
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl166625673654.gif",
      "paok": false,
      "cells": [
-      "5",
-      "3",
+      "6",
+      "4",
       "2",
-      "11-6",
-      "10"
+      "14-6",
+      "13"
      ]
     },
     {
-     "pos": 6,
+     "pos": 4,
+     "team": "Φλοίσβος Members Paron",
+     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1718776924122.gif",
+     "paok": false,
+     "cells": [
+      "6",
+      "4",
+      "2",
+      "15-8",
+      "13"
+     ]
+    },
+    {
+     "pos": 5,
      "team": "Ο.Φ.Η.",
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1568216313930.gif",
      "paok": false,
      "cells": [
-      "5",
-      "3",
+      "6",
+      "4",
       "2",
-      "10-6",
-      "9"
+      "13-6",
+      "12"
+     ]
+    },
+    {
+     "pos": 6,
+     "team": "Α.Ο.Φοίνικας Σύρου",
+     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl151506935980.gif",
+     "paok": false,
+     "cells": [
+      "6",
+      "4",
+      "2",
+      "15-10",
+      "12"
      ]
     },
     {
@@ -1177,50 +1177,50 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14724677852741.gif",
      "paok": true,
      "cells": [
-      "5",
+      "6",
       "3",
-      "2",
-      "10-9",
+      "3",
+      "10-12",
       "9"
      ]
     },
     {
      "pos": 8,
-     "team": "Α.Ο.Π.Κηφισιάς",
-     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14424751662839.gif",
-     "paok": false,
-     "cells": [
-      "5",
-      "1",
-      "4",
-      "8-13",
-      "5"
-     ]
-    },
-    {
-     "pos": 9,
      "team": "Α.Ο.Καλαμάτα 80 Affidea",
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl16909759871795.gif",
      "paok": false,
      "cells": [
-      "5",
-      "1",
+      "6",
+      "2",
       "4",
-      "5-13",
-      "3"
+      "8-13",
+      "6"
      ]
     },
     {
-     "pos": 10,
+     "pos": 9,
      "team": "Ν.Ο.Π.Ε. Ρεθύμνου",
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl17901894601105.gif",
      "paok": false,
      "cells": [
-      "5",
-      "1",
+      "6",
+      "2",
       "4",
-      "4-13",
-      "3"
+      "7-15",
+      "5"
+     ]
+    },
+    {
+     "pos": 10,
+     "team": "Α.Ο.Π.Κηφισιάς",
+     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14424751662839.gif",
+     "paok": false,
+     "cells": [
+      "6",
+      "1",
+      "5",
+      "8-16",
+      "5"
      ]
     },
     {
@@ -1229,10 +1229,10 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1599421873423.gif",
      "paok": false,
      "cells": [
-      "5",
+      "6",
       "1",
-      "4",
-      "5-14",
+      "5",
+      "5-17",
       "2"
      ]
     },
@@ -1242,10 +1242,10 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl13607973882903.gif",
      "paok": false,
      "cells": [
-      "5",
+      "6",
       "0",
-      "5",
-      "3-15",
+      "6",
+      "3-18",
       "1"
      ]
     }

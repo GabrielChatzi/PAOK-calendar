@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:basketball-women-u18-ek-cZovWv766K0rs18bXQEaQw@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261201T220101Z
 DTSTART;TZID=Europe/Athens:20261006T194500
 DTEND;TZID=Europe/Athens:20261006T214500
 SUMMARY:🏀 ΑΝΑΓΕΝΝΗΣΗ Ν.ΡΥΣΙΟΥ ΑΜΣ 0-20 ΠΑΟΚ
@@ -39,7 +39,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=cZovWv766K0rs18bXQEa
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-women-u18-ek-WwDMmsn7IrqnB4J2ymBm6A@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261201T220101Z
 DTSTART;TZID=Europe/Athens:20261020T213000
 DTEND;TZID=Europe/Athens:20261020T233000
 SUMMARY:🏀 ΠΡΩΤΕΥΣ ΘΕΣΣΑΛΟΝΙΚΗΣ ΑΣ 24-83 ΠΑΟΚ
@@ -52,7 +52,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=WwDMmsn7IrqnB4J2ymBm
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-women-u18-ek-xyNigXR0tSdUSXBHxQiIoA@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261201T220101Z
 DTSTART;TZID=Europe/Athens:20261103T213000
 DTEND;TZID=Europe/Athens:20261103T233000
 SUMMARY:🏀 ΝΕΑΠΟΛΗ ΑΚΠΚ 16-96 ΠΑΟΚ
@@ -64,7 +64,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=xyNigXR0tSdUSXBHxQiI
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-women-u18-ek-vmD-t7LRbUyDdk_qQD9CtQ@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261201T220101Z
 DTSTART;TZID=Europe/Athens:20261117T203000
 DTEND;TZID=Europe/Athens:20261117T223000
 SUMMARY:🏀 Μ.Ε.Ν. ΤΟΥΜΠΑΣ 22-86 ΠΑΟΚ
@@ -76,18 +76,20 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=vmD-t7LRbUyDdk_qQD9C
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-women-u18-ek-D7hnKgWVK78kUE9p4RlZcw@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261201T220101Z
 DTSTART;TZID=Europe/Athens:20261201T213000
 DTEND;TZID=Europe/Athens:20261201T233000
-SUMMARY:🏀 ΜΓΣ ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ – ΠΑΟΚ
+SUMMARY:🏀 ΜΓΣ ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ 55-92 ΠΑΟΚ
 LOCATION:Δ.Α.Κ. ΚΑΛΑΜΑΡΙΑΣ
-DESCRIPTION:Νεανίδων (ΕΚΑΣΘ) – 8η αγωνιστική
+DESCRIPTION:Νεανίδων (ΕΚΑΣΘ) – 8η αγωνιστική\nΤ
+ ελικό σκορ: ΜΓΣ ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ 55-92 ΠΑ
+ ΟΚ
 URL:https://ekasth.gr/champs/matchcenter8/game.html?id=D7hnKgWVK78kUE9p4RlZ
  cw
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-women-u18-ek-GBX62B9IE3e_H67stO61sA@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261201T220101Z
 DTSTART;TZID=Europe/Athens:20261215T203000
 DTEND;TZID=Europe/Athens:20261215T223000
 SUMMARY:🏀 Α.Σ. ΑΡΗΣ ΘΕΣΣΑΛΟΝΙΚΗΣ – ΠΑΟΚ
@@ -98,7 +100,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=GBX62B9IE3e_H67stO61
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-women-u18-ek-8Gc9APIxYcfiyEQZroAjPA@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261201T220101Z
 DTSTART;TZID=Europe/Athens:20270119T213000
 DTEND;TZID=Europe/Athens:20270119T233000
 SUMMARY:🏀 ΠΑΝΟΡΑΜΑ ΑΣ – ΠΑΟΚ
@@ -109,7 +111,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=8Gc9APIxYcfiyEQZroAj
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-women-u18-ek-O5p89Rl_9RqONuYLLMc9PQ@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261201T220101Z
 DTSTART;TZID=Europe/Athens:20270209T213000
 DTEND;TZID=Europe/Athens:20270209T233000
 SUMMARY:🏀 ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ ΣΥΚΕΩΝ – ΠΑΟΚ
@@ -120,7 +122,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=O5p89Rl_9RqONuYLLMc9
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-women-u18-ek-qqO52cterqVdU9agivs5Kg@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261201T220101Z
 DTSTART;TZID=Europe/Athens:20270223T203000
 DTEND;TZID=Europe/Athens:20270223T223000
 SUMMARY:🏀 ΔΗΜΟΚΡΙΤΟΣ ΑΜΠΕΛ. ΜΑΟ – ΠΑΟΚ
@@ -131,7 +133,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=qqO52cterqVdU9agivs5
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-women-u18-ek-j1Pwj6c7aAv03OVFu-6BbA@paok-calendar
-DTSTAMP:20261119T103334Z
+DTSTAMP:20261201T220101Z
 DTSTART;TZID=Europe/Athens:20270309T210000
 DTEND;TZID=Europe/Athens:20270309T230000
 SUMMARY:🏀 ΗΡΑΚΛΗΣ ΝΓΣΘ 1908 – ΠΑΟΚ

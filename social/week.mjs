@@ -255,7 +255,7 @@ export function plan(matches, today, { names = { teams: {}, venues: {}, tv: {} }
       items.push({ type: "post", what: "results", block: b.key, day: rday, time: rtime, title: `Αποτελέσματα ${label}`,
         ends: `${last}T${hhmm(Math.min(dayEnd(last), 23 * 60 + 59))}`,
         cards: blockCards("results", b, (l) => l.filter((m) => done.includes(m))),
-        caption: done.length ? resultsCaption(b, done, names) : "",
+        caption: done.length ? resultsCaption(b, done, names) : "", record: tally(done, names),
         missing: missing.map((m) => `${m.home} – ${m.away}`) });
     }
   }
@@ -357,7 +357,7 @@ export function academyPlan(matches, today, { names = { teams: {}, venues: {}, t
       items.push({ type: "post", what: "academyResults", block: key, day: rday, time: rtime, title: "Αποτελέσματα ακαδημιών",
         ends: `${last}T${hhmm(Math.min(endMin, 23 * 60 + 59))}`,
         cards: cards("results", days, (l) => l.filter((m) => done.includes(m))),
-        caption: done.length ? academyCaption("results", done, names) : "",
+        caption: done.length ? academyCaption("results", done, names) : "", record: tally(done, names),
         missing: all.filter((m) => !done.includes(m)).map((m) => `${m.home} – ${m.away}`) });
     }
   }
@@ -382,7 +382,13 @@ export function mergeAcademy(items, acad) {
       host.caption = host.caption.replace(/\n\n(Ώρες)/, `\nΣτο carousel και οι ${a.lines.length} αγώνες των ακαδημιών 👶⚪️⚫️\n\n$1`);
     } else {
       host.ends = [host.ends, a.ends].sort().at(-1);
-      if (a.cards.length) host.caption = (host.caption || a.caption).replace(/\n\n(Όλα τα σκορ)/, "\nΣτο carousel και τα αποτελέσματα των ακαδημιών 👏\n\n$1");
+      // Συνολικό απολογισμό (ομάδες + ακαδημίες) και από κάτω χωριστά.
+      if (a.cards.length && host.record?.n) {
+        const sum = { w: host.record.w + a.record.w, l: host.record.l + a.record.l, d: host.record.d + a.record.d, n: host.record.n + a.record.n };
+        host.caption = host.caption.replace(/^(.*)\n.*\n\n(Όλα τα σκορ)/,
+          `$1\nΣυνολικά ${recordText(sum)}:\n▪️ Ανδρών και Γυναικών: ${recordText(host.record)}\n▪️ Ακαδημίες: ${recordText(a.record)}\n` +
+          `Μπράβο σε όλα τα παιδιά! 👏\n\n$2`);
+      } else if (a.cards.length) host.caption = (host.caption || a.caption).replace(/\n\n(Όλα τα σκορ)/, "\nΣτο carousel και τα αποτελέσματα των ακαδημιών 👏\n\n$1");
       if (a.missing?.length) host.note = `Ακαδημίες χωρίς σκορ ακόμα: ${a.missing.length}`;
     }
   }
@@ -597,14 +603,20 @@ function scheduleCaption(b, all, byDay, names) {
   return `${head}\n${line}.\n\nΏρες, κανάλια και ειδοποιήσεις για κάθε αγώνα: ${SITE} (link στο bio)\n\n${TAGS}`;
 }
 
-function resultsCaption(b, done, names) {
+function tally(done, names) {
   const rows = done.map((m) => row(m, names));
   const w = rows.filter((r) => r.us > r.them).length, l = rows.filter((r) => r.us < r.them).length;
-  const d = rows.length - w - l;
-  const head = b.kind === "weekend" ? "Τα αποτελέσματα του Σαββατοκύριακου ⚪️⚫️" : "Τα αποτελέσματα της εβδομάδας ⚪️⚫️";
+  return { w, l, d: rows.length - w - l, n: rows.length };
+}
+function recordText({ w, l, d, n }) {
   const parts = [w && `${w} ${w === 1 ? "νίκη" : "νίκες"}`, l && `${l} ${l === 1 ? "ήττα" : "ήττες"}`,
     d && `${d} ${d === 1 ? "ισοπαλία" : "ισοπαλίες"}`].filter(Boolean);
-  return `${head}\n${parts.join(", ")} σε ${rows.length} ${rows.length === 1 ? "αγώνα" : "αγώνες"}.\n\n` +
+  return `${parts.join(", ")} σε ${n} ${n === 1 ? "αγώνα" : "αγώνες"}`;
+}
+
+function resultsCaption(b, done, names) {
+  const head = b.kind === "weekend" ? "Τα αποτελέσματα του Σαββατοκύριακου ⚪️⚫️" : "Τα αποτελέσματα της εβδομάδας ⚪️⚫️";
+  return `${head}\n${recordText(tally(done, names))}.\n\n` +
     `Όλα τα σκορ και οι βαθμολογίες: ${SITE} (link στο bio)\n\n${TAGS}`;
 }
 

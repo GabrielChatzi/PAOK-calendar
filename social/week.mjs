@@ -163,7 +163,7 @@ export function blockKey(day) {
 export function plan(matches, today, { names = { teams: {}, venues: {}, tv: {} } } = {}) {
   // Και η χθεσινή μέρα: ό,τι δεν πρόλαβε να ανέβει (π.χ. το πρόγραμμα της Δευτέρας στις 22:00) κρατά τις
   // εικόνες του ως την επόμενη μέρα, αντί να σβηστούν τα μεσάνυχτα.
-  const from = addDays(today, -1), to = addDays(today, 6);
+  const from = addDays(today, -2), to = addDays(today, 6);
   const byDay = new Map();
   for (const m of matches) {
     const { day } = local(new Date(m.start));
@@ -295,7 +295,7 @@ function teamLabel(m, names) {
 }
 
 export function academyPlan(matches, today, { names = { teams: {}, venues: {}, tv: {} } } = {}) {
-  const from = addDays(today, -1), to = addDays(today, 6);
+  const from = addDays(today, -2), to = addDays(today, 6);
   const byDay = new Map();
   for (const m of matches) {
     const { day } = local(new Date(m.start));
@@ -623,7 +623,7 @@ export function readme(p) {
       lines.push(`## ${DAYS[weekday(it.day)]} ${ddmm(it.day)}${it.day === p.today ? " (σήμερα)" : ""}`, "");
     }
     lines.push(`### ${it.time} · ${TYPE[it.type]}${it.grid ? ` ${it.grid}` : ""}: ${it.title}`, "");
-    if (it.posted) lines.push("⏰ Πέρασε η ώρα του. Αν δεν το ανέβασες, ανέβασέ το τώρα (μένει εδώ για 24 ώρες).", "");
+    if (it.posted) lines.push("⏰ Πέρασε η ώρα του. Αν δεν το ανέβασες, ανέβασέ το τώρα (μένει εδώ για 2 μέρες).", "");
     if (it.how) lines.push(it.how, "");
     if (it.note) lines.push(it.note, "");
     if (it.missing?.length) {
@@ -678,9 +678,9 @@ export function weekGrid(main, acad, today, now, { names, prevItems = [], last =
     if (past) lead = { day: past.day, time: past.time, what: past.what };
   }
   const gone = (i) => grid(i) && lead && at(i) <= at(lead);
-  // Όσα πέρασε η ώρα τους μένουν στο πλάνο (με εικόνες και λεζάντα) για 24 ώρες ακόμα: το «πέρασε η ώρα» δεν
+  // Όσα πέρασε η ώρα τους μένουν στο πλάνο (με εικόνες και λεζάντα) για 2 μέρες ακόμα: το «πέρασε η ώρα» δεν
   // σημαίνει ότι ανέβηκαν (π.χ. αποτελέσματα στις 08:30 και ενημέρωση του πλάνου στις 10:00).
-  const keepFrom = `${addDays(now.slice(0, 10), -1)}T${now.slice(11, 16)}`;
+  const keepFrom = `${addDays(now.slice(0, 10), -2)}T${now.slice(11, 16)}`;
   const recent = (i) => at(i) > keepFrom;
   for (const i of p.items) if (i.type === "post" && gone(i)) i.posted = true;
   for (const a of ac) if (gone(a)) a.posted = true;

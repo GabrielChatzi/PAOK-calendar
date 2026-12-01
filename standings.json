@@ -3943,6 +3943,19 @@
    "rows": [
     {
      "pos": 1,
+     "team": "ΠΑΟΚ",
+     "logo": "",
+     "paok": true,
+     "cells": [
+      "7",
+      "6",
+      "1",
+      "+205",
+      "13"
+     ]
+    },
+    {
+     "pos": 2,
      "team": "Α.Σ. ΑΡΗΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
      "logo": "https://paokalendar.gr/crests/d9907f3f61100944.png",
      "paok": false,
@@ -3952,19 +3965,6 @@
       "0",
       "+212",
       "12"
-     ]
-    },
-    {
-     "pos": 2,
-     "team": "ΠΑΟΚ",
-     "logo": "",
-     "paok": true,
-     "cells": [
-      "6",
-      "5",
-      "1",
-      "+170",
-      "11"
      ]
     },
     {
@@ -3986,11 +3986,11 @@
      "logo": "https://paokalendar.gr/crests/eaed84f681c3fdd7.png",
      "paok": false,
      "cells": [
-      "6",
+      "7",
       "4",
-      "2",
-      "+34",
-      "10"
+      "3",
+      "-1",
+      "11"
      ]
     },
     {
@@ -4694,11 +4694,11 @@
      "logo": "https://paokalendar.gr/crests/f400cf509efbda6a.png",
      "paok": false,
      "cells": [
-      "6",
-      "6",
+      "7",
+      "7",
       "0",
-      "+334",
-      "12"
+      "+402",
+      "14"
      ]
     },
     {
@@ -4798,11 +4798,11 @@
      "logo": "https://paokalendar.gr/crests/cd081952bbf0f43b.png",
      "paok": false,
      "cells": [
-      "6",
+      "7",
       "0",
-      "6",
-      "-192",
-      "6"
+      "7",
+      "-260",
+      "7"
      ]
     },
     {

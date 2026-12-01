@@ -5140,6 +5140,20 @@
     },
     {
      "pos": 2,
+     "team": "ΑΧΙΛΛΕΑΣ ΤΡΙΑΝΔΡΙΑΣ",
+     "logo": "https://paokalendar.gr/crests/0ef2961e8391d905.gif",
+     "paok": false,
+     "cells": [
+      "6",
+      "6",
+      "0",
+      "0",
+      "29-6",
+      "18"
+     ]
+    },
+    {
+     "pos": 3,
      "team": "ΑΚΑΔ. ΠΟΔ. ΘΕΣΣΑΛΟΝΙΚΗΣ 2020 (1)",
      "logo": "",
      "paok": false,
@@ -5153,7 +5167,7 @@
      ]
     },
     {
-     "pos": 3,
+     "pos": 4,
      "team": "ΜΠΕΜΠΗΔΕΣ 2000",
      "logo": "",
      "paok": false,
@@ -5167,7 +5181,7 @@
      ]
     },
     {
-     "pos": 4,
+     "pos": 5,
      "team": "ΜΑΡΑΘΩΝΑΣ",
      "logo": "",
      "paok": false,
@@ -5181,7 +5195,7 @@
      ]
     },
     {
-     "pos": 5,
+     "pos": 6,
      "team": "ΑΚΡΙΤΕΣ ΣΥΚΕΩΝ",
      "logo": "https://paokalendar.gr/crests/",
      "paok": false,
@@ -5191,20 +5205,6 @@
       "0",
       "0",
       "25-4",
-      "15"
-     ]
-    },
-    {
-     "pos": 6,
-     "team": "ΑΧΙΛΛΕΑΣ ΤΡΙΑΝΔΡΙΑΣ",
-     "logo": "https://paokalendar.gr/crests/0ef2961e8391d905.gif",
-     "paok": false,
-     "cells": [
-      "5",
-      "5",
-      "0",
-      "0",
-      "23-4",
       "15"
      ]
     },
@@ -5280,20 +5280,6 @@
     },
     {
      "pos": 12,
-     "team": "ΧΑΝΘ",
-     "logo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png",
-     "paok": false,
-     "cells": [
-      "5",
-      "4",
-      "0",
-      "1",
-      "22-8",
-      "12"
-     ]
-    },
-    {
-     "pos": 13,
      "team": "ΠΑΝΑΘΗΝΑΪΚΟΣ ΘΕΣΣΑΛΟΝΙΚΗΣ (1)",
      "logo": "",
      "paok": false,
@@ -5307,7 +5293,7 @@
      ]
     },
     {
-     "pos": 14,
+     "pos": 13,
      "team": "ΑΝΑΓΕΝΝΗΣΗ ΑΓ. ΙΩΑΝΝΗ",
      "logo": "",
      "paok": false,
@@ -5317,6 +5303,20 @@
       "0",
       "2",
       "21-8",
+      "12"
+     ]
+    },
+    {
+     "pos": 14,
+     "team": "ΧΑΝΘ",
+     "logo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png",
+     "paok": false,
+     "cells": [
+      "6",
+      "4",
+      "0",
+      "2",
+      "24-14",
       "12"
      ]
     },

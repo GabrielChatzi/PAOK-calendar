@@ -2008,12 +2008,12 @@
      "logo": "https://koecdn.twic.pics/media/nov-logo-gr-1758978938-hWBXWQRE.png",
      "paok": false,
      "cells": [
+      "11",
       "10",
-      "9",
       "0",
       "1",
-      "182-91",
-      "27"
+      "202-101",
+      "30"
      ]
     },
     {
@@ -2148,11 +2148,11 @@
      "logo": "https://koecdn.twic.pics/media/ilioupoli-1757497079-gCdg0afz.png",
      "paok": false,
      "cells": [
-      "10",
+      "11",
       "0",
       "0",
-      "10",
-      "89-183",
+      "11",
+      "99-203",
       "0"
      ]
     }
@@ -6066,6 +6066,20 @@
     },
     {
      "pos": 8,
+     "team": "ΟΜΟΝΟΙΑ ΣΤΑΥΡΟΥΠΟΛΗΣ",
+     "logo": "",
+     "paok": false,
+     "cells": [
+      "6",
+      "5",
+      "0",
+      "1",
+      "29-13",
+      "15"
+     ]
+    },
+    {
+     "pos": 9,
      "team": "ΜΠΕΜΠΗΔΕΣ 2000 (1)",
      "logo": "",
      "paok": false,
@@ -6079,7 +6093,7 @@
      ]
     },
     {
-     "pos": 9,
+     "pos": 10,
      "team": "ΣΚΙΟΥΡΟΙ (1)",
      "logo": "https://paokalendar.gr/crests/79c866141c19bde5.png",
      "paok": false,
@@ -6093,7 +6107,7 @@
      ]
     },
     {
-     "pos": 10,
+     "pos": 11,
      "team": "ΖΗΤΑ ΕΠΤΑ (1)",
      "logo": "",
      "paok": false,
@@ -6107,7 +6121,7 @@
      ]
     },
     {
-     "pos": 11,
+     "pos": 12,
      "team": "ΑΕ ΝΕΩΝ ΣΙΝΔΟΥ",
      "logo": "",
      "paok": false,
@@ -6121,7 +6135,7 @@
      ]
     },
     {
-     "pos": 12,
+     "pos": 13,
      "team": "ΚΑΜΠΑΝΙΑΚΟΣ",
      "logo": "https://paokalendar.gr/crests/d7ad81ac6dc3c37f.png",
      "paok": false,
@@ -6135,7 +6149,7 @@
      ]
     },
     {
-     "pos": 13,
+     "pos": 14,
      "team": "ΕΘΝΙΚΟΣ ΕΥΟΣΜΟΥ",
      "logo": "",
      "paok": false,
@@ -6145,20 +6159,6 @@
       "0",
       "0",
       "12-3",
-      "12"
-     ]
-    },
-    {
-     "pos": 14,
-     "team": "ΟΜΟΝΟΙΑ ΣΤΑΥΡΟΥΠΟΛΗΣ",
-     "logo": "",
-     "paok": false,
-     "cells": [
-      "5",
-      "4",
-      "0",
-      "1",
-      "19-11",
       "12"
      ]
     },
@@ -6644,11 +6644,11 @@
      "logo": "https://paokalendar.gr/crests/650b5739185c662d.jpg",
      "paok": false,
      "cells": [
-      "5",
+      "6",
       "0",
       "0",
-      "5",
-      "4-34",
+      "6",
+      "6-44",
       "0"
      ]
     },

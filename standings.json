@@ -1466,6 +1466,34 @@
     },
     {
      "pos": 3,
+     "team": "ΙΩΝΙΚΟΣ AUTOVALUE",
+     "logo": "https://www.handball.org.gr/media/yootheme/cache/5a/ionikos-logo-2026-5a6732d4.jpg",
+     "paok": false,
+     "cells": [
+      "9",
+      "7",
+      "0",
+      "2",
+      "254-228",
+      "14"
+     ]
+    },
+    {
+     "pos": 4,
+     "team": "ΔΙΟΜΗΔΗΣ ΑΡΓΟΥΣ",
+     "logo": "https://www.handball.org.gr/media/yootheme/cache/d9/diomidis-01-d9660914.jpg",
+     "paok": false,
+     "cells": [
+      "10",
+      "7",
+      "0",
+      "3",
+      "325-298",
+      "14"
+     ]
+    },
+    {
+     "pos": 5,
      "team": "ΠΑΟΚ",
      "logo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
      "paok": true,
@@ -1479,45 +1507,17 @@
      ]
     },
     {
-     "pos": 4,
-     "team": "ΙΩΝΙΚΟΣ AUTOVALUE",
-     "logo": "https://www.handball.org.gr/media/yootheme/cache/5a/ionikos-logo-2026-5a6732d4.jpg",
-     "paok": false,
-     "cells": [
-      "8",
-      "6",
-      "0",
-      "2",
-      "228-203",
-      "12"
-     ]
-    },
-    {
-     "pos": 5,
-     "team": "ΔΙΟΜΗΔΗΣ ΑΡΓΟΥΣ",
-     "logo": "https://www.handball.org.gr/media/yootheme/cache/d9/diomidis-01-d9660914.jpg",
-     "paok": false,
-     "cells": [
-      "8",
-      "5",
-      "0",
-      "3",
-      "247-233",
-      "10"
-     ]
-    },
-    {
      "pos": 6,
      "team": "GMC ΔΡΑΜΑ 1986",
      "logo": "https://www.handball.org.gr/media/yootheme/cache/e6/drama-logo-2026-e6ffcb6b.jpg",
      "paok": false,
      "cells": [
-      "9",
-      "4",
+      "10",
+      "5",
       "1",
       "4",
-      "268-280",
-      "9"
+      "304-311",
+      "11"
      ]
     },
     {
@@ -1526,11 +1526,11 @@
      "logo": "https://www.handball.org.gr/media/yootheme/cache/99/zafeirakis-9957f5d2.jpg",
      "paok": false,
      "cells": [
-      "9",
+      "10",
       "4",
       "1",
-      "4",
-      "252-279",
+      "5",
+      "277-305",
       "9"
      ]
     },
@@ -1554,11 +1554,11 @@
      "logo": "https://www.handball.org.gr/media/yootheme/cache/1d/kilkis_logo-1d38b7c5.jpg",
      "paok": false,
      "cells": [
-      "9",
+      "10",
       "2",
       "2",
-      "5",
-      "258-280",
+      "6",
+      "289-316",
       "6"
      ]
     },
@@ -1568,12 +1568,12 @@
      "logo": "https://www.handball.org.gr/media/yootheme/cache/cb/aris-nikaias-2026-cbde8756.jpg",
      "paok": false,
      "cells": [
-      "8",
+      "10",
+      "2",
       "1",
-      "1",
-      "6",
-      "194-240",
-      "3"
+      "7",
+      "258-306",
+      "5"
      ]
     },
     {
@@ -1582,11 +1582,11 @@
      "logo": "https://www.handball.org.gr/media/yootheme/cache/73/athinaikos-732c45d8.jpg",
      "paok": false,
      "cells": [
-      "9",
+      "10",
       "1",
       "0",
-      "8",
-      "246-323",
+      "9",
+      "278-364",
       "2"
      ]
     },
@@ -1596,11 +1596,11 @@
      "logo": "https://www.handball.org.gr/media/yootheme/cache/7e/xanth-logo-2026-7e1830b5.jpg",
      "paok": false,
      "cells": [
-      "9",
+      "10",
       "0",
       "0",
-      "9",
-      "247-356",
+      "10",
+      "276-387",
       "0"
      ]
     }
@@ -1622,6 +1622,20 @@
    "rows": [
     {
      "pos": 1,
+     "team": "Ο.Φ. Ν. ΙΩΝΙΑΣ",
+     "logo": "https://www.handball.org.gr/media/yootheme/cache/66/ofni-668f8f8c.jpg",
+     "paok": false,
+     "cells": [
+      "8",
+      "8",
+      "0",
+      "0",
+      "276-136",
+      "16"
+     ]
+    },
+    {
+     "pos": 2,
      "team": "ΠΑΟΚ",
      "logo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
      "paok": true,
@@ -1632,20 +1646,6 @@
       "0",
       "280-158",
       "15"
-     ]
-    },
-    {
-     "pos": 2,
-     "team": "Ο.Φ. Ν. ΙΩΝΙΑΣ",
-     "logo": "https://www.handball.org.gr/media/yootheme/cache/66/ofni-668f8f8c.jpg",
-     "paok": false,
-     "cells": [
-      "7",
-      "7",
-      "0",
-      "0",
-      "228-115",
-      "14"
      ]
     },
     {
@@ -1738,11 +1738,11 @@
      "logo": "https://www.handball.org.gr/media/yootheme/cache/b3/aop-logo-b3377348.jpg",
      "paok": false,
      "cells": [
-      "7",
+      "8",
       "1",
       "0",
-      "6",
-      "141-217",
+      "7",
+      "162-265",
       "2"
      ]
     },

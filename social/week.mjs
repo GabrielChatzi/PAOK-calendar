@@ -628,14 +628,19 @@ export function readme(p) {
   const lines = [`# Social: ${ddmm(p.today)} – ${ddmm(p.to)}`, "",
     "Φτιάχνεται μόνο του μετά από κάθε ενημέρωση του προγράμματος (social.yml), οπότε δείχνει πάντα τις τελευταίες ώρες και αλλαγές. " +
     "Στο iPhone (Safari): πάτα μια εικόνα, κράτα το δάχτυλο πάνω της → «Προσθήκη στις Φωτογραφίες».", ""];
+  // Όσα πέρασε η ώρα τους (και έχουν εικόνες) πρώτα, σε δική τους ενότητα, με τη σειρά που ανεβαίνουν·
+  // μετά τα επόμενα, ανά μέρα.
+  const late = p.items.filter((i) => i.posted && i.images?.length && at(i) > p.keepFrom);
+  const next = p.items.filter((i) => !i.posted);
+  if (late.length) lines.push("## ⏰ Πέρασε η ώρα τους", "",
+    "Αν κάποιο δεν το ανέβασες, ανέβασέ το τώρα, με αυτή τη σειρά. Μένουν εδώ για 2 μέρες.", "");
   let cur = "";
-  for (const it of p.items.filter((i) => !i.posted || (i.images?.length && at(i) > p.keepFrom))) {
-    if (it.day !== cur) {
+  for (const it of [...late, ...next]) {
+    if (!it.posted && it.day !== cur) {
       cur = it.day;
       lines.push(`## ${DAYS[weekday(it.day)]} ${ddmm(it.day)}${it.day === p.today ? " (σήμερα)" : ""}`, "");
     }
-    lines.push(`### ${it.time} · ${TYPE[it.type]}${it.grid ? ` ${it.grid}` : ""}: ${it.title}`, "");
-    if (it.posted) lines.push("⏰ Πέρασε η ώρα του. Αν δεν το ανέβασες, ανέβασέ το τώρα (μένει εδώ για 2 μέρες).", "");
+    lines.push(`### ${it.posted ? `${DAYS[weekday(it.day)]} ${ddmm(it.day)} ` : ""}${it.time} · ${TYPE[it.type]}${it.grid ? ` ${it.grid}` : ""}: ${it.title}`, "");
     if (it.how) lines.push(it.how, "");
     if (it.note) lines.push(it.note, "");
     if (it.missing?.length) {

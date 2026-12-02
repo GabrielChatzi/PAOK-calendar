@@ -4406,6 +4406,7 @@
      "paokHome": true,
      "competition": "Handball Premier",
      "round": "10η Αγωνιστική",
+     "score": "32-32",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
      "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
      "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/39/OlympiacosSFP_800-3978538c.png"
@@ -7147,7 +7148,7 @@
         "10",
         "0",
         "1",
-        "202-101",
+        "203-101",
         "30"
        ]
       },
@@ -7287,7 +7288,7 @@
         "0",
         "0",
         "11",
-        "99-203",
+        "99-204",
         "0"
        ]
       }
@@ -18108,5 +18109,5 @@
    ]
   }
  },
- "updated": "2026-12-02T19:06+02:00"
+ "updated": "2026-12-02T19:19+02:00"
 }

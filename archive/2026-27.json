@@ -376,9 +376,32 @@
      "venue": "ΔΗΜ. ΓΗΠΕΔΟ ΝΕΑΠΟΛΕΩΣ",
      "competition": "Κύπελλο Ελλάδας",
      "round": "League Phase",
+     "score": "2-2",
      "url": "https://www.epo.gr/el/competition/5/matches",
      "homeLogo": "https://www.epo.gr/sites/default/files/styles/matches_club_logo/public/externals/889647d17809f7d7689211e38581fe5a.jpg?itok=FyonEAuV",
-     "awayLogo": "https://www.epo.gr/sites/default/files/styles/matches_club_logo/public/externals/dd68ef4637f836824756daa4d317879a.jpg?itok=N0R87cN-"
+     "awayLogo": "https://www.epo.gr/sites/default/files/styles/matches_club_logo/public/externals/dd68ef4637f836824756daa4d317879a.jpg?itok=N0R87cN-",
+     "goals": {
+      "home": [
+       {
+        "min": "41",
+        "name": "Μαρσελίνιο Καρεάσο"
+       },
+       {
+        "min": "45+3",
+        "name": "Κουρμινόφσκι"
+       }
+      ],
+      "away": [
+       {
+        "min": "60",
+        "name": "Παντελής Χατζηδιάκος"
+       },
+       {
+        "min": "84",
+        "name": "Σερίφ Ντιαγέ"
+       }
+      ]
+     }
     },
     {
      "uid": "football-espn-401896714",
@@ -18109,5 +18132,5 @@
    ]
   }
  },
- "updated": "2026-12-02T19:19+02:00"
+ "updated": "2026-12-02T21:06+02:00"
 }

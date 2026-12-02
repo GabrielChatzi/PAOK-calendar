@@ -252,6 +252,20 @@
     },
     {
      "pos": 3,
+     "team": "ΑΤΡΟΜΗΤΟΣ ΑΘ1923",
+     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/67231a92b13106cd56ac4bced1a38442.jpg?itok=oJHm2JoR",
+     "paok": false,
+     "cells": [
+      "4",
+      "3",
+      "0",
+      "1",
+      "9-2",
+      "9"
+     ]
+    },
+    {
+     "pos": 4,
      "team": "ΠΑΝΑΘΗΝΑΙΚΟΣ",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/f9a2ae634082e642833fb048118b38f6.jpg?itok=ehl0weLL",
      "paok": false,
@@ -265,7 +279,7 @@
      ]
     },
     {
-     "pos": 4,
+     "pos": 5,
      "team": "ΠΑΟΚ",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/dd68ef4637f836824756daa4d317879a.jpg?itok=zUIv-seY",
      "paok": true,
@@ -279,7 +293,21 @@
      ]
     },
     {
-     "pos": 5,
+     "pos": 6,
+     "team": "ΟΦΗ 1925",
+     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/b67b687eee657fe9bdee1d794daa3655.jpg?itok=PHmTacJt",
+     "paok": false,
+     "cells": [
+      "4",
+      "2",
+      "1",
+      "1",
+      "5-2",
+      "7"
+     ]
+    },
+    {
+     "pos": 7,
      "team": "ΑΡΗΣ",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/bbd8b90079881037b874ee6a9994ccc7.jpg?itok=qKYGVW6T",
      "paok": false,
@@ -293,7 +321,7 @@
      ]
     },
     {
-     "pos": 6,
+     "pos": 8,
      "team": "ΠΣ ΚΑΛΑΜΑΤΑ 2019",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/889647d17809f7d7689211e38581fe5a.jpg?itok=AcQFiJ2b",
      "paok": false,
@@ -307,35 +335,21 @@
      ]
     },
     {
-     "pos": 7,
-     "team": "ΑΤΡΟΜΗΤΟΣ ΑΘ1923",
-     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/67231a92b13106cd56ac4bced1a38442.jpg?itok=oJHm2JoR",
+     "pos": 9,
+     "team": "ΝΙΚΗ ΒΟΛΟΥ 1924",
+     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/be5dc777f4b8994b8266883b9eafd39e.jpg?itok=kK1OWmzk",
      "paok": false,
      "cells": [
-      "3",
+      "4",
       "2",
       "0",
-      "1",
-      "4-2",
+      "2",
+      "3-5",
       "6"
      ]
     },
     {
-     "pos": 8,
-     "team": "ΟΦΗ 1925",
-     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/b67b687eee657fe9bdee1d794daa3655.jpg?itok=PHmTacJt",
-     "paok": false,
-     "cells": [
-      "3",
-      "1",
-      "1",
-      "1",
-      "3-1",
-      "4"
-     ]
-    },
-    {
-     "pos": 9,
+     "pos": 10,
      "team": "ΚΗΦΙΣΙΑ ΑΕ",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/3fd7473310ba86565cb1e3a00350f2f9.jpg?itok=zx0fPDNE",
      "paok": false,
@@ -349,7 +363,7 @@
      ]
     },
     {
-     "pos": 10,
+     "pos": 11,
      "team": "ASTERAS AKTOR FC",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/f6048c5a425b8f42fe21f5d7e35055cf.jpg?itok=0_bCtljE",
      "paok": false,
@@ -363,7 +377,7 @@
      ]
     },
     {
-     "pos": 11,
+     "pos": 12,
      "team": "ΑΕΛ-NOVIBET ΑΕ",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/d1958b6eb65b4ef5d9eee7bf509a1ab1.jpg?itok=fnV8wvAM",
      "paok": false,
@@ -377,30 +391,16 @@
      ]
     },
     {
-     "pos": 12,
-     "team": "ΝΙΚΗ ΒΟΛΟΥ 1924",
-     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/be5dc777f4b8994b8266883b9eafd39e.jpg?itok=kK1OWmzk",
-     "paok": false,
-     "cells": [
-      "3",
-      "1",
-      "0",
-      "2",
-      "1-4",
-      "3"
-     ]
-    },
-    {
      "pos": 13,
      "team": "ΝΠΣ ΒΟΛΟΣ",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/07ab437210f275cc51fd74a8f6521b0d.jpg?itok=XFwbDKWt",
      "paok": false,
      "cells": [
-      "3",
+      "4",
       "0",
       "1",
-      "2",
-      "5-8",
+      "3",
+      "6-10",
       "1"
      ]
     },
@@ -410,30 +410,16 @@
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/45820eebcb4c4b793282ddccc96035fe.jpg?itok=s1c89ReV",
      "paok": false,
      "cells": [
-      "3",
+      "4",
       "0",
       "1",
-      "2",
-      "2-5",
+      "3",
+      "3-7",
       "1"
      ]
     },
     {
      "pos": 15,
-     "team": "Ο ΝΕΣΤΟΣ ΧΡΥΣΟΥΠΟΛΗΣ",
-     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/e47329b5fc74328bc33ff95f46f69819.jpg?itok=USeQ58_J",
-     "paok": false,
-     "cells": [
-      "3",
-      "0",
-      "0",
-      "3",
-      "0-7",
-      "0"
-     ]
-    },
-    {
-     "pos": 16,
      "team": "ΠΑΝΣΕΡΡΑΙΚΟΣ 1946",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/00f5db0fe15fef5e993dd923a867e3ec.jpg?itok=rvpRCNf2",
      "paok": false,
@@ -443,6 +429,20 @@
       "0",
       "4",
       "1-12",
+      "0"
+     ]
+    },
+    {
+     "pos": 16,
+     "team": "Ο ΝΕΣΤΟΣ ΧΡΥΣΟΥΠΟΛΗΣ",
+     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/e47329b5fc74328bc33ff95f46f69819.jpg?itok=USeQ58_J",
+     "paok": false,
+     "cells": [
+      "4",
+      "0",
+      "0",
+      "4",
+      "0-12",
       "0"
      ]
     }
@@ -2046,6 +2046,20 @@
     },
     {
      "pos": 5,
+     "team": "ΑΛΙΜΟΣ ΝΑΣ",
+     "logo": "https://koecdn.twic.pics/media/alimos-1757618338-HykYQxju.jpg",
+     "paok": false,
+     "cells": [
+      "11",
+      "6",
+      "0",
+      "5",
+      "166-129",
+      "18"
+     ]
+    },
+    {
+     "pos": 6,
      "team": "ΠΑΝΙΩΝΙΟΣ ΓΣΣ",
      "logo": "https://koecdn.twic.pics/media/panionios-1757496971-8NsrgxDo.png",
      "paok": false,
@@ -2059,7 +2073,7 @@
      ]
     },
     {
-     "pos": 6,
+     "pos": 7,
      "team": "ΝΟ ΧΑΝΙΩΝ",
      "logo": "https://koecdn.twic.pics/media/xanion-1757497102-pCIxwRHQ.jpg",
      "paok": false,
@@ -2070,20 +2084,6 @@
       "5",
       "114-148",
       "16"
-     ]
-    },
-    {
-     "pos": 7,
-     "team": "ΑΛΙΜΟΣ ΝΑΣ",
-     "logo": "https://koecdn.twic.pics/media/alimos-1757618338-HykYQxju.jpg",
-     "paok": false,
-     "cells": [
-      "10",
-      "5",
-      "0",
-      "5",
-      "152-117",
-      "15"
      ]
     },
     {
@@ -2106,11 +2106,11 @@
      "logo": "https://koecdn.twic.pics/media/327204416-876598936727395-7539238121809845951-n-1759145224-TwVlRdRx.jpg",
      "paok": false,
      "cells": [
-      "10",
+      "11",
       "3",
       "0",
-      "7",
-      "125-149",
+      "8",
+      "137-163",
       "9"
      ]
     },
@@ -4300,37 +4300,37 @@
      "logo": "https://paokalendar.gr/crests/eaed84f681c3fdd7.png",
      "paok": false,
      "cells": [
-      "6",
-      "2",
+      "7",
+      "3",
       "4",
-      "-66",
-      "8"
+      "-44",
+      "10"
      ]
     },
     {
      "pos": 7,
-     "team": "ΑΣ ΑΣΤΕΡΑΣ ΠΛΑΓΙΑΡΙΟΥ",
-     "logo": "https://paokalendar.gr/crests/bd6151cb0b9a8f72.png",
-     "paok": false,
-     "cells": [
-      "6",
-      "1",
-      "5",
-      "-127",
-      "7"
-     ]
-    },
-    {
-     "pos": 8,
      "team": "ΕΛΛΗΝΙΚΗ ΑΚΑΔΗΜΙΑ ΚΑΛΑΘΟΣΦΑΙΡΙΣΗΣ",
      "logo": "https://paokalendar.gr/crests/a8cf966a51a9fe2c.png",
      "paok": false,
      "cells": [
+      "7",
+      "1",
       "6",
-      "0",
+      "-121",
+      "8"
+     ]
+    },
+    {
+     "pos": 8,
+     "team": "ΑΣ ΑΣΤΕΡΑΣ ΠΛΑΓΙΑΡΙΟΥ",
+     "logo": "https://paokalendar.gr/crests/bd6151cb0b9a8f72.png",
+     "paok": false,
+     "cells": [
+      "7",
+      "1",
       "6",
-      "-130",
-      "6"
+      "-149",
+      "8"
      ]
     },
     {
@@ -4339,11 +4339,11 @@
      "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
      "paok": false,
      "cells": [
-      "6",
+      "7",
       "0",
-      "6",
-      "-187",
-      "6"
+      "7",
+      "-196",
+      "7"
      ]
     },
     {
@@ -4913,28 +4913,28 @@
     },
     {
      "pos": 6,
-     "team": "ΑΡΗΣ Α.Σ.",
-     "logo": "https://paokalendar.gr/crests/2200b2a00577dd9a.png",
-     "paok": false,
-     "cells": [
-      "5",
-      "0",
-      "5",
-      "-192",
-      "5"
-     ]
-    },
-    {
-     "pos": 7,
      "team": "ΧΟΡΤΙΑΤΗΣ Α.Σ.",
      "logo": "https://paokalendar.gr/crests/098b3594f31398ad.png",
      "paok": false,
      "cells": [
+      "6",
+      "1",
       "5",
+      "-197",
+      "7"
+     ]
+    },
+    {
+     "pos": 7,
+     "team": "ΑΡΗΣ Α.Σ.",
+     "logo": "https://paokalendar.gr/crests/2200b2a00577dd9a.png",
+     "paok": false,
+     "cells": [
+      "6",
       "0",
-      "5",
-      "-211",
-      "5"
+      "6",
+      "-206",
+      "6"
      ]
     }
    ]

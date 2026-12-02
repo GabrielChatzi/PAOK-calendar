@@ -92,11 +92,22 @@ def load_matches() -> dict:
     return http_json(RAW + "?t=" + str(int(dt.datetime.now().timestamp())))
 
 
+def latest_runs(workflow: str, state: str) -> list[dict]:
+    """Οι πιο πρόσφατες εκτελέσεις με την κατάσταση state ("completed" ή "success"), νεότερη πρώτη.
+
+    Χωρίς το φίλτρο ?status= του GitHub: αυτό περνά από ευρετήριο που μπορεί να καθυστερεί
+    πάνω από μία ώρα (2/12/2026 έδινε ως τελευταία επιτυχημένη μια εκτέλεση 16:15 ενώ υπήρχαν
+    νεότερες), με αποτέλεσμα ψεύτικο «έχει να τρέξει». Η απλή λίστα είναι πάντα τρέχουσα."""
+    runs = gh(f"actions/workflows/{workflow}/runs?per_page=30").get("workflow_runs", [])
+    ok = [r for r in runs if r.get("status") == "completed" and (state == "completed" or r.get("conclusion") == state)]
+    return sorted(ok, key=lambda r: r["created_at"], reverse=True)
+
+
 def check_data(now: dt.datetime) -> list[tuple[str, str]]:
     """Αν η ενημέρωση προγράμματος (update.yml) έχει να τρέξει ως το τέλος πάνω από 3 ώρες.
 
     (Όχι από την ώρα αλλαγής των δεδομένων: τη νύχτα μπορεί να μην αλλάζει τίποτα για ώρες.)"""
-    runs = gh("actions/workflows/update.yml/runs?status=completed&per_page=1").get("workflow_runs", [])
+    runs = latest_runs("update.yml", "completed")
     if not runs:
         return [("data", "Δεν βρέθηκε καμία εκτέλεση της ενημέρωσης προγράμματος.")]
     last = dt.datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00"))
@@ -124,7 +135,7 @@ def check_live(data: dict, now: dt.datetime) -> list[tuple[str, str]]:
 
 
 def check_reminders(now: dt.datetime) -> list[tuple[str, str]]:
-    runs = gh("actions/workflows/reminders.yml/runs?status=success&per_page=1").get("workflow_runs", [])
+    runs = latest_runs("reminders.yml", "success")
     if not runs:
         return [("reminders", "Δεν βρέθηκε καμία επιτυχημένη εκτέλεση των υπενθυμίσεων.")]
     last = dt.datetime.fromisoformat(runs[0]["created_at"].replace("Z", "+00:00"))

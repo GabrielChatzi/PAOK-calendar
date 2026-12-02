@@ -308,7 +308,8 @@ def events(m: dict, old: dict | None, new: dict) -> list[tuple[str, str]]:
             if running["home"] > new["home"] or running["away"] > new["away"]:
                 running = {"home": new["home"], "away": new["away"]}
             paok = "PAOK" in g["team"].upper()
-            title = f"{e} ΓΚΟΛ{' ΤΟΥ ΠΑΟΚ' if paok else ''}! {score_text(m, running)}"
+            # Με κεφαλαία και θαυμαστικό μόνο τα γκολ του ΠΑΟΚ· του αντιπάλου απλά «Γκολ:».
+            title = f"{e} {'ΓΚΟΛ ΤΟΥ ΠΑΟΚ!' if paok else 'Γκολ:'} {score_text(m, running)}"
             out.append((title, " ".join(x for x in (g["clock"], g["text"]) if x)))
         if new.get("halftime") and not old.get("halftime"):
             out.append((f"{e} Ημίχρονο: {score_text(m, new)}", comp))
@@ -367,7 +368,7 @@ def once_key(m: dict, title: str, final: bool) -> str | None:
     off = re.search(r"Ακυρώθηκε γκολ.*?(\d+)–(\d+)", title)
     if off:
         return f"{nt}-x{off.group(1)}-{off.group(2)}"
-    goal = re.search(r"ΓΚΟΛ.*?(\d+)–(\d+)", title)
+    goal = re.search(r"(?:ΓΚΟΛ|Γκολ:).*?(\d+)–(\d+)", title)
     return f"{nt}-s{goal.group(1)}-{goal.group(2)}" if goal else None
 
 

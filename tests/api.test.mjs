@@ -185,7 +185,7 @@ test("Διαχειριστής: γεγονότα με τους τίτλους κ
   assert.equal(goal.once, "abcdef0123-s0-1");
   assert.equal(goal.payload.tag, undefined);
   const theirs = ev({ event: "goal", side: "home", home: 1, away: 1 });
-  assert.equal(theirs.payload.title, "⚽ ΓΚΟΛ! ΟΔΥΣΣΕΑΣ 1–1 ΠΑΟΚ");
+  assert.equal(theirs.payload.title, "⚽ Γκολ: ΟΔΥΣΣΕΑΣ 1–1 ΠΑΟΚ");
   assert.equal(theirs.payload.body, "Α' Εθνική Γυναικών");
   const half = ev({ event: "half", home: 1, away: 1 });
   assert.equal(half.payload.title, "⚽ Ημίχρονο: ΟΔΥΣΣΕΑΣ 1–1 ΠΑΟΚ");
@@ -216,7 +216,7 @@ test("Διαχειριστής: γεγονότα ανά άθλημα και ελ
   const ev = (section, body) => admin.message({ ...base, section }, admin.parseEvent(body));
   const t = (section, body) => ev(section, body).payload.title;
   assert.equal(t("basketball", { event: "goal", side: "home", points: 3, home: 45, away: 40 }), "🏀 ΤΡΙΠΟΝΤΟ ΤΟΥ ΠΑΟΚ! ΠΑΟΚ 45–40 ΑΡΗΣ");
-  assert.equal(t("basketball", { event: "goal", side: "away", points: 2, home: 45, away: 42 }), "🏀 ΚΑΛΑΘΙ! ΠΑΟΚ 45–42 ΑΡΗΣ");
+  assert.equal(t("basketball", { event: "goal", side: "away", points: 2, home: 45, away: 42 }), "🏀 Καλάθι: ΠΑΟΚ 45–42 ΑΡΗΣ");
   assert.equal(t("basketball", { event: "goal", side: "home", points: 1, home: 46, away: 42 }), "🏀 ΒΟΛΗ ΤΟΥ ΠΑΟΚ! ΠΑΟΚ 46–42 ΑΡΗΣ");
   assert.equal(t("basketball", { event: "pstart", period: 3, home: 40, away: 38 }), "🏀 Ξεκίνησε η 3η περίοδος: ΠΑΟΚ 40–38 ΑΡΗΣ");
   assert.equal(t("basketball", { event: "pstart", period: 5, home: 80, away: 80 }), "🏀 Ξεκίνησε η παράταση: ΠΑΟΚ 80–80 ΑΡΗΣ");

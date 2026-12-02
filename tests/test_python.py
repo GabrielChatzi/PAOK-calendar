@@ -528,6 +528,7 @@ class Admin(unittest.TestCase):
     def test_goal_once_key_matches_admin(self):
         m = dict(M, nt="abcdef0123")
         self.assertEqual(live.once_key(m, "⚽ ΓΚΟΛ ΤΟΥ ΠΑΟΚ! ΠΑΟΚ 1–0 Εθνικός", False), "abcdef0123-s1-0")
+        self.assertEqual(live.once_key(m, "⚽ Γκολ: ΠΑΟΚ 1–1 Εθνικός", False), "abcdef0123-s1-1")
         self.assertEqual(live.once_key(m, "⚽ Τελικό: ΠΑΟΚ 1–0 Εθνικός", True), "abcdef0123-result")
         self.assertEqual(live.once_key(m, "⚽ Ημίχρονο: ΠΑΟΚ 1–0 Εθνικός", False), "abcdef0123-ht")
         self.assertEqual(live.once_key(m, "🤽 Τέλος 3ης περιόδου: ΠΑΟΚ 9–6 Ολυμπιακός", False), "abcdef0123-p3")

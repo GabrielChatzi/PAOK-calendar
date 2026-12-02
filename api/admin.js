@@ -296,8 +296,8 @@ export function scoreKey(nt, home, away) {
 // Τα γεγονότα της φόρμας, με τους ίδιους τίτλους και τα ίδια κλειδιά «once» με το live.py
 // (once_key), ώστε όποια συσκευή πήρε κάτι από εδώ να μην το ξαναπάρει από το live, και ανάποδα.
 //   start       Ξεκίνησε
-//   goal        ΓΚΟΛ (ΤΟΥ ΠΑΟΚ)! με το νέο σκορ· side: ποιος σκόραρε, minute, scorer·
-//               στο μπάσκετ points 1–3: ΒΟΛΗ / ΚΑΛΑΘΙ / ΤΡΙΠΟΝΤΟ
+//   goal        ΓΚΟΛ ΤΟΥ ΠΑΟΚ! / Γκολ: (αντίπαλος) με το νέο σκορ· side: ποιος σκόραρε, minute, scorer·
+//               στο μπάσκετ points 1–3: ΒΟΛΗ / ΚΑΛΑΘΙ / ΤΡΙΠΟΝΤΟ (του αντιπάλου: Βολή / Καλάθι / Τρίποντο)
 //   disallowed  Ακυρώθηκε γκολ, με το σκορ μετά την ακύρωση
 //   red         Κόκκινη κάρτα· side, minute, scorer (ο παίκτης ή η παίκτρια)
 //   half        Ημίχρονο
@@ -368,7 +368,8 @@ export function message(m, e) {
     const word = sport(m.section) !== "basketball" ? "ΓΚΟΛ"
       : e.points === 3 ? "ΤΡΙΠΟΝΤΟ" : e.points === 1 ? "ΒΟΛΗ" : "ΚΑΛΑΘΙ";
     const label = word === "ΓΚΟΛ" ? "Γκολ" : word === "ΤΡΙΠΟΝΤΟ" ? "Τρίποντο" : word === "ΒΟΛΗ" ? "Βολή" : "Καλάθι";
-    return live(`${word}${paokScored(m, e.side) ? " ΤΟΥ ΠΑΟΚ" : ""}! ${score}`, who || comp,
+    // Με κεφαλαία και θαυμαστικό μόνο όταν σκοράρει ο ΠΑΟΚ· ο αντίπαλος απλά «Γκολ: …», «Καλάθι: …».
+    return live(paokScored(m, e.side) ? `${word} ΤΟΥ ΠΑΟΚ! ${score}` : `${label}: ${score}`, who || comp,
       scoreKey(m.nt, e.home, e.away), [label, minuteText(e.minute)].filter(Boolean).join(" "));
   }
   if (event === "disallowed") {

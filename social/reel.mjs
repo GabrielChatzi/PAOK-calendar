@@ -1,6 +1,8 @@
-// Reel «Πώς βάζεις ειδοποίηση για έναν αγώνα» (1080×1920, 30 fps, χωρίς ήχο: η μουσική μπαίνει στο Instagram).
+// Reel (1080×1920, 30 fps, χωρίς ήχο: η μουσική μπαίνει στο Instagram), δύο θέματα:
+//   --topic notify (προεπιλογή): «Πώς βάζεις ειδοποίηση για έναν αγώνα»
+//   --topic history: «Τρόπαια και ιστορία» (Ιστορία → τρόπαια → αρχείο σεζόν → μια σεζόν, --season 1984-85)
 //
-//   node social/reel.mjs [--out out/reel] [--nt <αγώνας>]
+//   node social/reel.mjs [--topic notify|history] [--out out/reel] [--nt <αγώνας>] [--docs <φάκελος>]
 //
 // Χρειάζεται τα δεδομένα στο docs/ (matches.json κ.λπ.) και ffmpeg. Τραβά την ίδια την εφαρμογή σε
 // κινητό (Playwright), και στήνει τις σκηνές σε μια σελίδα 1080×1920 που ζωγραφίζεται καρέ καρέ:
@@ -18,7 +20,6 @@ import { fileURLToPath } from "node:url";
 import { chromium } from "./fixtures.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const DOCS = path.join(HERE, "..", "docs");
 const W = 1080, H = 1920, FPS = 30, DSF = 3;
 // --όνομα τιμή (η τιμή μπορεί να έχει κενά: --date "Κυρ 8 Νοε").
 const args = {};
@@ -26,6 +27,9 @@ for (let i = 2; i < process.argv.length; i++) {
   const a = process.argv[i];
   if (a.startsWith("--")) args[a.slice(2)] = process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[++i] : true;
 }
+const DOCS = path.resolve(args.docs || path.join(HERE, "..", "docs"));
+const TOPIC = args.topic || "notify";
+const SEASON = args.season || "1984-85", SEASON_KEY = args["season-key"] || "football";
 const OUT = path.resolve(args.out || "out/reel");
 // Προαιρετικά: στιγμιότυπα της κλειδωμένης και της αρχικής οθόνης ενός iPhone (1320×2868), με το
 // εικονίδιο του PAOKalendar. --icon x,y: το κέντρο του εικονιδίου σε px της αρχικής οθόνης.
@@ -64,7 +68,7 @@ const server = http.createServer((req, res) => {
   const f = path.join(DOCS, decodeURIComponent(req.url.split("?")[0]).replace(/\/$/, "/index.html"));
   if (!f.startsWith(DOCS) || !fs.existsSync(f)) { res.writeHead(404); return res.end(); }
   const ext = path.extname(f);
-  res.writeHead(200, { "Content-Type": { ".html": "text/html", ".json": "application/json", ".png": "image/png", ".js": "text/javascript" }[ext] || "application/octet-stream" });
+  res.writeHead(200, { "Content-Type": { ".html": "text/html", ".json": "application/json", ".png": "image/png", ".js": "text/javascript", ".svg": "image/svg+xml" }[ext] || "application/octet-stream" });
   fs.createReadStream(f).pipe(res);
 }).listen(0);
 const base = `http://localhost:${server.address().port}/`;
@@ -78,13 +82,13 @@ const browser = await (await chromium()).launch();
 
 // Οι λήψεις μπορούν να γίνουν χωριστά (--capture dir, π.χ. στο GitHub, όπου φορτώνουν τα σήματα)
 // και το μοντάζ αλλού (--from dir).
-const SHOTS = ["home", "menu", "sectionTop", "matchOff", "matchPre", "matchLive"];
+const SHOTS = TOPIC === "history" ? ["home", "history", "archive", "season", "nav"] : ["home", "menu", "sectionTop", "matchOff", "matchPre", "matchLive"];
 let shots;
 if (args.from) {
   shots = JSON.parse(fs.readFileSync(path.join(args.from, "meta.json"), "utf8"));
   for (const k of SHOTS) shots[k] = fs.readFileSync(path.join(args.from, `${k}.jpg`));
 } else {
-  shots = await capture();
+  shots = TOPIC === "history" ? await captureHistory() : await capture();
   if (args.capture) {
     fs.mkdirSync(args.capture, { recursive: true });
     const meta = { ...shots };
@@ -94,9 +98,51 @@ if (args.from) {
     await browser.close(); server.close(); process.exit(0);
   }
 }
-const { home, menu, sectionTop, matchOff, matchPre, matchLive, menuBtn, sectionLink, sectionScroll, matchLink, notifyTop, notifyBtn, sw, match } = shots;
+const { home, menu, sectionTop, matchOff, matchPre, matchLive, menuBtn, sectionLink, sectionScroll, matchLink, notifyTop, notifyBtn, sw } = shots;
+const match = shots.match || { start: new Date().toISOString(), home: "", away: "" };
 const opponent = match.paokHome ? match.away : match.home;
-console.log("Αγώνας:", match.home, "–", match.away, match.start);
+if (shots.match) console.log("Αγώνας:", match.home, "–", match.away, match.start);
+
+// Λήψεις για το «Τρόπαια και ιστορία»: η αρχική (με την κάτω μπάρα), η Ιστορία (τρόπαια), το αρχείο
+// σεζόν και μια σεζόν. Οι σελίδες που κυλούν τραβιούνται ολόκληρες χωρίς την κάτω μπάρα, που μπαίνει από
+// πάνω χωριστά (nav), όπως μένει στη θέση της στο κινητό.
+async function captureHistory() {
+  const page = await browser.newPage({ viewport: { width: 440, height: 956 }, deviceScaleFactor: DSF, isMobile: true, hasTouch: true,
+    timezoneId: "Europe/Athens", locale: "el-GR" });
+  await page.addInitScript(() => {
+    try { localStorage.setItem("paok-follow", JSON.stringify({ keys: ["football", "basketball", "volley", "handball", "waterpolo"], ev: [] })); } catch (e) {}
+  });
+  await page.route(/\/api\/|_vercel/, (r) => r.abort());
+  const shot = async (opts = {}) => page.screenshot({ type: "jpeg", quality: 92, ...opts });
+  const box = async (sel) => { const b = await page.locator(sel).first().boundingBox(); return b && { x: b.x + b.width / 2, y: b.y + b.height / 2 }; };
+  const settle = () => page.waitForTimeout(1500);
+  const noBar = () => page.addStyleTag({ content: "#tabbar{display:none!important}" });
+  const at = (sel) => page.evaluate((sel) => { const r = document.querySelector(sel).getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + scrollY + r.height / 2 }; }, sel);
+
+  await page.goto(base + "#/"); await settle();
+  const home = await shot();
+  const histTab = await box('#tabbar a[href="#/history"]');
+  await page.goto(base + "#/history"); await settle();
+  const nav = await page.locator("#tabbar").screenshot({ type: "png" });
+  const navH = (await page.locator("#tabbar").boundingBox()).height;
+  const titles = await page.evaluate(() => document.body.innerText);
+  await noBar();
+  const archTab = await at('a[href="#/history/archive"]');
+  const history = await shot({ fullPage: true });
+  const historyH = await page.evaluate(() => document.documentElement.scrollHeight);
+  await page.goto(base + "#/history/archive"); await settle(); await noBar();
+  const chip = await at(`a.chip[href="#/${SEASON_KEY}/archive"]`);
+  const archive = await shot({ fullPage: true });
+  await page.goto(base + `#/${SEASON_KEY}/archive/${SEASON}`); await settle(); await noBar();
+  const pick = await at("select[data-arch]");
+  const tableY = await page.evaluate(() => {
+    const h = [...document.querySelectorAll("h2,h3,h4")].find((e) => /^Βαθμολογία/.test(e.textContent.trim()));
+    return h ? h.getBoundingClientRect().top + scrollY : 900;
+  });
+  const season = await shot({ fullPage: true });
+  await page.close();
+  return { home, history, archive, season, nav, histTab, archTab, chip, pick, tableY, historyH, navH, titles };
+}
 
 async function capture() {
   const match = pick();
@@ -153,6 +199,8 @@ async function capture() {
   return { home, menu, sectionTop, matchOff, matchPre, matchLive, menuBtn, sectionLink, sectionScroll, matchLink, notifyTop, notifyBtn, sw, match };
 }
 const icon = fs.readFileSync(path.join(DOCS, "icons", "icon-192.png"));
+// Για τη μορφή των λήψεων που φυλάγονται (--capture): η κάτω μπάρα είναι PNG.
+const NAV_PNG = shots.nav;
 
 
 // ---------------------------------------------------------------- 2. οι σκηνές
@@ -161,7 +209,24 @@ const scrollTo = Math.max(0, notifyTop - 150);
 const T = (t) => t;  // δευτερόλεπτα μέσα στη σκηνή
 // Πιο αργός ρυθμός: κάθε οθόνη μένει ~1″ πριν το πάτημα, ώστε να φαίνεται τι γίνεται (~21″ συνολικά).
 const H0 = HOMESCREEN ? 1.4 : 0;   // πόσο κρατά η αρχική οθόνη του κινητού
-const scenes = [
+// «217 τίτλοι σε 33 τμήματα, ...» → ["217 τρόπαια", "σε 33 τμήματα"]
+const tt = (shots.titles || "").match(/(\d+)\s+τίτλ\S*\s+σε\s+(\d+)\s+τμήματα/);
+const historyScenes = TOPIC !== "history" ? [] : [
+  { name: "1-hook", dur: 3.6, caption: tt ? [`${tt[1]} τρόπαια`, `σε ${tt[2]} τμήματα`] : ["Όλα τα τρόπαια", "του ΠΑΟΚ"],
+    screens: [{ t: 0, src: "history", nav: true, y0: 0, y1: Math.max(0, Math.min(1700, shots.historyH - 956)), ys: 0.6, ye: 3.4 }],
+    zoom: [[0, 1], [3.6, 1.05]] },
+  { name: "2-tab", dur: 4.2, caption: ["1", "Πάτα «Ιστορία»"],
+    screens: [{ t: 0, src: "home" }, { t: 1.45, src: "history", nav: true, y0: 0, y1: 520, ys: 2.3, ye: 3.9 }],
+    taps: shots.histTab ? [{ t: 1.15, ...shots.histTab }] : [] },
+  { name: "3-archive", dur: 4.4, caption: ["2", "Αρχείο σεζόν"],
+    screens: [{ t: 0, src: "history", nav: true, y0: 0 }, { t: 1.3, src: "archive", nav: true, y0: 0 }],
+    taps: [{ t: 1.0, ...shots.archTab }, { t: 3.9, ...shots.chip }] },
+  { name: "4-season", dur: 5.4, caption: ["4", "Διάλεξε σεζόν"],
+    screens: [{ t: 0, src: "season", nav: true, y0: 0, y1: Math.max(0, shots.tableY - 140), ys: 2.0, ye: 4.2 }],
+    taps: [{ t: 1.1, ...shots.pick }] },
+  { name: "5-end", dur: 3.5, end: true },
+];
+const scenes = TOPIC === "history" ? historyScenes : [
   NOTIFS ? { name: "1-hook", dur: NOTIFS.at(-1).at + 2.2, lock: true, hook: { notifs: NOTIFS, line2: "Τη στιγμή που συμβαίνει.", line2At: NOTIFS.at(-1).at + 0.7 },
     zoom: [[0, 1], [NOTIFS.at(-1).at + 2.2, 1.05]] }
   : { name: "1-hook", dur: 3.2, lock: true, caption: ["Μάθε για το γκολ", "πριν το δεις στην TV"],
@@ -199,6 +264,7 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:#0a0a0a}
   box-shadow:0 0 0 3px #3a3a3a,0 40px 120px rgba(0,0,0,.8)}
 #screen{position:absolute;left:18px;top:18px;width:700px;height:1521px;border-radius:80px;overflow:hidden;background:#fff}
 #screen > img{position:absolute;left:0;top:0;width:700px}
+#screen > img#nav{top:auto;bottom:0;z-index:2;display:none}
 #island{position:absolute;left:50%;top:30px;width:200px;height:56px;margin-left:-100px;border-radius:30px;background:#000;z-index:3}
 .ov{position:absolute;box-sizing:border-box;border:${1.5 * 700 / 440}px solid #111;z-index:3;display:none}
 .ov i{position:absolute;top:${3 * 700 / 440}px;left:${3 * 700 / 440}px;width:${21 * 700 / 440}px;height:${21 * 700 / 440}px}
@@ -241,18 +307,20 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</st
 <div id="bg"></div><div id="stripes"></div>
 <div id="cap"></div>
 <div id="stage"><div id="phone"><div id="screen">
-  <img id="a"><img id="b">
+  <img id="a"><img id="b">${NAV_PNG ? `<img id="nav" src="${uri(NAV_PNG, "image/png")}">` : ""}
   <div id="lock"><div class="st"></div><div class="date"></div><div class="clock"></div>
     <div id="notif"><img src="${uri(icon, "image/png")}"><div style="flex:1"><div class="h"><span>PAOKalendar</span><span>τώρα</span></div>
     <div class="t">ΓΚΟΛ ΤΟΥ ΠΑΟΚ!</div><div class="b"></div></div></div><div id="stack"></div></div>
   <div class="ov" id="ov0"><i></i></div><div class="ov" id="ov1"><i></i></div><div id="sbtime"></div><div id="island"></div><div class="tap" id="tap"></div>
 </div></div></div>
 <div id="end"><img src="${uri(icon, "image/png")}"><div class="name">PAOK<span>alendar</span></div>
-  <div class="sub">${NOTIFS ? "Ο ΠΑΟΚ, ΤΗ ΣΤΙΓΜΗ ΠΟΥ ΣΥΜΒΑΙΝΕΙ" : "ΟΛΑ ΤΑ ΤΜΗΜΑΤΑ, ΑΝΔΡΩΝ ΚΑΙ ΓΥΝΑΙΚΩΝ"}</div><div class="url">paokalendar.gr</div>
-  <div class="free">${NOTIFS ? "Όλα τα τμήματα · Δωρεάν · Χωρίς λογαριασμό" : "Δωρεάν · Χωρίς λογαριασμό"}</div></div>
+  <div class="sub">${TOPIC === "history" ? "ΟΛΗ Η ΙΣΤΟΡΙΑ ΤΟΥ ΠΑΟΚ" : NOTIFS ? "Ο ΠΑΟΚ, ΤΗ ΣΤΙΓΜΗ ΠΟΥ ΣΥΜΒΑΙΝΕΙ" : "ΟΛΑ ΤΑ ΤΜΗΜΑΤΑ, ΑΝΔΡΩΝ ΚΑΙ ΓΥΝΑΙΚΩΝ"}</div><div class="url">paokalendar.gr</div>
+  <div class="free">${TOPIC === "history" ? "Τρόπαια και σεζόν από το 1953 · Δωρεάν" : NOTIFS ? "Όλα τα τμήματα · Δωρεάν · Χωρίς λογαριασμό" : "Δωρεάν · Χωρίς λογαριασμό"}</div></div>
 </body></html>`;
 
-const IMGS = { homescreen: HOMESCREEN ? uri(HOMESCREEN, "image/png") : "", home: uri(home), menu: uri(menu), section: uri(sectionTop), matchOff: uri(matchOff), matchPre: uri(matchPre), matchLive: uri(matchLive) };
+const IMGS = TOPIC === "history"
+  ? { home: uri(home), history: uri(shots.history), archive: uri(shots.archive), season: uri(shots.season) }
+  : { homescreen: HOMESCREEN ? uri(HOMESCREEN, "image/png") : "", home: uri(home), menu: uri(menu), section: uri(sectionTop), matchOff: uri(matchOff), matchPre: uri(matchPre), matchLive: uri(matchLive) };
 const clockTime = new Intl.DateTimeFormat("el-GR", { timeZone: "Europe/Athens", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
   .format(new Date(new Date(match.start).getTime() + 23 * 60000));
 const dateText = new Intl.DateTimeFormat("el-GR", { timeZone: "Europe/Athens", weekday: "long", day: "numeric", month: "long" }).format(new Date(match.start));
@@ -363,6 +431,8 @@ await stage.evaluate(({ emoji, notifs, IMGS, clockTime, dateText, scoreLine, goa
     place(b, fade < 1 ? prev : null);
     const y = place(a, cur);
     a.style.opacity = fade;
+    const nv = document.getElementById("nav");
+    if (nv) nv.style.display = cur && cur.nav ? "block" : "none";
     // Διακόπτες που ανοίγουν (ζωγραφισμένοι πάνω στην εικόνα, με το ίδιο σχήμα με της εφαρμογής).
     [0, 1].forEach((i) => {
       const o = document.getElementById("ov" + i), tg = (sc.toggles || [])[i];
@@ -430,7 +500,7 @@ if (only) {
     console.log(sc.name, n, "καρέ");
   }
   // Εξώφυλλο: η ειδοποίηση στην κλειδωμένη οθόνη.
-  await stage.evaluate(([sc]) => frame(sc, sc.dur - 0.3), [scenes[0]]);
+  await stage.evaluate(([sc, t]) => frame(sc, t), [scenes[0], TOPIC === "history" ? 0.5 : scenes[0].dur - 0.3]);
   fs.writeFileSync(path.join(OUT, "cover.jpg"), await stage.screenshot({ type: "jpeg", quality: 92 }));
   fs.writeFileSync(path.join(OUT, "list.txt"), files.map((f) => `file '${f}'`).join("\n"));
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", path.join(OUT, "list.txt"), "-c", "copy",

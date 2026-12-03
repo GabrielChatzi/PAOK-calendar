@@ -18,10 +18,10 @@
 //   POST {password, action: "crest-delete", crest}   σβήσιμο σήματος ({sport, name})
 //   POST {password, action: "stats"}                στατιστικά: εγκαταστάσεις (συλλογή devices, βλ. health.js),
 //                                                   συσκευές με ειδοποιήσεις ανά υπηρεσία και θέμα
-//   POST {password, action: "info-save", nt, tv, tvUrl, time, venue}
+//   POST {password, action: "info-save", nt, tv, tvUrl, time, venue, status, reason}
 //                                                   πληροφορίες για αγώνα του προγράμματος (κανάλι, σύνδεσμος
-//                                                   μετάδοσης, ώρα, γήπεδο), πάνω από ό,τι δίνουν οι πηγές·
-//                                                   κενό πεδίο: μένει ό,τι λέει η πηγή
+//                                                   μετάδοσης, ώρα, γήπεδο, αναβολή/ματαίωση/διακοπή με λόγο),
+//                                                   πάνω από ό,τι δίνουν οι πηγές· κενό πεδίο: μένει ό,τι λέει η πηγή
 //   POST {password, action: "info-clear", nt}       σβήσιμο των πληροφοριών
 //   POST {password, action: "event-save", event}    ατομικά αθλήματα: νέα διοργάνωση ή αλλαγή (και αυτόματης,
 //                                                   με event.auto)· event: {id?, sport, title, start, end, time,
@@ -281,10 +281,12 @@ export function parseCompetition(x) {
 export function parseInfo(x) {
   if (!x || typeof x !== "object") return { error: "Λείπουν οι πληροφορίες." };
   const text = (v, n) => String(v ?? "").trim().replace(/\s+/g, " ").slice(0, n);
-  const i = { tv: text(x.tv, 60), tvUrl: text(x.tvUrl, 300), time: text(x.time, 5), venue: text(x.venue, 80) };
+  const i = { tv: text(x.tv, 60), tvUrl: text(x.tvUrl, 300), time: text(x.time, 5), venue: text(x.venue, 80),
+    status: ["postponed", "cancelled", "abandoned"].includes(x.status) ? x.status : "", reason: text(x.reason, 80) };
+  if (!i.status) i.reason = "";
   if (i.tvUrl && !/^https?:\/\/[^\s"'<>]+$/i.test(i.tvUrl)) return { error: "Ο σύνδεσμος θέλει να ξεκινά με https://" };
   if (i.time && !/^([01]\d|2[0-3]):[0-5]\d$/.test(i.time)) return { error: "Η ώρα θέλει μορφή 15:30." };
-  if (!i.tv && !i.tvUrl && !i.time && !i.venue) return { error: "Γράψε τουλάχιστον μία πληροφορία." };
+  if (!i.tv && !i.tvUrl && !i.time && !i.venue && !i.status) return { error: "Γράψε τουλάχιστον μία πληροφορία." };
   return i;
 }
 
@@ -502,7 +504,8 @@ export function auditLabel(action, before, after) {
   switch (action) {
     case "score": return `Σκορ ${sc(after)}${after?.final ? " (τελικό)" : ""}${before ? ` · ήταν ${sc(before)}${before.final ? " τελικό" : ""}` : ""}`;
     case "clear": return `Σβήσιμο σκορ ${sc(before)}`;
-    case "info-save": return "Πληροφορίες: " + ["time", "tv", "venue"].filter((k) => after?.[k]).map((k) => after[k]).join(", ");
+    case "info-save": return "Πληροφορίες: " + [after?.status && ({ postponed: "Αναβλήθηκε", cancelled: "Ματαιώθηκε", abandoned: "Διακόπηκε" })[after.status],
+      ...["time", "tv", "venue"].map((k) => after?.[k])].filter(Boolean).join(", ");
     case "info-clear": return "Σβήσιμο πληροφοριών";
     case "goals-save": return after ? `Σκόρερ: ${(after.home || []).length + (after.away || []).length} γραμμές` : "Σβήσιμο σκόρερ";
     case "match-save": return `${before ? "Αλλαγή" : "Νέος"} αγώνας: ${d.opponent || ""} ${d.date || ""}${d.us != null && d.us !== "" ? ` (${d.us}-${d.them})` : ""}`.trim();
@@ -599,7 +602,10 @@ async function handle(req, res) {
     const custom = (await (await getDb()).collection("custom").find({}).sort({ date: 1, time: 1 }).toArray()).map(customToMatch);
     // Πληροφορίες για αγώνες που δεν έχουν γίνει ακόμα (ή μόλις έγιναν).
     const day = new Date(Date.now() - 2 * 86400 * 1000).toISOString().slice(0, 10);
-    const info = await (await getDb()).collection("info").find({ date: { $gte: day } }, { projection: { _id: 0 } }).toArray();
+    // Η αναβολή/ματαίωση μένει και αφού περάσει η μέρα (ως 120 μέρες), για να μη φαίνεται ως αγώνας χωρίς σκορ.
+    const old = new Date(Date.now() - 120 * 86400 * 1000).toISOString().slice(0, 10);
+    const info = await (await getDb()).collection("info").find({ $or: [{ date: { $gte: day } },
+      { status: { $in: ["postponed", "cancelled", "abandoned"] }, date: { $gte: old } }] }, { projection: { _id: 0 } }).toArray();
     const crests = await (await getDb()).collection("crests").find({}, { projection: { _id: 0, sport: 1, name: 1, url: 1 } }).toArray();
     // Ατομικά αθλήματα: διοργανώσεις της φόρμας, αλλαγές και κρυψίματα αυτόματων (events.py).
     const events = (await (await getDb()).collection("events").find({}).sort({ start: 1 }).toArray())

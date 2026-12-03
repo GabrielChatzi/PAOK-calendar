@@ -2808,7 +2808,8 @@ def apply_admin(section: str, matches: list[Match]) -> None:
 
 
 def apply_info(section: str, matches: list[Match]) -> None:
-    """Πληροφορίες του διαχειριστή (κανάλι, σύνδεσμος μετάδοσης, ώρα, γήπεδο), πάνω από τις πηγές."""
+    """Πληροφορίες του διαχειριστή (κανάλι, σύνδεσμος μετάδοσης, ώρα, γήπεδο, αναβολή/ματαίωση/διακοπή),
+    πάνω από τις πηγές."""
     admin_entries()
     info = _ADMIN.get("info", {})
     for m in matches:
@@ -2823,6 +2824,9 @@ def apply_info(section: str, matches: list[Match]) -> None:
             m.venue = str(e["venue"])[:80]
         if e.get("time") and parse_time(e["time"]):
             m.time = parse_time(e["time"])
+        if e.get("status") in ("postponed", "cancelled", "abandoned") and not m.score:
+            m.status = e["status"]
+            m.note = str(e.get("reason") or "")[:80] or m.note
 
 
 GENERIC_WORDS = {"ΑΟ", "ΑΣ", "ΓΣ", "ΠΑΕ", "ΚΑΕ", "ΤΑΑ", "ΣΦΠ", "ΝΟ", "ΟΑ", "ΑΕ", "ΑΘ", "FC", "BC", "VC", "WFC", "ΓΑΣ"}

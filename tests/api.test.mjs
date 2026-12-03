@@ -414,7 +414,11 @@ test("ατομικά αθλήματα: ίδια αθλήματα στο api/admi
 test("πληροφορίες αγώνα: έλεγχος πεδίων", async () => {
   const a = await import("../api/admin.js");
   assert.deepEqual(a.parseInfo({ tv: " Novasports  Prime ", tvUrl: "", time: "21:30", venue: "" }),
-    { tv: "Novasports Prime", tvUrl: "", time: "21:30", venue: "" });
+    { tv: "Novasports Prime", tvUrl: "", time: "21:30", venue: "", status: "", reason: "" });
+  // Αναβολή: αρκεί μόνη της, με λόγο· άγνωστη κατάσταση αγνοείται (και ο λόγος μαζί).
+  assert.deepEqual(a.parseInfo({ status: "postponed", reason: " Λόγω  καιρού " }),
+    { tv: "", tvUrl: "", time: "", venue: "", status: "postponed", reason: "Λόγω καιρού" });
+  assert.ok(a.parseInfo({ status: "xyz", reason: "κάτι" }).error);
   assert.ok(a.parseInfo({ tv: "", tvUrl: "", time: "", venue: "" }).error);
   assert.ok(a.parseInfo({ tvUrl: "javascript:alert(1)" }).error);
   assert.ok(a.parseInfo({ time: "25:00" }).error);

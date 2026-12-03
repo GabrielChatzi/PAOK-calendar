@@ -8,6 +8,10 @@ on:
       nt:
         description: "Αγώνας (nt). Κενό: ο επόμενος αγώνας ποδοσφαίρου με live."
         required: false
+      topic:
+        description: "Θέμα: notify (ειδοποιήσεις) ή history (τρόπαια και ιστορία)"
+        required: false
+        default: notify
 
 permissions:
   contents: write
@@ -29,8 +33,16 @@ jobs:
         run: |
           git fetch --depth=1 origin +refs/heads/data:refs/remotes/origin/data
           for f in matches.json standings.json status.json; do git show "origin/data:$f" > "docs/$f"; done
+          # Για την ιστορία: όλος ο κλάδος data (τρόπαια, αρχείο σεζόν, σήματα) με την τρέχουσα εφαρμογή.
+          git worktree add -q "$RUNNER_TEMP/site" origin/data
+          cp docs/index.html "$RUNNER_TEMP/site/index.html"
       - name: Λήψεις
-        run: node social/reel.mjs --capture "$RUNNER_TEMP/shots" ${{ inputs.nt && format('--nt {0}', inputs.nt) || '' }}
+        run: |
+          if [ "${{ inputs.topic }}" = "history" ]; then
+            node social/reel.mjs --topic history --docs "$RUNNER_TEMP/site" --capture "$RUNNER_TEMP/shots"
+          else
+            node social/reel.mjs --capture "$RUNNER_TEMP/shots" ${{ inputs.nt && format('--nt {0}', inputs.nt) || '' }}
+          fi
       - name: Αποθήκευση στον κλάδο reel-shots
         run: |
           cd "$RUNNER_TEMP/shots"

@@ -4988,8 +4988,10 @@
   }
   // ---- Διαχειριστής: πληροφορίες αγώνα (κανάλι, σύνδεσμος, ώρα, γήπεδο), πάνω από τις πηγές (api/admin.js)
   function infoAdminHtml(m) {
-    if (!pushOrigin || m.custom) return "";
+    if (!pushOrigin) return "";
     var e = adminInfo[m.nt] || {};
+    var st = e.status || "";
+    var opt = function (v, t) { return '<option value="' + v + '"' + (st === v ? " selected" : "") + ">" + t + "</option>"; };
     function txt(id, label, value, ph, max, type) {
       return '<label class="adm-field wide"><span>' + esc(label) + '</span><input id="' + id + '" type="' + (type || "text") + '" maxlength="' + max +
         '" placeholder="' + esc(ph || "") + '" value="' + esc(value || "") + '"></label>';
@@ -5001,6 +5003,9 @@
       txt("inf-url", "Σύνδεσμος μετάδοσης (προαιρετικά)", e.tvUrl, (m._orig || m).tvUrl || "https://…", 300, "url") +
       txt("inf-time", "Ώρα Ελλάδας (προαιρετικά)", e.time, "π.χ. 21:30", 5) +
       txt("inf-venue", "Γήπεδο (προαιρετικά)", e.venue, (m._orig || m).venue || "", 80) +
+      '<label class="adm-field wide"><span>Κατάσταση</span><select id="inf-status">' + opt("", "Κανονικά") + opt("postponed", "Αναβλήθηκε") +
+        opt("cancelled", "Ματαιώθηκε") + opt("abandoned", "Διακόπηκε") + "</select></label>" +
+      txt("inf-reason", "Λόγος (προαιρετικά)", e.reason, "π.χ. Λόγω καιρού", 80) +
       (adminPass() ? "" : '<label class="adm-field wide"><span>Κωδικός διαχειριστή</span><input id="inf-pass" type="password" autocomplete="current-password"></label>') +
       '<div class="actions"><button type="button" class="btn solid" data-act="inf-save">Αποθήκευση</button>' +
       (adminInfo[m.nt] ? '<button type="button" class="btn" data-act="inf-clear">Σβήσιμο πληροφοριών</button>' : "") + "</div></section>";
@@ -5013,7 +5018,8 @@
     var pass = val("inf-pass") || val("adm-pass") || adminPass();
     if (!pass) { toast("Γράψε τον κωδικό."); return; }
     var body = clear ? { password: pass, action: "info-clear", nt: m.nt }
-      : { password: pass, action: "info-save", nt: m.nt, tv: val("inf-tv"), tvUrl: val("inf-url"), time: val("inf-time"), venue: val("inf-venue") };
+      : { password: pass, action: "info-save", nt: m.nt, tv: val("inf-tv"), tvUrl: val("inf-url"), time: val("inf-time"), venue: val("inf-venue"),
+        status: val("inf-status"), reason: val("inf-reason") };
     adminPost(body).then(function (x) {
       if (adminFail(x)) return;
       try { localStorage.setItem("paok-admin-pass", pass); } catch (e) {}
@@ -5040,14 +5046,15 @@
     allMatches().forEach(function (m) {
       var e = adminInfo[m.nt];
       if (!e && !m._orig) return;
-      if (!m._orig) m._orig = { tv: m.tv, tvUrl: m.tvUrl, venue: m.venue, start: m.start, timeKnown: m.timeKnown };
+      if (!m._orig) m._orig = { tv: m.tv, tvUrl: m.tvUrl, venue: m.venue, start: m.start, timeKnown: m.timeKnown, status: m.status, note: m.note };
       var o = m._orig;
-      m.tv = o.tv; m.tvUrl = o.tvUrl; m.venue = o.venue; m.start = o.start; m.timeKnown = o.timeKnown;
+      m.tv = o.tv; m.tvUrl = o.tvUrl; m.venue = o.venue; m.start = o.start; m.timeKnown = o.timeKnown; m.status = o.status; m.note = o.note;
       if (!e) return;
       if (e.tv) m.tv = e.tv;
       if (e.tvUrl) m.tvUrl = e.tvUrl;
       if (e.venue) m.venue = e.venue;
       if (e.time) { m.start = athensIsoOf(String(o.start).slice(0, 10), e.time); m.timeKnown = true; }
+      if (e.status && !m.score) { m.status = e.status; m.note = e.reason || o.note; }
     });
   }
   function adminPost(body) {

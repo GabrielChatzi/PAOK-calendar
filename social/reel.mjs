@@ -507,7 +507,15 @@ if (only) {
   }
   // Εξώφυλλο: η ειδοποίηση στην κλειδωμένη οθόνη.
   await stage.evaluate(([sc, t]) => frame(sc, t), [scenes[0], TOPIC === "history" ? 0.5 : scenes[0].dur - 0.3]);
+  // Στο grid του Instagram το εξώφυλλο κόβεται στο κέντρο σε 3:4 (1080×1440, χάνονται 240px πάνω και κάτω):
+  // η λεζάντα κατεβαίνει μέσα σε αυτό το κομμάτι, και το κινητό λίγο πιο κάτω.
+  if (TOPIC === "history") await stage.evaluate(() => {
+    document.getElementById("cap").style.paddingTop = "370px";
+    document.getElementById("phone").style.transform = "translateY(170px)";
+  });
   fs.writeFileSync(path.join(OUT, "cover.jpg"), await stage.screenshot({ type: "jpeg", quality: 92 }));
+  // Πώς φαίνεται στο grid (3:4 από το κέντρο), για έλεγχο.
+  execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-i", path.join(OUT, "cover.jpg"), "-vf", "crop=1080:1440:0:240", path.join(OUT, "cover-grid.jpg")]);
   fs.writeFileSync(path.join(OUT, "list.txt"), files.map((f) => `file '${f}'`).join("\n"));
   execFileSync("ffmpeg", ["-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", path.join(OUT, "list.txt"), "-c", "copy",
     "-movflags", "+faststart", path.join(OUT, "reel.part.mp4")]);

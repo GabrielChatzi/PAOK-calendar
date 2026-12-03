@@ -215,9 +215,10 @@ const historyScenes = TOPIC !== "history" ? [] : [
   { name: "1-hook", dur: 3.6, caption: tt ? [`${tt[1]} τρόπαια`, `σε ${tt[2]} τμήματα`] : ["Όλα τα τρόπαια", "του ΠΑΟΚ"],
     screens: [{ t: 0, src: "history", nav: true, y0: 0, y1: Math.max(0, Math.min(1700, shots.historyH - 956)), ys: 0.6, ye: 3.4 }],
     zoom: [[0, 1], [3.6, 1.05]] },
-  { name: "2-tab", dur: 4.2, caption: ["1", "Πάτα «Ιστορία»"],
-    screens: [{ t: 0, src: "home" }, { t: 1.45, src: "history", nav: true, y0: 0, y1: 520, ys: 2.3, ye: 3.9 }],
-    taps: shots.histTab ? [{ t: 1.15, ...shots.histTab }] : [] },
+  { name: "2-tab", dur: 4.5, caption: ["1", "Πάτα «Ιστορία»"],
+    screens: [{ t: 0, src: "home" }, { t: 1.75, src: "history", nav: true, y0: 0, y1: 520, ys: 2.8, ye: 4.3 }],
+    taps: shots.histTab ? [{ t: 1.35, ...shots.histTab }] : [],
+    lift: [[0, 0], [0.3, 0], [1.0, -470], [1.9, -470], [2.6, 0]] },
   { name: "3-archive", dur: 4.4, caption: ["2", "Αρχείο σεζόν"],
     screens: [{ t: 0, src: "history", nav: true, y0: 0 }, { t: 1.3, src: "archive", nav: true, y0: 0 }],
     taps: [{ t: 1.0, ...shots.archTab }, { t: 3.9, ...shots.chip }] },
@@ -467,6 +468,11 @@ await stage.evaluate(({ emoji, notifs, IMGS, clockTime, dateText, scoreLine, goa
     const st = document.getElementById("stage");
     if (sc.zoomOn) st.style.transform = `translate(${tx * k}px,${ty * k + (1 - k) * 0}px) scale(${1 + (s - 1) * k})`;
     else st.style.transform = `translate(${540 - 540 * s}px,${1060 - 1060 * s}px) scale(${s})`;
+    // Ανέβασμα του κινητού (lift: [χρόνος, px]), για να φαίνεται πάτημα στο κάτω μέρος της οθόνης (κάτω μπάρα).
+    const L = sc.lift || [[0, 0]];
+    let ly = L[0][1];
+    for (let j = 1; j < L.length; j++) if (t >= L[j - 1][0]) ly = L[j - 1][1] + (L[j][1] - L[j - 1][1]) * ease(Math.min(1, (t - L[j - 1][0]) / (L[j][0] - L[j - 1][0])));
+    document.getElementById("phone").style.transform = ly ? `translateY(${ly}px)` : "";
   };
 }, { emoji: emojiSvgs(args.emoji), notifs: NOTIFS, IMGS, clockTime: CLOCK || clockTime, dateText: DATE || dateText, scoreLine, goalTitle, DSF, lock: LOCK ? uri(LOCK, "image/png") : "" });
 await stage.evaluate(() => document.fonts.ready);

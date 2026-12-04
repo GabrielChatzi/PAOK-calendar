@@ -25,6 +25,7 @@ import { fileURLToPath } from "node:url";
 import { chromium, render as renderFixtures } from "./fixtures.mjs";
 import { render as renderResults } from "./results.mjs";
 import { render as renderStandings } from "./standings.mjs";
+import { render as renderTvguide } from "./tvguide.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TZ = "Europe/Athens";
@@ -811,8 +812,9 @@ async function main() {
     const by = days.map((d) => ({ d, ms: main.filter((m) => !m.score && local(new Date(m.start)).day === d)
       .sort((a, b) => a.start.localeCompare(b.start)).map((m) => row(m, names)) })).filter((x) => x.ms.length);
     if (!by.length) continue;
-    it.cards = [{ kind: "results", tv: true, kick: "ΠΟΥ ΘΑ ΤΟΥΣ ΔΕΙΣ", file: `pou-tha-tous-deis-${by[0].d}`, day: DAYS[weekday(by[0].d)], date: ddmm(by[0].d),
-      matches: by.flatMap((x) => x.ms), ...(by.length > 1 && { sections: by.map((x) => ({ day: DAYS[weekday(x.d)], date: ddmm(x.d), matches: x.ms })) }) }];
+    const file = `pou-tha-tous-deis-${by[0].d}`;
+    const range = by.length > 1 ? `${by[0].d.slice(8, 10)}–${ddmm(by.at(-1).d)}` : ddmm(by[0].d);
+    it.cards = [{ kind: "tvguide", file, spec: { file, range, sections: by.map((x) => ({ day: DAYS[weekday(x.d)], date: ddmm(x.d), matches: x.ms })) } }];
     it.note = "⬜ Ανοιχτό σχέδιο. Τα κανάλια των αγώνων του Σαββατοκύριακου.";
     const n = by.reduce((a, x) => a + x.ms.length, 0);
     it.caption = `Πού θα δεις τον ΠΑΟΚ το Σαββατοκύριακο 📺⚪️⚫️\n${n} αγώνες, όλα τα κανάλια σε μία εικόνα.\n\n` +
@@ -844,7 +846,7 @@ async function main() {
     it.images = [];
     for (const c of it.cards) {
       const kind = c.story ? "story" : "post";
-      const spec = c.kind === "standings" ? c.spec : { day: c.day, date: c.date, file: c.file, matches: c.matches, ...(c.sections && { sections: c.sections }),
+      const spec = c.kind === "standings" || c.kind === "tvguide" ? c.spec : { day: c.day, date: c.date, file: c.file, matches: c.matches, ...(c.sections && { sections: c.sections }),
         ...(c.academy && { academy: true }), ...(c.tv && { tv: true }),
         ...(c.kick && { kick: c.kick }) };
       const name = `${c.file}-${c.kind === "results" ? "apotelesmata-" : ""}${kind}.png`;
@@ -858,7 +860,7 @@ async function main() {
           fs.copyFileSync(old, target);
         } else {
           browser ||= await (await chromium()).launch();
-          const r = c.kind === "results" ? renderResults : c.kind === "standings" ? renderStandings : renderFixtures;
+          const r = c.kind === "results" ? renderResults : c.kind === "standings" ? renderStandings : c.kind === "tvguide" ? renderTvguide : renderFixtures;
           const made = await r(spec, path.join(out, "img"), { browser, kinds: [kind] });
           // Χωρίς κάποιο σήμα (η πηγή δεν απάντησε με εικόνα): χωρίς .hash, για να ξαναβγεί στο επόμενο τρέξιμο
           // αντί να μείνει έτσι όσο δεν αλλάζουν τα δεδομένα.

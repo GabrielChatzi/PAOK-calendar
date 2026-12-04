@@ -1038,6 +1038,9 @@
   }
   function txHref(m) { return "/metavivaseis/#/m/" + m.nt; }
   function txOffers(m) { var t = txSummary[m.nt]; return t ? t.offers || 0 : 0; }
+  function txSectionHtml(key) {
+    return TX_SECTIONS[key] ? '<p class="actions"><a class="btn" href="/metavivaseis/#/' + key + '">🎟️ Όλες οι μεταβιβάσεις διαρκείας ›</a></p>' : "";
+  }
   function txSeats(n) { return n === 1 ? "1 διαθέσιμη θέση" : n + " διαθέσιμες θέσεις"; }
   function loadTx(force) {
     if (!pushOrigin || (!force && Date.now() - txAt < TX_EVERY)) return;
@@ -2289,7 +2292,7 @@
       '<div class="section-head"><span aria-hidden="true">' + s.emoji + "</span><h2>" + esc(s.academy && s.name.indexOf("ΠΑΟΚ") ? "ΠΑΟΚ " + s.name : s.name) + "</h2></div>" +
       (s.academy ? academySwitchHtml(key) : genderSwitchHtml(s) + (s.amea && canEditEvents() ? '<p class="actions"><a class="btn solid" href="#/academies/new/' + key + '">+ Νέος αγώνας</a></p>' : "")) +
       (pos ? '<p class="lede" style="margin:0 0 16px">' + pos.pos + "η θέση στο " + esc(pos.title) + ", " + esc(pos.pts) + " βαθμοί σε " + esc(pos.played) + " αγώνες.</p>" : "") +
-      nextHtml(all, "Επόμενος αγώνας") + tabs + body + footerHtml();
+      nextHtml(all, "Επόμενος αγώνας") + txSectionHtml(key) + tabs + body + footerHtml();
   }
 
   // Επικοινωνία και σελίδες στα social: συμπληρώνονται όταν υπάρχουν (κενό = δεν εμφανίζεται).
@@ -3228,6 +3231,7 @@
       item("#/follow", "Τι ακολουθώ", esc(followSummary(6))) +
       item("#/notifications", "Ειδοποιήσεις", "Πριν το ματς, live, τελικό", esc(pushText) + " ›") +
       item("#/calendars", "Ημερολόγιο κινητού", "Οι αγώνες στο ημερολόγιο, με μία συνδρομή") +
+      item("/metavivaseis/", "Μεταβιβάσεις διαρκείας", "Δώσε ή βρες θέση σε εντός έδρας ποδοσφαίρου και μπάσκετ, δωρεάν") +
       item("#/app", "Η εφαρμογή στο κινητό", isStandalone ? "Εγκατεστημένη στην αρχική οθόνη" : "Εγκατάσταση στην αρχική οθόνη", isStandalone ? "✓" : "›") +
       "</ul>" + admin +
       '<h2 class="section-title">Σχετικά</h2><ul class="prof-list">' +

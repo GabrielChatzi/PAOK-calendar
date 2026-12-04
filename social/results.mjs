@@ -129,6 +129,16 @@ export async function render(spec, outDir, { browser, base = outDir, kinds = ["p
   for (const story of kinds.map((k) => k === "story")) {
     const page = await browser.newPage({ viewport: { width: 1080, height: story ? 1920 : 1350 } });
     await page.setContent(html(spec, rows, story));
+    // Πολλές μέρες: αν δεν χωράνε στο ύψος (π.χ. ονόματα σε δύο γραμμές), μικραίνουν όλες μαζί ώστε να μένει
+    // κενό ανάμεσα στις μέρες και πάνω από το logo.
+    await page.evaluate(() => {
+      const s = document.querySelector(".secs");
+      if (!s) return;
+      const kids = [...s.children];
+      const need = kids.reduce((a, e) => a + e.getBoundingClientRect().height, 0);
+      const avail = s.clientHeight - 40 * (kids.length + 1);
+      if (need > avail) kids.forEach((e) => { e.style.zoom = String(avail / need); });
+    });
     await page.evaluate(MONO_CRESTS, 11);
     await page.waitForTimeout(400);
     const out = path.join(outDir, `${spec.file || "apotelesmata"}-apotelesmata-${story ? "story" : "post"}.png`);

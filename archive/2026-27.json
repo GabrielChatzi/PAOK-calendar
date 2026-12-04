@@ -7876,6 +7876,20 @@
       },
       {
        "pos": 4,
+       "team": "ΠΑΝΙΩΝΙΟΣ ΓΣΣ",
+       "logo": "https://koecdn.twic.pics/media/panionios-1757496931-xkJBSsvo.png",
+       "paok": false,
+       "cells": [
+        "11",
+        "8",
+        "0",
+        "3",
+        "172-127",
+        "24"
+       ]
+      },
+      {
+       "pos": 5,
        "team": "ΓΣ ΑΠΟΛΛΩΝ ΣΜ.",
        "logo": "https://koecdn.twic.pics/media/apollon-1757488473-Yl0JuEC9.jpg",
        "paok": false,
@@ -7886,20 +7900,6 @@
         "2",
         "187-136",
         "22"
-       ]
-      },
-      {
-       "pos": 5,
-       "team": "ΠΑΝΙΩΝΙΟΣ ΓΣΣ",
-       "logo": "https://koecdn.twic.pics/media/panionios-1757496931-xkJBSsvo.png",
-       "paok": false,
-       "cells": [
-        "10",
-        "7",
-        "0",
-        "3",
-        "150-119",
-        "21"
        ]
       },
       {
@@ -7978,11 +7978,11 @@
        "logo": "https://koecdn.twic.pics/media/faliro-1757496864-n863Il8C.jpg",
        "paok": false,
        "cells": [
-        "10",
+        "11",
         "2",
         "1",
-        "7",
-        "109-165",
+        "8",
+        "117-187",
         "7"
        ]
       },
@@ -10829,6 +10829,7 @@
      "venue": "PAOK Sports Arena",
      "competition": "Νεανίδων (ΕΚΑΣΘ)",
      "round": "7η αγωνιστική",
+     "score": "96-7",
      "url": "https://ekasth.gr/champs/matchcenter8/game.html?id=5qIfxjfZYg-lsWV-mGjC2A",
      "awayLogo": "https://paokalendar.gr/crests/4090eabe33363d9c.png"
     },
@@ -11027,6 +11028,19 @@
      "rows": [
       {
        "pos": 1,
+       "team": "ΠΑΟΚ",
+       "logo": "",
+       "paok": true,
+       "cells": [
+        "8",
+        "7",
+        "1",
+        "+409",
+        "15"
+       ]
+      },
+      {
+       "pos": 2,
        "team": "ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ ΣΥΚΕΩΝ",
        "logo": "https://paokalendar.gr/crests/f400cf509efbda6a.png",
        "paok": false,
@@ -11036,19 +11050,6 @@
         "0",
         "+402",
         "14"
-       ]
-      },
-      {
-       "pos": 2,
-       "team": "ΠΑΟΚ",
-       "logo": "",
-       "paok": true,
-       "cells": [
-        "7",
-        "6",
-        "1",
-        "+320",
-        "13"
        ]
       },
       {
@@ -11148,11 +11149,11 @@
        "logo": "https://paokalendar.gr/crests/4090eabe33363d9c.png",
        "paok": false,
        "cells": [
-        "6",
+        "7",
         "0",
-        "6",
-        "-206",
-        "6"
+        "7",
+        "-295",
+        "7"
        ]
       },
       {
@@ -18152,5 +18153,5 @@
    ]
   }
  },
- "updated": "2026-12-04T21:08+02:00"
+ "updated": "2026-12-04T22:04+02:00"
 }

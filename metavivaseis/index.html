@@ -75,7 +75,7 @@
 
   .wrap { max-width: 680px; margin: 0 auto; padding: 0 16px; }
   main { padding-bottom: 24px; }
-  body:has(#cta[hidden]) main { padding-bottom: calc(40px + env(safe-area-inset-bottom)); }
+  body:has(#cta[hidden]) footer.disclaimer { padding-bottom: calc(32px + env(safe-area-inset-bottom)); }
   .test { background: var(--warn-bg); color: var(--warn); padding: 10px 16px; font-size: 14px; }
   .test .wrap { padding: 0; }
   .test strong { font-weight: 600; }
@@ -180,6 +180,9 @@
   .back { display: inline-flex; align-items: center; gap: 6px; min-height: 44px; margin-top: 10px; text-decoration: none; font-weight: 600; }
   .back svg { width: 18px; height: 18px; }
   footer { margin-top: 32px; font-size: 14px; color: var(--muted); }
+  footer.disclaimer { margin-top: 8px; padding-top: 14px; padding-bottom: calc(110px + env(safe-area-inset-bottom)); border-top: 1px solid var(--rule, #ccc); }
+  footer.disclaimer p { margin: 0 0 8px; }
+  .info.free a { color: inherit; }
   .seat .btn { padding: 0 14px; }
   /* Ένδειξη φόρτωσης: λεπτή μπάρα πάνω και θάμπωμα, μόνο αν αργήσει πάνω από 150ms. */
   #bar { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--ink); z-index: 20; opacity: 0; }
@@ -214,6 +217,8 @@
   </div>
 </header>
 <main class="wrap" id="view" aria-live="polite"></main>
+<footer class="wrap disclaimer"><p><strong>Ανεπίσημη σελίδα φιλάθλων, δωρεάν.</strong> Δεν σχετίζεται με την ΠΑΕ ΠΑΟΚ, την ΚΑΕ ΠΑΟΚ, τον ΑΣ ΠΑΟΚ, το Gov.gr ή το Gov.gr Wallet, ούτε εκπροσωπεί κάποιον από αυτούς. Εδώ γίνεται μόνο η συνεννόηση μεταξύ φιλάθλων· τη μεταβίβαση την κάνει ο ίδιος ο κάτοχος στο Gov.gr Wallet. Απαγορεύεται η πώληση θέσεων ή κάθε άλλο αντάλλαγμα.</p>
+<p><a href="/">PAOKalendar</a> · <a href="mailto:info@paokalendar.gr">info@paokalendar.gr</a></p></footer>
 <div class="cta" id="cta" hidden><div class="wrap"><a class="btn solid block" id="cta-link" href="#/give"></a></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
 
@@ -265,6 +270,8 @@ function refreshMine() {
 const $ = (s) => document.querySelector(s);
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
+// Πάντα δωρεάν: σε κάθε οθόνη όπου κάποιος δίνει ή παίρνει θέση.
+const FREE_NOTE = (style = "") => `<div class="info warn free" style="${style}">${ICON.info}<p><strong>Μόνο δωρεάν.</strong> Οι θέσεις δίνονται χωρίς χρήματα ή άλλο αντάλλαγμα, και κανείς δεν χρειάζεται να πληρώσει τίποτα για να πάρει θέση. Αν σου ζητήσουν λεφτά, μην πληρώσεις και γράψε μας στο <a href="mailto:info@paokalendar.gr">info@paokalendar.gr</a>.</p></div>`;
 const ICON = {
   user: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>',
   info: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/></svg>',
@@ -619,12 +626,12 @@ async function viewHome(section) {
     ? `<div class="nudge"><p>Ενεργοποίησε τις <strong>ειδοποιήσεις</strong>: όταν σου βρεθεί θέση, έχεις περιορισμένο χρόνο να απαντήσεις.</p><a class="btn" href="#/settings">${ICON.bell} Ειδοποιήσεις</a></div>` : "";
   $("#view").innerHTML = `${tabs(section)}
     <div class="info">${ICON.info}<p>Μπες στη <strong>λίστα</strong> ενός αγώνα για μία θύρα ή για οποιαδήποτε. Όποιος δηλώσει πρώτος παίρνει την επόμενη θέση που θα δοθεί. Η μεταβίβαση γίνεται στο Gov.gr Wallet, έως <strong>${cutoffHours} ώρες πριν</strong> τη σέντρα.</p></div>
+    ${FREE_NOTE("margin-top:10px")}
     ${nudges}
     ${demoMode ? `<div class="info warn" style="margin-top:10px;flex-wrap:wrap">${ICON.info}<p style="flex:1;min-width:200px">Δοκιμή: οι χρήστες <strong>demo_</strong> απαντούν αυτόματα, ώστε να δοκιμάσεις και μόνος σου.</p>
       <button class="btn" type="button" data-act="seed">Βάλε δοκιμαστικές θέσεις</button></div>` : ""}
     <p class="label">Επόμενοι εντός έδρας · ${sportName(section)}</p>
-    ${cards || `<p class="empty">Δεν υπάρχει προγραμματισμένος εντός έδρας αγώνας.</p>`}
-    <footer>Ανεπίσημη σελίδα φιλάθλων· δεν συνδέεται με τον ΠΑΟΚ ή το Gov.gr. <a href="/">PAOKalendar</a></footer>`;
+    ${cards || `<p class="empty">Δεν υπάρχει προγραμματισμένος εντός έδρας αγώνας.</p>`}`;
   cta(upcoming(section, { openOnly: true }).length ? "Δεν πάω — δίνω τη θέση μου" : "", "#/give");
 }
 
@@ -678,6 +685,7 @@ async function viewMatch(id) {
     <p class="label" style="margin-top:8px">${esc(m.competition || sportName(m.section))}</p>
     <h2 style="margin-top:0">${esc(title(m))}</h2>
     <p class="muted" style="margin-top:-4px">${esc(when(m))} · ${esc(m.venue || "")}</p>
+    ${FREE_NOTE("margin:12px 0")}
     ${shut ? `<div class="info warn">${ICON.info}<p>Έκλεισαν οι μεταβιβάσεις για αυτόν τον αγώνα (γίνονται έως ${cutoffHours} ώρες πριν).</p></div>`
       : `<div class="info">${ICON.info}<p>Μεταβίβαση ${esc(deadlineText(m))}.${blocker(m) ? ` Ανοίγει ${esc(waitText(m))}· η θέση κανονίζεται από τώρα.` : ""}${data.seekers ? ` · ${data.seekers} στη λίστα.` : ""}</p></div>`}
     ${box}
@@ -698,6 +706,7 @@ async function viewGive(preselect) {
   $("#view").innerHTML = `<a class="back" href="${preselect ? `#/m/${preselect}` : "#/"}">${ICON.back} Πίσω</a>
     <h2 style="margin-top:4px">Δώσε τη θέση σου</h2>
     <div class="info warn" style="margin-bottom:16px">${ICON.info}<p>Το διαρκείας σου πρέπει να είναι στο Gov.gr Wallet. Η θέση δίνεται <strong>αυτόματα</strong> σε όποιον μπήκε πρώτος στη λίστα για αυτή τη θύρα ή για οποιαδήποτε. Θα σε ειδοποιήσουμε για κάθε βήμα.</p></div>
+    ${FREE_NOTE("margin-bottom:16px")}
     <form id="giveform">
       <div class="field"><label for="g-match">Αγώνας</label><select id="g-match" required>${opts}</select>
         <p class="small muted" id="g-deadline" style="margin:6px 0 0"></p></div>
@@ -894,6 +903,7 @@ async function viewMine() {
   const claims = (mine?.claims || []).filter((c) => recent(c.matchId));
   $("#view").innerHTML = `${tabs("mine")}
     ${!pushOn ? `<div class="nudge" style="margin-bottom:6px"><p>Ενεργοποίησε τις ειδοποιήσεις: κάθε βήμα έχει περιορισμένο χρόνο.</p><a class="btn" href="#/settings">${ICON.bell} Ειδοποιήσεις</a></div>` : ""}
+    ${FREE_NOTE("margin:10px 0")}
     <p class="label">Ψάχνω</p>
     ${claims.map(claimCard).join("") || `<p class="empty">Δεν είσαι σε καμία λίστα. Διάλεξε αγώνα από το <a href="#/football">ποδόσφαιρο</a> ή το <a href="#/basketball">μπάσκετ</a>.</p>`}
     <p class="label">Δίνω</p>

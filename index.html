@@ -231,6 +231,13 @@
   .stats-t td:first-child, .stats-t th:first-child { text-align: left; }
   .stats-t td.num, .stats-t th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .stats-t tr.sum td { font-weight: 700; border-top: 2px solid var(--ink); }
+  .txa-match { margin: 18px 0 26px; padding-top: 14px; border-top: 2px solid var(--ink); }
+  .txa-match h3 { margin: 0 0 4px; }
+  .txa-match h4 { font-size: 15px; letter-spacing: .04em; text-transform: uppercase; margin: 14px 0 6px; }
+  table.st.txa-t { table-layout: fixed; }
+  table.st.txa-t td, table.st.txa-t th { text-align: left; vertical-align: top; white-space: normal; overflow-wrap: anywhere; }
+  table.st.txa-t th:first-child, table.st.txa-t td:first-child { width: 42%; }
+  .txa-t small { color: var(--muted, #666); }
   .tabs.history-tabs { margin-top: -15px; }
   /* Η δεύτερη σειρά καρτελών έχει 1 ή 2 καρτέλες: όσες στήλες όσες και οι καρτέλες, χωρίς κενά κελιά. */
   .tabs.history-tabs.n1 { grid-template-columns: 1fr; }
@@ -471,6 +478,7 @@
   .btn.solid { background: var(--ink); color: var(--paper); }
   .btn:active { background: var(--ink); color: var(--paper); }
   .tv a { color: inherit; }
+  .tx-link { font-weight: 600; color: inherit; }
   .cups h4 { font: 800 19px/1.2 var(--display); margin: 18px 0 6px; }
   table.st.cup td { vertical-align: top; padding-top: 9px; padding-bottom: 9px; }
   table.st.cup td { padding-left: 4px; padding-right: 4px; }
@@ -1029,6 +1037,28 @@
   var BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   try { localStorage.removeItem("paok-bells"); } catch (e) {}  // παλιά σημάδια του ntfy
   function matchHref(m) { return "#/m/" + m.nt; }
+  // ---- Μεταβιβάσεις διαρκείας (/metavivaseis/): εντός έδρας ποδοσφαίρου/μπάσκετ, ως 6 ώρες πριν τη σέντρα.
+  var TX_SECTIONS = { football: 1, basketball: 1 }, TX_CUTOFF = 6 * 3600 * 1000, TX_EVERY = 5 * 60 * 1000;
+  var txSummary = {}, txAt = 0;
+  function txOpen(m) {
+    return !!(TX_SECTIONS[m.section] && m.paokHome && m.nt && !m.score && !m.status && new Date(m.start).getTime() - TX_CUTOFF > Date.now());
+  }
+  function txHref(m) { return "/metavivaseis/#/m/" + m.nt; }
+  function txOffers(m) { var t = txSummary[m.nt]; return t ? t.offers || 0 : 0; }
+  function txSectionHtml(key) {
+    return TX_SECTIONS[key] ? '<p class="actions"><a class="btn" href="/metavivaseis/#/' + key + '">🎟️ Όλες οι μεταβιβάσεις διαρκείας ›</a></p>' : "";
+  }
+  function txSeats(n) { return n === 1 ? "1 διαθέσιμη θέση" : n + " διαθέσιμες θέσεις"; }
+  function loadTx(force) {
+    if (!pushOrigin || (!force && Date.now() - txAt < TX_EVERY)) return;
+    txAt = Date.now();
+    fetch("/api/tx?a=summary", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (res) {
+      if (!res || !res.matches) return;
+      var before = JSON.stringify(txSummary);
+      txSummary = res.matches;
+      if (JSON.stringify(txSummary) !== before) render();
+    }).catch(function () {});
+  }
   function bellButton(m, withText) {
     var on = matchFollowed(m);
     return '<a class="bell' + (on ? " on" : "") + '" href="' + matchHref(m) + '/notify" aria-label="' +
@@ -1044,6 +1074,7 @@
     if ((m.tv || m.tvUrl) && !m.score) meta += '<br><span class="tv">📺 ' + (m.tvUrl
       ? '<a href="' + esc(m.tvUrl) + '" rel="noopener" target="_blank">' + esc(m.tv || "Live streaming") + "</a>"
       : esc(m.tv)) + "</span>";
+    if (txOpen(m) && txOffers(m)) meta += '<br><a class="tx-link" href="' + txHref(m) + '">🎟️ ' + txSeats(txOffers(m)) + " από διαρκείας</a>";
     var parts = /^(\d+)-(\d+)$/.exec(m.score || "");
     var ls = !m.score && liveState[m.uid];
     var timeCell, scoreCell = "";
@@ -1175,7 +1206,9 @@
       '<p class="next-when">' + esc((rel ? rel + ", " : "") + fmtShort.format(date) + (m.timeKnown ? ", " + fmtTime.format(date) : ", η ώρα αναμένεται")) + "</p>" +
       '<p class="next-meta">' + esc([m.competition, m.venue].filter(Boolean).join(", ")) +
         (ongoing === "on" && m.url ? ' <a href="' + esc(m.url) + '" rel="noopener" target="_blank">Live στην πηγή</a>' : "") + "</p>" +
-      bellButton(m, true) + "</section>";
+      bellButton(m, true) +
+      (txOpen(m) ? ' <a class="bell tx" href="' + txHref(m) + '"><span>🎟️ ' + (txOffers(m) ? txSeats(txOffers(m)) : "Μεταβιβάσεις διαρκείας") + "</span></a>" : "") +
+      "</section>";
   }
 
   function seg(id, options, current) {
@@ -1418,6 +1451,7 @@
       }).join("") + "</ul></nav>" +
       (isAdmin() ? '<nav aria-label="Διαχειριστής"><h3>Διαχειριστής</h3><ul class="menu-links"><li><a href="#/stats"' +
         (r.page === "stats" ? ' aria-current="page"' : "") + ">Στατιστικά<small>Εγκαταστάσεις και ειδοποιήσεις</small></a></li>" +
+        '<li><a href="#/tx-admin"' + (r.page === "tx-admin" ? ' aria-current="page"' : "") + ">Μεταβιβάσεις<small>Όσοι δίνουν και όσοι ζητούν</small></a></li>" +
         '<li><a href="#/atomika/new">Νέα διοργάνωση<small>Ατομικά αθλήματα</small></a></li>' +
         '<li><a href="#/admin-app"' + (r.page === "admin-app" ? ' aria-current="page"' : "") + ">Εικονίδιο διαχειριστή<small>Δεύτερη εφαρμογή στην αρχική οθόνη</small></a></li>" +
         (/[?&]app=admin(&|$)/.test(location.search) ? "" : '<li><button type="button" class="menu-plain" data-act="admin-off">Έξοδος από διαχειριστή<small>Η σελίδα όπως τη βλέπουν όλοι· ξανά με #/admin</small></button></li>') +
@@ -2266,7 +2300,7 @@
       '<div class="section-head"><span aria-hidden="true">' + s.emoji + "</span><h2>" + esc(s.academy && s.name.indexOf("ΠΑΟΚ") ? "ΠΑΟΚ " + s.name : s.name) + "</h2></div>" +
       (s.academy ? academySwitchHtml(key) : genderSwitchHtml(s) + (s.amea && canEditEvents() ? '<p class="actions"><a class="btn solid" href="#/academies/new/' + key + '">+ Νέος αγώνας</a></p>' : "")) +
       (pos ? '<p class="lede" style="margin:0 0 16px">' + pos.pos + "η θέση στο " + esc(pos.title) + ", " + esc(pos.pts) + " βαθμοί σε " + esc(pos.played) + " αγώνες.</p>" : "") +
-      nextHtml(all, "Επόμενος αγώνας") + tabs + body + footerHtml();
+      nextHtml(all, "Επόμενος αγώνας") + txSectionHtml(key) + tabs + body + footerHtml();
   }
 
   // Επικοινωνία και σελίδες στα social: συμπληρώνονται όταν υπάρχουν (κενό = δεν εμφανίζεται).
@@ -2578,6 +2612,7 @@
     if (key === "calendars") return { key: null, tab: "", page: "calendars" };
     if (key === "privacy") return { key: null, tab: "", page: "privacy" };
     if (key === "stats" && isAdmin()) return { key: null, tab: "", page: "stats" };
+    if (key === "tx-admin" && isAdmin()) return { key: null, tab: "", page: "tx-admin" };
     if (key === "trophies" && canSeeTrophies()) return { key: null, tab: "", page: "trophies" };
     if (key === "admin-app" && isAdmin()) return { key: null, tab: "", page: "admin-app" };
     if (key === "admin") {
@@ -2620,6 +2655,7 @@
   }
   var lastRoute = null;
   function render() {
+    if (data) loadTx();
     var r = route(), sig = (r.page || r.key) + "/" + (r.nt || "") + "/" + r.tab;
     var routeChanged = sig !== lastRoute;
     if (sig !== lastRoute) {
@@ -2642,6 +2678,7 @@
       : r.page === "calendars" ? "Ημερολόγια – PAOKalendar"
       : r.page === "privacy" ? "Απόρρητο και cookies – PAOKalendar"
       : r.page === "stats" ? "Στατιστικά – PAOKalendar"
+      : r.page === "tx-admin" ? "Μεταβιβάσεις – PAOKalendar"
       : r.page === "admin-app" ? "Εικονίδιο διαχειριστή – PAOKalendar"
       : r.page === "admin-login" ? "Διαχειριστής – PAOKalendar"
       : r.page === "trophies" ? "Τρόπαια – PAOKalendar"
@@ -2654,7 +2691,7 @@
       (r.page === "admin" ? adminPageHtml(r.tab) : r.page === "program" ? programHtml() : r.page === "sports" ? sportsHtml(r.tab) : r.page === "history" ? historyHtml(r.tab)
         : r.page === "profile" ? profileHtml() : r.page === "follow" ? followPageHtml() :
         r.page === "vs" ? vsHtml(r.tab) : r.page === "app" ? appHtml() : r.page === "notifications" ? notificationsHtml() : r.page === "calendars" ? calendarsHtml()
-        : r.page === "privacy" ? privacyHtml() : r.page === "stats" ? statsPageHtml() : r.page === "admin-app" ? adminAppHtml() : r.page === "admin-login" ? adminLoginHtml() : r.page === "trophies" ? allTrophiesHtml() : r.page === "atomika" ? (r.tab === "new" || r.tab === "edit" ? eventFormHtml(r) : r.tab === "e" ? eventPageHtml(r.sub) : eventsHtml(r.tab)) : r.page === "academies" ? (r.tab === "new" || r.tab === "edit" ? academyFormHtml(r) : r.tab === "crests" ? academyCrestsHtml() : academiesHtml(r.tab)) : r.page === "match" ? matchHtml(match) : r.key ? sectionHtml(r.key, r.tab) : newHomeHtml());
+        : r.page === "privacy" ? privacyHtml() : r.page === "stats" ? statsPageHtml() : r.page === "tx-admin" ? txAdminHtml() : r.page === "admin-app" ? adminAppHtml() : r.page === "admin-login" ? adminLoginHtml() : r.page === "trophies" ? allTrophiesHtml() : r.page === "atomika" ? (r.tab === "new" || r.tab === "edit" ? eventFormHtml(r) : r.tab === "e" ? eventPageHtml(r.sub) : eventsHtml(r.tab)) : r.page === "academies" ? (r.tab === "new" || r.tab === "edit" ? academyFormHtml(r) : r.tab === "crests" ? academyCrestsHtml() : academiesHtml(r.tab)) : r.page === "match" ? matchHtml(match) : r.key ? sectionHtml(r.key, r.tab) : newHomeHtml());
     $("tabbar").innerHTML = tabbarHtml(r);
     countTab(tabOf(r));
     if (r.page !== "follow" && follow.set) fdraft = null;
@@ -2755,7 +2792,7 @@
   ];
   var ADMIN_TAB = ["admin", "#/admin", "Admin", '<path d="M12 3l7 3v5c0 4.5-3 8.5-7 10-4-1.5-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/>'];
   function tabOf(r) {
-    if (r.page === "admin" || r.page === "stats" || r.page === "admin-app" || r.page === "admin-login") return isAdmin() || r.page === "admin-login" ? "admin" : "profile";
+    if (r.page === "admin" || r.page === "stats" || r.page === "tx-admin" || r.page === "admin-app" || r.page === "admin-login") return isAdmin() || r.page === "admin-login" ? "admin" : "profile";
     if (r.page === "academies" && /^(new|edit|crests)$/.test(r.tab)) return "admin";
     if (r.page === "atomika" && /^(new|edit)$/.test(r.tab)) return "admin";
     if (r.page === "program") return "program";
@@ -3193,6 +3230,7 @@
     };
     var admin = isAdmin() ? '<h2 class="section-title">Διαχειριστής</h2><ul class="prof-list">' +
       item("#/stats", "Στατιστικά", "Εγκαταστάσεις, ειδοποιήσεις, χρήση") +
+      item("#/tx-admin", "Μεταβιβάσεις", "Όσοι δίνουν και όσοι ζητούν, ανά αγώνα") +
       item("#/academies/new", "Νέος αγώνας", "Ακαδημίες, ΑμεΑ ή διόρθωση") +
       item("#/academies/crests", "Σήματα", "Σήματα αντιπάλων που λείπουν") +
       item("#/atomika/new", "Νέα διοργάνωση", "Ατομικά αθλήματα") +
@@ -3204,6 +3242,7 @@
       item("#/follow", "Τι ακολουθώ", esc(followSummary(6))) +
       item("#/notifications", "Ειδοποιήσεις", "Πριν το ματς, live, τελικό", esc(pushText) + " ›") +
       item("#/calendars", "Ημερολόγιο κινητού", "Οι αγώνες στο ημερολόγιο, με μία συνδρομή") +
+      item("/metavivaseis/", "Μεταβιβάσεις διαρκείας", "Δώσε ή βρες θέση σε εντός έδρας ποδοσφαίρου και μπάσκετ, δωρεάν") +
       item("#/app", "Η εφαρμογή στο κινητό", isStandalone ? "Εγκατεστημένη στην αρχική οθόνη" : "Εγκατάσταση στην αρχική οθόνη", isStandalone ? "✓" : "›") +
       "</ul>" + admin +
       '<h2 class="section-title">Σχετικά</h2><ul class="prof-list">' +
@@ -3796,7 +3835,7 @@
     if (e.target.id === "stats-form") {
       e.preventDefault();
       try { localStorage.setItem("paok-admin-pass", $("stats-pass").value); } catch (x) {}
-      statsState = ""; statsData = null; render();
+      statsState = ""; statsData = null; txaState = ""; txaData = null; render();
     }
   });
   $("app").addEventListener("input", function (e) {
@@ -3820,6 +3859,7 @@
     if (b.dataset.act === "ev-para") { evUi.para = !evUi.para; render(); return; }
     if (b.dataset.evsport !== undefined) { evUi.sport = b.dataset.evsport; render(); return; }
     if (b.dataset.act === "stats-reload") { statsData = null; statsState = ""; render(); return; }
+    if (b.dataset.act === "txa-reload") { txaData = null; txaState = ""; render(); return; }
     if (b.dataset.act === "push-off") { disablePush(); return; }
     if (b.dataset.act === "move-code") { showMoveCodeEntry(); return; }
     if (b.dataset.act === "push-test") { testPush(); return; }
@@ -4728,6 +4768,8 @@
     if (m.tvUrl && !parts && (ongoing || isUpcoming(m))) actions.push('<a class="btn' + (ongoing === "on" ? " solid" : "") + '" href="' + esc(m.tvUrl) + '" rel="noopener" target="_blank">📺 ' + esc(ongoing === "on" ? "Δες τον αγώνα" : m.tv || "Μετάδοση") + "</a>");
     if (ongoing === "on" && m.url) actions.push('<a class="btn solid" href="' + esc(m.url) + '" rel="noopener" target="_blank">Live στην πηγή</a>');
     if (isUpcoming(m) && !finalLive) actions.push('<a class="btn" href="' + matchHref(m) + '/notify">Ειδοποιήσεις</a>');
+    if (txOpen(m)) actions.push('<a class="btn' + (txOffers(m) ? " solid" : "") + '" href="' + txHref(m) + '">🎟️ ' +
+      (txOffers(m) ? txSeats(txOffers(m)) : "Μεταβιβάσεις διαρκείας") + "</a>");
     if (navigator.share) actions.push('<button type="button" class="btn" data-act="share">Κοινοποίηση</button>');
     actions.push('<a class="btn" href="' + vsHref(oppOf(m)) + '">Όλα τα ΠΑΟΚ – ' + esc(oppOf(m)) + "</a>");
 
@@ -5424,7 +5466,7 @@
     pollLive();
     if (!liveTimer) liveTimer = setInterval(pollLive, LIVE_POLL);
   }
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") pollLive(); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { pollLive(); loadTx(); } });
 
   var loadedAt = 0;
   function load() {
@@ -5483,6 +5525,7 @@
     if (push.ready && push.sub && cleanMatchTopics()) syncPush().catch(function () {});
     render();
     startLive();
+    loadTx(true);
   }
 
   // ---- Μέτρηση εγκαταστάσεων: μόνο η εφαρμογή από την αρχική οθόνη, το πολύ μία φορά τη μέρα (βλ. Απόρρητο).
@@ -5550,6 +5593,83 @@
       '<div class="actions"><button type="button" class="btn" data-copy="' + esc(url) + '" data-msg="Η διεύθυνση αντιγράφηκε. Άνοιξέ τη στο Safari.">Αντιγραφή διεύθυνσης</button></div>' +
       '<p class="help">Στο Android οι εφαρμογές από την αρχική οθόνη μοιράζονται τη μνήμη με το Chrome, οπότε η έξοδος από διαχειριστή ισχύει και στα δύο εικονίδια.</p>' +
       "</div>" + footerHtml();
+  }
+
+  // ---- Μεταβιβάσεις διαρκείας (διαχειριστής): όσοι δίνουν και όσοι ζητούν, ανά αγώνα (api/admin.js, action «tx»).
+  var txaData = null, txaState = "";
+  var TXA_OFFER = {
+    open: "Ελεύθερη", transferred: "Μεταβιβάστηκε, περιμένει «Το πήρα»", received: "Παραδόθηκε ✓", closed: "Ολοκληρώθηκε ✓",
+    withdrawn: "Αποσύρθηκε", reclaimed: "Ο κάτοχος θα πάει τελικά", expired: "Έληξε χωρίς παραλήπτη"
+  };
+  var TXA_STEP = { wait: "Κλεισμένη, ο ΑΦΜ μετά τον προηγούμενο αγώνα", afm: "Περιμένει ΑΦΜ", transfer: "Περιμένει μεταβίβαση", accept: "Περιμένει «Το πήρα»" };
+  var TXA_CLAIM = { waiting: "Στη λίστα", assigned: "Βρέθηκε θέση", done: "Πήρε θέση ✓", cancelled: "Ακύρωσε", timedout: "Δεν απάντησε εγκαίρως", expired: "Έμεινε χωρίς θέση" };
+  function loadTxAdmin() {
+    var pass = adminPass();
+    if (!pass) { txaState = "pass"; render(); return; }
+    txaState = "loading";
+    adminPost({ password: pass, action: "tx" }).then(function (x) {
+      if (x.r.status === 401) { try { localStorage.removeItem("paok-admin-pass"); } catch (e) {} txaState = "pass"; render(); return; }
+      if (!x.r.ok) { txaState = "error"; render(); return; }
+      txaData = x.d; txaState = ""; if (route().page === "tx-admin") render();
+    }).catch(function () { txaState = "error"; render(); });
+  }
+  function txAdminHtml() {
+    var head = '<a class="back" href="#/profile">‹ Προφίλ</a><div class="follow stats-page"><div class="section-head"><h2>Μεταβιβάσεις</h2></div>';
+    if (txaState === "pass") {
+      return head + '<form class="admin-box" id="stats-form"><label class="adm-field wide"><span>Κωδικός διαχειριστή</span>' +
+        '<input id="stats-pass" type="password" autocomplete="current-password"></label>' +
+        '<div class="actions"><button type="submit" class="btn solid">Προβολή</button></div></form></div>' + footerHtml();
+    }
+    if (!txaData) {
+      if (!txaState) setTimeout(loadTxAdmin, 0);
+      return head + '<p class="empty">' + (txaState === "error" ? "Δεν φορτώθηκαν. Δοκίμασε ξανά." : "Φόρτωση…") + "</p>" +
+        (txaState === "error" ? '<div class="actions"><button type="button" class="btn" data-act="txa-reload">Ξανά</button></div>' : "") + "</div>" + footerHtml();
+    }
+    var when = function (d) { return d ? fmtShort.format(new Date(d)) + ", " + fmtTime.format(new Date(d)) : ""; };
+    var seatText = function (o) {
+      return ["Θύρα " + (o.gate || "—"), o.block ? "Τμήμα " + o.block : "", o.row ? "Σειρά " + o.row : "", o.seat ? "Θέση " + o.seat : ""].filter(Boolean).join(" · ");
+    };
+    var table = function (cols, rows) {
+      return '<table class="st box stats-t txa-t"><thead><tr>' + cols.map(function (c) { return "<th>" + c + "</th>"; }).join("") +
+        "</tr></thead><tbody>" + rows.join("") + "</tbody></table>";
+    };
+    var ms = txaData.matches || [];
+    var now = Date.now();
+    var upcoming = ms.filter(function (x) { return new Date(x.start).getTime() > now; });
+    var past = ms.filter(function (x) { return new Date(x.start).getTime() <= now; });
+    var tot = function (list, f) { return list.reduce(function (n, x) { return n + f(x); }, 0); };
+    var card = function (x) {
+      var m = matchByNt(x.nt), s = data.sectionMap[x.section] || {};
+      var title = m ? m.home + " – " + m.away : x.nt;
+      var pos = 0;
+      var offers = x.offers.map(function (o) {
+        var st = o.status === "assigned" ? (TXA_STEP[o.step] || "Σε εξέλιξη") + (o.late ? " (αργεί)" : "") : TXA_OFFER[o.status] || o.status;
+        if (o.due && (o.status === "assigned" || o.status === "transferred")) st += "<br><small>ως " + esc(when(o.due)) + "</small>";
+        return "<tr><td><b>" + esc(o.owner) + "</b><br><small>" + esc(seatText(o)) + (o.note ? " · " + esc(o.note) : "") + "</small></td>" +
+          "<td>" + esc(o.recipient || "—") + "</td><td>" + st + "</td></tr>";
+      });
+      var claims = x.claims.map(function (c) {
+        var st = TXA_CLAIM[c.status] || c.status;
+        if (c.status === "waiting") st = (++pos) + "ος στη λίστα" + (c.rescued ? " (προτεραιότητα)" : "");
+        return "<tr><td><b>" + esc(c.nick) + "</b><br><small>από " + esc(when(c.created)) + "</small></td><td>" + (c.gate ? "Θύρα " + esc(c.gate) : "Οποιαδήποτε") + "</td><td>" + st + "</td></tr>";
+      });
+      var open = x.offers.filter(function (o) { return o.status === "open"; }).length;
+      var waiting = x.claims.filter(function (c) { return c.status === "waiting"; }).length;
+      return '<section class="txa-match"><h3>' + esc((s.emoji || "") + " " + title) + "</h3>" +
+        '<p class="help">' + esc(cap(fmtLong.format(new Date(x.start))) + ", " + fmtTime.format(new Date(x.start))) +
+        " · " + x.offers.length + " δίνουν (" + open + (open === 1 ? " ελεύθερη" : " ελεύθερες") + ") · " + x.claims.length + " ζητούν (" + waiting + " στη λίστα)" +
+        ' · <a href="' + (m ? matchHref(m) : "#/") + '">Αγώνας</a> · <a href="/metavivaseis/#/m/' + esc(x.nt) + '">Μεταβιβάσεις</a></p>' +
+        "<h4>Δίνουν</h4>" + (offers.length ? table(["Κάτοχος / θέση", "Παραλήπτης", "Κατάσταση"], offers) : '<p class="empty">Κανείς ακόμα.</p>') +
+        "<h4>Ζητούν</h4>" + (claims.length ? table(["Φίλαθλος", "Θύρα", "Κατάσταση"], claims) : '<p class="empty">Κανείς ακόμα.</p>') +
+        "</section>";
+    };
+    return head +
+      '<p class="lede">' + txaData.users + " χρήστες · " + tot(upcoming, function (x) { return x.offers.length; }) + " θέσεις και " +
+        tot(upcoming, function (x) { return x.claims.length; }) + " αιτήματα στους επόμενους αγώνες. Ο ΑΦΜ δεν φαίνεται εδώ.</p>" +
+      (upcoming.length ? upcoming.map(card).join("") : '<p class="empty">Δεν υπάρχει κάτι για τους επόμενους αγώνες.</p>') +
+      (past.length ? '<h3 class="txa-past">Τελευταίες 2 μέρες</h3>' + past.map(card).join("") : "") +
+      '<div class="actions"><button type="button" class="btn" data-act="txa-reload">Ανανέωση</button>' +
+      '<a class="btn" href="/metavivaseis/">Άνοιγμα μεταβιβάσεων</a></div></div>' + footerHtml();
   }
 
   // ---- Στατιστικά (διαχειριστής)

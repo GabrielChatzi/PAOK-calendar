@@ -4,8 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Μεταβιβάσεις · PAOKalendar</title>
-<meta name="description" content="Δοκιμαστική έκδοση: κάτοχοι διαρκείας του ΠΑΟΚ δίνουν δωρεάν τη θέση τους σε αγώνες που δεν πάνε.">
-<meta name="robots" content="noindex">
+<meta name="description" content="Κάτοχοι διαρκείας του ΠΑΟΚ δίνουν δωρεάν τη θέση τους σε αγώνες που δεν πάνε.">
 <meta name="theme-color" content="#000000">
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -56,7 +55,11 @@
   :focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
   [hidden] { display: none !important; }
 
-  .masthead { background: var(--stripe); padding: calc(28px + env(safe-area-inset-top)) 16px 0; }
+  .pk { background: var(--ink); padding: env(safe-area-inset-top) 0 0; }
+  .pk a { display: inline-flex; align-items: center; min-height: 40px; color: var(--paper); text-decoration: none; font-weight: 600; font-size: 15px; }
+  .pk a b { font-weight: 800; }
+  .pk a span { opacity: 0.7; }
+  .masthead { background: var(--stripe); padding: 20px 16px 0; }
   .masthead-inner { max-width: 680px; margin: 0 auto; display: flex; justify-content: space-between; align-items: flex-end; gap: 12px; }
   .masthead h1 {
     display: inline-block; margin: 0; padding: 10px 14px 6px; background: var(--paper); min-width: 0;
@@ -203,13 +206,13 @@
 </head>
 <body>
 <div id="bar" aria-hidden="true"></div>
+<nav class="pk" aria-label="PAOKalendar"><div class="wrap"><a id="pk-back" href="/">‹&nbsp;<b>PAOK</b><span>alendar</span></a></div></nav>
 <header class="masthead">
   <div class="masthead-inner">
     <h1><a href="#/">Μεταβιβάσεις</a></h1>
     <button class="who" id="who" type="button"></button>
   </div>
 </header>
-<div class="test"><div class="wrap"><strong>Δοκιμαστική έκδοση.</strong> Για δοκιμή χωρίς αληθινή μεταβίβαση χρησιμοποίησε τον ΑΦΜ <strong>123456783</strong>.</div></div>
 <main class="wrap" id="view" aria-live="polite"></main>
 <div class="cta" id="cta" hidden><div class="wrap"><a class="btn solid block" id="cta-link" href="#/give"></a></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
@@ -955,6 +958,9 @@ async function renderOnce() {
   try {
     refreshMine();
     const parts = location.hash.replace(/^#\/?/, "").split("/");
+    // Πίσω στο PAOKalendar: στον ίδιο αγώνα ή στο ίδιο άθλημα, αν υπάρχει.
+    $("#pk-back").href = parts[0] === "m" && parts[1] ? "/#/m/" + encodeURIComponent(parts[1])
+      : parts[0] === "football" || parts[0] === "basketball" ? "/#/" + parts[0] : "/";
     if (parts[0] === "m" && parts[1]) await viewMatch(parts[1]);
     else if (parts[0] === "give") await viewGive(parts[1]);
     else if (parts[0] === "mine") await viewMine();

@@ -73,7 +73,7 @@ body{width:1080px;height:1350px;color:#0b0b0b;font-family:F;overflow:hidden;posi
 .foot{position:absolute;z-index:2;bottom:48px;left:0;right:0;text-align:center;font-weight:800;font-size:50px;letter-spacing:-1px;line-height:1}
 .foot em{font-style:normal;color:#8a8a84}
 </style></head><body><div class="st"></div>
-<div class="tv"><div class="ant"></div><div class="scr"><div class="kick">ΤΟ ΣΑΒΒΑΤΟΚΥΡΙΑΚΟ ΤΟΥ ΠΑΟΚ</div><div class="ttl">ΠΟΥ ΘΑ<br>ΤΟΥΣ ΔΕΙΣ</div></div>
+<div class="tv"><div class="ant"></div><div class="scr"><div class="kick">ΤΟ ΣΑΒΒΑΤΟΚΥΡΙΑΚΟ</div><div class="ttl">Ο ΠΑΟΚ<br>ΣΤΗΝ TV</div></div>
 <div class="feet"><i></i><i></i></div></div>
 <div class="rng">${esc(spec.range || "")}</div>
 <div class="body"><div class="fit">${days}</div></div>

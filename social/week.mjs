@@ -817,7 +817,7 @@ async function main() {
     it.cards = [{ kind: "tvguide", file, spec: { file, range, sections: by.map((x) => ({ day: DAYS[weekday(x.d)], date: ddmm(x.d), matches: x.ms })) } }];
     it.note = "⬜ Ανοιχτό σχέδιο. Τα κανάλια των αγώνων του Σαββατοκύριακου.";
     const n = by.reduce((a, x) => a + x.ms.length, 0);
-    it.caption = `Πού θα δεις τον ΠΑΟΚ το Σαββατοκύριακο 📺⚪️⚫️\n${n} αγώνες, όλα τα κανάλια σε μία εικόνα.\n\n` +
+    it.caption = `Ο ΠΑΟΚ στην TV αυτό το Σαββατοκύριακο 📺⚪️⚫️\n${n} αγώνες, όλα τα κανάλια σε μία εικόνα.\n\n` +
       `Ειδοποιήσεις για κάθε αγώνα: ${SITE} (link στο bio)\n\n${TAGS}`;
   }
   for (const it of p.items) {

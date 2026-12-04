@@ -25,8 +25,23 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:event-a1ea2026a002@paok-calendar
+DTSTAMP:20261204T165840Z
+DTSTART;VALUE=DATE:20260613
+DTEND;VALUE=DATE:20260614
+SUMMARY:🏋️ Πανελλήνιο Πρωτάθλημα Άρσης Βαρ
+ ών σε Πάγκο ΑμεΑ 2026 (ΑμεΑ)
+LOCATION:ΠΕΑΚΙ\, Ιωάννινα
+DESCRIPTION:ΠΑΟΚ Άρση Βαρών\n🥇🥉 Νικόλαος Κου
+ λουκουριώτης – -88kg (Πρωταθλητής Ελλάδος)
+ \n🥈🥈 Γεδεών Τσιάκας – -107kg\n🥉🥉 Μίκης Σ
+ ταματίδης – -80kg\n🥉🥉 Παρασκευή Γκαϊντατ
+ ζή – -61kg
+URL:https://www.instagram.com/acpaok_amea/
+END:VEVENT
+BEGIN:VEVENT
 UID:event-e1c36556700c@paok-calendar
-DTSTAMP:20261124T140427Z
+DTSTAMP:20261204T165840Z
 DTSTART;VALUE=DATE:20261119
 DTEND;VALUE=DATE:20261123
 SUMMARY:🏋️ Πανελλήνιο Πρωτάθλημα Άρσης Βαρ

@@ -25,8 +25,35 @@ RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
+UID:event-a1ea2026a001@paok-calendar
+DTSTAMP:20261204T165840Z
+DTSTART;VALUE=DATE:20260606
+DTEND;VALUE=DATE:20260608
+SUMMARY:🏃 AEGEAN Πανελλήνιο Πρωτάθλημα Παρα Στ
+ ίβου 2026 (ΑμεΑ)
+LOCATION:Θεσσαλονίκη
+DESCRIPTION:ΠΑΟΚ Στίβος\n🥇 Πολυζώης Ρήγας – 200
+ m T13\n🥉 Δημήτρης Παπαδημητρίου – 100m T36
+URL:https://www.instagram.com/acpaok_amea/
+END:VEVENT
+BEGIN:VEVENT
+UID:event-a1ea2026a003@paok-calendar
+DTSTAMP:20261204T165840Z
+DTSTART;VALUE=DATE:20260627
+DTEND;VALUE=DATE:20260628
+SUMMARY:🏃 4η Ημερίδα Παρα Στίβου «Ελπίδα 2026»
+  (ΑμεΑ)
+LOCATION:Δημοτικό Στάδιο Σερρών
+DESCRIPTION:ΠΑΟΚ Στίβος\n🥇 Γαβριήλ Αραμπατζής
+  – 1500m T20 (4:05.31\, όριο για το Παγκόσμιο 2027)\n
+ 🥇 Δημήτρης Μαργαρίτης – Σφαίρα F52\n🥈 Δη
+ μήτρης Παπαδημητρίου – 100m T36\n🥉 Κωνσταν
+ τίνος Μόκκας – 200m T20
+URL:https://www.instagram.com/acpaok_amea/
+END:VEVENT
+BEGIN:VEVENT
 UID:event-4f68f755b660@paok-calendar
-DTSTAMP:20261126T080515Z
+DTSTAMP:20261204T165840Z
 DTSTART;VALUE=DATE:20260628
 DTEND;VALUE=DATE:20260629
 SUMMARY:🏃 4η Ημερίδα Παρα Στίβου «ΕΛΠΙΔΑ 2026»

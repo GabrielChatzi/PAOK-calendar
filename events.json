@@ -63,6 +63,48 @@
  ],
  "events": [
   {
+   "id": "a1ea2026a001",
+   "posts": [],
+   "source": "admin",
+   "sport": "athletics",
+   "title": "AEGEAN Πανελλήνιο Πρωτάθλημα Παρα Στίβου 2026",
+   "start": "2026-06-06",
+   "end": "2026-06-07",
+   "venue": "Θεσσαλονίκη",
+   "results": "🥇 Πολυζώης Ρήγας – 200m T13\n🥉 Δημήτρης Παπαδημητρίου – 100m T36",
+   "para": true,
+   "url": "https://www.instagram.com/acpaok_amea/",
+   "edited": true
+  },
+  {
+   "id": "a1ea2026a002",
+   "posts": [],
+   "source": "admin",
+   "sport": "weightlifting",
+   "title": "Πανελλήνιο Πρωτάθλημα Άρσης Βαρών σε Πάγκο ΑμεΑ 2026",
+   "start": "2026-06-13",
+   "end": "2026-06-13",
+   "venue": "ΠΕΑΚΙ, Ιωάννινα",
+   "results": "🥇🥉 Νικόλαος Κουλουκουριώτης – -88kg (Πρωταθλητής Ελλάδος)\n🥈🥈 Γεδεών Τσιάκας – -107kg\n🥉🥉 Μίκης Σταματίδης – -80kg\n🥉🥉 Παρασκευή Γκαϊντατζή – -61kg",
+   "para": true,
+   "url": "https://www.instagram.com/acpaok_amea/",
+   "edited": true
+  },
+  {
+   "id": "a1ea2026a003",
+   "posts": [],
+   "source": "admin",
+   "sport": "athletics",
+   "title": "4η Ημερίδα Παρα Στίβου «Ελπίδα 2026»",
+   "start": "2026-06-27",
+   "end": "2026-06-27",
+   "venue": "Δημοτικό Στάδιο Σερρών",
+   "results": "🥇 Γαβριήλ Αραμπατζής – 1500m T20 (4:05.31, όριο για το Παγκόσμιο 2027)\n🥇 Δημήτρης Μαργαρίτης – Σφαίρα F52\n🥈 Δημήτρης Παπαδημητρίου – 100m T36\n🥉 Κωνσταντίνος Μόκκας – 200m T20",
+   "para": true,
+   "url": "https://www.instagram.com/acpaok_amea/",
+   "edited": true
+  },
+  {
    "id": "4f68f755b660",
    "posts": [],
    "source": "admin",

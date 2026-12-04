@@ -803,6 +803,21 @@ async function main() {
   const p = weekGrid(main, acad, today, now, { names, prevItems, last, moves: conf.moves || {}, manual: conf.posts || [], done });
   const stSrc = args.standings || STANDINGS_URL;
   const st = await (async () => { try { return /^https?:/.test(stSrc) ? await (await fetch(stSrc)).json() : JSON.parse(fs.readFileSync(stSrc, "utf8")); } catch { return null; } })();
+  // «Πού θα τους δεις» (⬜): τα κανάλια των αγώνων του επόμενου Σαββατοκύριακου, στο ανοιχτό σχέδιο των
+  // αποτελεσμάτων, με το κανάλι και την ώρα στη θέση του σκορ.
+  for (const it of p.items) {
+    if (!(it.extra && it.type === "post" && it.title === "Πού θα τους δεις" && it.grid === "⬜")) continue;
+    const days = [1, 2, 3, 4].map((n) => addDays(it.day, n)).filter((d) => blockKey(d).kind === "weekend");
+    const by = days.map((d) => ({ d, ms: main.filter((m) => !m.score && local(new Date(m.start)).day === d)
+      .sort((a, b) => a.start.localeCompare(b.start)).map((m) => row(m, names)) })).filter((x) => x.ms.length);
+    if (!by.length) continue;
+    it.cards = [{ kind: "results", tv: true, kick: "ΠΟΥ ΘΑ ΤΟΥΣ ΔΕΙΣ", file: `pou-tha-tous-deis-${by[0].d}`, day: DAYS[weekday(by[0].d)], date: ddmm(by[0].d),
+      matches: by.flatMap((x) => x.ms), ...(by.length > 1 && { sections: by.map((x) => ({ day: DAYS[weekday(x.d)], date: ddmm(x.d), matches: x.ms })) }) }];
+    it.note = "⬜ Ανοιχτό σχέδιο. Τα κανάλια των αγώνων του Σαββατοκύριακου.";
+    const n = by.reduce((a, x) => a + x.ms.length, 0);
+    it.caption = `Πού θα δεις τον ΠΑΟΚ το Σαββατοκύριακο 📺⚪️⚫️\n${n} αγώνες, όλα τα κανάλια σε μία εικόνα.\n\n` +
+      `Ειδοποιήσεις για κάθε αγώνα: ${SITE} (link στο bio)\n\n${TAGS}`;
+  }
   for (const it of p.items) {
     if (!(it.extra && it.type === "post" && it.title === "Βαθμολογίες")) continue;
     if (st && it.grid === "⬛") {
@@ -830,7 +845,7 @@ async function main() {
     for (const c of it.cards) {
       const kind = c.story ? "story" : "post";
       const spec = c.kind === "standings" ? c.spec : { day: c.day, date: c.date, file: c.file, matches: c.matches, ...(c.sections && { sections: c.sections }),
-        ...(c.academy && { academy: true }),
+        ...(c.academy && { academy: true }), ...(c.tv && { tv: true }),
         ...(c.kick && { kick: c.kick }) };
       const name = `${c.file}-${c.kind === "results" ? "apotelesmata-" : ""}${kind}.png`;
       const json = JSON.stringify(spec);

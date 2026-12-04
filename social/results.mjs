@@ -54,7 +54,7 @@ function html(spec, rows, story) {
   const sz = secs ? Math.round((story ? 330 : 260) * Math.min(1, 2 / secs.length)) : 0;
   // Λιγότεροι αγώνες → μεγαλύτερα στοιχεία.
   // Ακαδημίες: όσο μεγάλα χωράνε (περίπου 160px ανά αγώνα και 50px ανά μέρα, σε ~780px).
-  const k = acad && !story ? Math.min(1.15, 780 / (rows.flat().length * 160 + spec.sections.length * 50)) : story ? Math.min(1.25, 1 + (6 - n) * 0.06) : n > 5 ? 1 - (n - 5) * 0.2 : Math.min(1.15, 1 + (5 - n) * 0.05);
+  const k = acad && !story ? Math.min(1.15, 780 / (rows.flat().length * 160 + spec.sections.length * 50)) : story ? Math.min(1.25, 1 + (6 - n) * 0.06) : n > 5 ? (secs ? Math.max(0.7, 1 - (n - 5) * 0.08) : 1 - (n - 5) * 0.2) : Math.min(1.15, 1 + (5 - n) * 0.05);
   const H = story ? 1920 : 1350;
   const top = story ? 250 : 60;
   return `<!doctype html><html><head><meta charset=utf-8><style>${FONTS}
@@ -82,6 +82,8 @@ body{display:flow-root;width:1080px;height:${H}px;color:#0b0b0b;font-family:F;ov
 .info b{color:#000;font-weight:800}.info s{display:inline-block;width:2px;height:${22 * k}px;background:#999;text-decoration:none}
 .ha{font-weight:700;font-size:${20 * k}px;letter-spacing:4px;color:#777;margin-top:4px;display:flex;align-items:center;gap:8px}
 .sc{margin-left:auto;text-align:center;flex:none}
+.tvc{text-align:right;line-height:1}.tvc b{display:block;font-family:S;font-weight:900;font-size:${46 * k}px;letter-spacing:1px;color:#0b0b0b;white-space:nowrap}
+.tvc span{display:block;font-weight:800;font-size:${26 * k}px;letter-spacing:4px;color:#777;margin-top:${8 * k}px}
 .box{font-family:S;font-weight:900;font-size:${84 * k}px;line-height:1;letter-spacing:1px;white-space:nowrap;color:#0b0b0b;text-align:right}
 .box i{font-style:normal;color:#b5b3ad}.box b{font-weight:900;color:#0b0b0b}.box em{font-style:normal;position:relative}.box em:after{content:'';position:absolute;left:8%;right:8%;bottom:${2 * k}px;height:${5 * k}px;background:currentColor}.box u{text-decoration:none;color:#b5b3ad;margin:0 ${6 * k}px}
 .res{font-weight:800;font-size:${18 * k}px;letter-spacing:5px;margin-top:6px}
@@ -119,7 +121,7 @@ export async function render(spec, outDir, { browser, base = outDir, kinds = ["p
   <div class="opp">${UP(m.opponent)}</div>
   <div class="info">${[m.when && `<b>${UP(m.when)}</b>`, UP(m.section), UP(m.competition)].filter(Boolean).join(" <s></s> ")}</div>
   <div class="ha">${m.home ? HOME : AWAY} ${m.home ? "ΕΝΤΟΣ" : "ΕΚΤΟΣ"}${m.venue ? ` · ${UP(m.venue)}` : ""}</div></div>
-  <div class="sc"><div class="box">${(() => { const win = m.us > m.them, lose = m.us < m.them; const us0 = win ? `<b>${m.us}</b>` : `<i>${m.us}</i>`, us = win || lose ? `<em>${us0}</em>` : us0, them = lose ? `<b>${m.them}</b>` : `<i>${m.them}</i>`; return m.home ? `${us}<u>–</u>${them}` : `${them}<u>–</u>${us}`; })()}</div></div></div>`);
+  <div class="sc">${spec.tv ? `<div class="tvc"><b>${UP(m.tv || "—")}</b><span>${m.time || ""}</span></div>` : `<div class="box">${(() => { const win = m.us > m.them, lose = m.us < m.them; const us0 = win ? `<b>${m.us}</b>` : `<i>${m.us}</i>`, us = win || lose ? `<em>${us0}</em>` : us0, them = lose ? `<b>${m.them}</b>` : `<i>${m.them}</i>`; return m.home ? `${us}<u>–</u>${them}` : `${them}<u>–</u>${us}`; })()}</div>`}</div></div>`);
   } return rows; };
   const rows = spec.sections ? await Promise.all(spec.sections.map((x) => rowsOf(x.matches))) : await rowsOf(spec.matches);
   fs.mkdirSync(outDir, { recursive: true });

@@ -551,6 +551,7 @@
   "https://www.segas.gr/dynamiki-parousia-tou-stivou-stous-finalist-ton-ypopsifion-stin-psifoforia-tou-psat/",
   "https://www.segas.gr/dynati-omada-stin-pagkosmia-gymnasiada-sto-rio-nte-tzaneiro/",
   "https://www.segas.gr/dyo-asimenia-metallia-gia-tin-ellada-sto-valkaniko-protathlima-anomalou-dromou/",
+  "https://www.segas.gr/enarxi-gia-tin-pagkosmia-gymnasiada-sti-vrazilia/",
   "https://www.segas.gr/epi-konto-afieroma-o-karalis-xeperase-ton-lavileni-kai-kyniga-ntouplantis-kai-boubka/",
   "https://www.segas.gr/epimorfotika-seminaria-gia-tin-apoktisi-diplomatos-kriti/",
   "https://www.segas.gr/gematos-agonistiki-drasi-o-cheimonas-tou-2027-ston-kleisto-stivo/",
@@ -625,7 +626,8 @@
   },
   "e8c3d5a79a86": {
    "time": "2026-12-04-2026-12-06",
-   "result": ""
+   "result": "",
+   "pre": "2026-12-04"
   },
   "a1841ce1c9f1": {
    "time": "2026-12-02-2026-12-08",

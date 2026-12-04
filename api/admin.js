@@ -16,6 +16,8 @@
 //   POST {password, action: "crest-save", crest}     σήμα αντιπάλου των ακαδημιών ({sport, name, url}): διεύθυνση
 //                                                    εικόνας ή μικρή εικόνα (data:image/…) από το κινητό
 //   POST {password, action: "crest-delete", crest}   σβήσιμο σήματος ({sport, name})
+//   POST {password, action: "tx"}                   μεταβιβάσεις διαρκείας: ανά αγώνα όσοι δίνουν και όσοι ζητούν
+//                                                   (ψευδώνυμα, θέσεις, κατάσταση· χωρίς ΑΦΜ), από 2 μέρες πριν και μετά
 //   POST {password, action: "stats"}                στατιστικά: εγκαταστάσεις (συλλογή devices, βλ. health.js),
 //                                                   συσκευές με ειδοποιήσεις ανά υπηρεσία και θέμα
 //   POST {password, action: "info-save", nt, tv, tvUrl, time, venue, status, reason}
@@ -157,6 +159,39 @@ export function summarizeUsage(days, devices, now = new Date()) {
   });
   out.avgFollows = out.followSet ? Math.round((sum / out.followSet) * 10) / 10 : 0;
   return out;
+}
+
+// Μεταβιβάσεις διαρκείας (api/tx.js): όσοι δίνουν και όσοι ζητούν, ανά αγώνα. Ο ΑΦΜ δεν επιστρέφεται.
+async function txOverview(db) {
+  const since = new Date(Date.now() - 2 * 24 * 3600 * 1000);
+  const [offers, claims] = await Promise.all([
+    db.collection("tx_offers").find({ matchStart: { $gte: since } }, { projection: { afm: 0, sent: 0, altNotified: 0 } }).toArray(),
+    db.collection("tx_claims").find({ matchStart: { $gte: since } }).toArray(),
+  ]);
+  const ids = [...new Set([...offers.flatMap((o) => [o.ownerId, o.recipientId]), ...claims.map((c) => c.userId)].filter(Boolean))];
+  const users = new Map((await db.collection("tx_users").find({ _id: { $in: ids } }, { projection: { nick: 1, demo: 1 } }).toArray())
+    .map((u) => [u._id, u]));
+  const nick = (id) => (id ? (users.get(id)?.nick || "—") : "");
+  const byMatch = {};
+  const slot = (o) => (byMatch[o.matchId] ??= { nt: o.matchId, section: o.section, start: o.matchStart, offers: [], claims: [] });
+  for (const o of offers) {
+    slot(o).offers.push({
+      owner: nick(o.ownerId), gate: o.gate || "", block: o.block || "", row: o.row || "", seat: o.seat || "", note: o.note || "",
+      status: o.status, step: o.step || "", late: Boolean(o.late), due: o.due || null, recipient: nick(o.recipientId),
+      created: o.created, updated: o.updated,
+    });
+  }
+  for (const c of claims) {
+    slot(c).claims.push({
+      nick: nick(c.userId), gate: c.gate || "", status: c.status, rescued: Boolean(c.rescued), priority: c.priority, created: c.created, updated: c.updated,
+    });
+  }
+  const matches = Object.values(byMatch).sort((a, b) => new Date(a.start) - new Date(b.start));
+  for (const m of matches) {
+    m.offers.sort((a, b) => new Date(a.created) - new Date(b.created));
+    m.claims.sort((a, b) => new Date(a.priority) - new Date(b.priority));
+  }
+  return { matches, users: await db.collection("tx_users").countDocuments({ demo: { $ne: true } }) };
 }
 
 async function stats(db) {
@@ -635,6 +670,7 @@ async function handle(req, res) {
   if (body.action === "check") return send(res, 200, { ok: true });
 
   if (body.action === "stats") return send(res, 200, await stats(await getDb()));
+  if (body.action === "tx") return send(res, 200, await txOverview(await getDb()));
 
   if (body.action === "match-save") {
     const c = parseCustom(body.match);

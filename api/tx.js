@@ -38,8 +38,8 @@
 // (κάθε 15' από το reminders.yml), μετά από κάθε ενέργεια και, στο παρασκήνιο, σε προβολές όταν
 // έχει περάσει πάνω από ένα λεπτό.
 //
-// Στη δοκιμαστική φάση υπάρχουν χρήστες demo_* που απαντούν αυτόματα (?a=seed βάζει δοκιμαστικές
-// θέσεις). Κλείνουν με TX_DEMO=0.
+// Δοκιμαστική λειτουργία (μόνο με TX_DEMO=1): χρήστες demo_* που απαντούν αυτόματα και ?a=seed για
+// δοκιμαστικές θέσεις. Χωρίς αυτήν, τα δεδομένα των demo χρηστών σβήνονται στην πρώτη συντήρηση.
 import crypto from "node:crypto";
 import fs from "node:fs";
 import { waitUntil } from "@vercel/functions";
@@ -61,7 +61,7 @@ const QUIET_FROM = 0;               // νύχτα: το χρονόμετρο π�
 const QUIET_TO = 8;
 const TZ = "Europe/Athens";
 const PAGE = "/metavivaseis/";
-const DEMO = process.env.TX_DEMO !== "0";
+const DEMO = process.env.TX_DEMO === "1";
 const TEST_AFM = "123456783";
 const DEMO_USERS = [
   { _id: "demo-1", nick: "demo_toumba" },
@@ -548,6 +548,7 @@ async function housekeeping(c, { fresh = false } = {}) {
     await closeOut(c);
     await runTimers(c);
     if (DEMO) await demoBots(c);
+    else await purgeDemo(c);
   })().finally(() => { maintaining = null; });
   return maintaining;
 }
@@ -561,6 +562,34 @@ async function migrate(c) {
 }
 
 // ---------- Δοκιμαστικοί χρήστες ----------
+// Εκτός δοκιμαστικής λειτουργίας: σβήνει ό,τι άφησαν οι demo χρήστες. Οι αληθινοί χρήστες που είχαν
+// πάρει θέση demo κατόχου ξαναμπαίνουν πρώτοι στη λίστα· θέσεις αληθινών κατόχων που είχαν δοθεί σε
+// demo χρήστη ξανανοίγουν.
+let purged = false;
+async function purgeDemo(c) {
+  if (purged) return;
+  const now = new Date();
+  const touched = new Set();
+  const demoOffers = await c.offers.find({ ownerId: { $in: DEMO_IDS } }).toArray();
+  for (const o of demoOffers) {
+    if (["assigned", "transferred"].includes(o.status) && o.claimId && !DEMO_IDS.includes(o.recipientId)) {
+      await rescue(c, o.claimId);
+      await c.claims.updateOne({ _id: o.claimId }, { $unset: { lateOfferId: "" } });
+      touched.add(o.matchId);
+    }
+  }
+  if (demoOffers.length) await c.offers.deleteMany({ _id: { $in: demoOffers.map((o) => o._id) } });
+  const toDemo = await c.offers.find({ status: { $in: ["assigned", "transferred"] }, recipientId: { $in: DEMO_IDS } }).toArray();
+  for (const o of toDemo) {
+    await c.offers.updateOne({ _id: o._id }, { $set: { status: "open", sent: {}, updated: now }, $unset: OFFER_RESET });
+    touched.add(o.matchId);
+  }
+  await c.claims.deleteMany({ userId: { $in: DEMO_IDS } });
+  await c.users.deleteMany({ _id: { $in: DEMO_IDS } });
+  await c.push.deleteMany({ userId: { $in: DEMO_IDS } }).catch(() => {});
+  for (const id of touched) await allocate(c, id);
+  purged = true;
+}
 async function ensureDemoUsers(c) {
   for (const u of DEMO_USERS) {
     await c.users.updateOne({ _id: u._id }, {
@@ -914,7 +943,7 @@ const actions = {
   async afm(req, c, body) {
     const me = await currentUser(req, c);
     const afm = String(body.afm || "").replace(/\s/g, "");
-    if (!validAfm(afm)) fail(400, "Ο ΑΦΜ δεν είναι έγκυρος.");
+    if (!validAfm(afm) || (!DEMO && afm === TEST_AFM)) fail(400, "Ο ΑΦΜ δεν είναι έγκυρος.");
     const o = await c.offers.findOne({ _id: String(body.offerId || ""), recipientId: me._id, status: "assigned" });
     if (!o) fail(409, "Δεν μπορεί να σταλεί ΑΦΜ για αυτή τη θέση τώρα.");
     if (o.step === "wait") fail(409, "Η μεταβίβαση ανοίγει όταν τελειώσει ο προηγούμενος εντός έδρας αγώνας.");

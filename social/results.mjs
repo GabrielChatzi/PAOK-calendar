@@ -136,7 +136,7 @@ export async function render(spec, outDir, { browser, base = outDir, kinds = ["p
       if (!s) return;
       const kids = [...s.children];
       const need = kids.reduce((a, e) => a + e.getBoundingClientRect().height, 0);
-      const avail = s.clientHeight - 40 * (kids.length + 1);
+      const avail = s.clientHeight - 70 * (kids.length + 1);
       if (need > avail) kids.forEach((e) => { e.style.zoom = String(avail / need); });
     });
     await page.evaluate(MONO_CRESTS, 11);

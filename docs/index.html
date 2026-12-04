@@ -471,6 +471,7 @@
   .btn.solid { background: var(--ink); color: var(--paper); }
   .btn:active { background: var(--ink); color: var(--paper); }
   .tv a { color: inherit; }
+  .tx-link { font-weight: 600; color: inherit; }
   .cups h4 { font: 800 19px/1.2 var(--display); margin: 18px 0 6px; }
   table.st.cup td { vertical-align: top; padding-top: 9px; padding-bottom: 9px; }
   table.st.cup td { padding-left: 4px; padding-right: 4px; }
@@ -1029,6 +1030,25 @@
   var BELL = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a6 6 0 0 0-6 6v4l-2 3h16l-2-3V9a6 6 0 0 0-6-6zM9.5 19a2.5 2.5 0 0 0 5 0" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg>';
   try { localStorage.removeItem("paok-bells"); } catch (e) {}  // παλιά σημάδια του ntfy
   function matchHref(m) { return "#/m/" + m.nt; }
+  // ---- Μεταβιβάσεις διαρκείας (/metavivaseis/): εντός έδρας ποδοσφαίρου/μπάσκετ, ως 6 ώρες πριν τη σέντρα.
+  var TX_SECTIONS = { football: 1, basketball: 1 }, TX_CUTOFF = 6 * 3600 * 1000, TX_EVERY = 5 * 60 * 1000;
+  var txSummary = {}, txAt = 0;
+  function txOpen(m) {
+    return !!(TX_SECTIONS[m.section] && m.paokHome && m.nt && !m.score && !m.status && new Date(m.start).getTime() - TX_CUTOFF > Date.now());
+  }
+  function txHref(m) { return "/metavivaseis/#/m/" + m.nt; }
+  function txOffers(m) { var t = txSummary[m.nt]; return t ? t.offers || 0 : 0; }
+  function txSeats(n) { return n === 1 ? "1 διαθέσιμη θέση" : n + " διαθέσιμες θέσεις"; }
+  function loadTx(force) {
+    if (!pushOrigin || (!force && Date.now() - txAt < TX_EVERY)) return;
+    txAt = Date.now();
+    fetch("/api/tx?a=summary", { cache: "no-store" }).then(function (r) { return r.ok ? r.json() : null; }).then(function (res) {
+      if (!res || !res.matches) return;
+      var before = JSON.stringify(txSummary);
+      txSummary = res.matches;
+      if (JSON.stringify(txSummary) !== before) render();
+    }).catch(function () {});
+  }
   function bellButton(m, withText) {
     var on = matchFollowed(m);
     return '<a class="bell' + (on ? " on" : "") + '" href="' + matchHref(m) + '/notify" aria-label="' +
@@ -1044,6 +1064,7 @@
     if ((m.tv || m.tvUrl) && !m.score) meta += '<br><span class="tv">📺 ' + (m.tvUrl
       ? '<a href="' + esc(m.tvUrl) + '" rel="noopener" target="_blank">' + esc(m.tv || "Live streaming") + "</a>"
       : esc(m.tv)) + "</span>";
+    if (txOpen(m) && txOffers(m)) meta += '<br><a class="tx-link" href="' + txHref(m) + '">🎟️ ' + txSeats(txOffers(m)) + " από διαρκείας</a>";
     var parts = /^(\d+)-(\d+)$/.exec(m.score || "");
     var ls = !m.score && liveState[m.uid];
     var timeCell, scoreCell = "";
@@ -1175,7 +1196,9 @@
       '<p class="next-when">' + esc((rel ? rel + ", " : "") + fmtShort.format(date) + (m.timeKnown ? ", " + fmtTime.format(date) : ", η ώρα αναμένεται")) + "</p>" +
       '<p class="next-meta">' + esc([m.competition, m.venue].filter(Boolean).join(", ")) +
         (ongoing === "on" && m.url ? ' <a href="' + esc(m.url) + '" rel="noopener" target="_blank">Live στην πηγή</a>' : "") + "</p>" +
-      bellButton(m, true) + "</section>";
+      bellButton(m, true) +
+      (txOpen(m) ? ' <a class="bell tx" href="' + txHref(m) + '"><span>🎟️ ' + (txOffers(m) ? txSeats(txOffers(m)) : "Μεταβιβάσεις διαρκείας") + "</span></a>" : "") +
+      "</section>";
   }
 
   function seg(id, options, current) {
@@ -2620,6 +2643,7 @@
   }
   var lastRoute = null;
   function render() {
+    if (data) loadTx();
     var r = route(), sig = (r.page || r.key) + "/" + (r.nt || "") + "/" + r.tab;
     var routeChanged = sig !== lastRoute;
     if (sig !== lastRoute) {
@@ -4728,6 +4752,8 @@
     if (m.tvUrl && !parts && (ongoing || isUpcoming(m))) actions.push('<a class="btn' + (ongoing === "on" ? " solid" : "") + '" href="' + esc(m.tvUrl) + '" rel="noopener" target="_blank">📺 ' + esc(ongoing === "on" ? "Δες τον αγώνα" : m.tv || "Μετάδοση") + "</a>");
     if (ongoing === "on" && m.url) actions.push('<a class="btn solid" href="' + esc(m.url) + '" rel="noopener" target="_blank">Live στην πηγή</a>');
     if (isUpcoming(m) && !finalLive) actions.push('<a class="btn" href="' + matchHref(m) + '/notify">Ειδοποιήσεις</a>');
+    if (txOpen(m)) actions.push('<a class="btn' + (txOffers(m) ? " solid" : "") + '" href="' + txHref(m) + '">🎟️ ' +
+      (txOffers(m) ? txSeats(txOffers(m)) : "Μεταβιβάσεις διαρκείας") + "</a>");
     if (navigator.share) actions.push('<button type="button" class="btn" data-act="share">Κοινοποίηση</button>');
     actions.push('<a class="btn" href="' + vsHref(oppOf(m)) + '">Όλα τα ΠΑΟΚ – ' + esc(oppOf(m)) + "</a>");
 
@@ -5424,7 +5450,7 @@
     pollLive();
     if (!liveTimer) liveTimer = setInterval(pollLive, LIVE_POLL);
   }
-  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") pollLive(); });
+  document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { pollLive(); loadTx(); } });
 
   var loadedAt = 0;
   function load() {
@@ -5483,6 +5509,7 @@
     if (push.ready && push.sub && cleanMatchTopics()) syncPush().catch(function () {});
     render();
     startLive();
+    loadTx(true);
   }
 
   // ---- Μέτρηση εγκαταστάσεων: μόνο η εφαρμογή από την αρχική οθόνη, το πολύ μία φορά τη μέρα (βλ. Απόρρητο).

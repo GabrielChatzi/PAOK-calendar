@@ -454,6 +454,17 @@ def acpaok_posts() -> list[dict]:
 
 # ---------------------------------------------------------------- ο διαχειριστής
 
+MANUAL_EVENTS = Path(__file__).resolve().parent / "events_manual.json"
+
+
+def manual_events() -> list[dict]:
+    """Διοργανώσεις που γράφτηκαν στο repo (events_manual.json), π.χ. από αναρτήσεις του @acpaok_amea που δεν
+    είναι στο acpaok.gr. Μετρούν όπως της φόρμας· η φόρμα (ίδιο id) μετρά πάνω από αυτές."""
+    if not MANUAL_EVENTS.exists():
+        return []
+    return [e for e in json.loads(MANUAL_EVENTS.read_text(encoding="utf-8")) if isinstance(e, dict) and e.get("id")]
+
+
 def admin_events() -> list[dict]:
     """Οι διοργανώσεις της φόρμας (και οι αλλαγές/κρυψίματα των αυτόματων), από το api/admin."""
     got = json.loads(fetch(ADMIN_URL))
@@ -678,7 +689,7 @@ def main() -> int:
         admin = [{"id": x["id"], **{k: x[k] for k in FIELDS if k in x}} for x in previous.get("events", [])
                  if x.get("source") == "admin"]  # μένουν οι προηγούμενες της φόρμας
         print(f"  ! καταχωρίσεις διαχειριστή (ατομικά): {e}", file=sys.stderr)
-    events = merge(auto, previous.get("events", []), admin)
+    events = merge(auto, previous.get("events", []), manual_events() + admin)
     notices, new_notices = federation_notices(previous)
     old_ids = {e["id"] for e in previous.get("events", [])} | set(previous.get("hiddenSeen", []))
     today = dt.datetime.now(ATHENS).date()

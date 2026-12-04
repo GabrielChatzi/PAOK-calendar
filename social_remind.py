@@ -8,6 +8,9 @@
 
 Τα αποτελέσματα ημέρας φεύγουν όταν μπουν όλα τα σκορ (ως 5 ώρες μετά την ώρα του πλάνου).
 
+«Ανέβηκε ✓» (σελίδα /social/, api/admin.js → συλλογή socialdone): για post και Reel, η υπενθύμιση
+ξαναέρχεται κάθε ώρα (όχι 00:00–08:00) ώσπου να σημειωθεί ότι ανέβηκε, το πολύ για 2 μέρες.
+
 Αλλαγές μετά την ανάρτηση: τα post προγράμματος (κανονικό και ακαδημιών) έχουν «track» και «lines» (μία
 γραμμή ανά αγώνα). Όταν φύγει η υπενθύμιση κρατάμε τις γραμμές· αν ως την έναρξη του τελευταίου αγώνα
 («until») αλλάξει κάποια (ώρα, μέρα, γήπεδο, νέος ή αναβληθείς αγώνας), έρχεται ειδοποίηση «Άλλαξε το
@@ -20,6 +23,7 @@ import datetime as dt
 import hashlib
 import json
 import sys
+import urllib.request
 from pathlib import Path
 
 import notify
@@ -30,6 +34,39 @@ LATE = dt.timedelta(minutes=50)       # μετά από τόσο, για post/st
 RESULTS_LATE = dt.timedelta(hours=5)  # τα αποτελέσματα περιμένουν τα σκορ
 AFTER_WAIT = dt.timedelta(hours=3)    # πόσο περιμένει ένα post το «after» του
 KIND = {"post": "post", "story": "story", "reel": "Reel"}
+AGAIN = dt.timedelta(hours=1)         # ξανά, ώσπου να σημειωθεί «Ανέβηκε ✓» (post και Reel)
+AGAIN_FOR = dt.timedelta(days=2)
+DONE_URL = "https://paokalendar.gr/api/admin?social=1"
+
+
+def done_ids() -> set[str] | None:
+    """Τα «Ανέβηκε ✓» της σελίδας /social/· None αν δεν διαβάστηκαν (τότε μία υπενθύμιση, όπως πριν)."""
+    try:
+        with urllib.request.urlopen(DONE_URL, timeout=20) as r:
+            return {d["id"] for d in json.load(r).get("done", [])}
+    except Exception as e:  # noqa: BLE001
+        print(f"social done: {e}", file=sys.stderr)
+        return None
+
+
+def item_id(it: dict) -> str:
+    return it.get("id") or key(it)
+
+
+def again(items: list[dict], sent: dict, done: set[str], now: dt.datetime) -> list[tuple[dict, int]]:
+    """Post / Reel που πέρασε η ώρα τους, στάλθηκε υπενθύμιση και δεν σημειώθηκε «Ανέβηκε ✓»: (item, φορά)."""
+    if not (8 <= now.hour < 24):
+        return []
+    out = []
+    for it in items:
+        if it.get("type") not in ("post", "reel") or item_id(it) in done or key(it) not in sent:
+            continue
+        at = dt.datetime.fromisoformat(f"{it['day']}T{it['time']}").replace(tzinfo=notify.ATHENS)
+        last = dt.datetime.fromisoformat(sent.get(f"again:{item_id(it)}", sent[key(it)]))
+        if now - at > AGAIN_FOR or now - last < AGAIN - dt.timedelta(minutes=5):
+            continue
+        out.append((it, int((now - at) / AGAIN)))
+    return out
 ICON = {"post": "🖼️", "story": "📱", "reel": "🎬"}
 
 
@@ -56,12 +93,15 @@ def message(it: dict) -> tuple[str, str]:
     return title, " ".join(p.rstrip(".") + "." for p in parts + ["Πάτα για εικόνες και λεζάντα"])
 
 
-def due(items: list[dict], sent: dict, now: dt.datetime) -> list[dict]:
+def due(items: list[dict], sent: dict, now: dt.datetime, done: set[str] | None = None) -> list[dict]:
     out = []
     for it in items:
+        if done is not None and item_id(it) in done:
+            continue
         at = dt.datetime.fromisoformat(f"{it['day']}T{it['time']}").replace(tzinfo=notify.ATHENS)
         late = RESULTS_LATE if it.get("missing") is not None or it.get("after") else LATE
-        if it.get("posted") or key(it) in sent or not (at - EARLY <= now <= at + late) or not ready(it):
+        # Με τα «Ανέβηκε ✓», το «posted» του πλάνου σημαίνει ότι σημειώθηκε· χωρίς αυτά, ότι πέρασε η ώρα του.
+        if (it.get("posted") and done is None) or key(it) in sent or not (at - EARLY <= now <= at + late) or not ready(it):
             continue
         # «after»: για τη σκακιέρα του grid πρώτα ανεβαίνει το άλλο post (π.χ. τα αποτελέσματα, που
         # περιμένουν σκορ)· αν αργήσει πάνω από AFTER_WAIT, δεν περιμένουμε άλλο.
@@ -118,7 +158,15 @@ def main(plan_path: Path, state_path: Path, now: dt.datetime | None = None) -> i
         notify._push([TOPIC], title, body, f"/social/#{key(target)}", tag=tag,
                      once=f"{tag}-{hashlib.sha1('|'.join(it['lines']).encode()).hexdigest()[:10]}")
         tracked[it["track"]]["lines"] = it["lines"]
-    for it in due(items, sent, now):
+    done = done_ids()
+    if done is not None:
+        for it, n in again(items, sent, done, now):
+            title, body = message(it)
+            title = title.replace("Ώρα για", "Δεν ανέβηκε ακόμα:", 1)
+            body = body.replace("Πάτα για εικόνες και λεζάντα", "Πάτα για εικόνες, λεζάντα και «Ανέβηκε ✓»")
+            notify._push([TOPIC], title, body, f"/social/#{item_id(it)}", tag=f"social-{key(it)}", once=f"social-{item_id(it)}-again-{n}")
+            sent[f"again:{item_id(it)}"] = now.isoformat(timespec="minutes")
+    for it in due(items, sent, now, done):
         if it.get("what") == "change" and it.get("track") in noticed:
             continue
         title, body = message(it)

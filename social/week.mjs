@@ -399,7 +399,8 @@ export function mergeAcademy(items, acad) {
 }
 
 const at = (it) => `${it.day}T${it.time}`;
-const plus = (day, time, m) => { const t = minutes(time) + m; return t >= 24 * 60 ? [addDays(day, 1), hhmm(t - 24 * 60)] : [day, hhmm(t)]; };
+const plus = (day, time, m) => { const t = minutes(time) + m;
+  return t >= 24 * 60 ? [addDays(day, 1), hhmm(t - 24 * 60)] : t < 0 ? [addDays(day, -1), hhmm(t + 24 * 60)] : [day, hhmm(t)]; };
 
 // Σκακιέρα στο grid: τα post πρέπει να εναλλάσσονται ⬛ πρόγραμμα / ⬜ αποτελέσματα. Όταν δύο ίδια πέφτουν
 // στη σειρά, φέρνουμε νωρίτερα το επόμενο post του άλλου χρώματος: αποτελέσματα αμέσως μόλις τελειώσει το μπλοκ
@@ -411,15 +412,15 @@ export function gridOrder(items, before = null) {
   // Τα ενδιάμεσα (addPairs) μετρούν με το χρώμα τους και δεν μετακινούνται.
   for (const i of items) if (i.extra) { i.what = i.grid === "⬛" ? "schedule" : "results"; i.pin = true; }
   // Το Reel μετρά στο grid με το χρώμα του εξωφύλλου του (what), αλλά δεν μετακινείται.
-  const posts = () => [...(lead ? [lead] : []), ...items.filter((i) => (i.type === "post" || i.type === "reel") && !i.posted)]
+  const posts = () => [...(lead ? [lead] : []), ...items.filter((i) => (i.type === "post" || i.type === "reel") && (!i.posted || i.pinDone))]
     .sort((a, b) => at(a).localeCompare(at(b)));
   for (let guard = 0; guard < 10; guard++) {
     const ps = posts();
     const i = ps.findIndex((p, k) => k > 0 && p.what === ps[k - 1].what);
     if (i < 0) break;
     const cur = ps[i], prev = ps[i - 1];
-    if (cur.lead || cur.type === "reel" || cur.pin) { if (!cur.lead) cur.note = [cur.note, "⚠️ Δύο ίδια χρώματα στη σειρά στο grid"].filter(Boolean).join(" · "); break; }
-    const j = ps.findIndex((p, k) => k > i && p.what !== cur.what && p.type !== "reel" && !p.pin);
+    if (cur.lead || cur.type === "reel" || cur.pin || cur.pinDone) { if (!cur.lead) cur.note = [cur.note, "⚠️ Δύο ίδια χρώματα στη σειρά στο grid"].filter(Boolean).join(" · "); break; }
+    const j = ps.findIndex((p, k) => k > i && p.what !== cur.what && p.type !== "reel" && !p.pin && !p.pinDone);
     const other = j > 0 ? ps[j] : null;
     let fixed = false;
     if (other && cur.what === "schedule" && other.ends && other.ends <= at(cur)) {
@@ -438,6 +439,7 @@ export function gridOrder(items, before = null) {
     if (!fixed) { cur.note = [cur.note, "⚠️ Δύο ίδια χρώματα στη σειρά στο grid"].filter(Boolean).join(" · "); break; }
   }
   for (const p of items) {
+    delete p.pinDone;
     if (p.extra) { p.what = "extra"; delete p.pin; continue; }
     if (p.type === "post" || (p.type === "reel" && p.what)) p.grid = p.what === "schedule" ? "⬛" : "⬜";
   }
@@ -633,17 +635,21 @@ export function readme(p) {
     "Στο iPhone (Safari): πάτα μια εικόνα, κράτα το δάχτυλο πάνω της → «Προσθήκη στις Φωτογραφίες».", ""];
   // Όσα πέρασε η ώρα τους (και έχουν εικόνες) πρώτα, σε δική τους ενότητα, με τη σειρά που ανεβαίνουν·
   // μετά τα επόμενα, ανά μέρα.
-  const late = p.items.filter((i) => i.posted && i.images?.length && at(i) > p.keepFrom);
-  const next = p.items.filter((i) => !i.posted);
+  // Με τα «Ανέβηκε ✓» (p.done): posted = σημειώθηκε ότι ανέβηκε· «πέρασε η ώρα» = όσα δεν σημειώθηκαν.
+  const late = p.done
+    ? p.items.filter((i) => !i.posted && (i.type === "post" || i.type === "reel") && at(i) <= p.now)
+    : p.items.filter((i) => i.posted && i.images?.length && at(i) > p.keepFrom);
+  const next = p.items.filter((i) => !i.posted && !late.includes(i));
   if (late.length) lines.push("## ⏰ Πέρασε η ώρα τους", "",
-    "Αν κάποιο δεν το ανέβασες, ανέβασέ το τώρα, με αυτή τη σειρά. Μένουν εδώ για 2 μέρες.", "");
+    p.done ? "Δεν έχουν σημειωθεί ως «Ανέβηκε ✓» στο paokalendar.gr/social. Ανέβασέ τα τώρα, με αυτή τη σειρά." :
+      "Αν κάποιο δεν το ανέβασες, ανέβασέ το τώρα, με αυτή τη σειρά. Μένουν εδώ για 2 μέρες.", "");
   let cur = "";
   for (const it of [...late, ...next]) {
-    if (!it.posted && it.day !== cur) {
+    if (!late.includes(it) && it.day !== cur) {
       cur = it.day;
       lines.push(`## ${DAYS[weekday(it.day)]} ${ddmm(it.day)}${it.day === p.today ? " (σήμερα)" : ""}`, "");
     }
-    lines.push(`### ${it.posted ? `${DAYS[weekday(it.day)]} ${ddmm(it.day)} ` : ""}${it.time} · ${TYPE[it.type]}${it.grid ? ` ${it.grid}` : ""}: ${it.title}`, "");
+    lines.push(`### ${late.includes(it) ? `${DAYS[weekday(it.day)]} ${ddmm(it.day)} ` : ""}${it.time} · ${TYPE[it.type]}${it.grid ? ` ${it.grid}` : ""}: ${it.title}`, "");
     if (it.how) lines.push(it.how, "");
     if (it.note) lines.push(it.note, "");
     if (it.missing?.length) {
@@ -660,7 +666,16 @@ export function readme(p) {
 // Όλο το πλάνο της εβδομάδας με τη σκακιέρα του grid. Το τελευταίο post που ανέβηκε (από όπου συνεχίζει
 // η εναλλαγή): --last, αλλιώς το τελευταίο post ή Reel του προηγούμενου πλάνου που έχει περάσει η ώρα του,
 // αλλιώς το πλάνο της προηγούμενης εβδομάδας. Ό,τι έχει περάσει η ώρα του θεωρείται ότι ανέβηκε.
-export function weekGrid(main, acad, today, now, { names, prevItems = [], last = null, moves = {}, manual = [] } = {}) {
+// Σταθερό κλειδί κάθε post / Reel / story (δεν αλλάζει όταν μετακινείται η ώρα του): για το «Ανέβηκε ✓» της
+// σελίδας /social/ (api/admin.js, συλλογή socialdone) και τις υπενθυμίσεις (social_remind.py).
+export function idOf(i) {
+  if (i.manual) return `manual-${i.manualAt}`;
+  if (i.extra) return `extra-${i.week}-${i.type}`;
+  if (i.type === "post" && i.block && i.what !== "extra") return `${i.what}-${i.block}`;
+  return `${i.what}-${i.day}-${(i.time || "").replace(":", "")}`;
+}
+
+export function weekGrid(main, acad, today, now, { names, prevItems = [], last = null, moves = {}, manual = [], done = null } = {}) {
   const gameDays = new Set(main.map((m) => local(new Date(m.start)).day));
   const p = plan(main, today, { names });
   // social/grid.json «moves»: post που ανεβαίνει σε άλλη ώρα από το πλάνο, π.χ.
@@ -675,7 +690,7 @@ export function weekGrid(main, acad, today, now, { names, prevItems = [], last =
     const [day, time] = [m.at.slice(0, 10), m.at.slice(11, 16)];
     if (day < p.from || day > p.to) continue;
     const [title, how, line] = THEMES.find((t) => t[0] === m.title) || [m.title, m.how || "", m.caption || m.title];
-    p.items.push({ type: "post", what: "extra", extra: true, manual: true, day, time, grid: m.grid, title, how,
+    p.items.push({ type: "post", what: "extra", extra: true, manual: true, manualAt: m.at, day, time, grid: m.grid, title, how,
       caption: `${line}\n\nΌλα σε μία εφαρμογή: ${SITE} (link στο bio)\n\n${TAGS}`, cards: [],
       note: `${m.grid === "⬛" ? "⬛ Σκούρο" : "⬜ Ανοιχτό"} σχέδιο.` });
   }
@@ -697,21 +712,47 @@ export function weekGrid(main, acad, today, now, { names, prevItems = [], last =
       .filter((i) => i.type === "post" && i.day < p.from).sort((a, b) => at(a).localeCompare(at(b))).at(-1);
     if (past) lead = { day: past.day, time: past.time, what: past.what };
   }
-  const gone = (i) => grid(i) && lead && at(i) <= at(lead);
+  let gone = (i) => grid(i) && lead && at(i) <= at(lead);
+  // Με τα «Ανέβηκε ✓» (done: [{id, at, grid}]): ανέβηκε μόνο ό,τι σημειώθηκε, και η σκακιέρα συνεχίζει από το
+  // χρώμα του τελευταίου που σημειώθηκε. Ό,τι πέρασε η ώρα του χωρίς σημείωση μένει να ανέβει πρώτο.
+  if (done?.length) {
+    const ids = new Set(done.map((d) => d.id));
+    // Σειρά στο grid = η σειρά του πλάνου (ό,τι ανέβηκε αργότερα μπαίνει στη θέση του με «Αλλαγή σειράς»).
+    const pos = (d) => d.day && d.time ? `${d.day}T${d.time}` : String(d.at);
+    gone = (i) => grid(i) && ids.has(i.id || idOf(i));
+    const keepFrom0 = `${addDays(now.slice(0, 10), -2)}T${now.slice(11, 16)}`;
+    const waiting = [...p.items, ...ac].filter((i) => (i.type === "post" || i.type === "reel") && i.day && !gone(i) && at(i) <= now && at(i) > keepFrom0);
+    const first = waiting.map(at).sort()[0] || now;
+    // Το χρώμα πριν από το πρώτο που περιμένει· όσα σημειώθηκαν μετά από αυτό μετρούν στη θέση τους (pinDone).
+    const lastDone = [...done].filter((d) => d.grid && pos(d) < first).sort((a, b) => pos(a).localeCompare(pos(b))).at(-1);
+    if (lastDone) {
+      const [d, t] = plus(first.slice(0, 10), first.slice(11, 16), -1);
+      lead = { day: d, time: t, what: lastDone.grid === "⬛" ? "schedule" : "results" };
+    }
+    p.pinFrom = first;
+  }
   // Όσα πέρασε η ώρα τους μένουν στο πλάνο (με εικόνες και λεζάντα) για 2 μέρες ακόμα: το «πέρασε η ώρα» δεν
   // σημαίνει ότι ανέβηκαν (π.χ. αποτελέσματα στις 08:30 και ενημέρωση του πλάνου στις 10:00).
   const keepFrom = `${addDays(now.slice(0, 10), -2)}T${now.slice(11, 16)}`;
   const recent = (i) => at(i) > keepFrom;
-  for (const i of p.items) if (i.type === "post" && gone(i)) i.posted = true;
+  for (const i of p.items) if ((i.type === "post" || (done?.length && i.type === "reel")) && gone(i)) i.posted = true;
   for (const a of ac) if (gone(a)) a.posted = true;
   const opts = { today, to: p.to, now, gameDays, prev: prevItems };
   const merged = mergeAcademy(p.items, ac.filter((a) => !a.posted || a.what === "academySchedule" || recent(a)));
   const kept = addPairs(merged, lead, { ...opts, keptOnly: true });   // ζευγάρια που έχουν ήδη αποφασιστεί
+  if (done?.length) for (const k of [...merged, ...kept]) if (gone(k)) { k.posted = true; if (at(k) > p.pinFrom) k.pinDone = true; }
   p.items = gridOrder([...merged, ...kept], lead);
   p.items.push(...addPairs(p.items, lead, { ...opts, prev: [] }).filter((e) => !kept.some((k) => k.week === e.week)));
   p.items = p.items.filter((i) => !(i.type === "post" && i.posted && i.what === "results" && !recent(i)));
   p.lead = lead;
   p.keepFrom = keepFrom;
+  for (const i of p.items) i.id = idOf(i);
+  if (done?.length) {
+    p.done = true;
+    // Ό,τι δεν σημειώθηκε και πέρασε η ώρα του πάνω από 2 μέρες, φεύγει.
+    p.items = p.items.filter((i) => !(grid(i) && !i.posted && !recent(i) && at(i) <= now));
+  }
+  p.now = now;
   return p;
 }
 
@@ -754,7 +795,12 @@ async function main() {
   const conf = (() => { try { return JSON.parse(fs.readFileSync(path.join(HERE, "grid.json"), "utf8")); } catch { return {}; } })();
   if (!args.last && conf.last) { args.last = conf.last.split(" ")[0]; process.argv.push("--last", ...conf.last.split(" ")); }
   const last = args.last && { ...pick(args.last), what: process.argv.join(" ").match(/--last\s+\S+\s+(schedule|results)/)?.[1] || "schedule" };
-  const p = weekGrid(main, acad, today, now, { names, prevItems, last, moves: conf.moves || {}, manual: conf.posts || [] });
+  // Τα «Ανέβηκε ✓» της σελίδας /social/.
+  const done = await (async () => {
+    try { const r = await fetch(args.done || "https://paokalendar.gr/api/admin?social=1"); return r.ok ? (await r.json()).done : null; }
+    catch { return null; }
+  })();
+  const p = weekGrid(main, acad, today, now, { names, prevItems, last, moves: conf.moves || {}, manual: conf.posts || [], done });
   const stSrc = args.standings || STANDINGS_URL;
   const st = await (async () => { try { return /^https?:/.test(stSrc) ? await (await fetch(stSrc)).json() : JSON.parse(fs.readFileSync(stSrc, "utf8")); } catch { return null; } })();
   for (const it of p.items) {

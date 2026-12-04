@@ -36,6 +36,11 @@
   .back { display: inline-block; color: var(--muted); text-decoration: none; font-size: 14px; padding: 4px 0 8px; }
   .err { color: #c0392b; }
   .hint { color: var(--muted); font-size: 13px; margin-top: 6px; }
+  .item.late { outline: 2px solid #c0392b; }
+  .lateTag { color: #c0392b; font-weight: 700; font-size: 13px; }
+  button.done { background: #1e8449; border-color: #1e8449; color: #fff; }
+  .doneRow { color: var(--muted); font-size: 14px; padding: 8px 4px 14px; }
+  .doneRow button { padding: 4px 10px; font-size: 13px; margin-left: 8px; }
 </style>
 </head>
 <body>
@@ -69,6 +74,22 @@
     return DAYS[dt.getUTCDay()] + " " + d.slice(8, 10) + "/" + d.slice(5, 7);
   }
   function key(it) { return it.day + "-" + it.time.replace(":", "") + "-" + it.what; }
+  function idOf(it) { return it.id || key(it); }
+  // «Ανέβηκε ✓»: αποθηκεύεται στο /api/admin (συλλογή socialdone). Σταματούν οι υπενθυμίσεις και το πλάνο
+  // συνεχίζει τη σκακιέρα από ό,τι ανέβηκε πραγματικά.
+  function pass() {
+    var p = "";
+    try { p = localStorage.getItem("paok-admin-pass") || ""; } catch (e) {}
+    if (!p) { p = prompt("Κωδικός διαχειριστή") || ""; if (p) try { localStorage.setItem("paok-admin-pass", p); } catch (e) {} }
+    return p;
+  }
+  async function mark(it, done) {
+    var r = await fetch("/api/admin", { method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ password: pass(), action: "social-done", id: idOf(it), done: done, grid: it.grid || "",
+        title: it.title, day: it.day, time: it.time }) });
+    if (r.status === 401) { try { localStorage.removeItem("paok-admin-pass"); } catch (e) {} throw new Error("Λάθος κωδικός"); }
+    if (!r.ok) throw new Error("Δεν αποθηκεύτηκε");
+  }
 
   async function load() {
     // Συγκεκριμένο commit του κλάδου social: οι εικόνες δεν αλλάζουν ποτέ στο ίδιο URL (σωστή cache).
@@ -80,23 +101,41 @@
     var raw = "https://raw.githubusercontent.com/" + REPO + "/" + ref + "/";
     var res = await fetch(raw + "plan.json" + (ref === "social" ? "?t=" + Date.now() : ""), { cache: "no-store" });
     if (!res.ok) throw new Error("plan.json: " + res.status);
-    return { plan: await res.json(), raw: raw };
+    var done = {};
+    try {
+      var d = await fetch("/api/admin?social=1", { cache: "no-store" });
+      if (d.ok) (await d.json()).done.forEach(function (x) { done[x.id] = x; });
+    } catch (e) {}
+    return { plan: await res.json(), raw: raw, done: done };
   }
 
   function render(data) {
     var now = athensNow(), focus = location.hash.slice(1);
     var yesterday = new Date(Date.parse(now.day + "T12:00:00Z") - 864e5).toISOString().slice(0, 10);
-    var items = data.plan.items.filter(function (it) { return it.day >= yesterday && !it.posted; });  // και ό,τι έμεινε από χθες
+    var twoAgo = new Date(Date.parse(now.day + "T12:00:00Z") - 2 * 864e5).toISOString().slice(0, 10);
+    var isPast = function (it) { return it.day < now.day || (it.day === now.day && it.time <= now.time); };
+    // Ό,τι δεν σημειώθηκε «Ανέβηκε ✓»: όσα πέρασε η ώρα τους (ως 2 μέρες πριν) πρώτα, μετά τα επόμενα.
+    var items = data.plan.items.filter(function (it) {
+      if (data.done[idOf(it)]) return false;
+      if (data.plan.done) return !it.posted && (it.day >= twoAgo || !isPast(it)) && (it.type !== "story" || it.day >= yesterday);
+      return it.day >= twoAgo && (!it.posted || (it.images || []).length) && (it.type !== "story" || it.day >= yesterday);
+    });
+    var late = items.filter(function (it) { return isPast(it) && it.type !== "story"; });
+    items = late.concat(items.filter(function (it) { return late.indexOf(it) < 0; }));
     document.getElementById("sub").textContent = "Τι ανεβάζεις και πότε, " + dayLabel(data.plan.from) + " – " + dayLabel(data.plan.to) +
       ". Κράτα πατημένη μια εικόνα για αποθήκευση.";
     var html = "", last = "";
+    if (late.length) html += "<h2>⏰ Πέρασε η ώρα τους · ανέβασέ τα με αυτή τη σειρά</h2>";
     items.forEach(function (it, i) {
-      if (it.day !== last) { html += "<h2>" + (it.day === now.day ? "Σήμερα · " : "") + esc(dayLabel(it.day)) + "</h2>"; last = it.day; }
-      var past = (it.day < now.day || (it.day === now.day && it.time < now.time)) && key(it) !== focus;
+      var isLate = late.indexOf(it) >= 0;
+      if (!isLate && it.day !== last) { html += "<h2>" + (it.day === now.day ? "Σήμερα · " : "") + esc(dayLabel(it.day)) + "</h2>"; last = it.day; }
+      var past = false;
       var ready = it.type === "reel" || (it.images.length && !(it.missing || []).length);
-      html += '<div class="item' + (key(it) === focus ? " now" : "") + (past ? " past" : "") + '" id="' + esc(key(it)) + '">' +
-        '<div class="head"><span class="time">' + esc(it.time) + '</span><span class="type">' + esc(TYPE[it.type] || it.type) +
-        '</span><span class="title">' + esc(it.title) + "</span></div>";
+      html += '<div class="item' + (key(it) === focus || idOf(it) === focus ? " now" : "") + (past ? " past" : "") + (isLate ? " late" : "") +
+        '" id="' + esc(idOf(it)) + '" data-key="' + esc(key(it)) + '">' +
+        '<div class="head"><span class="time">' + (isLate ? esc(dayLabel(it.day)) + " " : "") + esc(it.time) + '</span><span class="type">' +
+        esc(TYPE[it.type] || it.type) + (it.grid ? " " + it.grid : "") + '</span><span class="title">' + esc(it.title) + "</span>" +
+        (isLate ? '<span class="lateTag">Δεν έχει σημειωθεί ότι ανέβηκε</span>' : "") + "</div>";
       if (it.images.length) {
         html += '<div class="imgs">' + it.images.map(function (f) {
           var u = data.raw + "img/" + encodeURIComponent(f);
@@ -119,6 +158,7 @@
       } else if (it.images.length && navigator.canShare) {
         html += '<div class="actions"><button type="button" class="btn alt" data-share="' + i + '">Κοινοποίηση εικόνων</button></div>';
       }
+      html += '<div class="actions"><button type="button" class="done" data-done="' + i + '">✓ Ανέβηκε</button></div>';
       html += "</div>";
     });
     document.getElementById("list").innerHTML = html || "<p>Δεν υπάρχει τίποτα προγραμματισμένο.</p>";
@@ -126,6 +166,20 @@
     document.getElementById("list").addEventListener("click", async function (e) {
       var b = e.target.closest("button");
       if (!b) return;
+      if (b.dataset.done) {
+        var itd = items[+b.dataset.done], box = b.closest(".item");
+        try {
+          b.disabled = true; await mark(itd, true);
+          var row = document.createElement("div"); row.className = "doneRow";
+          row.innerHTML = "✓ Ανέβηκε: " + esc(itd.title) + '<button type="button" class="btn alt" data-undo="' + b.dataset.done + '">Αναίρεση</button>';
+          box.replaceWith(row);
+        } catch (err) { b.disabled = false; alert(err.message); }
+        return;
+      }
+      if (b.dataset.undo) {
+        try { await mark(items[+b.dataset.undo], false); location.reload(); } catch (err) { alert(err.message); }
+        return;
+      }
       if (b.dataset.copy) {
         var it = items[+b.dataset.copy];
         try { await navigator.clipboard.writeText(it.caption); b.textContent = "Αντιγράφηκε ✓"; }
@@ -145,7 +199,7 @@
         } catch (err) {} finally { b.disabled = false; }
       }
     });
-    if (focus) { var el = document.getElementById(focus); if (el) el.scrollIntoView(); }
+    if (focus) { var el = document.getElementById(focus) || document.querySelector('[data-key="' + focus + '"]'); if (el) el.scrollIntoView(); }
   }
 
   load().then(render).catch(function (e) {

@@ -650,6 +650,21 @@ class SocialRemind(unittest.TestCase):
         self.assertEqual(len(social_remind.due([it], {"2026-11-20-2100-results": "x"}, now("2026-11-20T22:10"))), 1)
         self.assertEqual(len(social_remind.due([it], {}, now("2026-11-21T00:40"))), 1)   # δεν περιμένει για πάντα
 
+    def test_again_until_done(self):
+        """Post που πέρασε η ώρα του: ξανά κάθε ώρα (όχι τη νύχτα, ως 2 μέρες) ώσπου να σημειωθεί «Ανέβηκε ✓»."""
+        import social_remind
+        it = dict(self.ITEMS[0], id="results-2026-11-07")
+        now = lambda t: dt.datetime.fromisoformat(t).replace(tzinfo=b.ATHENS)
+        sent = {"2026-11-10-0900-results": "2026-11-10T09:00+02:00"}
+        self.assertEqual(social_remind.again([it], sent, set(), now("2026-11-10T09:40")), [])
+        self.assertEqual([n for _, n in social_remind.again([it], sent, set(), now("2026-11-10T10:00"))], [1])
+        self.assertEqual(social_remind.again([it], sent, {"results-2026-11-07"}, now("2026-11-10T10:00")), [])
+        sent["again:results-2026-11-07"] = "2026-11-10T10:00+02:00"
+        self.assertEqual(social_remind.again([it], sent, set(), now("2026-11-10T10:30")), [])
+        self.assertEqual(len(social_remind.again([it], sent, set(), now("2026-11-10T11:00"))), 1)
+        self.assertEqual(social_remind.again([it], sent, set(), now("2026-11-11T03:00")), [])   # νύχτα
+        self.assertEqual(social_remind.again([it], sent, set(), now("2026-11-12T10:00")), [])   # πάνω από 2 μέρες
+
     def test_change_after_post(self):
         """Μετά την υπενθύμιση του προγράμματος, αλλαγή ώρας στέλνει «Άλλαξε το πρόγραμμα» μία φορά."""
         import json, tempfile

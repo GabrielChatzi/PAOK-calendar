@@ -594,6 +594,14 @@ async function handle(req, res) {
   if (!configured()) return send(res, 503, { error: "Η βάση δεν έχει ρυθμιστεί." });
   const col = (await getDb()).collection("admin");
 
+  if (req.method === "GET" && req.query?.social) {
+    // Social: ποια post/Reel σημείωσε ο διαχειριστής ότι ανέβηκαν (σελίδα /social/, week.mjs, social_remind.py).
+    const since = new Date(Date.now() - 21 * 86400 * 1000);
+    const done = (await (await getDb()).collection("socialdone").find({ at: { $gte: since } }).sort({ at: 1 }).toArray())
+      .map(({ _id, ...rest }) => ({ id: _id, ...rest }));
+    res.setHeader("Cache-Control", "no-store");
+    return res.status(200).json({ done });
+  }
   if (req.method === "GET") {
     const since = new Date(Date.now() - KEEP_DAYS * 86400 * 1000);
     const entries = await col.find({ at: { $gte: since } }, { projection: { _id: 0, history: 0 } }).toArray();
@@ -663,6 +671,16 @@ async function handle(req, res) {
     const col = (await getDb()).collection("events");
     if (body.auto) await col.updateOne({ _id: id }, { $set: { hidden: true, at: new Date() } }, { upsert: true });
     else await col.deleteOne({ _id: id });
+    return send(res, 200, { ok: true });
+  }
+  if (body.action === "social-done") {
+    // {id, done, grid, title, day, time}: σημείωση ότι ανέβηκε (ή αναίρεση) ένα post / Reel / story του πλάνου.
+    const id = String(body.id || "");
+    if (!/^[a-zA-Z0-9:._-]{3,80}$/.test(id)) return send(res, 400, { error: "Άγνωστο post." });
+    const col = (await getDb()).collection("socialdone");
+    if (body.done === false) await col.deleteOne({ _id: id });
+    else await col.updateOne({ _id: id }, { $set: { at: new Date(), grid: ["⬛", "⬜"].includes(body.grid) ? body.grid : "",
+      title: String(body.title || "").slice(0, 80), day: String(body.day || "").slice(0, 10), time: String(body.time || "").slice(0, 5) } }, { upsert: true });
     return send(res, 200, { ok: true });
   }
   if (body.action === "match-delete") {

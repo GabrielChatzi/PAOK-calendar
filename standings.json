@@ -3293,12 +3293,12 @@
      "logo": "https://paokalendar.gr/crests/0603c210e2bd10b8.png",
      "paok": false,
      "cells": [
-      "5",
+      "6",
       "4",
-      "1",
+      "2",
       "0",
-      "6-1",
-      "13"
+      "7-2",
+      "14"
      ]
     },
     {
@@ -3317,6 +3317,20 @@
     },
     {
      "pos": 3,
+     "team": "Νίκη Βόλου",
+     "logo": "https://paokalendar.gr/crests/45c8d40c7b8bce10.png",
+     "paok": false,
+     "cells": [
+      "6",
+      "2",
+      "3",
+      "1",
+      "9-6",
+      "9"
+     ]
+    },
+    {
+     "pos": 4,
      "team": "ΑΕΛ",
      "logo": "https://paokalendar.gr/crests/28bfa54c724e10bc.png",
      "paok": false,
@@ -3326,20 +3340,6 @@
       "2",
       "2",
       "12-8",
-      "8"
-     ]
-    },
-    {
-     "pos": 4,
-     "team": "Νίκη Βόλου",
-     "logo": "https://paokalendar.gr/crests/45c8d40c7b8bce10.png",
-     "paok": false,
-     "cells": [
-      "5",
-      "2",
-      "2",
-      "1",
-      "8-5",
       "8"
      ]
     },
@@ -5448,6 +5448,20 @@
     },
     {
      "pos": 24,
+     "team": "Μ.ΑΛΕΞΑΝΔΡΟΣ ΜΕΛΙΣΣΟΧΩΡΙΟΥ",
+     "logo": "",
+     "paok": false,
+     "cells": [
+      "6",
+      "2",
+      "4",
+      "0",
+      "17-9",
+      "10"
+     ]
+    },
+    {
+     "pos": 25,
      "team": "ΠΙΕΡΙΚΟΣ 1961",
      "logo": "",
      "paok": false,
@@ -5461,7 +5475,7 @@
      ]
     },
     {
-     "pos": 25,
+     "pos": 26,
      "team": "ΖΗΤΑ ΕΠΤΑ (1)",
      "logo": "",
      "paok": false,
@@ -5475,7 +5489,7 @@
      ]
     },
     {
-     "pos": 26,
+     "pos": 27,
      "team": "ΑΜΣ ΝΙΚΟΠΟΛΗ",
      "logo": "",
      "paok": false,
@@ -5486,20 +5500,6 @@
       "2",
       "12-10",
       "10"
-     ]
-    },
-    {
-     "pos": 27,
-     "team": "Μ.ΑΛΕΞΑΝΔΡΟΣ ΜΕΛΙΣΣΟΧΩΡΙΟΥ",
-     "logo": "",
-     "paok": false,
-     "cells": [
-      "5",
-      "2",
-      "3",
-      "0",
-      "17-9",
-      "9"
      ]
     },
     {
@@ -5550,12 +5550,12 @@
      "logo": "https://paokalendar.gr/crests/ab51bab042c507d3.jpg",
      "paok": false,
      "cells": [
-      "6",
+      "7",
       "2",
-      "1",
+      "2",
       "3",
       "14-16",
-      "7"
+      "8"
      ]
     },
     {

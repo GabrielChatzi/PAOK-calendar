@@ -4448,6 +4448,7 @@
      "venue": "ΔΑΚ Κιλκίς",
      "competition": "Handball Premier",
      "round": "11η Αγωνιστική",
+     "score": "28-30",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
      "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/1d/kilkis_logo-1d38b7c5.jpg",
      "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
@@ -6482,6 +6483,7 @@
      "venue": "PAOK Sports Arena",
      "competition": "Κορασίδων (ΕΚΑΣΘ)",
      "round": "9η αγωνιστική",
+     "score": "86-37",
      "url": "https://ekasth.gr/champs/matchcenter8/game.html?id=GK4Qdndky112OMCbnMXm3Q",
      "awayLogo": "https://paokalendar.gr/crests/4f5350a97f9a34ed.png"
     },
@@ -6603,28 +6605,28 @@
       },
       {
        "pos": 2,
-       "team": "ΜΓΣ ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ",
-       "logo": "https://paokalendar.gr/crests/4f5350a97f9a34ed.png",
-       "paok": false,
-       "cells": [
-        "6",
-        "5",
-        "1",
-        "+107",
-        "11"
-       ]
-      },
-      {
-       "pos": 3,
        "team": "ΠΑΟΚ",
        "logo": "",
        "paok": true,
        "cells": [
-        "5",
-        "5",
+        "6",
+        "6",
         "0",
-        "+319",
-        "10"
+        "+368",
+        "12"
+       ]
+      },
+      {
+       "pos": 3,
+       "team": "ΜΓΣ ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ",
+       "logo": "https://paokalendar.gr/crests/4f5350a97f9a34ed.png",
+       "paok": false,
+       "cells": [
+        "7",
+        "5",
+        "2",
+        "+58",
+        "12"
        ]
       },
       {
@@ -9640,6 +9642,7 @@
      "venue": "1o ΓΕΛ ΕΛΕΥΘΕΡΙΟΥ ΚΟΡΔΕΛΙΟΥ",
      "competition": "Κορασίδων (ΕΚΑΣΘ)",
      "round": "9η αγωνιστική",
+     "score": "12-70",
      "url": "https://ekasth.gr/champs/matchcenter8/game.html?id=SePnj8N5aP4QgJ_W0T8kbQ",
      "homeLogo": "https://paokalendar.gr/crests/08671264f06a8f49.png"
     },
@@ -9744,6 +9747,19 @@
       },
       {
        "pos": 3,
+       "team": "ΠΑΟΚ",
+       "logo": "",
+       "paok": true,
+       "cells": [
+        "8",
+        "5",
+        "3",
+        "+119",
+        "13"
+       ]
+      },
+      {
+       "pos": 4,
        "team": "ΝΕΑΠΟΛΗ ΑΚΠΚ",
        "logo": "https://paokalendar.gr/crests/73f92b95a4cc80c0.png",
        "paok": false,
@@ -9753,19 +9769,6 @@
         "4",
         "+137",
         "12"
-       ]
-      },
-      {
-       "pos": 4,
-       "team": "ΠΑΟΚ",
-       "logo": "",
-       "paok": true,
-       "cells": [
-        "7",
-        "4",
-        "3",
-        "+61",
-        "11"
        ]
       },
       {
@@ -9787,11 +9790,11 @@
        "logo": "https://paokalendar.gr/crests/08671264f06a8f49.png",
        "paok": false,
        "cells": [
-        "6",
+        "7",
         "1",
-        "5",
-        "-260",
-        "7"
+        "6",
+        "-318",
+        "8"
        ]
       },
       {
@@ -18205,5 +18208,5 @@
    ]
   }
  },
- "updated": "2026-12-05T22:35+02:00"
+ "updated": "2026-12-05T23:06+02:00"
 }

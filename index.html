@@ -237,6 +237,9 @@
   .txa-users summary { cursor: pointer; list-style: none; }
   .txa-users summary h3 { display: inline; }
   .txa-users summary::after { content: " ▾"; }
+  .txa-users .linkish { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
+  .txa-detail td { background: rgba(0,0,0,.04); }
+  .txa-detail .help { margin: 4px 0; }
   .txa-match h4 { font-size: 15px; letter-spacing: .04em; text-transform: uppercase; margin: 14px 0 6px; }
   table.st.txa-t { table-layout: fixed; }
   table.st.txa-t td, table.st.txa-t th { text-align: left; vertical-align: top; white-space: normal; overflow-wrap: anywhere; }
@@ -3890,6 +3893,7 @@
     if (b.dataset.evsport !== undefined) { evUi.sport = b.dataset.evsport; render(); return; }
     if (b.dataset.act === "stats-reload") { statsData = null; statsState = ""; render(); return; }
     if (b.dataset.act === "txa-reload") { txaData = null; txaState = ""; render(); return; }
+    if (b.dataset.act === "txa-user") { txaUser(b.dataset.nick, b.closest("tr")); return; }
     if (b.dataset.act === "push-off") { disablePush(); return; }
     if (b.dataset.act === "move-code") { showMoveCodeEntry(); return; }
     if (b.dataset.act === "push-test") { testPush(); return; }
@@ -5637,6 +5641,32 @@
     });
     var none = $("txa-search-none"); if (none) none.hidden = shown > 0;
   }
+  // Ιστορικό χρήστη: ανοίγει κάτω από τη γραμμή του (και ακυρωμένα / παλιοί αγώνες).
+  var TXA_STATUS = { waiting: "Στη λίστα", assigned: "Βρέθηκε θέση", done: "Πήρε θέση", cancelled: "Ακυρώθηκε", timedout: "Δεν απάντησε εγκαίρως", expired: "Έμεινε χωρίς θέση",
+    open: "Ελεύθερη", transferred: "Μεταβιβάστηκε", received: "Παραδόθηκε", closed: "Ολοκληρώθηκε", withdrawn: "Αποσύρθηκε", reclaimed: "Ο κάτοχος θα πάει" };
+  function txaUser(who, tr) {
+    var next = tr.nextElementSibling;
+    if (next && next.classList.contains("txa-detail")) { next.remove(); return; }
+    var row = document.createElement("tr"); row.className = "txa-detail";
+    row.innerHTML = '<td colspan="3"><p class="help">…</p></td>'; tr.after(row);
+    var when = function (d) { return d ? fmtShort.format(new Date(d)) + ", " + fmtTime.format(new Date(d)) : ""; };
+    var title = function (x) { var m = matchByNt(x.nt); return (m ? m.home + " – " + m.away : "αγώνας " + x.nt) + " · " + when(x.start); };
+    adminPost({ password: adminPass(), action: "tx-user", nick: who }).then(function (x) {
+      if (!x.r.ok) { row.firstChild.innerHTML = '<p class="help">' + esc((x.d && x.d.error) || "Δεν φορτώθηκε.") + "</p>"; return; }
+      var d = x.d;
+      row.firstChild.innerHTML = '<p class="help">Γράφτηκε ' + esc(when(d.created)) + " · " + d.devices + " συσκευές · " + d.push + " με ειδοποιήσεις</p>" +
+        "<p class=\"help\"><b>Λίστες (" + d.claims.length + ")</b></p>" +
+        (d.claims.map(function (c) {
+          return '<p class="help">' + esc(title(c)) + "<br>" + (c.gate ? "Θύρα " + esc(c.gate) : "Οποιαδήποτε θύρα") + " · <b>" + esc(TXA_STATUS[c.status] || c.status) + "</b>" +
+            (c.rescued ? " (προτεραιότητα)" : "") + " · από " + esc(when(c.created)) + (c.updated ? ", αλλαγή " + esc(when(c.updated)) : "") + "</p>";
+        }).join("") || '<p class="help">Καμία.</p>') +
+        "<p class=\"help\"><b>Θέσεις (" + d.offers.length + ")</b></p>" +
+        (d.offers.map(function (o) {
+          return '<p class="help">' + esc(title(o)) + "<br>" + (o.mine ? "Δίνει → " + esc(o.recipient || "—") : "Από @" + esc(o.owner)) + " · Θύρα " + esc(o.gate) +
+            " · <b>" + esc(TXA_STATUS[o.status] || o.status) + "</b>" + (o.step ? " (" + esc(o.step) + ")" : "") + "</p>";
+        }).join("") || '<p class="help">Καμία.</p>');
+    }).catch(function () { row.firstChild.innerHTML = '<p class="help">Δεν φορτώθηκε.</p>'; });
+  }
   document.addEventListener("input", function (e) {
     if (e.target && e.target.id === "txa-search") { txaQuery = e.target.value; txaFilter(); }
   });
@@ -5719,7 +5749,8 @@
         '<label class="adm-field wide"><span>Αναζήτηση</span><input id="txa-search" type="search" placeholder="ψευδώνυμο" autocomplete="off" autocapitalize="off" value="' + esc(txaQuery) + '"></label>' +
         '<p class="help" id="txa-search-none" hidden>Κανένας χρήστης με αυτό.</p>' +
         table(["Ψευδώνυμο", "Δίνει / Ζητά", "Συσκευές"], (txaData.people || []).map(function (u) {
-          return '<tr data-nick="' + esc(txaNorm(u.nick)) + '"' + (txaQuery && txaNorm(u.nick).indexOf(txaNorm(txaQuery)) < 0 ? " hidden" : "") + "><td><b>" + esc(u.nick) + "</b><br><small>από " + esc(when(u.created)) + (u.code ? " · έχει ενεργό κωδικό" : "") + "</small></td><td>" +
+          return '<tr data-nick="' + esc(txaNorm(u.nick)) + '"' + (txaQuery && txaNorm(u.nick).indexOf(txaNorm(txaQuery)) < 0 ? " hidden" : "") +
+            '><td><button type="button" class="linkish" data-act="txa-user" data-nick="' + esc(u.nick) + '"><b>' + esc(u.nick) + "</b></button><br><small>από " + esc(when(u.created)) + (u.code ? " · έχει ενεργό κωδικό" : "") + "</small></td><td>" +
             u.offers + " / " + u.claims + "</td><td>" + u.devices + "</td></tr>";
         })) +
         '<form class="admin-box" id="txa-merge-form"><p class="help"><b>Μεταφορά λογαριασμού:</b> όλες οι θέσεις, οι λίστες και οι συσκευές του πρώτου περνούν στον δεύτερο και ο πρώτος σβήνεται. Μπαίνει μετά με το ψευδώνυμο του δεύτερου από όλες τις συσκευές του.</p>' +

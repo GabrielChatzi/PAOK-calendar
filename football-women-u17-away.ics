@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:football-women-u17-epo56-3a9e6e41e2e8@paok-calendar
-DTSTAMP:20261201T140106Z
+DTSTAMP:20261205T160053Z
 DTSTART;TZID=Europe/Athens:20261024T150000
 DTEND;TZID=Europe/Athens:20261024T170000
 SUMMARY:⚽ ΠΟΝΤΙΑΚΟΣ ΑΛΕΞΑΝΔΡΟΥΠΟΛΗΣ ΑΟ 0-8 ΠΑ
@@ -40,18 +40,19 @@ URL:https://www.epo.gr/el/competition/56/matches
 END:VEVENT
 BEGIN:VEVENT
 UID:football-women-u17-epo56-645ac15d415a@paok-calendar
-DTSTAMP:20261201T140106Z
+DTSTAMP:20261205T160053Z
 DTSTART;TZID=Europe/Athens:20261205T150000
 DTEND;TZID=Europe/Athens:20261205T170000
-SUMMARY:⚽ Α.Ο. ΛΕΟΝΤΕΣ – ΠΑΟΚ
+SUMMARY:⚽ Α.Ο. ΛΕΟΝΤΕΣ 0-7 ΠΑΟΚ
 LOCATION:Δημοτικό Γήπεδο Ευκαρπίας
 DESCRIPTION:Πανελλήνιο Πρωτάθλημα Υποδομών Νε
- ανίδων Κ-17 – 1η ΦΑΣΗ - 1ος ΟΜΙΛΟΣ
+ ανίδων Κ-17 – 1η ΦΑΣΗ - 1ος ΟΜΙΛΟΣ\nΤελικό σ
+ κορ: Α.Ο. ΛΕΟΝΤΕΣ 0-7 ΠΑΟΚ
 URL:https://www.epo.gr/el/competition/56/matches
 END:VEVENT
 BEGIN:VEVENT
 UID:football-women-u17-epo56-fff1ac3787fa@paok-calendar
-DTSTAMP:20261201T140106Z
+DTSTAMP:20261205T160053Z
 DTSTART;TZID=Europe/Athens:20261219T150000
 DTEND;TZID=Europe/Athens:20261219T170000
 SUMMARY:⚽ ΑΣ ΘΕΣΣ/ΝΙΚΗ Ο ΑΡΗΣ – ΠΑΟΚ
@@ -63,7 +64,7 @@ URL:https://www.epo.gr/el/competition/56/matches
 END:VEVENT
 BEGIN:VEVENT
 UID:football-women-u17-epo56-9bb149988c55@paok-calendar
-DTSTAMP:20261201T140106Z
+DTSTAMP:20261205T160053Z
 DTSTART;TZID=Europe/Athens:20270116T150000
 DTEND;TZID=Europe/Athens:20270116T170000
 SUMMARY:⚽ ΣΚΙΟΥΡΟΙ – ΠΑΟΚ
@@ -75,7 +76,7 @@ URL:https://www.epo.gr/el/competition/56/matches
 END:VEVENT
 BEGIN:VEVENT
 UID:football-women-u17-epo56-73b917dd19f9@paok-calendar
-DTSTAMP:20261201T140106Z
+DTSTAMP:20261205T160053Z
 DTSTART;TZID=Europe/Athens:20270207T150000
 DTEND;TZID=Europe/Athens:20270207T170000
 SUMMARY:⚽ ΣΕΙΡΗΝΕΣ ΓΡΕΒΕΝΩΝ – ΠΑΟΚ

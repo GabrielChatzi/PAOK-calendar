@@ -20,6 +20,7 @@
 //                                                   (ψευδώνυμα, θέσεις, κατάσταση· χωρίς ΑΦΜ), από 2 μέρες πριν και μετά
 //   POST {password, action: "tx-code", nick}        κωδικός σύνδεσης (48 ώρες) για χρήστη των μεταβιβάσεων που
 //                                                   έχασε τη συσκευή του· μπαίνει με «Έχω ήδη ψευδώνυμο»
+//   POST {password, action: "tx-user", nick}         όλο το ιστορικό ενός χρήστη (λίστες, θέσεις, και ακυρωμένα)
 //   POST {password, action: "tx-merge", from, to}  μεταφορά θέσεων/λιστών/συσκευών από το ψευδώνυμο «from» στο «to»·
 //                                                   το «from» σβήνεται (π.χ. διπλός λογαριασμός σε άλλη συσκευή)
 //   POST {password, action: "stats"}                στατιστικά: εγκαταστάσεις (συλλογή devices, βλ. health.js),
@@ -205,6 +206,29 @@ async function txOverview(db) {
   const people = all.map((u) => ({ nick: u.nick, created: u.created, devices: 1 + (u.tokens?.length || 0),
     code: u.loginUntil > new Date(), offers: given[u._id] || 0, claims: asked[u._id] || 0 }));
   return { matches, users: people.length, people };
+}
+
+// Όλο το ιστορικό ενός χρήστη (και ακυρωμένα / παλιά), για να φαίνεται τι έγινε. Χωρίς ΑΦΜ.
+async function txUser(db, nick) {
+  const u = await db.collection("tx_users").findOne({ nickLower: String(nick || "").trim().replace(/^@/, "").toLocaleLowerCase("el") },
+    { projection: { nick: 1, created: 1, tokens: 1, prefs: 1, demo: 1 } });
+  if (!u) return null;
+  const [claims, offers, push] = await Promise.all([
+    db.collection("tx_claims").find({ userId: u._id }).sort({ matchStart: -1 }).limit(50).toArray(),
+    db.collection("tx_offers").find({ $or: [{ ownerId: u._id }, { recipientId: u._id }] }, { projection: { afm: 0, sent: 0 } })
+      .sort({ matchStart: -1 }).limit(50).toArray(),
+    db.collection("tx_push").countDocuments({ userId: u._id }),
+  ]);
+  const ids = [...new Set(offers.flatMap((o) => [o.ownerId, o.recipientId]).filter(Boolean))];
+  const names = new Map((await db.collection("tx_users").find({ _id: { $in: ids } }, { projection: { nick: 1 } }).toArray()).map((x) => [x._id, x.nick]));
+  return {
+    nick: u.nick, created: u.created, devices: 1 + (u.tokens?.length || 0), push, prefs: u.prefs || {},
+    claims: claims.map((c) => ({ nt: c.matchId, section: c.section, start: c.matchStart, gate: c.gate || "", status: c.status,
+      rescued: Boolean(c.rescued), offer: Boolean(c.offerId), created: c.created, updated: c.updated })),
+    offers: offers.map((o) => ({ nt: o.matchId, section: o.section, start: o.matchStart, mine: o.ownerId === u._id,
+      owner: names.get(o.ownerId) || "—", recipient: names.get(o.recipientId) || "", gate: o.gate || "", status: o.status,
+      step: o.step || "", created: o.created, updated: o.updated })),
+  };
 }
 
 // Μεταφορά όλων των θέσεων / λιστών από έναν λογαριασμό σε άλλον (π.χ. όποιος έφτιαξε νέο ψευδώνυμο σε
@@ -716,6 +740,10 @@ async function handle(req, res) {
 
   if (body.action === "stats") return send(res, 200, await stats(await getDb()));
   if (body.action === "tx") return send(res, 200, await txOverview(await getDb()));
+  if (body.action === "tx-user") {
+    const r = await txUser(await getDb(), body.nick);
+    return r ? send(res, 200, r) : send(res, 404, { error: `Δεν υπάρχει χρήστης @${body.nick}.` });
+  }
   if (body.action === "tx-merge") {
     const r = await txMerge(await getDb(), body.from, body.to);
     return send(res, r.status, r);

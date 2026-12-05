@@ -13165,6 +13165,20 @@
      "rows": [
       {
        "pos": 1,
+       "team": "ΑΧΙΛΛΕΑΣ ΤΡΙΑΝΔΡΙΑΣ",
+       "logo": "https://paokalendar.gr/crests/0ef2961e8391d905.gif",
+       "paok": false,
+       "cells": [
+        "7",
+        "7",
+        "0",
+        "0",
+        "38-6",
+        "21"
+       ]
+      },
+      {
+       "pos": 2,
        "team": "ΑΚΑΔ. ΠΟΔ. ΘΕΣΣΑΛΟΝΙΚΗΣ 2020 (1)",
        "logo": "",
        "paok": false,
@@ -13178,7 +13192,7 @@
        ]
       },
       {
-       "pos": 2,
+       "pos": 3,
        "team": "ΠΑΟΚ",
        "logo": "",
        "paok": true,
@@ -13188,20 +13202,6 @@
         "0",
         "0",
         "43-7",
-        "18"
-       ]
-      },
-      {
-       "pos": 3,
-       "team": "ΑΧΙΛΛΕΑΣ ΤΡΙΑΝΔΡΙΑΣ",
-       "logo": "https://paokalendar.gr/crests/0ef2961e8391d905.gif",
-       "paok": false,
-       "cells": [
-        "6",
-        "6",
-        "0",
-        "0",
-        "29-6",
         "18"
        ]
       },
@@ -13683,20 +13683,6 @@
       },
       {
        "pos": 38,
-       "team": "ΦΟΙΝΙΚΑΣ ΤΟΥΜΠΑΣ",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "6",
-        "2",
-        "0",
-        "4",
-        "12-26",
-        "6"
-       ]
-      },
-      {
-       "pos": 39,
        "team": "ΟΛΥΜΠΙΑΚΟΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
        "logo": "https://paokalendar.gr/crests/175edf6005c951b2.png",
        "paok": false,
@@ -13710,7 +13696,7 @@
        ]
       },
       {
-       "pos": 40,
+       "pos": 39,
        "team": "ΛΙΜΑΝΙ ΠΟΣΕΙΔΩΝΑ",
        "logo": "",
        "paok": false,
@@ -13720,6 +13706,20 @@
         "0",
         "4",
         "9-28",
+        "6"
+       ]
+      },
+      {
+       "pos": 40,
+       "team": "ΦΟΙΝΙΚΑΣ ΤΟΥΜΠΑΣ",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "7",
+        "2",
+        "0",
+        "5",
+        "12-35",
         "6"
        ]
       },
@@ -16796,6 +16796,25 @@
      "venue": "Γυμναστήριο «Σοφία Μπεφόν» Παλαιό Φάληρο",
      "competition": "Volley League",
      "round": "7η αγωνιστική",
+     "score": "3-1",
+     "periods": [
+      [
+       17,
+       25
+      ],
+      [
+       25,
+       19
+      ],
+      [
+       25,
+       21
+      ],
+      [
+       25,
+       21
+      ]
+     ],
      "url": "https://www.volleyleague.gr/index.php/season/2026-27/regular-season-results-statistics",
      "homeLogo": "https://www.volleyleague.gr/media/bearleague/logos/bl1718776924122.gif",
      "awayLogo": "https://www.volleyleague.gr/media/bearleague/logos/bl14724677852741.gif"
@@ -18183,5 +18202,5 @@
    ]
   }
  },
- "updated": "2026-12-05T19:05+02:00"
+ "updated": "2026-12-05T19:11+02:00"
 }

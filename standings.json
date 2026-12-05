@@ -670,6 +670,18 @@
     },
     {
      "pos": 3,
+     "team": "Περιστέρι",
+     "logo": "https://www.esake.gr/dat/esaketeam/0000000D/photo_new_30338F54.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "6-3",
+      "-8",
+      "15"
+     ]
+    },
+    {
+     "pos": 4,
      "team": "Άρης",
      "logo": "https://www.esake.gr/dat/esaketeam/00000005/photo_new_6A11CE7A.png",
      "paok": false,
@@ -681,7 +693,19 @@
      ]
     },
     {
-     "pos": 4,
+     "pos": 5,
+     "team": "Κολοσσός Ρόδου",
+     "logo": "https://www.esake.gr/dat/esaketeam/0000000A/photo_new_5DC7EFBA.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "5-4",
+      "27",
+      "14"
+     ]
+    },
+    {
+     "pos": 6,
      "team": "Ολυμπιακός",
      "logo": "https://www.esake.gr/dat/esaketeam/00000002/photo_new_7F6C9D90.png",
      "paok": false,
@@ -693,43 +717,31 @@
      ]
     },
     {
-     "pos": 5,
-     "team": "Περιστέρι",
-     "logo": "https://www.esake.gr/dat/esaketeam/0000000D/photo_new_30338F54.png",
-     "paok": false,
-     "cells": [
-      "8",
-      "5-3",
-      "-21",
-      "13"
-     ]
-    },
-    {
-     "pos": 6,
+     "pos": 7,
      "team": "Καρδίτσα",
      "logo": "https://www.esake.gr/dat/esaketeam/B742845D/photo_new_04E98281.png",
      "paok": false,
      "cells": [
-      "8",
-      "4-4",
-      "7",
-      "12"
-     ]
-    },
-    {
-     "pos": 7,
-     "team": "Κολοσσός Ρόδου",
-     "logo": "https://www.esake.gr/dat/esaketeam/0000000A/photo_new_5DC7EFBA.png",
-     "paok": false,
-     "cells": [
-      "8",
-      "4-4",
-      "24",
-      "12"
+      "9",
+      "4-5",
+      "-6",
+      "13"
      ]
     },
     {
      "pos": 8,
+     "team": "ΑΕΚ",
+     "logo": "https://www.esake.gr/dat/esaketeam/00000010/photo_new_2BF3BBDA.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "3-6",
+      "-31",
+      "12"
+     ]
+    },
+    {
+     "pos": 9,
      "team": "Δόξα Λευκάδας",
      "logo": "https://www.esake.gr/dat/esaketeam/3CA10C07/photo_new_6AE0FF13.png",
      "paok": false,
@@ -737,18 +749,6 @@
       "8",
       "3-5",
       "-19",
-      "11"
-     ]
-    },
-    {
-     "pos": 9,
-     "team": "ΑΕΚ",
-     "logo": "https://www.esake.gr/dat/esaketeam/00000010/photo_new_2BF3BBDA.png",
-     "paok": false,
-     "cells": [
-      "8",
-      "3-5",
-      "-28",
       "11"
      ]
     },
@@ -1876,6 +1876,20 @@
     },
     {
      "pos": 8,
+     "team": "ΓΣ ΠΕΡΙΣΤΕΡΙΟΥ",
+     "logo": "https://koecdn.twic.pics/media/peristeri3-1771358253-dRhtXJk1.png",
+     "paok": false,
+     "cells": [
+      "11",
+      "4",
+      "0",
+      "7",
+      "137-178",
+      "12"
+     ]
+    },
+    {
+     "pos": 9,
      "team": "ΕΘΝΙΚΟΣ ΟΦΠΦ",
      "logo": "https://koecdn.twic.pics/media/shma-ethniku-ofpf-1758038638-0PxACujw.png",
      "paok": false,
@@ -1889,7 +1903,7 @@
      ]
     },
     {
-     "pos": 9,
+     "pos": 10,
      "team": "ΝΟ ΧΙΟΥ ΑΥΡΑ",
      "logo": "https://koecdn.twic.pics/media/logo-1u6opn9-1757681672-ImWgfrk6.jpg",
      "paok": false,
@@ -1900,20 +1914,6 @@
       "7",
       "138-189",
       "10"
-     ]
-    },
-    {
-     "pos": 10,
-     "team": "ΓΣ ΠΕΡΙΣΤΕΡΙΟΥ",
-     "logo": "https://koecdn.twic.pics/media/peristeri3-1771358253-dRhtXJk1.png",
-     "paok": false,
-     "cells": [
-      "10",
-      "3",
-      "0",
-      "7",
-      "120-164",
-      "9"
      ]
     },
     {
@@ -1950,11 +1950,11 @@
      "logo": "https://koecdn.twic.pics/media/glyfada-1757496556-dcU9OmwO.jpg",
      "paok": false,
      "cells": [
-      "10",
+      "11",
       "0",
       "3",
-      "7",
-      "77-160",
+      "8",
+      "91-177",
       "3"
      ]
     },

@@ -238,7 +238,6 @@ async function txMerge(db, fromNick, toNick) {
   if (!b.prefs && a.prefs) await users.updateOne({ _id: b._id }, { $set: { prefs: a.prefs } });
   return { status: 200, from: a.nick, to: b.nick, offers: o1.modifiedCount + o2.modifiedCount, claims: c1.modifiedCount, devices: p1.modifiedCount, dropped };
 }
-}
 
 async function stats(db) {
   const { service } = await import("./health.js");

@@ -9240,10 +9240,10 @@
        "logo": "https://www.esake.gr/dat/esaketeam/0000000C/photo_new_13BEDD3A.png",
        "paok": true,
        "cells": [
-        "8",
-        "8-0",
-        "86",
-        "16"
+        "9",
+        "9-0",
+        "128",
+        "18"
        ]
       },
       {
@@ -9356,18 +9356,6 @@
       },
       {
        "pos": 11,
-       "team": "Μύκονος",
-       "logo": "https://www.esake.gr/dat/esaketeam/BB4B460F/photo_new_62684735.png",
-       "paok": false,
-       "cells": [
-        "8",
-        "2-6",
-        "-70",
-        "10"
-       ]
-      },
-      {
-       "pos": 12,
        "team": "Μαρούσι",
        "logo": "https://www.esake.gr/dat/esaketeam/0000000F/photo_new_FC6AF74E.png",
        "paok": false,
@@ -9379,7 +9367,31 @@
        ]
       },
       {
+       "pos": 12,
+       "team": "Μύκονος",
+       "logo": "https://www.esake.gr/dat/esaketeam/BB4B460F/photo_new_62684735.png",
+       "paok": false,
+       "cells": [
+        "8",
+        "2-6",
+        "-70",
+        "10"
+       ]
+      },
+      {
        "pos": 13,
+       "team": "Προμηθέας Πάτρας",
+       "logo": "https://www.esake.gr/dat/esaketeam/2A25C696/photo_new_4BF0C19C.png",
+       "paok": false,
+       "cells": [
+        "9",
+        "1-8",
+        "-183",
+        "10"
+       ]
+      },
+      {
+       "pos": 14,
        "team": "Vikos Falcons",
        "logo": "https://www.esake.gr/dat/esaketeam/0041ADCB/photo_new_FE76D0B4.png",
        "paok": false,
@@ -9387,18 +9399,6 @@
         "8",
         "1-7",
         "-100",
-        "9"
-       ]
-      },
-      {
-       "pos": 14,
-       "team": "Προμηθέας Πάτρας",
-       "logo": "https://www.esake.gr/dat/esaketeam/2A25C696/photo_new_4BF0C19C.png",
-       "paok": false,
-       "cells": [
-        "8",
-        "1-7",
-        "-141",
         "9"
        ]
       }
@@ -10607,6 +10607,18 @@
       },
       {
        "pos": 3,
+       "team": "ΠΑΣ ΓΙΑΝΝΙΝΑ",
+       "logo": "https://apps.basket.gr/clubs/349/logo",
+       "paok": false,
+       "cells": [
+        "9",
+        "6-3",
+        "24",
+        "15"
+       ]
+      },
+      {
+       "pos": 4,
        "team": "ΠΑΝΑΘΗΝΑΪΚΟΣ ΑΟ",
        "logo": "https://apps.basket.gr/club-teams/2/logo",
        "paok": false,
@@ -10615,18 +10627,6 @@
         "6-2",
         "148",
         "14"
-       ]
-      },
-      {
-       "pos": 4,
-       "team": "ΠΑΣ ΓΙΑΝΝΙΝΑ",
-       "logo": "https://apps.basket.gr/clubs/349/logo",
-       "paok": false,
-       "cells": [
-        "8",
-        "5-3",
-        "-5",
-        "13"
        ]
       },
       {
@@ -10691,18 +10691,6 @@
       },
       {
        "pos": 10,
-       "team": "ΑΟ ΑΜΥΝΤΑΣ",
-       "logo": "https://apps.basket.gr/clubs/493/logo",
-       "paok": false,
-       "cells": [
-        "8",
-        "2-6",
-        "-45",
-        "10"
-       ]
-      },
-      {
-       "pos": 11,
        "team": "KRONOS BC PLASIS",
        "logo": "https://apps.basket.gr/clubs/31/logo",
        "paok": false,
@@ -10714,15 +10702,27 @@
        ]
       },
       {
+       "pos": 11,
+       "team": "ΑΟ ΑΜΥΝΤΑΣ",
+       "logo": "https://apps.basket.gr/clubs/493/logo",
+       "paok": false,
+       "cells": [
+        "8",
+        "2-6",
+        "-45",
+        "10"
+       ]
+      },
+      {
        "pos": 12,
        "team": "ΑΣ ΑΡΗΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
        "logo": "https://apps.basket.gr/clubs/1/logo",
        "paok": false,
        "cells": [
-        "8",
-        "1-7",
-        "-91",
-        "9"
+        "9",
+        "1-8",
+        "-120",
+        "10"
        ]
       }
      ]
@@ -13165,6 +13165,20 @@
      "rows": [
       {
        "pos": 1,
+       "team": "ΑΚΑΔ. ΠΟΔ. ΘΕΣΣΑΛΟΝΙΚΗΣ 2020 (1)",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "7",
+        "6",
+        "1",
+        "0",
+        "46-4",
+        "19"
+       ]
+      },
+      {
+       "pos": 2,
        "team": "ΠΑΟΚ",
        "logo": "",
        "paok": true,
@@ -13178,7 +13192,7 @@
        ]
       },
       {
-       "pos": 2,
+       "pos": 3,
        "team": "ΑΧΙΛΛΕΑΣ ΤΡΙΑΝΔΡΙΑΣ",
        "logo": "https://paokalendar.gr/crests/0ef2961e8391d905.gif",
        "paok": false,
@@ -13192,7 +13206,7 @@
        ]
       },
       {
-       "pos": 3,
+       "pos": 4,
        "team": "ΑΣΤΕΡΙΑ",
        "logo": "",
        "paok": false,
@@ -13203,20 +13217,6 @@
         "1",
         "21-14",
         "18"
-       ]
-      },
-      {
-       "pos": 4,
-       "team": "ΑΚΑΔ. ΠΟΔ. ΘΕΣΣΑΛΟΝΙΚΗΣ 2020 (1)",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "6",
-        "5",
-        "1",
-        "0",
-        "41-2",
-        "16"
        ]
       },
       {
@@ -13645,11 +13645,11 @@
        "logo": "",
        "paok": false,
        "cells": [
-        "5",
+        "6",
         "2",
         "0",
-        "3",
-        "15-11",
+        "4",
+        "17-16",
         "6"
        ]
       },
@@ -14351,6 +14351,20 @@
       },
       {
        "pos": 9,
+       "team": "ΚΑΜΠΑΝΙΑΚΟΣ",
+       "logo": "https://paokalendar.gr/crests/d7ad81ac6dc3c37f.png",
+       "paok": false,
+       "cells": [
+        "7",
+        "5",
+        "0",
+        "2",
+        "39-20",
+        "15"
+       ]
+      },
+      {
+       "pos": 10,
        "team": "ΑΕ ΝΕΩΝ ΣΙΝΔΟΥ",
        "logo": "",
        "paok": false,
@@ -14364,7 +14378,7 @@
        ]
       },
       {
-       "pos": 10,
+       "pos": 11,
        "team": "ΑΚΑΔ. Γ. ΚΟΥΔΑΣ",
        "logo": "",
        "paok": false,
@@ -14378,7 +14392,7 @@
        ]
       },
       {
-       "pos": 11,
+       "pos": 12,
        "team": "ΜΠΕΜΠΗΔΕΣ 2000 (1)",
        "logo": "",
        "paok": false,
@@ -14392,7 +14406,7 @@
        ]
       },
       {
-       "pos": 12,
+       "pos": 13,
        "team": "ΔΟΞΑ ΠΕΝΤΑΛΟΦΟΥ",
        "logo": "https://paokalendar.gr/crests/0712481f728ae639.png",
        "paok": false,
@@ -14406,7 +14420,7 @@
        ]
       },
       {
-       "pos": 13,
+       "pos": 14,
        "team": "ΣΚΙΟΥΡΟΙ (1)",
        "logo": "https://paokalendar.gr/crests/79c866141c19bde5.png",
        "paok": false,
@@ -14420,7 +14434,7 @@
        ]
       },
       {
-       "pos": 14,
+       "pos": 15,
        "team": "ΑΟ ΝΕΑΣ ΕΥΚΑΡΠΙΑΣ",
        "logo": "",
        "paok": false,
@@ -14434,7 +14448,7 @@
        ]
       },
       {
-       "pos": 15,
+       "pos": 16,
        "team": "ΖΗΤΑ ΕΠΤΑ (1)",
        "logo": "",
        "paok": false,
@@ -14444,20 +14458,6 @@
         "0",
         "2",
         "26-12",
-        "12"
-       ]
-      },
-      {
-       "pos": 16,
-       "team": "ΚΑΜΠΑΝΙΑΚΟΣ",
-       "logo": "https://paokalendar.gr/crests/d7ad81ac6dc3c37f.png",
-       "paok": false,
-       "cells": [
-        "6",
-        "4",
-        "0",
-        "2",
-        "30-18",
         "12"
        ]
       },
@@ -14785,6 +14785,20 @@
       },
       {
        "pos": 40,
+       "team": "ΑΧΙΛΛΕΑΣ ΤΡΙΑΝΔΡΙΑΣ",
+       "logo": "https://paokalendar.gr/crests/0ef2961e8391d905.gif",
+       "paok": false,
+       "cells": [
+        "7",
+        "1",
+        "1",
+        "5",
+        "7-32",
+        "4"
+       ]
+      },
+      {
+       "pos": 41,
        "team": "ΑΚΑΔ. ΠΟΔ. ΝΕΑΠΟΛΗΣ",
        "logo": "",
        "paok": false,
@@ -14798,21 +14812,21 @@
        ]
       },
       {
-       "pos": 41,
+       "pos": 42,
        "team": "ΠΟ ΜΑΛΑΚΟΠΗΣ ΠΥΛΑΙΑΣ",
        "logo": "",
        "paok": false,
        "cells": [
-        "5",
+        "6",
         "1",
         "0",
-        "4",
-        "10-22",
+        "5",
+        "11-24",
         "3"
        ]
       },
       {
-       "pos": 42,
+       "pos": 43,
        "team": "ΗΡΑΚΛΗΣ ΑΜΠΕΛΟΚΗΠΩΝ",
        "logo": "https://paokalendar.gr/crests/e12600e7d637395b.svg",
        "paok": false,
@@ -14826,7 +14840,7 @@
        ]
       },
       {
-       "pos": 43,
+       "pos": 44,
        "team": "ΑΕ ΕΥΟΣΜΟΥ",
        "logo": "",
        "paok": false,
@@ -14840,7 +14854,7 @@
        ]
       },
       {
-       "pos": 44,
+       "pos": 45,
        "team": "ΔΟΞΑ ΑΔΕΝΔΡΟΥ",
        "logo": "",
        "paok": false,
@@ -14851,20 +14865,6 @@
         "6",
         "5-38",
         "3"
-       ]
-      },
-      {
-       "pos": 45,
-       "team": "ΑΧΙΛΛΕΑΣ ΤΡΙΑΝΔΡΙΑΣ",
-       "logo": "https://paokalendar.gr/crests/0ef2961e8391d905.gif",
-       "paok": false,
-       "cells": [
-        "6",
-        "0",
-        "1",
-        "5",
-        "5-31",
-        "1"
        ]
       },
       {
@@ -14901,11 +14901,11 @@
        "logo": "",
        "paok": false,
        "cells": [
-        "3",
+        "4",
         "0",
         "0",
-        "3",
-        "2-13",
+        "4",
+        "4-22",
         "0"
        ]
       },
@@ -15181,11 +15181,11 @@
        "logo": "",
        "paok": false,
        "cells": [
-        "8",
-        "5",
+        "9",
+        "6",
         "3",
-        "17-12",
-        "13"
+        "20-12",
+        "15"
        ]
       },
       {
@@ -15285,11 +15285,11 @@
        "logo": "",
        "paok": false,
        "cells": [
-        "8",
+        "9",
         "0",
-        "8",
-        "10-24",
-        "8"
+        "9",
+        "10-27",
+        "9"
        ]
       }
      ]
@@ -18183,5 +18183,5 @@
    ]
   }
  },
- "updated": "2026-12-05T18:04+02:00"
+ "updated": "2026-12-05T19:05+02:00"
 }

@@ -4443,6 +4443,7 @@
      "home": "Γ.Α.Σ ΚΙΛΚΙΣ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
+     "venue": "ΔΑΚ Κιλκίς",
      "competition": "Handball Premier",
      "round": "11η Αγωνιστική",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
@@ -18154,5 +18155,5 @@
    ]
   }
  },
- "updated": "2026-12-05T00:07+02:00"
+ "updated": "2026-12-05T02:05+02:00"
 }

@@ -9722,11 +9722,11 @@
        "logo": "https://paokalendar.gr/crests/e27a2e131bfbde8d.png",
        "paok": false,
        "cells": [
+        "8",
         "7",
-        "6",
         "1",
-        "+220",
-        "13"
+        "+303",
+        "15"
        ]
       },
       {
@@ -9735,15 +9735,28 @@
        "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
        "paok": false,
        "cells": [
-        "6",
-        "6",
+        "7",
+        "7",
         "0",
-        "+402",
-        "12"
+        "+457",
+        "14"
        ]
       },
       {
        "pos": 3,
+       "team": "ΝΕΑΠΟΛΗ ΑΚΠΚ",
+       "logo": "https://paokalendar.gr/crests/73f92b95a4cc80c0.png",
+       "paok": false,
+       "cells": [
+        "8",
+        "4",
+        "4",
+        "+137",
+        "12"
+       ]
+      },
+      {
+       "pos": 4,
        "team": "ΠΑΟΚ",
        "logo": "",
        "paok": true,
@@ -9752,19 +9765,6 @@
         "4",
         "3",
         "+61",
-        "11"
-       ]
-      },
-      {
-       "pos": 4,
-       "team": "ΝΕΑΠΟΛΗ ΑΚΠΚ",
-       "logo": "https://paokalendar.gr/crests/73f92b95a4cc80c0.png",
-       "paok": false,
-       "cells": [
-        "7",
-        "4",
-        "3",
-        "+192",
         "11"
        ]
       },
@@ -9800,11 +9800,11 @@
        "logo": "https://paokalendar.gr/crests/53ad44874cf80e36.png",
        "paok": false,
        "cells": [
-        "6",
+        "7",
         "0",
-        "6",
-        "-392",
-        "6"
+        "7",
+        "-475",
+        "7"
        ]
       },
       {
@@ -18204,5 +18204,5 @@
    ]
   }
  },
- "updated": "2026-12-05T20:34+02:00"
+ "updated": "2026-12-05T20:50+02:00"
 }

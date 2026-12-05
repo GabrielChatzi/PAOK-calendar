@@ -658,6 +658,18 @@
     },
     {
      "pos": 2,
+     "team": "Άρης",
+     "logo": "https://www.esake.gr/dat/esaketeam/00000005/photo_new_6A11CE7A.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "7-2",
+      "95",
+      "16"
+     ]
+    },
+    {
+     "pos": 3,
      "team": "Παναθηναϊκός",
      "logo": "https://www.esake.gr/dat/esaketeam/00000001/photo_new_160CD854.png",
      "paok": false,
@@ -669,7 +681,7 @@
      ]
     },
     {
-     "pos": 3,
+     "pos": 4,
      "team": "Περιστέρι",
      "logo": "https://www.esake.gr/dat/esaketeam/0000000D/photo_new_30338F54.png",
      "paok": false,
@@ -678,18 +690,6 @@
       "6-3",
       "-8",
       "15"
-     ]
-    },
-    {
-     "pos": 4,
-     "team": "Άρης",
-     "logo": "https://www.esake.gr/dat/esaketeam/00000005/photo_new_6A11CE7A.png",
-     "paok": false,
-     "cells": [
-      "8",
-      "6-2",
-      "78",
-      "14"
      ]
     },
     {
@@ -718,6 +718,18 @@
     },
     {
      "pos": 7,
+     "team": "Ηρακλής",
+     "logo": "https://www.esake.gr/dat/esaketeam/00000011/photo_new_212846DF.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "4-5",
+      "34",
+      "13"
+     ]
+    },
+    {
+     "pos": 8,
      "team": "Καρδίτσα",
      "logo": "https://www.esake.gr/dat/esaketeam/B742845D/photo_new_04E98281.png",
      "paok": false,
@@ -729,7 +741,7 @@
      ]
     },
     {
-     "pos": 8,
+     "pos": 9,
      "team": "ΑΕΚ",
      "logo": "https://www.esake.gr/dat/esaketeam/00000010/photo_new_2BF3BBDA.png",
      "paok": false,
@@ -741,7 +753,7 @@
      ]
     },
     {
-     "pos": 9,
+     "pos": 10,
      "team": "Δόξα Λευκάδας",
      "logo": "https://www.esake.gr/dat/esaketeam/3CA10C07/photo_new_6AE0FF13.png",
      "paok": false,
@@ -753,27 +765,15 @@
      ]
     },
     {
-     "pos": 10,
-     "team": "Ηρακλής",
-     "logo": "https://www.esake.gr/dat/esaketeam/00000011/photo_new_212846DF.png",
-     "paok": false,
-     "cells": [
-      "8",
-      "3-5",
-      "23",
-      "11"
-     ]
-    },
-    {
      "pos": 11,
      "team": "Μαρούσι",
      "logo": "https://www.esake.gr/dat/esaketeam/0000000F/photo_new_FC6AF74E.png",
      "paok": false,
      "cells": [
-      "8",
-      "2-6",
-      "-36",
-      "10"
+      "9",
+      "2-7",
+      "-47",
+      "11"
      ]
     },
     {
@@ -790,6 +790,18 @@
     },
     {
      "pos": 13,
+     "team": "Vikos Falcons",
+     "logo": "https://www.esake.gr/dat/esaketeam/0041ADCB/photo_new_FE76D0B4.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "1-8",
+      "-117",
+      "10"
+     ]
+    },
+    {
+     "pos": 14,
      "team": "Προμηθέας Πάτρας",
      "logo": "https://www.esake.gr/dat/esaketeam/2A25C696/photo_new_4BF0C19C.png",
      "paok": false,
@@ -798,18 +810,6 @@
       "1-8",
       "-183",
       "10"
-     ]
-    },
-    {
-     "pos": 14,
-     "team": "Vikos Falcons",
-     "logo": "https://www.esake.gr/dat/esaketeam/0041ADCB/photo_new_FE76D0B4.png",
-     "paok": false,
-     "cells": [
-      "8",
-      "1-7",
-      "-100",
-      "9"
      ]
     }
    ]
@@ -1884,7 +1884,7 @@
       "4",
       "0",
       "7",
-      "137-178",
+      "139-179",
       "12"
      ]
     },
@@ -1954,7 +1954,7 @@
       "0",
       "3",
       "8",
-      "91-177",
+      "92-179",
       "3"
      ]
     },

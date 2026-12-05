@@ -224,12 +224,17 @@
 
 <dialog id="nickdlg">
   <form method="dialog" id="nickform">
-    <h3>Διάλεξε ψευδώνυμο</h3>
-    <p class="small muted" style="margin:0 0 14px">Αυτό βλέπουν οι άλλοι. Κρατιέται σε αυτή τη συσκευή· δεν ζητάμε email, κωδικό ή ΑΦΜ.</p>
+    <h3 id="nicktitle">Διάλεξε ψευδώνυμο</h3>
+    <p class="small muted" style="margin:0 0 14px" id="nickhelp">Αυτό βλέπουν οι άλλοι. Κρατιέται σε αυτή τη συσκευή· δεν ζητάμε email, κωδικό ή ΑΦΜ.</p>
     <div class="field">
       <label for="nick">Ψευδώνυμο</label>
-      <input type="text" id="nick" autocomplete="nickname" maxlength="20" placeholder="π.χ. toumba79" required>
+      <input type="text" id="nick" autocomplete="nickname" maxlength="21" placeholder="π.χ. toumba79" required>
     </div>
+    <div class="field" id="codefield" hidden>
+      <label for="logincode">Κωδικός σύνδεσης</label>
+      <input type="text" id="logincode" autocomplete="one-time-code" autocapitalize="characters" maxlength="12" placeholder="π.χ. K7MP-4QXR">
+    </div>
+    <p class="small" style="margin:0 0 12px"><a href="#" id="nickmode">Έχω ήδη ψευδώνυμο από άλλη συσκευή</a></p>
     <p class="small" id="nickerr" style="color:var(--danger);margin:0 0 10px" hidden></p>
     <div class="actions">
       <button class="btn solid" type="submit" value="ok">Συνέχεια</button>
@@ -294,7 +299,11 @@ async function api(action, { method = "GET", body, query = "" } = {}) {
   let data = {};
   try { data = await res.json(); } catch {}
   if (res.status === 401 && token) { setIdentity(null, null); }
-  if (!res.ok) throw new Error((data.error || `Κάτι πήγε στραβά (HTTP ${res.status}).`) + (data.detail ? ` [${data.detail}]` : ""));
+  if (!res.ok) {
+    const err = new Error((data.error || `Κάτι πήγε στραβά (HTTP ${res.status}).`) + (data.detail ? ` [${data.detail}]` : ""));
+    err.status = res.status;
+    throw err;
+  }
   return data;
 }
 const post = (action, body) => api(action, { method: "POST", body });
@@ -359,10 +368,25 @@ function renderWho() {
   $("#who").setAttribute("aria-label", nick ? `Ρυθμίσεις (@${nick})` : "Διάλεξε ψευδώνυμο");
 }
 let nickResolve = null;
+let loginMode = false;
+// Νέο ψευδώνυμο ή είσοδος με κωδικό σύνδεσης (από τις Ρυθμίσεις της άλλης συσκευής ή από εμάς).
+function setLoginMode(on) {
+  loginMode = on;
+  $("#nicktitle").textContent = on ? "Μπες με το ψευδώνυμό σου" : "Διάλεξε ψευδώνυμο";
+  $("#nickhelp").innerHTML = on
+    ? "Πάρε κωδικό σύνδεσης από τη συσκευή όπου είσαι ήδη μέσα: <strong>Ρυθμίσεις → Σύνδεση σε άλλη συσκευή</strong>. Αν δεν έχεις πια πρόσβαση εκεί, γράψε μας στο <a href=\"mailto:info@paokalendar.gr\">info@paokalendar.gr</a> με το ψευδώνυμό σου."
+    : "Αυτό βλέπουν οι άλλοι. Κρατιέται σε αυτή τη συσκευή· δεν ζητάμε email, κωδικό ή ΑΦΜ.";
+  $("#codefield").hidden = !on;
+  $("#logincode").required = on;
+  $("#nickmode").textContent = on ? "Θέλω νέο ψευδώνυμο" : "Έχω ήδη ψευδώνυμο από άλλη συσκευή";
+  $("#nickerr").hidden = true;
+}
+$("#nickmode").addEventListener("click", (e) => { e.preventDefault(); setLoginMode(!loginMode); (loginMode && $("#nick").value ? $("#logincode") : $("#nick")).focus(); });
 function needNick() {
   if (token) return Promise.resolve(true);
   return new Promise((resolve) => {
     nickResolve = resolve;
+    setLoginMode(false);
     $("#nickerr").hidden = true;
     $("#nickdlg").showModal();
     $("#nick").focus();
@@ -372,13 +396,19 @@ $("#nickform").addEventListener("submit", async (e) => {
   e.preventDefault();
   const n = $("#nick").value.trim();
   try {
-    const r = await post("register", { nick: n });
+    const r = loginMode ? await post("login", { nick: n, code: $("#logincode").value }) : await post("register", { nick: n });
     setIdentity(r.token, r.nick);
     $("#nickdlg").close();
     // Η ενέργεια που ζήτησε το ψευδώνυμο συνεχίζει μόνη της και ανανεώνει την οθόνη.
     nickResolve?.(true); nickResolve = null;
   } catch (err) {
     $("#nickerr").textContent = err.message; $("#nickerr").hidden = false;
+    // Το ψευδώνυμο υπάρχει: μάλλον είναι δικό του από άλλη συσκευή, οπότε ανοίγει η είσοδος με κωδικό.
+    if (!loginMode && err.status === 409) {
+      setLoginMode(true);
+      $("#nickerr").textContent = `Το @${n} υπάρχει ήδη. Αν είναι δικό σου, γράψε τον κωδικό σύνδεσης· αλλιώς διάλεξε άλλο.`; $("#nickerr").hidden = false;
+      $("#logincode").focus();
+    }
   }
 });
 $("#nickcancel").addEventListener("click", () => { $("#nickdlg").close(); nickResolve?.(false); nickResolve = null; });
@@ -937,11 +967,20 @@ async function viewSettings() {
     <div class="settings">
       <h3>Λογαριασμός</h3>
       <p>Ψευδώνυμο: <strong>@${esc(nick)}</strong> · κρατιέται σε αυτή τη συσκευή.</p>
-      <button class="btn" type="button" id="logout">Αποσύνδεση</button>
+      <p class="small muted">Για να μπεις και από άλλο κινητό, browser ή την εφαρμογή στην αρχική οθόνη, πάρε κωδικό σύνδεσης και γράψ' τον εκεί στο «Έχω ήδη ψευδώνυμο».</p>
+      <div id="codebox"></div>
+      <div class="actions"><button class="btn" type="button" id="getcode">Σύνδεση σε άλλη συσκευή</button>
+        <button class="btn" type="button" id="logout">Αποσύνδεση</button></div>
     </div>`;
   cta();
+  $("#getcode").addEventListener("click", async () => {
+    try {
+      const r = await post("logincode", {});
+      $("#codebox").innerHTML = `<div class="info ok" style="margin:10px 0">${ICON.info}<p>Κωδικός: <strong style="font-size:20px;letter-spacing:2px">${esc(r.code)}</strong><br>Ισχύει ${r.minutes} λεπτά, μία φορά. Μην τον δώσεις σε κανέναν άλλον.</p></div>`;
+    } catch (err) { toast(err.message); }
+  });
   $("#logout").addEventListener("click", () => {
-    if (confirm(`Αποσύνδεση από @${nick} σε αυτή τη συσκευή; Χωρίς το κλειδί της δεν θα μπορείς να ξαναμπείς με το ίδιο ψευδώνυμο.`)) {
+    if (confirm(`Αποσύνδεση από @${nick} σε αυτή τη συσκευή; Για να ξαναμπείς με το ίδιο ψευδώνυμο θα χρειαστείς κωδικό σύνδεσης από άλλη συσκευή όπου είσαι μέσα. Αν δεν έχεις, πάρε έναν τώρα με «Σύνδεση σε άλλη συσκευή».`)) {
       setIdentity(null, null); mine = null; pushOn = false; store.set(PUSH_KEY, null); location.hash = "#/";
     }
   });

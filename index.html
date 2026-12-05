@@ -233,6 +233,10 @@
   .stats-t tr.sum td { font-weight: 700; border-top: 2px solid var(--ink); }
   .txa-match { margin: 18px 0 26px; padding-top: 14px; border-top: 2px solid var(--ink); }
   .txa-match h3 { margin: 0 0 4px; }
+  .txa-users { margin: 18px 0; border-top: 2px solid var(--ink); padding-top: 10px; }
+  .txa-users summary { cursor: pointer; list-style: none; }
+  .txa-users summary h3 { display: inline; }
+  .txa-users summary::after { content: " ▾"; }
   .txa-match h4 { font-size: 15px; letter-spacing: .04em; text-transform: uppercase; margin: 14px 0 6px; }
   table.st.txa-t { table-layout: fixed; }
   table.st.txa-t td, table.st.txa-t th { text-align: left; vertical-align: top; white-space: normal; overflow-wrap: anywhere; }
@@ -3832,6 +3836,32 @@
     if (e.target.id === "cm-form") { e.preventDefault(); customSave(false); }
     if (e.target.id === "ev-form") { e.preventDefault(); eventSave(false); }
     if (e.target.id === "login-form") { e.preventDefault(); adminLogin(); }
+    if (e.target.id === "txa-merge-form") {
+      e.preventDefault();
+      var from = $("txa-merge-from").value.trim(), to = $("txa-merge-to").value.trim(), mo = $("txa-merge-out");
+      if (!from || !to) return;
+      if (!confirm("Μεταφορά όλων από @" + from + " σε @" + to + "; Το @" + from + " θα σβηστεί.")) return;
+      mo.innerHTML = '<p class="help">…</p>';
+      adminPost({ password: adminPass(), action: "tx-merge", from: from, to: to }).then(function (x) {
+        if (!x.r.ok) { mo.innerHTML = '<p class="help">' + esc((x.d && x.d.error) || "Δεν έγινε.") + "</p>"; return; }
+        mo.innerHTML = '<p class="help">Έγινε: @' + esc(x.d.from) + " → @" + esc(x.d.to) + " · " + x.d.offers + " θέσεις, " + x.d.claims + " λίστες, " +
+          x.d.devices + " συσκευές ειδοποιήσεων" + (x.d.dropped ? " · " + x.d.dropped + " διπλές λίστες ακυρώθηκαν" : "") + ".</p>";
+        txaData = null; txaState = ""; setTimeout(render, 1800);
+      }).catch(function () { mo.innerHTML = '<p class="help">Δεν έγινε. Δοκίμασε ξανά.</p>'; });
+      return;
+    }
+    if (e.target.id === "txa-code-form") {
+      e.preventDefault();
+      var who = $("txa-code-nick").value.trim(), out = $("txa-code-out");
+      if (!who) return;
+      out.innerHTML = '<p class="help">…</p>';
+      adminPost({ password: adminPass(), action: "tx-code", nick: who }).then(function (x) {
+        if (!x.r.ok) { out.innerHTML = '<p class="help">' + esc((x.d && x.d.error) || "Δεν έγινε.") + "</p>"; return; }
+        out.innerHTML = '<p class="help">Κωδικός για <b>@' + esc(x.d.nick) + '</b>: <b style="font-size:20px;letter-spacing:2px">' + esc(x.d.code) +
+          "</b><br>Ισχύει " + x.d.hours + " ώρες, μία φορά. Στο paokalendar.gr/metavivaseis: «Είσοδος» → «Έχω ήδη ψευδώνυμο από άλλη συσκευή» → ψευδώνυμο και κωδικός.</p>";
+      }).catch(function () { out.innerHTML = '<p class="help">Δεν έγινε. Δοκίμασε ξανά.</p>'; });
+      return;
+    }
     if (e.target.id === "stats-form") {
       e.preventDefault();
       try { localStorage.setItem("paok-admin-pass", $("stats-pass").value); } catch (x) {}
@@ -5596,7 +5626,20 @@
   }
 
   // ---- Μεταβιβάσεις διαρκείας (διαχειριστής): όσοι δίνουν και όσοι ζητούν, ανά αγώνα (api/admin.js, action «tx»).
-  var txaData = null, txaState = "";
+  var txaData = null, txaState = "", txaQuery = "";
+  // Αναζήτηση χρήστη: χωρίς τόνους και πεζά/κεφαλαία, ώστε «mixalhs» να βρίσκει και το «Mixalhs».
+  function txaNorm(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^@/, ""); }
+  function txaFilter() {
+    var q = txaNorm(txaQuery), shown = 0;
+    document.querySelectorAll(".txa-users tr[data-nick]").forEach(function (tr) {
+      var on = !q || tr.getAttribute("data-nick").indexOf(q) >= 0;
+      tr.hidden = !on; if (on) shown++;
+    });
+    var none = $("txa-search-none"); if (none) none.hidden = shown > 0;
+  }
+  document.addEventListener("input", function (e) {
+    if (e.target && e.target.id === "txa-search") { txaQuery = e.target.value; txaFilter(); }
+  });
   var TXA_OFFER = {
     open: "Ελεύθερη", transferred: "Μεταβιβάστηκε, περιμένει «Το πήρα»", received: "Παραδόθηκε ✓", closed: "Ολοκληρώθηκε ✓",
     withdrawn: "Αποσύρθηκε", reclaimed: "Ο κάτοχος θα πάει τελικά", expired: "Έληξε χωρίς παραλήπτη"
@@ -5664,10 +5707,25 @@
         "</section>";
     };
     return head +
+      '<form class="admin-box" id="txa-code-form"><label class="adm-field wide"><span>Κωδικός σύνδεσης για χρήστη που έχασε τη συσκευή του</span>' +
+        '<input id="txa-code-nick" type="text" placeholder="ψευδώνυμο" autocomplete="off" autocapitalize="off"></label>' +
+        '<div class="actions"><button type="submit" class="btn">Δημιουργία κωδικού</button></div><div id="txa-code-out"></div></form>' +
       '<p class="lede">' + txaData.users + " χρήστες · " + tot(upcoming, function (x) { return x.offers.length; }) + " θέσεις και " +
         tot(upcoming, function (x) { return x.claims.length; }) + " αιτήματα στους επόμενους αγώνες. Ο ΑΦΜ δεν φαίνεται εδώ.</p>" +
       (upcoming.length ? upcoming.map(card).join("") : '<p class="empty">Δεν υπάρχει κάτι για τους επόμενους αγώνες.</p>') +
       (past.length ? '<h3 class="txa-past">Τελευταίες 2 μέρες</h3>' + past.map(card).join("") : "") +
+      '<details class="txa-users"' + (txaQuery ? " open" : "") + '><summary><h3>Χρήστες (' + (txaData.people || []).length + ")</h3></summary>" +
+        '<p class="help">Νεότεροι πρώτα. «Συσκευές»: σε πόσες συσκευές/browser έχει μπει. Αν κάποιος έφτιαξε δεύτερο ψευδώνυμο, μετέφερε τις κινήσεις του από κάτω.</p>' +
+        '<label class="adm-field wide"><span>Αναζήτηση</span><input id="txa-search" type="search" placeholder="ψευδώνυμο" autocomplete="off" autocapitalize="off" value="' + esc(txaQuery) + '"></label>' +
+        '<p class="help" id="txa-search-none" hidden>Κανένας χρήστης με αυτό.</p>' +
+        table(["Ψευδώνυμο", "Δίνει / Ζητά", "Συσκευές"], (txaData.people || []).map(function (u) {
+          return '<tr data-nick="' + esc(txaNorm(u.nick)) + '"' + (txaQuery && txaNorm(u.nick).indexOf(txaNorm(txaQuery)) < 0 ? " hidden" : "") + "><td><b>" + esc(u.nick) + "</b><br><small>από " + esc(when(u.created)) + (u.code ? " · έχει ενεργό κωδικό" : "") + "</small></td><td>" +
+            u.offers + " / " + u.claims + "</td><td>" + u.devices + "</td></tr>";
+        })) +
+        '<form class="admin-box" id="txa-merge-form"><p class="help"><b>Μεταφορά λογαριασμού:</b> όλες οι θέσεις, οι λίστες και οι συσκευές του πρώτου περνούν στον δεύτερο και ο πρώτος σβήνεται. Μπαίνει μετά με το ψευδώνυμο του δεύτερου από όλες τις συσκευές του.</p>' +
+        '<label class="adm-field"><span>Από (θα σβηστεί)</span><input id="txa-merge-from" type="text" autocomplete="off" autocapitalize="off"></label>' +
+        '<label class="adm-field"><span>Σε (μένει)</span><input id="txa-merge-to" type="text" autocomplete="off" autocapitalize="off"></label>' +
+        '<div class="actions"><button type="submit" class="btn">Μεταφορά</button></div><div id="txa-merge-out"></div></form></details>' +
       '<div class="actions"><button type="button" class="btn" data-act="txa-reload">Ανανέωση</button>' +
       '<a class="btn" href="/metavivaseis/">Άνοιγμα μεταβιβάσεων</a></div></div>' + footerHtml();
   }

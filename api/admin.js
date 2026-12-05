@@ -20,6 +20,8 @@
 //                                                   (ψευδώνυμα, θέσεις, κατάσταση· χωρίς ΑΦΜ), από 2 μέρες πριν και μετά
 //   POST {password, action: "tx-code", nick}        κωδικός σύνδεσης (48 ώρες) για χρήστη των μεταβιβάσεων που
 //                                                   έχασε τη συσκευή του· μπαίνει με «Έχω ήδη ψευδώνυμο»
+//   POST {password, action: "tx-merge", from, to}  μεταφορά θέσεων/λιστών/συσκευών από το ψευδώνυμο «from» στο «to»·
+//                                                   το «from» σβήνεται (π.χ. διπλός λογαριασμός σε άλλη συσκευή)
 //   POST {password, action: "stats"}                στατιστικά: εγκαταστάσεις (συλλογή devices, βλ. health.js),
 //                                                   συσκευές με ειδοποιήσεις ανά υπηρεσία και θέμα
 //   POST {password, action: "info-save", nt, tv, tvUrl, time, venue, status, reason}
@@ -194,7 +196,48 @@ async function txOverview(db) {
     m.offers.sort((a, b) => new Date(a.created) - new Date(b.created));
     m.claims.sort((a, b) => new Date(a.priority) - new Date(b.priority));
   }
-  return { matches, users: await db.collection("tx_users").countDocuments({ demo: { $ne: true } }) };
+  // Όλοι οι χρήστες, με το πόσες θέσεις έδωσαν / λίστες μπήκαν (για να βρεθεί π.χ. διπλός λογαριασμός).
+  const all = await db.collection("tx_users").find({ demo: { $ne: true } },
+    { projection: { nick: 1, created: 1, tokens: 1, loginUntil: 1 } }).sort({ created: -1 }).toArray();
+  const count = async (col, field) => Object.fromEntries((await db.collection(col).aggregate([
+    { $group: { _id: "$" + field, n: { $sum: 1 } } }]).toArray()).map((r) => [r._id, r.n]));
+  const [given, asked] = await Promise.all([count("tx_offers", "ownerId"), count("tx_claims", "userId")]);
+  const people = all.map((u) => ({ nick: u.nick, created: u.created, devices: 1 + (u.tokens?.length || 0),
+    code: u.loginUntil > new Date(), offers: given[u._id] || 0, claims: asked[u._id] || 0 }));
+  return { matches, users: people.length, people };
+}
+
+// Μεταφορά όλων των θέσεων / λιστών από έναν λογαριασμό σε άλλον (π.χ. όποιος έφτιαξε νέο ψευδώνυμο σε
+// άλλη συσκευή). Ο λογαριασμός «from» σβήνεται· οι συσκευές του (κλειδιά, ειδοποιήσεις) περνούν στον «to».
+async function txMerge(db, fromNick, toNick) {
+  const users = db.collection("tx_users");
+  const find = (n) => users.findOne({ nickLower: String(n || "").trim().replace(/^@/, "").toLocaleLowerCase("el"), demo: { $ne: true } });
+  const [a, b] = await Promise.all([find(fromNick), find(toNick)]);
+  if (!a || !b) return { status: 404, error: `Δεν υπάρχει χρήστης @${!a ? fromNick : toNick}.` };
+  if (a._id === b._id) return { status: 400, error: "Είναι ο ίδιος λογαριασμός." };
+  const claims = db.collection("tx_claims");
+  // Αν είναι και οι δύο στη λίστα του ίδιου αγώνα, κρατιέται η παλαιότερη θέση στη σειρά.
+  const dup = await claims.find({ userId: { $in: [a._id, b._id] }, status: { $in: ["waiting", "assigned"] } }).toArray();
+  const byMatch = {};
+  for (const c of dup) (byMatch[c.matchId] ??= []).push(c);
+  let dropped = 0;
+  for (const list of Object.values(byMatch)) {
+    if (list.length < 2) continue;
+    list.sort((x, y) => (x.status === "assigned" ? -1 : y.status === "assigned" ? 1 : new Date(x.priority) - new Date(y.priority)));
+    for (const c of list.slice(1)) if (c.status === "waiting") { await claims.updateOne({ _id: c._id }, { $set: { status: "cancelled", updated: new Date() } }); dropped++; }
+  }
+  const [o1, o2, c1, p1] = await Promise.all([
+    db.collection("tx_offers").updateMany({ ownerId: a._id }, { $set: { ownerId: b._id } }),
+    db.collection("tx_offers").updateMany({ recipientId: a._id }, { $set: { recipientId: b._id } }),
+    claims.updateMany({ userId: a._id }, { $set: { userId: b._id } }),
+    db.collection("tx_push").updateMany({ userId: a._id }, { $set: { userId: b._id } }),
+  ]);
+  const keys = [a.tokenHash, ...(a.tokens || [])].filter(Boolean);
+  await users.deleteOne({ _id: a._id });
+  if (keys.length) await users.updateOne({ _id: b._id }, { $push: { tokens: { $each: keys, $slice: -10 } } });
+  if (!b.prefs && a.prefs) await users.updateOne({ _id: b._id }, { $set: { prefs: a.prefs } });
+  return { status: 200, from: a.nick, to: b.nick, offers: o1.modifiedCount + o2.modifiedCount, claims: c1.modifiedCount, devices: p1.modifiedCount, dropped };
+}
 }
 
 async function stats(db) {
@@ -674,6 +717,10 @@ async function handle(req, res) {
 
   if (body.action === "stats") return send(res, 200, await stats(await getDb()));
   if (body.action === "tx") return send(res, 200, await txOverview(await getDb()));
+  if (body.action === "tx-merge") {
+    const r = await txMerge(await getDb(), body.from, body.to);
+    return send(res, r.status, r);
+  }
   if (body.action === "tx-code") {
     const nick = String(body.nick || "").trim().replace(/^@/, "").slice(0, 20);
     const users = (await getDb()).collection("tx_users");

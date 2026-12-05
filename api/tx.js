@@ -24,7 +24,9 @@
 // - Ο ΑΦΜ τον βλέπει μόνο ο κάτοχος, και σβήνεται στο «Το πήρα», σε κάθε ακύρωση και στο κλείσιμο.
 //
 // Συλλογές MongoDB (ίδια βάση με τις ειδοποιήσεις):
-//   tx_users   {_id, nick, nickLower, tokenHash, created, prefs.<football|basketball>.gate ("" = οποιαδήποτε)}
+//   tx_users   {_id, nick, nickLower, tokenHash, tokens: [hash] (κλειδιά άλλων συσκευών), created,
+//               prefs.<football|basketball>.gate ("" = οποιαδήποτε),
+//               loginHash, loginUntil, loginTries (κωδικός σύνδεσης σε άλλη συσκευή: από τις Ρυθμίσεις ή τον διαχειριστή)}
 //   tx_offers  {_id, matchId, section, matchStart, ownerId, gate, gateKey, block, row, seat, note, status,
 //               recipientId, claimId, step, due, late, rescued, afm, altNotified[], sent{}, created, updated}
 //              status: open → assigned → transferred → received → closed
@@ -168,6 +170,22 @@ async function openMatch(id) {
 const newId = () => crypto.randomBytes(9).toString("base64url");
 const hash = (t) => crypto.createHash("sha256").update(t).digest("hex");
 
+// Κωδικός σύνδεσης: 8 χαρακτήρες χωρίς όσους μπερδεύονται (0/O, 1/I/L), π.χ. «K7MP-4QXR».
+const LOGIN_ABC = "ABCDEFGHJKMNPQRSTUVWXYZ23456789";
+const LOGIN_FOR = 15 * 60 * 1000;
+export const LOGIN_FOR_ADMIN = 48 * 3600 * 1000;
+const LOGIN_TRIES = 5;
+export function loginCode(v) {
+  const t = String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  return t.length === 8 ? t : "";
+}
+export async function newLoginCode(c, userId, ms) {
+  const bytes = crypto.randomBytes(8);
+  const code = Array.from(bytes, (b) => LOGIN_ABC[b % LOGIN_ABC.length]).join("");
+  await c.users.updateOne({ _id: userId }, { $set: { loginHash: hash(code), loginUntil: new Date(Date.now() + ms), loginTries: 0 } });
+  return code.slice(0, 4) + "-" + code.slice(4);
+}
+
 class Fail extends Error {
   constructor(status, message) { super(message); this.status = status; }
 }
@@ -229,6 +247,7 @@ async function cols() {
   indexesReady ??= Promise.all([
     c.users.createIndex({ nickLower: 1 }, { unique: true }),
     c.users.createIndex({ tokenHash: 1 }, { unique: true }),
+    c.users.createIndex({ tokens: 1 }, { unique: true, sparse: true }),
     c.offers.createIndex({ matchId: 1, status: 1 }),
     c.offers.createIndex({ ownerId: 1 }),
     c.offers.createIndex({ recipientId: 1 }),
@@ -243,7 +262,8 @@ async function cols() {
 
 async function currentUser(req, c, { required = true } = {}) {
   const m = /^Bearer ([A-Za-z0-9_-]{20,100})$/.exec(req.headers.authorization || "");
-  const user = m ? await c.users.findOne({ tokenHash: hash(m[1]) }) : null;
+  const h = m ? hash(m[1]) : null;
+  const user = h ? await c.users.findOne({ $or: [{ tokenHash: h }, { tokens: h }] }) : null;
   if (!user && required) fail(401, "Χρειάζεται ψευδώνυμο για αυτή την ενέργεια.");
   return user;
 }
@@ -816,10 +836,36 @@ const actions = {
     try {
       await c.users.insertOne({ _id: newId(), nick, nickLower: nick.toLocaleLowerCase("el"), tokenHash: hash(token), created: new Date() });
     } catch (e) {
-      if (e?.code === 11000) fail(409, "Το ψευδώνυμο το έχει ήδη κάποιος άλλος.");
+      if (e?.code === 11000) fail(409, "Το ψευδώνυμο υπάρχει ήδη. Αν είναι δικό σου από άλλη συσκευή, πάτα «Έχω ήδη ψευδώνυμο» και μπες με κωδικό σύνδεσης.");
       throw e;
     }
     return { token, nick };
+  },
+
+  // POST {nick, code}: είσοδος σε άλλη συσκευή με κωδικό σύνδεσης (από τις Ρυθμίσεις της παλιάς ή από τον
+  // διαχειριστή). Η παλιά συσκευή μένει συνδεδεμένη. Μετά από LOGIN_TRIES λάθη ο κωδικός ακυρώνεται.
+  async login(req, c, body) {
+    const nick = str(body.nick, 20, { required: true, label: "Ψευδώνυμο" }).replace(/^@/, "");
+    const code = loginCode(body.code);
+    const u = await c.users.findOne({ nickLower: nick.toLocaleLowerCase("el"), demo: { $ne: true } });
+    const wrong = "Λάθος ψευδώνυμο ή κωδικός, ή ο κωδικός έληξε.";
+    if (!u?.loginHash || !(u.loginUntil > new Date()) || (u.loginTries || 0) >= LOGIN_TRIES) fail(400, wrong);
+    if (!code || hash(code) !== u.loginHash) {
+      await c.users.updateOne({ _id: u._id }, { $inc: { loginTries: 1 } });
+      fail(400, wrong);
+    }
+    const token = crypto.randomBytes(24).toString("base64url");
+    await c.users.updateOne({ _id: u._id }, {
+      $push: { tokens: { $each: [hash(token)], $slice: -10 } },
+      $unset: { loginHash: "", loginUntil: "", loginTries: "" },
+    });
+    return { token, nick: u.nick };
+  },
+
+  // POST: κωδικός για να μπω με το ψευδώνυμό μου σε άλλη συσκευή (ισχύει LOGIN_FOR).
+  async logincode(req, c) {
+    const me = await currentUser(req, c);
+    return { code: await newLoginCode(c, me._id, LOGIN_FOR), minutes: LOGIN_FOR / 60000 };
   },
 
   // POST {section, gate | any}: η προεπιλεγμένη θύρα μου.

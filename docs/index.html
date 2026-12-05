@@ -3832,6 +3832,18 @@
     if (e.target.id === "cm-form") { e.preventDefault(); customSave(false); }
     if (e.target.id === "ev-form") { e.preventDefault(); eventSave(false); }
     if (e.target.id === "login-form") { e.preventDefault(); adminLogin(); }
+    if (e.target.id === "txa-code-form") {
+      e.preventDefault();
+      var who = $("txa-code-nick").value.trim(), out = $("txa-code-out");
+      if (!who) return;
+      out.innerHTML = '<p class="help">…</p>';
+      adminPost({ password: adminPass(), action: "tx-code", nick: who }).then(function (x) {
+        if (!x.r.ok) { out.innerHTML = '<p class="help">' + esc((x.d && x.d.error) || "Δεν έγινε.") + "</p>"; return; }
+        out.innerHTML = '<p class="help">Κωδικός για <b>@' + esc(x.d.nick) + '</b>: <b style="font-size:20px;letter-spacing:2px">' + esc(x.d.code) +
+          "</b><br>Ισχύει " + x.d.hours + " ώρες, μία φορά. Στο paokalendar.gr/metavivaseis: «Είσοδος» → «Έχω ήδη ψευδώνυμο από άλλη συσκευή» → ψευδώνυμο και κωδικός.</p>";
+      }).catch(function () { out.innerHTML = '<p class="help">Δεν έγινε. Δοκίμασε ξανά.</p>'; });
+      return;
+    }
     if (e.target.id === "stats-form") {
       e.preventDefault();
       try { localStorage.setItem("paok-admin-pass", $("stats-pass").value); } catch (x) {}
@@ -5664,6 +5676,9 @@
         "</section>";
     };
     return head +
+      '<form class="admin-box" id="txa-code-form"><label class="adm-field wide"><span>Κωδικός σύνδεσης για χρήστη που έχασε τη συσκευή του</span>' +
+        '<input id="txa-code-nick" type="text" placeholder="ψευδώνυμο" autocomplete="off" autocapitalize="off"></label>' +
+        '<div class="actions"><button type="submit" class="btn">Δημιουργία κωδικού</button></div><div id="txa-code-out"></div></form>' +
       '<p class="lede">' + txaData.users + " χρήστες · " + tot(upcoming, function (x) { return x.offers.length; }) + " θέσεις και " +
         tot(upcoming, function (x) { return x.claims.length; }) + " αιτήματα στους επόμενους αγώνες. Ο ΑΦΜ δεν φαίνεται εδώ.</p>" +
       (upcoming.length ? upcoming.map(card).join("") : '<p class="empty">Δεν υπάρχει κάτι για τους επόμενους αγώνες.</p>') +

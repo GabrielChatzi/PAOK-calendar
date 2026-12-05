@@ -18,6 +18,8 @@
 //   POST {password, action: "crest-delete", crest}   σβήσιμο σήματος ({sport, name})
 //   POST {password, action: "tx"}                   μεταβιβάσεις διαρκείας: ανά αγώνα όσοι δίνουν και όσοι ζητούν
 //                                                   (ψευδώνυμα, θέσεις, κατάσταση· χωρίς ΑΦΜ), από 2 μέρες πριν και μετά
+//   POST {password, action: "tx-code", nick}        κωδικός σύνδεσης (48 ώρες) για χρήστη των μεταβιβάσεων που
+//                                                   έχασε τη συσκευή του· μπαίνει με «Έχω ήδη ψευδώνυμο»
 //   POST {password, action: "stats"}                στατιστικά: εγκαταστάσεις (συλλογή devices, βλ. health.js),
 //                                                   συσκευές με ειδοποιήσεις ανά υπηρεσία και θέμα
 //   POST {password, action: "info-save", nt, tv, tvUrl, time, venue, status, reason}
@@ -52,6 +54,7 @@
 import crypto from "node:crypto";
 import { waitUntil } from "@vercel/functions";
 import { configured, deliver, getDb, readBody, send } from "./_lib.js";
+import { newLoginCode, LOGIN_FOR_ADMIN } from "./tx.js";
 
 const EMOJI = {
   football: "⚽", "football-women": "⚽", basketball: "🏀", "basketball-women": "🏀",
@@ -671,6 +674,14 @@ async function handle(req, res) {
 
   if (body.action === "stats") return send(res, 200, await stats(await getDb()));
   if (body.action === "tx") return send(res, 200, await txOverview(await getDb()));
+  if (body.action === "tx-code") {
+    const nick = String(body.nick || "").trim().replace(/^@/, "").slice(0, 20);
+    const users = (await getDb()).collection("tx_users");
+    const u = nick ? await users.findOne({ nickLower: nick.toLocaleLowerCase("el"), demo: { $ne: true } }) : null;
+    if (!u) return send(res, 404, { error: `Δεν υπάρχει χρήστης @${nick}.` });
+    const code = await newLoginCode({ users }, u._id, LOGIN_FOR_ADMIN);
+    return send(res, 200, { nick: u.nick, code, hours: LOGIN_FOR_ADMIN / 3600000 });
+  }
 
   if (body.action === "match-save") {
     const c = parseCustom(body.match);

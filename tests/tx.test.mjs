@@ -38,3 +38,17 @@ test("ΑΦΜ με ψηφίο ελέγχου", () => {
   assert.equal(tx.validAfm("000000000"), false);
   assert.equal(tx.validAfm("12345678"), false);
 });
+
+test("κωδικός σύνδεσης: 8 χαρακτήρες χωρίς 0/O/1/I/L, δεκτός με παύλα, κενά ή πεζά", async () => {
+  let saved;
+  const users = { updateOne: async (q, u) => { saved = u.$set; } };
+  const code = await tx.newLoginCode({ users }, "u1", 15 * 60e3);
+  assert.match(code, /^[A-HJKMNP-Z2-9]{4}-[A-HJKMNP-Z2-9]{4}$/);
+  assert.equal(saved.loginTries, 0);
+  assert.ok(saved.loginUntil > new Date());
+  const plain = code.replace("-", "");
+  assert.equal(tx.loginCode(code), plain);
+  assert.equal(tx.loginCode(" " + plain.toLowerCase().slice(0, 4) + " " + plain.slice(4).toLowerCase()), plain);
+  assert.equal(tx.loginCode("ABC"), "");
+  assert.notEqual(saved.loginHash, plain); // στη βάση μόνο το hash
+});

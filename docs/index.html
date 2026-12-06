@@ -242,20 +242,58 @@
   .stats-t td:first-child, .stats-t th:first-child { text-align: left; }
   .stats-t td.num, .stats-t th.num { text-align: right; font-variant-numeric: tabular-nums; }
   .stats-t tr.sum td { font-weight: 700; border-top: 2px solid var(--ink); }
-  .txa-match { margin: 18px 0 26px; padding-top: 14px; border-top: 2px solid var(--ink); }
-  .txa-match h3 { margin: 0 0 4px; }
-  .txa-users { margin: 18px 0; border-top: 2px solid var(--ink); padding-top: 10px; }
-  .txa-users summary { cursor: pointer; list-style: none; }
-  .txa-users summary h3 { display: inline; }
-  .txa-users summary::after { content: " ▾"; }
-  .txa-users .linkish { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; text-align: left; }
-  .txa-detail td { background: rgba(0,0,0,.04); }
-  .txa-detail .help { margin: 4px 0; }
-  .txa-match h4 { font-size: 15px; letter-spacing: .04em; text-transform: uppercase; margin: 14px 0 6px; }
-  table.st.txa-t { table-layout: fixed; }
-  table.st.txa-t td, table.st.txa-t th { text-align: left; vertical-align: top; white-space: normal; overflow-wrap: anywhere; }
-  table.st.txa-t th:first-child, table.st.txa-t td:first-child { width: 42%; }
-  .txa-t small { color: var(--muted, #666); }
+  .txa .section-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+  .btn.sm { padding: 6px 12px; min-height: 36px; font-size: 14px; }
+  .txa-tabs { display: grid; grid-template-columns: repeat(3, 1fr); border: 2px solid var(--ink); margin: 8px 0 18px; position: sticky; top: 0; z-index: 5; background: var(--paper); }
+  .txa-tabs button { border: 0; background: none; color: var(--ink); font: 600 14px var(--body); padding: 10px 4px; cursor: pointer; }
+  .txa-tabs button + button { border-left: 2px solid var(--ink); }
+  .txa-tabs button[aria-selected="true"] { background: var(--ink); color: var(--paper); }
+  .txa-tabs .dot { display: inline-block; min-width: 20px; padding: 1px 6px; border-radius: 10px; background: #c62828; color: #fff; font-size: 12px; }
+  .txa-h { font: 700 15px var(--body); text-transform: uppercase; letter-spacing: .05em; margin: 22px 0 8px; }
+  .txa-atts, .txa-rows, .txa-people { list-style: none; margin: 0; padding: 0; }
+  .txa-att { border: 1px solid var(--rule); border-left: 5px solid var(--muted); padding: 10px 12px; margin-bottom: 8px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; justify-content: space-between; }
+  .txa-att.high { border-left-color: #c62828; }
+  .txa-att.mid { border-left-color: #e08a00; }
+  .txa-att p { margin: 0; flex: 1 1 200px; }
+  .txa-att small, .txa-row small, .txa-pbtn small { color: var(--muted); }
+  .txa-ok { padding: 12px; border: 1px solid var(--rule); border-left: 5px solid #2e7d32; }
+  .txa-acts { display: flex; flex-wrap: wrap; gap: 6px; }
+  .txa-kpis { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .txa-kpi { border: 1px solid var(--rule); padding: 10px 12px; display: flex; flex-direction: column; }
+  .txa-kpi b { font: 800 32px/1 var(--display); }
+  .txa-kpi span { font-weight: 600; margin-top: 4px; }
+  .txa-kpi small { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .txa-trend { margin: 0 0 14px; }
+  .txa-trend-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
+  .txa-bars { display: flex; align-items: flex-end; gap: 2px; height: 48px; border-bottom: 1px solid var(--rule); }
+  .txa-bar { flex: 1; height: 100%; display: flex; align-items: flex-end; outline-offset: 2px; }
+  .txa-bar i { display: block; width: 100%; background: var(--ink); border-radius: 2px 2px 0 0; }
+  .txa-bar:hover i, .txa-bar:focus i { opacity: .6; }
+  .txa-trend-axis { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 2px; }
+  .txa-match { border: 1px solid var(--rule); margin-bottom: 10px; padding: 0 12px; }
+  .txa-match summary { cursor: pointer; list-style: none; padding: 12px 0; display: flex; flex-direction: column; gap: 2px; }
+  .txa-match summary::-webkit-details-marker { display: none; }
+  .txa-match[open] summary { border-bottom: 1px solid var(--rule); }
+  .txa-mt { font-weight: 700; }
+  .txa-match summary small { color: var(--muted); }
+  .txa-chips { display: flex; flex-wrap: wrap; gap: 4px; margin-top: 4px; }
+  .chip { display: inline-block; font-size: 12px; padding: 2px 8px; border: 1px solid var(--rule); border-radius: 12px; }
+  .chip.warn { border-color: #c62828; color: #c62828; }
+  .txa-match h4, .txa-pdetail h4 { font-size: 13px; letter-spacing: .05em; text-transform: uppercase; margin: 12px 0 4px; }
+  .txa-row { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 6px; padding: 8px 0; border-bottom: 1px dashed var(--rule); }
+  .txa-row:last-child { border-bottom: 0; }
+  .txa-row.warn { border-left: 3px solid #c62828; padding-left: 8px; }
+  .txa-row p { margin: 0; flex: 1 1 200px; }
+  .txa-st { font-weight: 600; }
+  .txa-empty { color: var(--muted); padding: 6px 0; }
+  .txa-person { border-bottom: 1px solid var(--rule); }
+  .txa-pbtn { display: flex; flex-direction: column; gap: 2px; width: 100%; text-align: left; background: none; border: 0; color: var(--ink); font: inherit; padding: 10px 0; cursor: pointer; }
+  .txa-pdetail:not(:empty) { padding: 0 0 12px; }
+  .txa-pdetail .help { margin: 4px 0; }
+  .txa-code { border: 2px solid var(--ink); padding: 10px; margin: 8px 0; }
+  .txa-code b:last-of-type { font-size: 20px; letter-spacing: 2px; }
+  .txa-tools summary { cursor: pointer; list-style: none; }
+  .txa-tools summary h3::after { content: " ▾"; }
   .tabs.history-tabs { margin-top: -15px; }
   /* Η δεύτερη σειρά καρτελών έχει 1 ή 2 καρτέλες: όσες στήλες όσες και οι καρτέλες, χωρίς κενά κελιά. */
   .tabs.history-tabs.n1 { grid-template-columns: 1fr; }
@@ -3909,18 +3947,6 @@
       }).catch(function () { mo.innerHTML = '<p class="help">Δεν έγινε. Δοκίμασε ξανά.</p>'; });
       return;
     }
-    if (e.target.id === "txa-code-form") {
-      e.preventDefault();
-      var who = $("txa-code-nick").value.trim(), out = $("txa-code-out");
-      if (!who) return;
-      out.innerHTML = '<p class="help">…</p>';
-      adminPost({ password: adminPass(), action: "tx-code", nick: who }).then(function (x) {
-        if (!x.r.ok) { out.innerHTML = '<p class="help">' + esc((x.d && x.d.error) || "Δεν έγινε.") + "</p>"; return; }
-        out.innerHTML = '<p class="help">Κωδικός για <b>@' + esc(x.d.nick) + '</b>: <b style="font-size:20px;letter-spacing:2px">' + esc(x.d.code) +
-          "</b><br>Ισχύει " + x.d.hours + " ώρες, μία φορά. Στο paokalendar.gr/metavivaseis: «Είσοδος» → «Έχω ήδη ψευδώνυμο από άλλη συσκευή» → ψευδώνυμο και κωδικός.</p>";
-      }).catch(function () { out.innerHTML = '<p class="help">Δεν έγινε. Δοκίμασε ξανά.</p>'; });
-      return;
-    }
     if (e.target.id === "stats-form") {
       e.preventDefault();
       try { localStorage.setItem("paok-admin-pass", $("stats-pass").value); } catch (x) {}
@@ -3949,7 +3975,12 @@
     if (b.dataset.evsport !== undefined) { evUi.sport = b.dataset.evsport; render(); return; }
     if (b.dataset.act === "stats-reload") { statsData = null; statsState = ""; render(); return; }
     if (b.dataset.act === "txa-reload") { txaData = null; txaState = ""; render(); return; }
-    if (b.dataset.act === "txa-user") { txaUser(b.dataset.nick, b.closest("tr")); return; }
+    if (b.dataset.act === "txa-user") { txaUser(b.dataset.nick, b.closest("li")); return; }
+    if (b.dataset.act === "txa-tab") { txaTab = b.dataset.tab; render(); window.scrollTo(0, 0); return; }
+    if (b.dataset.act === "txa-goto") { txaTab = "matches"; txaOpen = {}; txaOpen[b.dataset.nt] = true; render();
+      var el = document.querySelector('.txa-match[data-nt="' + b.dataset.nt + '"]'); if (el) el.scrollIntoView({ block: "start" }); return; }
+    if (b.dataset.act === "txa-op") { txaOp(b); return; }
+    if (b.dataset.act === "txa-code") { txaCode(b); return; }
     if (b.dataset.act === "push-off") { disablePush(); return; }
     if (b.dataset.act === "move-code") { showMoveCodeEntry(); return; }
     if (b.dataset.act === "push-test") { testPush(); return; }
@@ -5685,54 +5716,33 @@
       "</div>" + footerHtml();
   }
 
-  // ---- Μεταβιβάσεις διαρκείας (διαχειριστής): όσοι δίνουν και όσοι ζητούν, ανά αγώνα (api/admin.js, action «tx»).
-  var txaData = null, txaState = "", txaQuery = "";
-  // Αναζήτηση χρήστη: χωρίς τόνους και πεζά/κεφαλαία, ώστε «mixalhs» να βρίσκει και το «Mixalhs».
-  function txaNorm(t) { return String(t || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/^@/, ""); }
-  function txaFilter() {
-    var q = txaNorm(txaQuery), shown = 0;
-    document.querySelectorAll(".txa-users tr[data-nick]").forEach(function (tr) {
-      var on = !q || tr.getAttribute("data-nick").indexOf(q) >= 0;
-      tr.hidden = !on; if (on) shown++;
-    });
-    var none = $("txa-search-none"); if (none) none.hidden = shown > 0;
-  }
-  // Ιστορικό χρήστη: ανοίγει κάτω από τη γραμμή του (και ακυρωμένα / παλιοί αγώνες).
-  var TXA_STATUS = { waiting: "Στη λίστα", assigned: "Βρέθηκε θέση", done: "Πήρε θέση", cancelled: "Ακυρώθηκε", timedout: "Δεν απάντησε εγκαίρως", expired: "Έμεινε χωρίς θέση",
-    open: "Ελεύθερη", transferred: "Μεταβιβάστηκε", received: "Παραδόθηκε", closed: "Ολοκληρώθηκε", withdrawn: "Αποσύρθηκε", reclaimed: "Ο κάτοχος θα πάει" };
-  function txaUser(who, tr) {
-    var next = tr.nextElementSibling;
-    if (next && next.classList.contains("txa-detail")) { next.remove(); return; }
-    var row = document.createElement("tr"); row.className = "txa-detail";
-    row.innerHTML = '<td colspan="3"><p class="help">…</p></td>'; tr.after(row);
-    var when = function (d) { return d ? fmtShort.format(new Date(d)) + ", " + fmtTime.format(new Date(d)) : ""; };
-    var title = function (x) { var m = matchByNt(x.nt); return (m ? m.home + " – " + m.away : "αγώνας " + x.nt) + " · " + when(x.start); };
-    adminPost({ password: adminPass(), action: "tx-user", nick: who }).then(function (x) {
-      if (!x.r.ok) { row.firstChild.innerHTML = '<p class="help">' + esc((x.d && x.d.error) || "Δεν φορτώθηκε.") + "</p>"; return; }
-      var d = x.d;
-      row.firstChild.innerHTML = '<p class="help">Γράφτηκε ' + esc(when(d.created)) + " · " + d.devices + " συσκευές · " + d.push + " με ειδοποιήσεις · " + (d.pin ? "έχει PIN" : "χωρίς PIN") +
-        (d.pinLocked ? " (κλειδωμένο ως " + esc(when(d.pinLocked)) + ")" : "") + "</p>" +
-        "<p class=\"help\"><b>Λίστες (" + d.claims.length + ")</b></p>" +
-        (d.claims.map(function (c) {
-          return '<p class="help">' + esc(title(c)) + "<br>" + (c.gate ? "Θύρα " + esc(c.gate) : "Οποιαδήποτε θύρα") + " · <b>" + esc(TXA_STATUS[c.status] || c.status) + "</b>" +
-            (c.rescued ? " (προτεραιότητα)" : "") + " · από " + esc(when(c.created)) + (c.updated ? ", αλλαγή " + esc(when(c.updated)) : "") + "</p>";
-        }).join("") || '<p class="help">Καμία.</p>') +
-        "<p class=\"help\"><b>Θέσεις (" + d.offers.length + ")</b></p>" +
-        (d.offers.map(function (o) {
-          return '<p class="help">' + esc(title(o)) + "<br>" + (o.mine ? "Δίνει → " + esc(o.recipient || "—") : "Από @" + esc(o.owner)) + " · Θύρα " + esc(o.gate) +
-            " · <b>" + esc(TXA_STATUS[o.status] || o.status) + "</b>" + (o.step ? " (" + esc(o.step) + ")" : "") + "</p>";
-        }).join("") || '<p class="help">Καμία.</p>');
-    }).catch(function () { row.firstChild.innerHTML = '<p class="help">Δεν φορτώθηκε.</p>'; });
-  }
-  document.addEventListener("input", function (e) {
-    if (e.target && e.target.id === "txa-search") { txaQuery = e.target.value; txaFilter(); }
-  });
+  // ---- Μεταβιβάσεις διαρκείας (διαχειριστής): api/admin.js (action «tx», «tx-user», «tx-act», «tx-code», «tx-merge»).
+  // Τρεις καρτέλες: Επισκόπηση (τι θέλει προσοχή, αριθμοί, 14 μέρες), Αγώνες (ανά αγώνα, με ενέργειες), Χρήστες.
+  var txaData = null, txaState = "", txaQuery = "", txaTab = "overview", txaOpen = {};
   var TXA_OFFER = {
     open: "Ελεύθερη", transferred: "Μεταβιβάστηκε, περιμένει «Το πήρα»", received: "Παραδόθηκε ✓", closed: "Ολοκληρώθηκε ✓",
     withdrawn: "Αποσύρθηκε", reclaimed: "Ο κάτοχος θα πάει τελικά", expired: "Έληξε χωρίς παραλήπτη"
   };
-  var TXA_STEP = { wait: "Κλεισμένη, ο ΑΦΜ μετά τον προηγούμενο αγώνα", afm: "Περιμένει ΑΦΜ", transfer: "Περιμένει μεταβίβαση", accept: "Περιμένει «Το πήρα»" };
-  var TXA_CLAIM = { waiting: "Στη λίστα", assigned: "Βρέθηκε θέση", done: "Πήρε θέση ✓", cancelled: "Ακύρωσε", timedout: "Δεν απάντησε εγκαίρως", expired: "Έμεινε χωρίς θέση" };
+  var TXA_STEP = { wait: "Κλεισμένη, ΑΦΜ μετά τον προηγούμενο αγώνα", afm: "Περιμένει ΑΦΜ", transfer: "Περιμένει μεταβίβαση", accept: "Περιμένει «Το πήρα»" };
+  var TXA_CLAIM = { waiting: "Στη λίστα", assigned: "Βρέθηκε θέση", done: "Πήρε θέση ✓", cancelled: "Ακυρώθηκε", timedout: "Δεν απάντησε εγκαίρως", expired: "Έμεινε χωρίς θέση" };
+  function txaNorm(t) { return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/^@/, ""); }
+  function txaWhen(d) { return d ? fmtShort.format(new Date(d)) + ", " + fmtTime.format(new Date(d)) : ""; }
+  function txaTitle(nt, start) { var m = matchByNt(nt); return (m ? m.home + " – " + m.away : "Αγώνας") + (start ? " · " + txaWhen(start) : ""); }
+  function txaFilter() {
+    var q = txaNorm(txaQuery), shown = 0;
+    document.querySelectorAll(".txa-person[data-nick]").forEach(function (el) {
+      var on = !q || el.getAttribute("data-nick").indexOf(q) >= 0;
+      el.hidden = !on; if (on) shown++;
+    });
+    var none = $("txa-search-none"); if (none) none.hidden = shown > 0;
+  }
+  document.addEventListener("toggle", function (e) {
+    var t = e.target;
+    if (t && t.classList && t.classList.contains("txa-match")) txaOpen[t.getAttribute("data-nt")] = t.open;
+  }, true);
+  document.addEventListener("input", function (e) {
+    if (e.target && e.target.id === "txa-search") { txaQuery = e.target.value; txaFilter(); }
+  });
   function loadTxAdmin() {
     var pass = adminPass();
     if (!pass) { txaState = "pass"; render(); return; }
@@ -5743,8 +5753,177 @@
       txaData = x.d; txaState = ""; if (route().page === "tx-admin") render();
     }).catch(function () { txaState = "error"; render(); });
   }
+  // Ενέργεια διαχειριστή (κουμπί με data-op): επιβεβαίωση, εκτέλεση, ανανέωση.
+  var TXA_CONFIRM = {
+    "offer-next": "Η θέση θα πάει στον επόμενο της λίστας και ο τωρινός παραλήπτης θα ειδοποιηθεί. Συνέχεια;",
+    "offer-withdraw": "Η ελεύθερη θέση θα αποσυρθεί και ο κάτοχος θα ειδοποιηθεί. Συνέχεια;",
+    "claim-cancel": "Θα βγει από τη λίστα και θα ειδοποιηθεί. Συνέχεια;",
+    "block": "Αποκλεισμός: βγαίνει από όλες τις λίστες, οι θέσεις του αποσύρονται και όσες είναι σε εξέλιξη πάνε σε άλλους. Συνέχεια;"
+  };
+  function txaOp(b) {
+    var d = b.dataset, body = { password: adminPass(), action: "tx-act", op: d.op };
+    if (d.offer) body.offerId = d.offer;
+    if (d.claim) body.claimId = d.claim;
+    if (d.nick) body.nick = d.nick;
+    if (d.on) body.on = d.on === "1";
+    var q = d.op === "block" && !body.on ? "" : TXA_CONFIRM[d.op];
+    if (q && !confirm(q)) return;
+    b.disabled = true;
+    adminPost(body).then(function (x) {
+      toast(x.r.ok ? (x.d.text || "Έγινε.") : ((x.d && x.d.error) || "Δεν έγινε."));
+      txaData = null; txaState = ""; render();
+    }).catch(function () { b.disabled = false; toast("Δεν έγινε. Δοκίμασε ξανά."); });
+  }
+  function txaBtn(label, attrs, solid) {
+    var a = Object.keys(attrs).map(function (k) { return " data-" + k + '="' + esc(attrs[k]) + '"'; }).join("");
+    return '<button type="button" class="btn sm' + (solid ? " solid" : "") + '" data-act="txa-op"' + a + ">" + label + "</button>";
+  }
+
+  // --- Επισκόπηση
+  function txaBars(days, key, label) {
+    var max = Math.max.apply(null, days.map(function (d) { return d[key]; }).concat([1]));
+    var total = days.reduce(function (n, d) { return n + d[key]; }, 0);
+    var fmtD = new Intl.DateTimeFormat("el-GR", { day: "numeric", month: "short", timeZone: "Europe/Athens" });
+    return '<div class="txa-trend"><div class="txa-trend-head"><span>' + label + "</span><b>" + total + "</b></div>" +
+      '<div class="txa-bars" role="img" aria-label="' + esc(label + ": " + total + " σε 14 μέρες") + '">' + days.map(function (d) {
+        var h = d[key] ? Math.max(6, Math.round(100 * d[key] / max)) : 0;
+        var tip = fmtD.format(new Date(d.day + "T12:00:00Z")) + ": " + d[key];
+        return '<span class="txa-bar" tabindex="0" title="' + esc(tip) + '" aria-label="' + esc(tip) + '"><i style="height:' + h + '%"></i></span>';
+      }).join("") + '</div><div class="txa-trend-axis"><span>' + fmtD.format(new Date(days[0].day + "T12:00:00Z")) + "</span><span>Σήμερα</span></div></div>";
+  }
+  function txaOverview(d) {
+    var st = d.stats || {}, att = d.attention || [];
+    var kpi = function (n, label, sub) { return '<div class="txa-kpi"><b>' + n + "</b><span>" + label + "</span>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>"; };
+    var items = att.map(function (a) {
+      var acts = "";
+      if (a.offer && (a.kind === "late-owner" || a.kind === "afm-soon")) acts += txaBtn("Στον επόμενο", { op: "offer-next", offer: a.offer });
+      if (a.kind === "pin-locked") acts += txaBtn("Ξεκλείδωμα", { op: "unlock-pin", nick: a.nick });
+      if (a.nt) acts += '<button type="button" class="btn sm" data-act="txa-goto" data-nt="' + esc(a.nt) + '">Αγώνας ›</button>';
+      return '<li class="txa-att ' + a.level + '"><p>' + esc(a.text) + (a.nt ? "<br><small>" + esc(txaTitle(a.nt)) + "</small>" : "") + "</p>" +
+        (acts ? '<div class="txa-acts">' + acts + "</div>" : "") + "</li>";
+    }).join("");
+    return '<h3 class="txa-h">Θέλει προσοχή' + (att.length ? " (" + att.length + ")" : "") + "</h3>" +
+      (items ? '<ul class="txa-atts">' + items + "</ul>" : '<p class="txa-ok">Όλα καλά: τίποτα δεν περιμένει εσένα.</p>') +
+      '<h3 class="txa-h">Τώρα</h3><div class="txa-kpis">' +
+        kpi(st.waitingNow || 0, "στη λίστα", "για επόμενους αγώνες") +
+        kpi(st.freeNow || 0, "ελεύθερες θέσεις", "χωρίς παραλήπτη ακόμα") +
+        kpi(st.inProgress || 0, "σε εξέλιξη", "ΑΦΜ / μεταβίβαση / «Το πήρα»") +
+        kpi(st.users || 0, "χρήστες", "+" + (st.newUsers7 || 0) + " τις τελευταίες 7 μέρες") +
+      "</div>" +
+      '<h3 class="txa-h">Από την αρχή</h3><div class="txa-kpis">' +
+        kpi(st.done || 0, "μεταβιβάσεις ολοκληρώθηκαν", (st.rate || 0) + "% των θέσεων που δόθηκαν") +
+        kpi(st.given || 0, "θέσεις δόθηκαν", (st.expired || 0) + " φορές δεν απάντησε κάποιος") +
+        kpi(st.noPin || 0, "χρήστες χωρίς PIN", "δεν μπαίνουν από άλλη συσκευή") +
+        kpi(st.blocked || 0, "αποκλεισμένοι", "") +
+      "</div>" +
+      (d.days && d.days.length ? '<h3 class="txa-h">Τελευταίες 14 μέρες</h3>' +
+        txaBars(d.days, "users", "Νέοι χρήστες") + txaBars(d.days, "claims", "Μπήκαν σε λίστα") +
+        txaBars(d.days, "offers", "Θέσεις δόθηκαν") + txaBars(d.days, "done", "Ολοκληρώθηκαν") : "");
+  }
+
+  // --- Αγώνες
+  function txaMatches(d) {
+    var now = Date.now();
+    var card = function (x) {
+      var m = matchByNt(x.nt), s = data.sectionMap[x.section] || {};
+      var past = new Date(x.start).getTime() <= now;
+      var free = x.offers.filter(function (o) { return o.status === "open"; }).length;
+      var moving = x.offers.filter(function (o) { return o.status === "assigned" || o.status === "transferred"; }).length;
+      var done = x.offers.filter(function (o) { return o.status === "received" || o.status === "closed"; }).length;
+      var waiting = x.claims.filter(function (c) { return c.status === "waiting"; }).length;
+      var pos = 0;
+      var offers = x.offers.map(function (o) {
+        var st = o.status === "assigned" ? (TXA_STEP[o.step] || "Σε εξέλιξη") + (o.late ? " · αργεί" : "") : TXA_OFFER[o.status] || o.status;
+        if (o.due && (o.status === "assigned" || o.status === "transferred")) st += " · ως " + txaWhen(o.due);
+        var acts = past ? "" : o.status === "open" ? txaBtn("Απόσυρση", { op: "offer-withdraw", offer: o.id })
+          : o.status === "assigned" ? txaBtn("Στον επόμενο", { op: "offer-next", offer: o.id }) : "";
+        var seat = ["Θύρα " + (o.gate || "—"), o.block ? "Τμ. " + o.block : "", o.row ? "Σ. " + o.row : "", o.seat ? "Θ. " + o.seat : ""].filter(Boolean).join(" · ");
+        return '<li class="txa-row ' + (o.late ? "warn" : "") + '"><p><b>@' + esc(o.owner) + "</b> → " + (o.recipient ? "<b>@" + esc(o.recipient) + "</b>" : "—") +
+          "<br><small>" + esc(seat) + (o.note ? " · " + esc(o.note) : "") + "</small><br><span class=\"txa-st\">" + esc(st) + "</span></p>" +
+          (acts ? '<div class="txa-acts">' + acts + "</div>" : "") + "</li>";
+      }).join("");
+      var claims = x.claims.map(function (c) {
+        var st = TXA_CLAIM[c.status] || c.status;
+        if (c.status === "waiting") st = (++pos) + "ος στη λίστα" + (c.rescued ? " · προτεραιότητα" : "");
+        var acts = !past && c.status === "waiting" ? txaBtn("Έξω από τη λίστα", { op: "claim-cancel", claim: c.id }) : "";
+        return '<li class="txa-row"><p><b>@' + esc(c.nick) + "</b> · " + (c.gate ? "Θύρα " + esc(c.gate) : "οποιαδήποτε θύρα") +
+          "<br><span class=\"txa-st\">" + esc(st) + "</span> <small>· από " + esc(txaWhen(c.created)) + "</small></p>" +
+          (acts ? '<div class="txa-acts">' + acts + "</div>" : "") + "</li>";
+      }).join("");
+      var open = txaOpen[x.nt] ? " open" : "";
+      return '<details class="txa-match" data-nt="' + esc(x.nt) + '"' + open + "><summary><span class=\"txa-mt\">" + esc((s.emoji || "") + " " + (m ? m.home + " – " + m.away : "Αγώνας")) +
+        "</span><small>" + esc(txaWhen(x.start)) + "</small><span class=\"txa-chips\">" +
+        '<span class="chip">' + x.offers.length + " δίνουν</span>" + (free ? '<span class="chip">' + free + " ελεύθερες</span>" : "") +
+        (moving ? '<span class="chip">' + moving + " σε εξέλιξη</span>" : "") + (done ? '<span class="chip">' + done + " ✓</span>" : "") +
+        '<span class="chip">' + waiting + " στη λίστα</span></span></summary>" +
+        '<h4>Δίνουν</h4><ul class="txa-rows">' + (offers || '<li class="txa-empty">Κανείς ακόμα.</li>') + "</ul>" +
+        '<h4>Ζητούν</h4><ul class="txa-rows">' + (claims || '<li class="txa-empty">Κανείς ακόμα.</li>') + "</ul>" +
+        '<p class="help"><a href="' + (m ? matchHref(m) : "#/") + '">Σελίδα αγώνα</a> · <a href="/metavivaseis/#/m/' + esc(x.nt) + '">Στις μεταβιβάσεις</a></p></details>';
+    };
+    var up = d.matches.filter(function (x) { return new Date(x.start).getTime() > now; });
+    var past = d.matches.filter(function (x) { return new Date(x.start).getTime() <= now; });
+    return (up.length ? up.map(card).join("") : '<p class="empty">Κανείς δεν έχει δώσει ή ζητήσει θέση για τους επόμενους αγώνες.</p>') +
+      (past.length ? '<h3 class="txa-h">Τελευταίες 2 μέρες</h3>' + past.map(card).join("") : "");
+  }
+
+  // --- Χρήστες
+  function txaPeople(d) {
+    var q = txaNorm(txaQuery);
+    var rows = (d.people || []).map(function (u) {
+      var tags = (u.blocked ? '<span class="chip warn">αποκλεισμένος</span>' : "") + (u.locked ? '<span class="chip warn">κλειδωμένο PIN</span>' : "") +
+        (u.pin ? "" : '<span class="chip">χωρίς PIN</span>') + (u.code ? '<span class="chip">ενεργός κωδικός</span>' : "");
+      return '<li class="txa-person" data-nick="' + esc(txaNorm(u.nick)) + '"' + (q && txaNorm(u.nick).indexOf(q) < 0 ? " hidden" : "") + ">" +
+        '<button type="button" class="txa-pbtn" data-act="txa-user" data-nick="' + esc(u.nick) + '"><b>@' + esc(u.nick) + "</b>" +
+        "<small>δίνει " + u.offers + " · ζητά " + u.claims + " · " + u.devices + (u.devices === 1 ? " συσκευή" : " συσκευές") + " · από " + esc(fmtShort.format(new Date(u.created))) + "</small>" +
+        (tags ? '<span class="txa-chips">' + tags + "</span>" : "") + "</button><div class=\"txa-pdetail\"></div></li>";
+    }).join("");
+    return '<label class="adm-field wide"><span>Αναζήτηση</span><input id="txa-search" type="search" placeholder="ψευδώνυμο" autocomplete="off" autocapitalize="off" value="' + esc(txaQuery) + '"></label>' +
+      '<p class="help" id="txa-search-none" hidden>Κανένας χρήστης με αυτό.</p><ul class="txa-people">' + rows + "</ul>" +
+      '<details class="txa-tools"><summary><h3 class="txa-h">Μεταφορά λογαριασμού</h3></summary>' +
+        '<form class="admin-box" id="txa-merge-form"><p class="help">Όλες οι θέσεις, οι λίστες και οι συσκευές του πρώτου περνούν στον δεύτερο και ο πρώτος σβήνεται (π.χ. όποιος έφτιαξε δεύτερο ψευδώνυμο).</p>' +
+        '<label class="adm-field"><span>Από (θα σβηστεί)</span><input id="txa-merge-from" type="text" autocomplete="off" autocapitalize="off"></label>' +
+        '<label class="adm-field"><span>Σε (μένει)</span><input id="txa-merge-to" type="text" autocomplete="off" autocapitalize="off"></label>' +
+        '<div class="actions"><button type="submit" class="btn">Μεταφορά</button></div><div id="txa-merge-out"></div></form></details>';
+  }
+  // Λεπτομέρειες χρήστη: ιστορικό και ενέργειες, κάτω από το όνομά του.
+  function txaUser(who, li) {
+    var box = li.querySelector(".txa-pdetail");
+    if (box.innerHTML) { box.innerHTML = ""; return; }
+    box.innerHTML = '<p class="help">…</p>';
+    adminPost({ password: adminPass(), action: "tx-user", nick: who }).then(function (x) {
+      if (!x.r.ok) { box.innerHTML = '<p class="help">' + esc((x.d && x.d.error) || "Δεν φορτώθηκε.") + "</p>"; return; }
+      var d = x.d;
+      var acts = '<button type="button" class="btn sm" data-act="txa-code" data-nick="' + esc(d.nick) + '">Κωδικός σύνδεσης</button>' +
+        (d.pinLocked ? txaBtn("Ξεκλείδωμα PIN", { op: "unlock-pin", nick: d.nick }) : "") +
+        (d.blocked ? txaBtn("Άρση αποκλεισμού", { op: "block", nick: d.nick, on: "0" }) : txaBtn("Αποκλεισμός", { op: "block", nick: d.nick, on: "1" }));
+      box.innerHTML = '<p class="help">Γράφτηκε ' + esc(txaWhen(d.created)) + " · " + d.devices + " συσκευές · " + d.push + " με ειδοποιήσεις · " +
+          (d.pin ? "έχει PIN" : "χωρίς PIN") + (d.pinLocked ? " (κλειδωμένο ως " + esc(txaWhen(d.pinLocked)) + ")" : "") + (d.blocked ? " · αποκλεισμένος" : "") + "</p>" +
+        '<div class="txa-acts">' + acts + '</div><div class="txa-codeout"></div>' +
+        "<h4>Λίστες (" + d.claims.length + ")</h4>" +
+        (d.claims.map(function (c) {
+          return '<p class="help">' + esc(txaTitle(c.nt, c.start)) + "<br>" + (c.gate ? "Θύρα " + esc(c.gate) : "Οποιαδήποτε θύρα") + " · <b>" + esc(TXA_CLAIM[c.status] || c.status) + "</b>" +
+            (c.rescued ? " · προτεραιότητα" : "") + " · από " + esc(txaWhen(c.created)) + (c.updated ? ", αλλαγή " + esc(txaWhen(c.updated)) : "") + "</p>";
+        }).join("") || '<p class="help">Καμία.</p>') +
+        "<h4>Θέσεις (" + d.offers.length + ")</h4>" +
+        (d.offers.map(function (o) {
+          return '<p class="help">' + esc(txaTitle(o.nt, o.start)) + "<br>" + (o.mine ? "Δίνει → " + esc(o.recipient ? "@" + o.recipient : "—") : "Από @" + esc(o.owner)) + " · Θύρα " + esc(o.gate) +
+            " · <b>" + esc(TXA_OFFER[o.status] || (o.status === "assigned" ? TXA_STEP[o.step] || "Σε εξέλιξη" : o.status)) + "</b></p>";
+        }).join("") || '<p class="help">Καμία.</p>');
+    }).catch(function () { box.innerHTML = '<p class="help">Δεν φορτώθηκε.</p>'; });
+  }
+  function txaCode(b) {
+    var out = b.closest(".txa-pdetail").querySelector(".txa-codeout");
+    out.innerHTML = '<p class="help">…</p>';
+    adminPost({ password: adminPass(), action: "tx-code", nick: b.dataset.nick }).then(function (x) {
+      if (!x.r.ok) { out.innerHTML = '<p class="help">' + esc((x.d && x.d.error) || "Δεν έγινε.") + "</p>"; return; }
+      out.innerHTML = '<p class="txa-code">Κωδικός για <b>@' + esc(x.d.nick) + "</b>: <b>" + esc(x.d.code) + "</b><br><small>Ισχύει " + x.d.hours +
+        " ώρες, μία φορά. Στις μεταβιβάσεις: «Είσοδος» → «Έχω ήδη ψευδώνυμο» → ψευδώνυμο και κωδικός.</small></p>";
+    }).catch(function () { out.innerHTML = '<p class="help">Δεν έγινε.</p>'; });
+  }
+
   function txAdminHtml() {
-    var head = '<a class="back" href="#/profile">‹ Προφίλ</a><div class="follow stats-page"><div class="section-head"><h2>Μεταβιβάσεις</h2></div>';
+    var head = '<a class="back" href="#/profile">‹ Προφίλ</a><div class="follow stats-page txa"><div class="section-head"><h2>Μεταβιβάσεις</h2>' +
+      (txaData ? '<button type="button" class="btn sm" data-act="txa-reload">Ανανέωση</button>' : "") + "</div>";
     if (txaState === "pass") {
       return head + '<form class="admin-box" id="stats-form"><label class="adm-field wide"><span>Κωδικός διαχειριστή</span>' +
         '<input id="stats-pass" type="password" autocomplete="current-password"></label>' +
@@ -5755,67 +5934,13 @@
       return head + '<p class="empty">' + (txaState === "error" ? "Δεν φορτώθηκαν. Δοκίμασε ξανά." : "Φόρτωση…") + "</p>" +
         (txaState === "error" ? '<div class="actions"><button type="button" class="btn" data-act="txa-reload">Ξανά</button></div>' : "") + "</div>" + footerHtml();
     }
-    var when = function (d) { return d ? fmtShort.format(new Date(d)) + ", " + fmtTime.format(new Date(d)) : ""; };
-    var seatText = function (o) {
-      return ["Θύρα " + (o.gate || "—"), o.block ? "Τμήμα " + o.block : "", o.row ? "Σειρά " + o.row : "", o.seat ? "Θέση " + o.seat : ""].filter(Boolean).join(" · ");
-    };
-    var table = function (cols, rows) {
-      return '<table class="st box stats-t txa-t"><thead><tr>' + cols.map(function (c) { return "<th>" + c + "</th>"; }).join("") +
-        "</tr></thead><tbody>" + rows.join("") + "</tbody></table>";
-    };
-    var ms = txaData.matches || [];
-    var now = Date.now();
-    var upcoming = ms.filter(function (x) { return new Date(x.start).getTime() > now; });
-    var past = ms.filter(function (x) { return new Date(x.start).getTime() <= now; });
-    var tot = function (list, f) { return list.reduce(function (n, x) { return n + f(x); }, 0); };
-    var card = function (x) {
-      var m = matchByNt(x.nt), s = data.sectionMap[x.section] || {};
-      var title = m ? m.home + " – " + m.away : x.nt;
-      var pos = 0;
-      var offers = x.offers.map(function (o) {
-        var st = o.status === "assigned" ? (TXA_STEP[o.step] || "Σε εξέλιξη") + (o.late ? " (αργεί)" : "") : TXA_OFFER[o.status] || o.status;
-        if (o.due && (o.status === "assigned" || o.status === "transferred")) st += "<br><small>ως " + esc(when(o.due)) + "</small>";
-        return "<tr><td><b>" + esc(o.owner) + "</b><br><small>" + esc(seatText(o)) + (o.note ? " · " + esc(o.note) : "") + "</small></td>" +
-          "<td>" + esc(o.recipient || "—") + "</td><td>" + st + "</td></tr>";
-      });
-      var claims = x.claims.map(function (c) {
-        var st = TXA_CLAIM[c.status] || c.status;
-        if (c.status === "waiting") st = (++pos) + "ος στη λίστα" + (c.rescued ? " (προτεραιότητα)" : "");
-        return "<tr><td><b>" + esc(c.nick) + "</b><br><small>από " + esc(when(c.created)) + "</small></td><td>" + (c.gate ? "Θύρα " + esc(c.gate) : "Οποιαδήποτε") + "</td><td>" + st + "</td></tr>";
-      });
-      var open = x.offers.filter(function (o) { return o.status === "open"; }).length;
-      var waiting = x.claims.filter(function (c) { return c.status === "waiting"; }).length;
-      return '<section class="txa-match"><h3>' + esc((s.emoji || "") + " " + title) + "</h3>" +
-        '<p class="help">' + esc(cap(fmtLong.format(new Date(x.start))) + ", " + fmtTime.format(new Date(x.start))) +
-        " · " + x.offers.length + " δίνουν (" + open + (open === 1 ? " ελεύθερη" : " ελεύθερες") + ") · " + x.claims.length + " ζητούν (" + waiting + " στη λίστα)" +
-        ' · <a href="' + (m ? matchHref(m) : "#/") + '">Αγώνας</a> · <a href="/metavivaseis/#/m/' + esc(x.nt) + '">Μεταβιβάσεις</a></p>' +
-        "<h4>Δίνουν</h4>" + (offers.length ? table(["Κάτοχος / θέση", "Παραλήπτης", "Κατάσταση"], offers) : '<p class="empty">Κανείς ακόμα.</p>') +
-        "<h4>Ζητούν</h4>" + (claims.length ? table(["Φίλαθλος", "Θύρα", "Κατάσταση"], claims) : '<p class="empty">Κανείς ακόμα.</p>') +
-        "</section>";
-    };
-    return head +
-      '<form class="admin-box" id="txa-code-form"><label class="adm-field wide"><span>Κωδικός σύνδεσης για χρήστη που έχασε τη συσκευή του</span>' +
-        '<input id="txa-code-nick" type="text" placeholder="ψευδώνυμο" autocomplete="off" autocapitalize="off"></label>' +
-        '<div class="actions"><button type="submit" class="btn">Δημιουργία κωδικού</button></div><div id="txa-code-out"></div></form>' +
-      '<p class="lede">' + txaData.users + " χρήστες · " + tot(upcoming, function (x) { return x.offers.length; }) + " θέσεις και " +
-        tot(upcoming, function (x) { return x.claims.length; }) + " αιτήματα στους επόμενους αγώνες. Ο ΑΦΜ δεν φαίνεται εδώ.</p>" +
-      (upcoming.length ? upcoming.map(card).join("") : '<p class="empty">Δεν υπάρχει κάτι για τους επόμενους αγώνες.</p>') +
-      (past.length ? '<h3 class="txa-past">Τελευταίες 2 μέρες</h3>' + past.map(card).join("") : "") +
-      '<details class="txa-users"' + (txaQuery ? " open" : "") + '><summary><h3>Χρήστες (' + (txaData.people || []).length + ")</h3></summary>" +
-        '<p class="help">Νεότεροι πρώτα. «Συσκευές»: σε πόσες συσκευές/browser έχει μπει. Αν κάποιος έφτιαξε δεύτερο ψευδώνυμο, μετέφερε τις κινήσεις του από κάτω.</p>' +
-        '<label class="adm-field wide"><span>Αναζήτηση</span><input id="txa-search" type="search" placeholder="ψευδώνυμο" autocomplete="off" autocapitalize="off" value="' + esc(txaQuery) + '"></label>' +
-        '<p class="help" id="txa-search-none" hidden>Κανένας χρήστης με αυτό.</p>' +
-        table(["Ψευδώνυμο", "Δίνει / Ζητά", "Συσκευές"], (txaData.people || []).map(function (u) {
-          return '<tr data-nick="' + esc(txaNorm(u.nick)) + '"' + (txaQuery && txaNorm(u.nick).indexOf(txaNorm(txaQuery)) < 0 ? " hidden" : "") +
-            '><td><button type="button" class="linkish" data-act="txa-user" data-nick="' + esc(u.nick) + '"><b>' + esc(u.nick) + "</b></button><br><small>από " + esc(when(u.created)) + (u.code ? " · έχει ενεργό κωδικό" : "") + (u.pin ? "" : " · χωρίς PIN") + "</small></td><td>" +
-            u.offers + " / " + u.claims + "</td><td>" + u.devices + "</td></tr>";
-        })) +
-        '<form class="admin-box" id="txa-merge-form"><p class="help"><b>Μεταφορά λογαριασμού:</b> όλες οι θέσεις, οι λίστες και οι συσκευές του πρώτου περνούν στον δεύτερο και ο πρώτος σβήνεται. Μπαίνει μετά με το ψευδώνυμο του δεύτερου από όλες τις συσκευές του.</p>' +
-        '<label class="adm-field"><span>Από (θα σβηστεί)</span><input id="txa-merge-from" type="text" autocomplete="off" autocapitalize="off"></label>' +
-        '<label class="adm-field"><span>Σε (μένει)</span><input id="txa-merge-to" type="text" autocomplete="off" autocapitalize="off"></label>' +
-        '<div class="actions"><button type="submit" class="btn">Μεταφορά</button></div><div id="txa-merge-out"></div></form></details>' +
-      '<div class="actions"><button type="button" class="btn" data-act="txa-reload">Ανανέωση</button>' +
-      '<a class="btn" href="/metavivaseis/">Άνοιγμα μεταβιβάσεων</a></div></div>' + footerHtml();
+    var d = txaData, att = (d.attention || []).length;
+    var upcoming = d.matches.filter(function (x) { return new Date(x.start).getTime() > Date.now(); }).length;
+    var tab = function (k, label) { return '<button type="button" role="tab" aria-selected="' + (txaTab === k) + '" data-act="txa-tab" data-tab="' + k + '">' + label + "</button>"; };
+    return head + '<div class="txa-tabs" role="tablist">' +
+        tab("overview", "Επισκόπηση" + (att ? ' <span class="dot">' + att + "</span>" : "")) + tab("matches", "Αγώνες (" + upcoming + ")") + tab("people", "Χρήστες (" + d.users + ")") + "</div>" +
+      (txaTab === "matches" ? txaMatches(d) : txaTab === "people" ? txaPeople(d) : txaOverview(d)) +
+      '<div class="actions" style="margin-top:20px"><a class="btn" href="/metavivaseis/">Άνοιγμα μεταβιβάσεων</a></div></div>' + footerHtml();
   }
 
   // ---- Στατιστικά (διαχειριστής)

@@ -298,6 +298,7 @@ async function currentUser(req, c, { required = true } = {}) {
   const h = m ? hash(m[1]) : null;
   const user = h ? await c.users.findOne({ $or: [{ tokenHash: h }, { tokens: h }] }) : null;
   if (!user && required) fail(401, "Χρειάζεται ψευδώνυμο για αυτή την ενέργεια.");
+  if (user?.blocked && required) fail(403, "Ο λογαριασμός σου έχει αποκλειστεί από τις μεταβιβάσεις. Γράψε μας στο info@paokalendar.gr.");
   return user;
 }
 // Προεπιλεγμένη θύρα ανά τμήμα ("" = οποιαδήποτε, null = δεν έχει οριστεί).
@@ -418,6 +419,88 @@ async function rescue(c, claimId, { lateOfferId = null } = {}) {
 async function reopen(c, o) {
   await c.offers.updateOne({ _id: o._id }, { $set: { status: "open", sent: {}, updated: new Date() }, $unset: OFFER_RESET });
   await allocate(c, o.matchId);
+}
+
+// ---------- Ενέργειες διαχειριστή (από το api/admin.js, με τον κωδικό διαχειριστή) ----------
+const ADMIN_NOTE = "από τον διαχειριστή";
+async function adminFind(c, nick) {
+  const u = await c.users.findOne({ nickLower: String(nick || "").trim().replace(/^@/, "").toLocaleLowerCase("el"), demo: { $ne: true } });
+  if (!u) fail(404, `Δεν υπάρχει χρήστης @${nick}.`);
+  return u;
+}
+// Ο παραλήπτης μιας θέσης (πριν τη μεταβίβαση) βγαίνει και η θέση πάει στον επόμενο.
+async function adminNext(c, o, why) {
+  const r = await c.offers.updateOne({ _id: o._id, status: "assigned" }, { $set: { status: "open", sent: {}, updated: new Date() }, $unset: OFFER_RESET });
+  if (!r.modifiedCount) fail(409, "Η θέση άλλαξε στο μεταξύ.");
+  const cl = await c.claims.findOneAndUpdate({ _id: o.claimId }, { $set: { status: "timedout", updated: new Date() }, $unset: { offerId: "" } });
+  if (cl?.lateOfferId) await releaseLate(c, cl.lateOfferId, cl._id);
+  const m = (await matches()).get(o.matchId);
+  if (why !== "block") {
+    await notify(c, [o.recipientId], { title: "Η θέση πήγε στον επόμενο", body: `Η θέση για ${titleOf(m)} δόθηκε στον επόμενο της λίστας (${ADMIN_NOTE}). Αν θες ακόμα θέση, ξαναμπές στη λίστα.`, tag: `seat-${o._id}`, url: `${PAGE}#/m/${o.matchId}` });
+  }
+  await notify(c, [o.ownerId], { title: "Ψάχνουμε άλλον παραλήπτη", body: `Η θέση σου (${seatLine(o)}) πάει στον επόμενο της λίστας για ${titleOf(m)}.`, tag: `seat-${o._id}` });
+  await allocate(c, o.matchId);
+}
+export async function adminOp(op, a = {}) {
+  const c = await cols();
+  const now = new Date();
+  if (op === "unlock-pin") {
+    const u = await adminFind(c, a.nick);
+    await c.users.updateOne({ _id: u._id }, { $unset: { pinTries: "", pinLockUntil: "" } });
+    return { ok: true, text: `Ξεκλείδωσε το PIN του @${u.nick}.` };
+  }
+  if (op === "block") {
+    const u = await adminFind(c, a.nick);
+    if (!a.on) {
+      await c.users.updateOne({ _id: u._id }, { $unset: { blocked: "" } });
+      return { ok: true, text: `Ο @${u.nick} μπορεί ξανά να χρησιμοποιεί τις μεταβιβάσεις.` };
+    }
+    await c.users.updateOne({ _id: u._id }, { $set: { blocked: true, blockedAt: now } });
+    // Βγαίνει από τις λίστες, οι ελεύθερες θέσεις του αποσύρονται, όσες είχε πάρει (πριν τη μεταβίβαση)
+    // πάνε στον επόμενο, και όσοι περίμεναν θέση από αυτόν μπαίνουν πρώτοι στη λίστα.
+    const waiting = await c.claims.find({ userId: u._id, status: "waiting" }).toArray();
+    for (const cl of waiting) {
+      await c.claims.updateOne({ _id: cl._id }, { $set: { status: "cancelled", updated: now } });
+      if (cl.lateOfferId) await releaseLate(c, cl.lateOfferId, cl._id);
+    }
+    const open = await c.offers.updateMany({ ownerId: u._id, status: "open" }, { $set: { status: "withdrawn", updated: now } });
+    const taken = await c.offers.find({ recipientId: u._id, status: "assigned" }).toArray();
+    for (const o of taken) await adminNext(c, o, "block");
+    const owned = await c.offers.find({ ownerId: u._id, status: { $in: ["assigned", "transferred"] } }).toArray();
+    for (const o of owned) {
+      await c.offers.updateOne({ _id: o._id }, { $set: { status: "reclaimed", updated: now }, $unset: { afm: "", step: "", due: "" } });
+      const cl = await c.claims.findOne({ _id: o.claimId });
+      if (cl && (cl.offerId === o._id || cl.lateOfferId === o._id)) {
+        await rescue(c, cl._id);
+        await c.claims.updateOne({ _id: cl._id }, { $unset: { lateOfferId: "" } });
+        await notify(c, [o.recipientId], { title: "Σου ψάχνουμε άλλη θέση", body: `Η θέση που σου είχε βρεθεί για ${titleOf((await matches()).get(o.matchId))} ακυρώθηκε. Είσαι πρώτος στη λίστα.`, tag: `seat-${o._id}` });
+        await allocate(c, o.matchId);
+      }
+    }
+    return { ok: true, text: `Ο @${u.nick} αποκλείστηκε: ${waiting.length} λίστες, ${open.modifiedCount} ελεύθερες θέσεις, ${taken.length + owned.length} θέσεις σε εξέλιξη.` };
+  }
+  if (op === "claim-cancel") {
+    const cl = await c.claims.findOneAndUpdate({ _id: String(a.claimId || ""), status: "waiting" }, { $set: { status: "cancelled", updated: now } });
+    if (!cl) fail(409, "Δεν είναι πια στη λίστα.");
+    if (cl.lateOfferId) await releaseLate(c, cl.lateOfferId, cl._id);
+    const m = (await matches()).get(cl.matchId);
+    await notify(c, [cl.userId], { title: "Βγήκες από τη λίστα", body: `Για ${titleOf(m)} (${ADMIN_NOTE}). Αν είναι λάθος, γράψε μας στο info@paokalendar.gr.`, tag: `claim-${cl._id}`, url: `${PAGE}#/m/${cl.matchId}` });
+    return { ok: true, text: "Βγήκε από τη λίστα." };
+  }
+  if (op === "offer-withdraw") {
+    const o = await c.offers.findOneAndUpdate({ _id: String(a.offerId || ""), status: "open" }, { $set: { status: "withdrawn", updated: now } });
+    if (!o) fail(409, "Η θέση δεν είναι πια ελεύθερη.");
+    const m = (await matches()).get(o.matchId);
+    await notify(c, [o.ownerId], { title: "Η θέση σου αποσύρθηκε", body: `${seatLine(o)}, ${titleOf(m)} (${ADMIN_NOTE}). Αν είναι λάθος, γράψε μας στο info@paokalendar.gr.`, tag: `seat-${o._id}` });
+    return { ok: true, text: "Η θέση αποσύρθηκε." };
+  }
+  if (op === "offer-next") {
+    const o = await c.offers.findOne({ _id: String(a.offerId || ""), status: "assigned" });
+    if (!o) fail(409, "Γίνεται μόνο πριν τη μεταβίβαση.");
+    await adminNext(c, o);
+    return { ok: true, text: "Η θέση πάει στον επόμενο της λίστας." };
+  }
+  fail(400, "Άγνωστη ενέργεια.");
 }
 
 // ---------- Βήματα (κοινά για χρήστες και demo) ----------

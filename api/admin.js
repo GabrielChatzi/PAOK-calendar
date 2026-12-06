@@ -20,6 +20,8 @@
 //                                                   (ψευδώνυμα, θέσεις, κατάσταση· χωρίς ΑΦΜ), από 2 μέρες πριν και μετά
 //   POST {password, action: "tx-code", nick}        κωδικός σύνδεσης (48 ώρες) για χρήστη των μεταβιβάσεων που
 //                                                   έχασε τη συσκευή του· μπαίνει με «Έχω ήδη ψευδώνυμο»
+//   POST {password, action: "tx-act", op, …}        ενέργειες: unlock-pin {nick}, block {nick, on}, claim-cancel {claimId},
+//                                                   offer-withdraw {offerId}, offer-next {offerId} (βλ. adminOp στο api/tx.js)
 //   POST {password, action: "tx-user", nick}         όλο το ιστορικό ενός χρήστη (λίστες, θέσεις, και ακυρωμένα)
 //   POST {password, action: "tx-merge", from, to}  μεταφορά θέσεων/λιστών/συσκευών από το ψευδώνυμο «from» στο «to»·
 //                                                   το «from» σβήνεται (π.χ. διπλός λογαριασμός σε άλλη συσκευή)
@@ -57,7 +59,7 @@
 import crypto from "node:crypto";
 import { waitUntil } from "@vercel/functions";
 import { configured, deliver, getDb, readBody, send } from "./_lib.js";
-import { newLoginCode, LOGIN_FOR_ADMIN } from "./tx.js";
+import { newLoginCode, LOGIN_FOR_ADMIN, adminOp } from "./tx.js";
 
 const EMOJI = {
   football: "⚽", "football-women": "⚽", basketball: "🏀", "basketball-women": "🏀",
@@ -169,27 +171,28 @@ export function summarizeUsage(days, devices, now = new Date()) {
 
 // Μεταβιβάσεις διαρκείας (api/tx.js): όσοι δίνουν και όσοι ζητούν, ανά αγώνα. Ο ΑΦΜ δεν επιστρέφεται.
 async function txOverview(db) {
-  const since = new Date(Date.now() - 2 * 24 * 3600 * 1000);
+  const now = Date.now(), nowD = new Date(now), DAY = 24 * 3600 * 1000;
+  const since = new Date(now - 2 * DAY);
   const [offers, claims] = await Promise.all([
     db.collection("tx_offers").find({ matchStart: { $gte: since } }, { projection: { afm: 0, sent: 0, altNotified: 0 } }).toArray(),
     db.collection("tx_claims").find({ matchStart: { $gte: since } }).toArray(),
   ]);
-  const ids = [...new Set([...offers.flatMap((o) => [o.ownerId, o.recipientId]), ...claims.map((c) => c.userId)].filter(Boolean))];
-  const users = new Map((await db.collection("tx_users").find({ _id: { $in: ids } }, { projection: { nick: 1, demo: 1 } }).toArray())
-    .map((u) => [u._id, u]));
+  const all = await db.collection("tx_users").find({ demo: { $ne: true } },
+    { projection: { nick: 1, created: 1, tokens: 1, loginUntil: 1, pinHash: 1, pinLockUntil: 1, blocked: 1 } }).sort({ created: -1 }).toArray();
+  const users = new Map(all.map((u) => [u._id, u]));
   const nick = (id) => (id ? (users.get(id)?.nick || "—") : "");
   const byMatch = {};
   const slot = (o) => (byMatch[o.matchId] ??= { nt: o.matchId, section: o.section, start: o.matchStart, offers: [], claims: [] });
   for (const o of offers) {
     slot(o).offers.push({
-      owner: nick(o.ownerId), gate: o.gate || "", block: o.block || "", row: o.row || "", seat: o.seat || "", note: o.note || "",
+      id: o._id, owner: nick(o.ownerId), gate: o.gate || "", block: o.block || "", row: o.row || "", seat: o.seat || "", note: o.note || "",
       status: o.status, step: o.step || "", late: Boolean(o.late), due: o.due || null, recipient: nick(o.recipientId),
       created: o.created, updated: o.updated,
     });
   }
   for (const c of claims) {
     slot(c).claims.push({
-      nick: nick(c.userId), gate: c.gate || "", status: c.status, rescued: Boolean(c.rescued), priority: c.priority, created: c.created, updated: c.updated,
+      id: c._id, nick: nick(c.userId), gate: c.gate || "", status: c.status, rescued: Boolean(c.rescued), priority: c.priority, created: c.created, updated: c.updated,
     });
   }
   const matches = Object.values(byMatch).sort((a, b) => new Date(a.start) - new Date(b.start));
@@ -197,21 +200,79 @@ async function txOverview(db) {
     m.offers.sort((a, b) => new Date(a.created) - new Date(b.created));
     m.claims.sort((a, b) => new Date(a.priority) - new Date(b.priority));
   }
+
+  // Τι θέλει προσοχή (μόνο για αγώνες που δεν έχουν γίνει).
+  const attention = [];
+  const H = 3600 * 1000;
+  for (const m of matches) {
+    const start = new Date(m.start).getTime();
+    if (start <= now) continue;
+    const waiting = m.claims.filter((c) => c.status === "waiting");
+    const free = m.offers.filter((o) => o.status === "open");
+    for (const o of m.offers) {
+      const due = o.due ? new Date(o.due).getTime() : 0;
+      if (o.status === "assigned" && o.step === "transfer" && o.late) attention.push({ level: "high", nt: m.nt, offer: o.id, kind: "late-owner", text: `Ο @${o.owner} αργεί να κάνει τη μεταβίβαση στον @${o.recipient}` });
+      else if (o.status === "assigned" && o.step === "afm" && due && due - now < H) attention.push({ level: "mid", nt: m.nt, offer: o.id, kind: "afm-soon", text: `Ο @${o.recipient} δεν έχει στείλει ΑΦΜ (λήγει σύντομα)` });
+      else if (o.status === "transferred" && o.step === "accept" && due && due < now) attention.push({ level: "mid", nt: m.nt, offer: o.id, kind: "no-accept", text: `Ο @${o.recipient} δεν πάτησε «Το πήρα» (θέση του @${o.owner})` });
+    }
+    if (free.length && !waiting.length && start - now < 48 * H) attention.push({ level: "low", nt: m.nt, kind: "free", text: `${free.length} ελεύθερ${free.length === 1 ? "η θέση" : "ες θέσεις"} χωρίς κανέναν στη λίστα` });
+    if (waiting.length && !free.length && start - now < 72 * H && !m.offers.some((o) => ["assigned", "transferred"].includes(o.status))) {
+      attention.push({ level: "low", nt: m.nt, kind: "demand", text: `${waiting.length} ζητούν θέση και δεν έχει δοθεί καμία` });
+    }
+  }
+  for (const u of all) if (u.pinLockUntil > nowD) attention.push({ level: "mid", nick: u.nick, kind: "pin-locked", text: `Κλείδωσε το PIN του @${u.nick} (λάθος προσπάθειες)` });
+  const order = { high: 0, mid: 1, low: 2 };
+  attention.sort((a, b) => order[a.level] - order[b.level]);
+
+  // Αριθμοί: σύνολα και ανά μέρα (14 μέρες, ώρα Ελλάδας).
+  const O = db.collection("tx_offers"), C = db.collection("tx_claims");
+  const [offerStats, claimStats] = await Promise.all([
+    O.aggregate([{ $match: { ownerId: { $not: /^demo/ } } }, { $group: { _id: "$status", n: { $sum: 1 } } }]).toArray(),
+    C.aggregate([{ $match: { userId: { $not: /^demo/ } } }, { $group: { _id: "$status", n: { $sum: 1 } } }]).toArray(),
+  ]);
+  const by = (rows) => Object.fromEntries(rows.map((r) => [r._id, r.n]));
+  const os = by(offerStats), cs = by(claimStats);
+  const done = (os.received || 0) + (os.closed || 0);
+  const given = Object.entries(os).filter(([k]) => k !== "withdrawn").reduce((n, [, v]) => n + v, 0);
+  const from = new Date(now - 13 * DAY);
+  const day = (field) => ({ $dateToString: { format: "%Y-%m-%d", date: "$" + field, timezone: "Europe/Athens" } });
+  const series = async (col, match, field) => Object.fromEntries((await db.collection(col).aggregate([
+    { $match: { ...match, [field]: { $gte: from } } }, { $group: { _id: day(field), n: { $sum: 1 } } }]).toArray()).map((r) => [r._id, r.n]));
+  const [dUsers, dOffers, dClaims, dDone] = await Promise.all([
+    series("tx_users", { demo: { $ne: true } }, "created"),
+    series("tx_offers", { ownerId: { $not: /^demo/ } }, "created"),
+    series("tx_claims", { userId: { $not: /^demo/ } }, "created"),
+    series("tx_offers", { ownerId: { $not: /^demo/ }, status: { $in: ["received", "closed"] } }, "updated"),
+  ]);
+  const days = [];
+  for (let t = from.getTime(); t <= now + 1; t += DAY) {
+    const k = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Athens" }).format(new Date(t));
+    days.push({ day: k, users: dUsers[k] || 0, offers: dOffers[k] || 0, claims: dClaims[k] || 0, done: dDone[k] || 0 });
+  }
+  const stats = {
+    users: all.length, newUsers7: all.filter((u) => now - new Date(u.created).getTime() < 7 * DAY).length,
+    noPin: all.filter((u) => !u.pinHash).length, blocked: all.filter((u) => u.blocked).length,
+    given, done, rate: given ? Math.round((100 * done) / given) : 0,
+    waitingNow: claims.filter((c) => c.status === "waiting" && new Date(c.matchStart).getTime() > now).length,
+    freeNow: offers.filter((o) => o.status === "open" && new Date(o.matchStart).getTime() > now).length,
+    inProgress: offers.filter((o) => ["assigned", "transferred"].includes(o.status) && new Date(o.matchStart).getTime() > now).length,
+    claimsDone: cs.done || 0, expired: (cs.expired || 0) + (cs.timedout || 0),
+  };
+
   // Όλοι οι χρήστες, με το πόσες θέσεις έδωσαν / λίστες μπήκαν (για να βρεθεί π.χ. διπλός λογαριασμός).
-  const all = await db.collection("tx_users").find({ demo: { $ne: true } },
-    { projection: { nick: 1, created: 1, tokens: 1, loginUntil: 1, pinHash: 1 } }).sort({ created: -1 }).toArray();
   const count = async (col, field) => Object.fromEntries((await db.collection(col).aggregate([
     { $group: { _id: "$" + field, n: { $sum: 1 } } }]).toArray()).map((r) => [r._id, r.n]));
-  const [given, asked] = await Promise.all([count("tx_offers", "ownerId"), count("tx_claims", "userId")]);
+  const [givenBy, askedBy] = await Promise.all([count("tx_offers", "ownerId"), count("tx_claims", "userId")]);
   const people = all.map((u) => ({ nick: u.nick, created: u.created, devices: 1 + (u.tokens?.length || 0),
-    code: u.loginUntil > new Date(), pin: Boolean(u.pinHash), offers: given[u._id] || 0, claims: asked[u._id] || 0 }));
-  return { matches, users: people.length, people };
+    code: u.loginUntil > nowD, pin: Boolean(u.pinHash), locked: u.pinLockUntil > nowD, blocked: Boolean(u.blocked),
+    offers: givenBy[u._id] || 0, claims: askedBy[u._id] || 0 }));
+  return { matches, users: people.length, people, attention, stats, days };
 }
 
 // Όλο το ιστορικό ενός χρήστη (και ακυρωμένα / παλιά), για να φαίνεται τι έγινε. Χωρίς ΑΦΜ.
 async function txUser(db, nick) {
   const u = await db.collection("tx_users").findOne({ nickLower: String(nick || "").trim().replace(/^@/, "").toLocaleLowerCase("el") },
-    { projection: { nick: 1, created: 1, tokens: 1, prefs: 1, demo: 1, pinHash: 1, pinLockUntil: 1 } });
+    { projection: { nick: 1, created: 1, tokens: 1, prefs: 1, demo: 1, pinHash: 1, pinLockUntil: 1, blocked: 1 } });
   if (!u) return null;
   const [claims, offers, push] = await Promise.all([
     db.collection("tx_claims").find({ userId: u._id }).sort({ matchStart: -1 }).limit(50).toArray(),
@@ -223,7 +284,7 @@ async function txUser(db, nick) {
   const names = new Map((await db.collection("tx_users").find({ _id: { $in: ids } }, { projection: { nick: 1 } }).toArray()).map((x) => [x._id, x.nick]));
   return {
     nick: u.nick, created: u.created, devices: 1 + (u.tokens?.length || 0), push, prefs: u.prefs || {},
-    pin: Boolean(u.pinHash), pinLocked: u.pinLockUntil > new Date() ? u.pinLockUntil : null,
+    pin: Boolean(u.pinHash), pinLocked: u.pinLockUntil > new Date() ? u.pinLockUntil : null, blocked: Boolean(u.blocked),
     claims: claims.map((c) => ({ nt: c.matchId, section: c.section, start: c.matchStart, gate: c.gate || "", status: c.status,
       rescued: Boolean(c.rescued), offer: Boolean(c.offerId), created: c.created, updated: c.updated })),
     offers: offers.map((o) => ({ nt: o.matchId, section: o.section, start: o.matchStart, mine: o.ownerId === u._id,
@@ -741,6 +802,14 @@ async function handle(req, res) {
 
   if (body.action === "stats") return send(res, 200, await stats(await getDb()));
   if (body.action === "tx") return send(res, 200, await txOverview(await getDb()));
+  if (body.action === "tx-act") {
+    try {
+      return send(res, 200, await adminOp(String(body.op || ""), body));
+    } catch (e) {
+      if (e?.status) return send(res, e.status, { error: e.message });
+      throw e;
+    }
+  }
   if (body.action === "tx-user") {
     const r = await txUser(await getDb(), body.nick);
     return r ? send(res, 200, r) : send(res, 404, { error: `Δεν υπάρχει χρήστης @${body.nick}.` });

@@ -996,6 +996,18 @@
     },
     {
      "pos": 6,
+     "team": "ΠΑΟΚ",
+     "logo": "https://apps.basket.gr/clubs/2/logo",
+     "paok": true,
+     "cells": [
+      "9",
+      "4-5",
+      "-79",
+      "13"
+     ]
+    },
+    {
+     "pos": 7,
      "team": "ΑΚ ΚΑΒΑΛΑΣ ΟΙ ΠΑΝΘΗΡΕΣ",
      "logo": "https://apps.basket.gr/clubs/1776/logo",
      "paok": false,
@@ -1007,26 +1019,14 @@
      ]
     },
     {
-     "pos": 7,
-     "team": "ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ ΣΥΚΕΩΝ",
-     "logo": "https://apps.basket.gr/clubs/802/logo",
+     "pos": 8,
+     "team": "ΑΟ ΑΜΥΝΤΑΣ",
+     "logo": "https://apps.basket.gr/clubs/493/logo",
      "paok": false,
      "cells": [
-      "8",
-      "3-5",
-      "-66",
-      "11"
-     ]
-    },
-    {
-     "pos": 8,
-     "team": "ΠΑΟΚ",
-     "logo": "https://apps.basket.gr/clubs/2/logo",
-     "paok": true,
-     "cells": [
-      "8",
-      "3-5",
-      "-86",
+      "9",
+      "2-7",
+      "-52",
       "11"
      ]
     },
@@ -1044,6 +1044,18 @@
     },
     {
      "pos": 10,
+     "team": "ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ ΣΥΚΕΩΝ",
+     "logo": "https://apps.basket.gr/clubs/802/logo",
+     "paok": false,
+     "cells": [
+      "8",
+      "3-5",
+      "-66",
+      "11"
+     ]
+    },
+    {
+     "pos": 11,
      "team": "ΠΑΝΣΕΡΡΑΙΚΟΣ FIBRAN",
      "logo": "https://apps.basket.gr/clubs/82/logo",
      "paok": false,
@@ -1055,7 +1067,7 @@
      ]
     },
     {
-     "pos": 11,
+     "pos": 12,
      "team": "ΑΣ ΑΡΗΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
      "logo": "https://apps.basket.gr/clubs/1/logo",
      "paok": false,
@@ -1063,18 +1075,6 @@
       "9",
       "1-8",
       "-120",
-      "10"
-     ]
-    },
-    {
-     "pos": 12,
-     "team": "ΑΟ ΑΜΥΝΤΑΣ",
-     "logo": "https://apps.basket.gr/clubs/493/logo",
-     "paok": false,
-     "cells": [
-      "8",
-      "2-6",
-      "-45",
       "10"
      ]
     }
@@ -2154,61 +2154,6 @@
       "11",
       "99-204",
       "0"
-     ]
-    }
-   ]
-  },
-  {
-   "title": "Euro Cup Γυναικών – Όμιλος C",
-   "url": "https://europeanaquatics.org/sports/water-polo/club-competitions/schedule/",
-   "columns": [
-    "Αγ",
-    "Γκολ",
-    "Β"
-   ],
-   "rows": [
-    {
-     "pos": 1,
-     "team": "Dinamo Uralochka",
-     "logo": "",
-     "paok": false,
-     "cells": [
-      "3",
-      "76-28",
-      "9"
-     ]
-    },
-    {
-     "pos": 2,
-     "team": "ΠΑΟΚ",
-     "logo": "",
-     "paok": true,
-     "cells": [
-      "3",
-      "40-46",
-      "5"
-     ]
-    },
-    {
-     "pos": 3,
-     "team": "ZVL-1886",
-     "logo": "",
-     "paok": false,
-     "cells": [
-      "3",
-      "31-56",
-      "2"
-     ]
-    },
-    {
-     "pos": 4,
-     "team": "Polar Bears",
-     "logo": "",
-     "paok": false,
-     "cells": [
-      "3",
-      "25-42",
-      "2"
      ]
     }
    ]
@@ -5968,6 +5913,20 @@
    "rows": [
     {
      "pos": 1,
+     "team": "ΑΛΕΞΑΝΔΡΟΣ ΚΙΛΚΙΣ",
+     "logo": "https://paokalendar.gr/crests/9aad27db940cf2b7.svg",
+     "paok": false,
+     "cells": [
+      "7",
+      "6",
+      "1",
+      "0",
+      "43-4",
+      "19"
+     ]
+    },
+    {
+     "pos": 2,
      "team": "ΜΑΚΕΔΟΝΙΚΟΣ (1)",
      "logo": "https://paokalendar.gr/crests/efadf5b8da59bd89.jpg",
      "paok": false,
@@ -5981,7 +5940,7 @@
      ]
     },
     {
-     "pos": 2,
+     "pos": 3,
      "team": "ΑΓΙΟΣ ΝΙΚΟΛΑΟΣ",
      "logo": "",
      "paok": false,
@@ -5995,7 +5954,7 @@
      ]
     },
     {
-     "pos": 3,
+     "pos": 4,
      "team": "ΑΚΑΔ. ΠΟΔ. ΘΕΣΣΑΛΟΝΙΚΗΣ 2020 (1)",
      "logo": "",
      "paok": false,
@@ -6009,7 +5968,7 @@
      ]
     },
     {
-     "pos": 4,
+     "pos": 5,
      "team": "ΑΚΑΔ. ΑΙΟΛΟΣ 2014",
      "logo": "",
      "paok": false,
@@ -6023,7 +5982,7 @@
      ]
     },
     {
-     "pos": 5,
+     "pos": 6,
      "team": "ΑΚΡΙΤΕΣ ΣΥΚΕΩΝ (1)",
      "logo": "https://paokalendar.gr/crests/",
      "paok": false,
@@ -6037,7 +5996,7 @@
      ]
     },
     {
-     "pos": 6,
+     "pos": 7,
      "team": "ΟΜΟΝΟΙΑ ΣΤΑΥΡΟΥΠΟΛΗΣ",
      "logo": "",
      "paok": false,
@@ -6051,30 +6010,16 @@
      ]
     },
     {
-     "pos": 7,
-     "team": "ΑΛΕΞΑΝΔΡΟΣ ΚΙΛΚΙΣ",
-     "logo": "https://paokalendar.gr/crests/9aad27db940cf2b7.svg",
-     "paok": false,
-     "cells": [
-      "6",
-      "5",
-      "1",
-      "0",
-      "40-2",
-      "16"
-     ]
-    },
-    {
      "pos": 8,
      "team": "ΠΑΟΚ",
      "logo": "",
      "paok": true,
      "cells": [
-      "6",
+      "7",
       "5",
       "1",
-      "0",
-      "39-6",
+      "1",
+      "41-9",
       "16"
      ]
     },
@@ -6262,6 +6207,20 @@
     },
     {
      "pos": 22,
+     "team": "ΑΚΑΔ. ΠΟΔ. ΠΡΟ",
+     "logo": "",
+     "paok": false,
+     "cells": [
+      "6",
+      "3",
+      "1",
+      "2",
+      "30-15",
+      "10"
+     ]
+    },
+    {
+     "pos": 23,
      "team": "ΑΝΑΓΕΝΝΗΣΗ ΧΑΛΚΗΔΟΝΑΣ",
      "logo": "",
      "paok": false,
@@ -6275,7 +6234,7 @@
      ]
     },
     {
-     "pos": 23,
+     "pos": 24,
      "team": "ΔΟΞΑ ΠΕΡΙΒΟΛΑΚΙΟΥ",
      "logo": "",
      "paok": false,
@@ -6289,7 +6248,7 @@
      ]
     },
     {
-     "pos": 24,
+     "pos": 25,
      "team": "ΑΡΗΣ ΘΕΣΣΑΛΟΝΙΚΗΣ (1)",
      "logo": "https://paokalendar.gr/crests/2200b2a00577dd9a.png",
      "paok": false,
@@ -6299,20 +6258,6 @@
       "0",
       "2",
       "24-8",
-      "9"
-     ]
-    },
-    {
-     "pos": 25,
-     "team": "ΑΚΑΔ. ΠΟΔ. ΠΡΟ",
-     "logo": "",
-     "paok": false,
-     "cells": [
-      "5",
-      "3",
-      "0",
-      "2",
-      "26-11",
       "9"
      ]
     },
@@ -6346,6 +6291,20 @@
     },
     {
      "pos": 28,
+     "team": "ΑΓΡΟΤΙΚΟΣ ΑΣΤΕΡΑΣ",
+     "logo": "https://paokalendar.gr/crests/59418c87cf3fbd31.svg",
+     "paok": false,
+     "cells": [
+      "7",
+      "2",
+      "2",
+      "3",
+      "14-17",
+      "8"
+     ]
+    },
+    {
+     "pos": 29,
      "team": "ΝΕΑ ΠΟΛΙΤΕΙΑ ΕΥΟΣΜΟΥ",
      "logo": "",
      "paok": false,
@@ -6355,20 +6314,6 @@
       "1",
       "1",
       "16-6",
-      "7"
-     ]
-    },
-    {
-     "pos": 29,
-     "team": "ΑΓΡΟΤΙΚΟΣ ΑΣΤΕΡΑΣ",
-     "logo": "https://paokalendar.gr/crests/59418c87cf3fbd31.svg",
-     "paok": false,
-     "cells": [
-      "6",
-      "2",
-      "1",
-      "3",
-      "10-13",
       "7"
      ]
     },

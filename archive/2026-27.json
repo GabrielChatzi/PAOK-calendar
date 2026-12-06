@@ -4445,7 +4445,6 @@
      "home": "Γ.Α.Σ ΚΙΛΚΙΣ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
-     "venue": "ΔΑΚ Κιλκίς",
      "competition": "Handball Premier",
      "round": "11η Αγωνιστική",
      "score": "28-30",
@@ -7610,7 +7609,6 @@
      "home": "ΥΔΡΑΙΚΟΣ ΝΟ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
-     "venue": "Κολυμβητήριο Γλυφάδας",
      "competition": "Water Polo League",
      "score": "9-13",
      "periods": [
@@ -18208,5 +18206,5 @@
    ]
   }
  },
- "updated": "2026-12-06T00:04+02:00"
+ "updated": "2026-12-06T02:04+02:00"
 }

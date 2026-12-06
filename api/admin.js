@@ -202,6 +202,8 @@ async function txOverview(db) {
   }
 
   // Τι θέλει προσοχή (μόνο για αγώνες που δεν έχουν γίνει).
+  const closeAt = (start) => new Intl.DateTimeFormat("el-GR", { timeZone: "Europe/Athens", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
+    .format(new Date(new Date(start).getTime() - 6 * 3600 * 1000));
   const attention = [];
   const H = 3600 * 1000;
   for (const m of matches) {
@@ -211,7 +213,8 @@ async function txOverview(db) {
     const free = m.offers.filter((o) => o.status === "open");
     for (const o of m.offers) {
       const due = o.due ? new Date(o.due).getTime() : 0;
-      if (o.status === "assigned" && o.step === "transfer" && o.late) attention.push({ level: "high", nt: m.nt, offer: o.id, kind: "late-owner", text: `Ο @${o.owner} αργεί να κάνει τη μεταβίβαση στον @${o.recipient}` });
+      if (o.status === "assigned" && o.step === "transfer" && o.late) attention.push({ level: "high", nt: m.nt, offer: o.id, kind: "late-owner",
+        text: `Ο κάτοχος @${o.owner} δεν έχει πατήσει «Το μεταβίβασα» για τον @${o.recipient}. Ο @${o.recipient} μπήκε πρώτος στη λίστα· αν ο κάτοχος τη στείλει ως τις ${closeAt(m.start)}, την κρατά.` });
       else if (o.status === "assigned" && o.step === "afm" && due && due - now < H) attention.push({ level: "mid", nt: m.nt, offer: o.id, kind: "afm-soon", text: `Ο @${o.recipient} δεν έχει στείλει ΑΦΜ (λήγει σύντομα)` });
       else if (o.status === "transferred" && o.step === "accept" && due && due < now) attention.push({ level: "mid", nt: m.nt, offer: o.id, kind: "no-accept", text: `Ο @${o.recipient} δεν πάτησε «Το πήρα» (θέση του @${o.owner})` });
     }

@@ -5796,7 +5796,9 @@
     var kpi = function (n, label, sub) { return '<div class="txa-kpi"><b>' + n + "</b><span>" + label + "</span>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>"; };
     var items = att.map(function (a) {
       var acts = "";
-      if (a.offer && (a.kind === "late-owner" || a.kind === "afm-soon")) acts += txaBtn("Στον επόμενο", { op: "offer-next", offer: a.offer });
+      // Όταν αργεί ο κάτοχος, ο παραλήπτης δεν φταίει: υπενθύμιση στον κάτοχο, όχι «στον επόμενο».
+      if (a.offer && (a.kind === "late-owner" || a.kind === "afm-soon" || a.kind === "no-accept")) acts += txaBtn("Υπενθύμιση", { op: "remind", offer: a.offer }, true);
+      if (a.offer && a.kind === "afm-soon") acts += txaBtn("Στον επόμενο", { op: "offer-next", offer: a.offer });
       if (a.kind === "pin-locked") acts += txaBtn("Ξεκλείδωμα", { op: "unlock-pin", nick: a.nick });
       if (a.nt) acts += '<button type="button" class="btn sm" data-act="txa-goto" data-nt="' + esc(a.nt) + '">Αγώνας ›</button>';
       return '<li class="txa-att ' + a.level + '"><p>' + esc(a.text) + (a.nt ? "<br><small>" + esc(txaTitle(a.nt)) + "</small>" : "") + "</p>" +
@@ -5836,6 +5838,8 @@
         var st = o.status === "assigned" ? (TXA_STEP[o.step] || "Σε εξέλιξη") + (o.late ? " · αργεί" : "") : TXA_OFFER[o.status] || o.status;
         if (o.due && (o.status === "assigned" || o.status === "transferred")) st += " · ως " + txaWhen(o.due);
         var acts = past ? "" : o.status === "open" ? txaBtn("Απόσυρση", { op: "offer-withdraw", offer: o.id })
+          : (o.status === "assigned" || o.status === "transferred") && /afm|transfer|accept/.test(o.step || "") ? txaBtn("Υπενθύμιση", { op: "remind", offer: o.id }) +
+            (o.status === "assigned" ? txaBtn("Στον επόμενο", { op: "offer-next", offer: o.id }) : "")
           : o.status === "assigned" ? txaBtn("Στον επόμενο", { op: "offer-next", offer: o.id }) : "";
         var seat = ["Θύρα " + (o.gate || "—"), o.block ? "Τμ. " + o.block : "", o.row ? "Σ. " + o.row : "", o.seat ? "Θ. " + o.seat : ""].filter(Boolean).join(" · ");
         return '<li class="txa-row ' + (o.late ? "warn" : "") + '"><p><b>@' + esc(o.owner) + "</b> → " + (o.recipient ? "<b>@" + esc(o.recipient) + "</b>" : "—") +

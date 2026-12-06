@@ -494,6 +494,20 @@ export async function adminOp(op, a = {}) {
     await notify(c, [o.ownerId], { title: "Η θέση σου αποσύρθηκε", body: `${seatLine(o)}, ${titleOf(m)} (${ADMIN_NOTE}). Αν είναι λάθος, γράψε μας στο info@paokalendar.gr.`, tag: `seat-${o._id}` });
     return { ok: true, text: "Η θέση αποσύρθηκε." };
   }
+  // Υπενθύμιση σε όποιον χρωστάει το επόμενο βήμα (κάτοχος: μεταβίβαση· παραλήπτης: ΑΦΜ ή «Το πήρα»).
+  if (op === "remind") {
+    const o = await c.offers.findOne({ _id: String(a.offerId || ""), status: { $in: ["assigned", "transferred"] } });
+    if (!o || !["afm", "transfer", "accept"].includes(o.step)) fail(409, "Δεν περιμένει κάποιο βήμα.");
+    const m = (await matches()).get(o.matchId);
+    const close = fmtTime(cutoffOf(o.matchStart));
+    const n = o.step === "transfer"
+      ? { to: o.ownerId, title: "Κάνε τη μεταβίβαση", body: `Ο @${await nickOf(c, o.recipientId)} περιμένει το εισιτήριο για ${titleOf(m)}. Κάν' τη στο Gov.gr Wallet και πάτα «Το μεταβίβασα» ως τις ${close}.` }
+      : o.step === "afm"
+        ? { to: o.recipientId, title: "Στείλε τον ΑΦΜ σου", body: `Για τη θέση σου στο ${titleOf(m)}. Οι μεταβιβάσεις κλείνουν στις ${close}.` }
+        : { to: o.recipientId, title: "Πήρες το εισιτήριο;", body: "Αποδέξου το στο Gov.gr Wallet και πάτα «Το πήρα»." };
+    const sent = await notify(c, [n.to], { title: n.title, body: n.body, tag: `seat-${o._id}` });
+    return { ok: true, text: sent ? `Στάλθηκε υπενθύμιση στον @${await nickOf(c, n.to)}.` : `Ο @${await nickOf(c, n.to)} δεν έχει ενεργές ειδοποιήσεις· δεν στάλθηκε τίποτα.` };
+  }
   if (op === "offer-next") {
     const o = await c.offers.findOne({ _id: String(a.offerId || ""), status: "assigned" });
     if (!o) fail(409, "Γίνεται μόνο πριν τη μεταβίβαση.");

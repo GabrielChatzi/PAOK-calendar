@@ -199,19 +199,19 @@ async function txOverview(db) {
   }
   // Όλοι οι χρήστες, με το πόσες θέσεις έδωσαν / λίστες μπήκαν (για να βρεθεί π.χ. διπλός λογαριασμός).
   const all = await db.collection("tx_users").find({ demo: { $ne: true } },
-    { projection: { nick: 1, created: 1, tokens: 1, loginUntil: 1 } }).sort({ created: -1 }).toArray();
+    { projection: { nick: 1, created: 1, tokens: 1, loginUntil: 1, pinHash: 1 } }).sort({ created: -1 }).toArray();
   const count = async (col, field) => Object.fromEntries((await db.collection(col).aggregate([
     { $group: { _id: "$" + field, n: { $sum: 1 } } }]).toArray()).map((r) => [r._id, r.n]));
   const [given, asked] = await Promise.all([count("tx_offers", "ownerId"), count("tx_claims", "userId")]);
   const people = all.map((u) => ({ nick: u.nick, created: u.created, devices: 1 + (u.tokens?.length || 0),
-    code: u.loginUntil > new Date(), offers: given[u._id] || 0, claims: asked[u._id] || 0 }));
+    code: u.loginUntil > new Date(), pin: Boolean(u.pinHash), offers: given[u._id] || 0, claims: asked[u._id] || 0 }));
   return { matches, users: people.length, people };
 }
 
 // Όλο το ιστορικό ενός χρήστη (και ακυρωμένα / παλιά), για να φαίνεται τι έγινε. Χωρίς ΑΦΜ.
 async function txUser(db, nick) {
   const u = await db.collection("tx_users").findOne({ nickLower: String(nick || "").trim().replace(/^@/, "").toLocaleLowerCase("el") },
-    { projection: { nick: 1, created: 1, tokens: 1, prefs: 1, demo: 1 } });
+    { projection: { nick: 1, created: 1, tokens: 1, prefs: 1, demo: 1, pinHash: 1, pinLockUntil: 1 } });
   if (!u) return null;
   const [claims, offers, push] = await Promise.all([
     db.collection("tx_claims").find({ userId: u._id }).sort({ matchStart: -1 }).limit(50).toArray(),
@@ -223,6 +223,7 @@ async function txUser(db, nick) {
   const names = new Map((await db.collection("tx_users").find({ _id: { $in: ids } }, { projection: { nick: 1 } }).toArray()).map((x) => [x._id, x.nick]));
   return {
     nick: u.nick, created: u.created, devices: 1 + (u.tokens?.length || 0), push, prefs: u.prefs || {},
+    pin: Boolean(u.pinHash), pinLocked: u.pinLockUntil > new Date() ? u.pinLockUntil : null,
     claims: claims.map((c) => ({ nt: c.matchId, section: c.section, start: c.matchStart, gate: c.gate || "", status: c.status,
       rescued: Boolean(c.rescued), offer: Boolean(c.offerId), created: c.created, updated: c.updated })),
     offers: offers.map((o) => ({ nt: o.matchId, section: o.section, start: o.matchStart, mine: o.ownerId === u._id,

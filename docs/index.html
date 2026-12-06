@@ -37,6 +37,17 @@
   })();
 </script>
 <script>
+  // Μεταβιβάσεις: η εφαρμογή της αρχικής οθόνης (iPhone) ανοίγει με ?tx=<κλειδί μίας χρήσης>. Το κρατάμε
+  // πριν το σβήσουν από τη διεύθυνση οι άλλοι κωδικοί (βλ. «Μεταβιβάσεις: σύνδεση στην εφαρμογή»).
+  (function () {
+    var m = /[?&]tx=([A-Za-z0-9]{16})/.exec(location.search);
+    if (!m) return;
+    try { sessionStorage.setItem("paok-txh-in", m[1]); } catch (e) {}
+    var rest = location.search.replace(/([?&])tx=[A-Za-z0-9]{16}&?/, "$1").replace(/[?&]$/, "");
+    try { history.replaceState(null, "", location.pathname + rest + location.hash); } catch (e) {}
+  })();
+</script>
+<script>
   // Παλιές διευθύνσεις: όποιος μπαίνει από browser πηγαίνει αμέσως στο paokalendar.gr (ίδια σελίδα).
   // Η εγκατεστημένη παλιά εφαρμογή μένει εδώ (για να συνεχίσουν οι ειδοποιήσεις της) και δείχνει οδηγίες.
   (function () {
@@ -2413,7 +2424,51 @@
   }
   function useMoveManifest() {
     var code = pendingMove(), link = document.querySelector('link[rel="manifest"]');
-    if (code && link) link.href = "/api/manifest?import=" + code;
+    if (code && link) link.href = "/api/manifest?import=" + code + (txHandoffCode ? "&tx=" + txHandoffCode : "");
+  }
+
+  // ---- Μεταβιβάσεις: σύνδεση στην εφαρμογή της αρχικής οθόνης (iPhone) ----
+  // Η εφαρμογή στο iPhone δεν βλέπει τη μνήμη του Safari. Όσο κάποιος είναι μέσα στις μεταβιβάσεις από το
+  // Safari, το manifest δείχνει διεύθυνση έναρξης με κλειδί μίας χρήσης (?tx=…)· η εφαρμογή το ανταλλάσσει
+  // με δικό της κλειδί την πρώτη φορά που ανοίγει, οπότε δεν χρειάζεται PIN.
+  var txHandoffCode = "";
+  function txLocal(k, v) {
+    try { if (v === undefined) return localStorage.getItem(k); if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, v); } catch (e) {}
+    return null;
+  }
+  function txPost(a, body, token) {
+    var h = { "Content-Type": "application/json" };
+    if (token) h.Authorization = "Bearer " + token;
+    return fetch("/api/tx?a=" + a, { method: "POST", headers: h, body: JSON.stringify(body || {}) })
+      .then(function (r) { return r.ok ? r.json() : null; }).catch(function () { return null; });
+  }
+  function txHandoff() {
+    var incoming = null;
+    try { incoming = sessionStorage.getItem("paok-txh-in"); sessionStorage.removeItem("paok-txh-in"); } catch (e) {}
+    var first = incoming && !txLocal("paok-tx-token")
+      ? txPost("handofflogin", { code: incoming }).then(function (d) {
+          if (d && d.token) { txLocal("paok-tx-token", d.token); txLocal("paok-tx-nick", d.nick); }
+        })
+      : Promise.resolve();
+    first.then(function () {
+      var installed = window.matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+      var token = txLocal("paok-tx-token"), nick = txLocal("paok-tx-nick");
+      if (installed || !isIOSDevice() || !token || /[?&]app=admin(&|$)/.test(location.search)) return;
+      var h = null;
+      try { h = JSON.parse(txLocal("paok-tx-handoff-main") || "null"); } catch (e) {}
+      var fresh = h && h.nick === nick && new Date(h.until).getTime() - Date.now() > 3 * 86400000;
+      return (fresh ? Promise.resolve(h) : txPost("handoff", {}, token).then(function (d) {
+        if (!d || !d.code) return null;
+        var x = { code: d.code, until: d.until, nick: nick };
+        txLocal("paok-tx-handoff-main", JSON.stringify(x));
+        return x;
+      })).then(function (x) {
+        if (!x) return;
+        txHandoffCode = x.code;
+        var link = document.querySelector('link[rel="manifest"]');
+        if (link) link.href = "/api/manifest?" + (pendingMove() ? "import=" + pendingMove() + "&" : "") + "tx=" + x.code;
+      });
+    });
   }
   function doMoveIn(code, box) {
     var status = box && box.querySelector(".move-status");
@@ -2513,6 +2568,7 @@
     }
   }
   showMovedPopup();
+  txHandoff();
 
   // ---- Εγκατάσταση ως εφαρμογή
   var installEvent = null;
@@ -5654,7 +5710,8 @@
     adminPost({ password: adminPass(), action: "tx-user", nick: who }).then(function (x) {
       if (!x.r.ok) { row.firstChild.innerHTML = '<p class="help">' + esc((x.d && x.d.error) || "Δεν φορτώθηκε.") + "</p>"; return; }
       var d = x.d;
-      row.firstChild.innerHTML = '<p class="help">Γράφτηκε ' + esc(when(d.created)) + " · " + d.devices + " συσκευές · " + d.push + " με ειδοποιήσεις</p>" +
+      row.firstChild.innerHTML = '<p class="help">Γράφτηκε ' + esc(when(d.created)) + " · " + d.devices + " συσκευές · " + d.push + " με ειδοποιήσεις · " + (d.pin ? "έχει PIN" : "χωρίς PIN") +
+        (d.pinLocked ? " (κλειδωμένο ως " + esc(when(d.pinLocked)) + ")" : "") + "</p>" +
         "<p class=\"help\"><b>Λίστες (" + d.claims.length + ")</b></p>" +
         (d.claims.map(function (c) {
           return '<p class="help">' + esc(title(c)) + "<br>" + (c.gate ? "Θύρα " + esc(c.gate) : "Οποιαδήποτε θύρα") + " · <b>" + esc(TXA_STATUS[c.status] || c.status) + "</b>" +
@@ -5750,7 +5807,7 @@
         '<p class="help" id="txa-search-none" hidden>Κανένας χρήστης με αυτό.</p>' +
         table(["Ψευδώνυμο", "Δίνει / Ζητά", "Συσκευές"], (txaData.people || []).map(function (u) {
           return '<tr data-nick="' + esc(txaNorm(u.nick)) + '"' + (txaQuery && txaNorm(u.nick).indexOf(txaNorm(txaQuery)) < 0 ? " hidden" : "") +
-            '><td><button type="button" class="linkish" data-act="txa-user" data-nick="' + esc(u.nick) + '"><b>' + esc(u.nick) + "</b></button><br><small>από " + esc(when(u.created)) + (u.code ? " · έχει ενεργό κωδικό" : "") + "</small></td><td>" +
+            '><td><button type="button" class="linkish" data-act="txa-user" data-nick="' + esc(u.nick) + '"><b>' + esc(u.nick) + "</b></button><br><small>από " + esc(when(u.created)) + (u.code ? " · έχει ενεργό κωδικό" : "") + (u.pin ? "" : " · χωρίς PIN") + "</small></td><td>" +
             u.offers + " / " + u.claims + "</td><td>" + u.devices + "</td></tr>";
         })) +
         '<form class="admin-box" id="txa-merge-form"><p class="help"><b>Μεταφορά λογαριασμού:</b> όλες οι θέσεις, οι λίστες και οι συσκευές του πρώτου περνούν στον δεύτερο και ο πρώτος σβήνεται. Μπαίνει μετά με το ψευδώνυμο του δεύτερου από όλες τις συσκευές του.</p>' +

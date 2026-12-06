@@ -52,3 +52,16 @@ test("κωδικός σύνδεσης: 8 χαρακτήρες χωρίς 0/O/1/I
   assert.equal(tx.loginCode("ABC"), "");
   assert.notEqual(saved.loginHash, plain); // στη βάση μόνο το hash
 });
+
+test("PIN: 6 ψηφία, όχι ίδια ή διαδοχικά· scrypt με salt", () => {
+  assert.equal(tx.pinError("12345"), "Το PIN θέλει ακριβώς 6 ψηφία.");
+  assert.ok(tx.pinError("111111"));
+  assert.ok(tx.pinError("123456"));
+  assert.ok(tx.pinError("987654"));
+  assert.equal(tx.pinError("482913"), "");
+  const h = tx.pinHash("482913");
+  assert.notEqual(h, tx.pinHash("482913")); // άλλο salt κάθε φορά
+  assert.ok(tx.pinOk("482913", h));
+  assert.ok(!tx.pinOk("482914", h));
+  assert.ok(!tx.pinOk("482913", "παλιό"));
+});

@@ -230,9 +230,14 @@
       <label for="nick">Ψευδώνυμο</label>
       <input type="text" id="nick" autocomplete="nickname" maxlength="21" placeholder="π.χ. toumba79" required>
     </div>
+    <div class="field" id="pinfield">
+      <label for="newpin">PIN (6 ψηφία)</label>
+      <input type="password" id="newpin" inputmode="numeric" pattern="\d{6}" maxlength="6" autocomplete="new-password" placeholder="••••••">
+      <p class="small muted" style="margin:6px 0 0">Με αυτό μπαίνεις από άλλο κινητό ή από την εφαρμογή στην αρχική οθόνη. Μην το δώσεις σε κανέναν.</p>
+    </div>
     <div class="field" id="codefield" hidden>
-      <label for="logincode">Κωδικός σύνδεσης</label>
-      <input type="text" id="logincode" autocomplete="one-time-code" autocapitalize="characters" maxlength="12" placeholder="π.χ. K7MP-4QXR">
+      <label for="logincode">PIN ή κωδικός σύνδεσης</label>
+      <input type="text" id="logincode" autocomplete="one-time-code" autocapitalize="characters" maxlength="12" placeholder="6 ψηφία ή π.χ. K7MP-4QXR">
     </div>
     <p class="small" style="margin:0 0 12px"><a href="#" id="nickmode">Έχω ήδη ψευδώνυμο από άλλη συσκευή</a></p>
     <p class="small" id="nickerr" style="color:var(--danger);margin:0 0 10px" hidden></p>
@@ -361,7 +366,9 @@ const prefGate = (section) => mine?.user?.prefs?.[section] ?? null;
 function setIdentity(t, n) {
   token = t; nick = n;
   store.set(TOKEN_KEY, t); store.set(NICK_KEY, n);
+  if (!t) store.set(HANDOFF_KEY, null);
   renderWho();
+  if (t) prepareHandoff();
 }
 function renderWho() {
   $("#who").innerHTML = ICON.user + `<span>${nick ? "@" + esc(nick) : "Είσοδος"}</span>`;
@@ -374,9 +381,11 @@ function setLoginMode(on) {
   loginMode = on;
   $("#nicktitle").textContent = on ? "Μπες με το ψευδώνυμό σου" : "Διάλεξε ψευδώνυμο";
   $("#nickhelp").innerHTML = on
-    ? "Πάρε κωδικό σύνδεσης από τη συσκευή όπου είσαι ήδη μέσα: <strong>Ρυθμίσεις → Σύνδεση σε άλλη συσκευή</strong>. Αν δεν έχεις πια πρόσβαση εκεί, γράψε μας στο <a href=\"mailto:info@paokalendar.gr\">info@paokalendar.gr</a> με το ψευδώνυμό σου."
-    : "Αυτό βλέπουν οι άλλοι. Κρατιέται σε αυτή τη συσκευή· δεν ζητάμε email, κωδικό ή ΑΦΜ.";
+    ? "Γράψε το <strong>PIN</strong> σου. Αν δεν έχεις ορίσει PIN, πάρε κωδικό σύνδεσης από τη συσκευή όπου είσαι ήδη μέσα: <strong>Ρυθμίσεις → Σύνδεση σε άλλη συσκευή</strong>. Αν δεν έχεις πια πρόσβαση εκεί, γράψε μας στο <a href=\"mailto:info@paokalendar.gr\">info@paokalendar.gr</a> με το ψευδώνυμό σου."
+    : "Το ψευδώνυμο βλέπουν οι άλλοι. Δεν ζητάμε email ή ΑΦΜ.";
   $("#codefield").hidden = !on;
+  $("#pinfield").hidden = on;
+  $("#newpin").required = !on;
   $("#logincode").required = on;
   $("#nickmode").textContent = on ? "Θέλω νέο ψευδώνυμο" : "Έχω ήδη ψευδώνυμο από άλλη συσκευή";
   $("#nickerr").hidden = true;
@@ -396,8 +405,9 @@ $("#nickform").addEventListener("submit", async (e) => {
   e.preventDefault();
   const n = $("#nick").value.trim();
   try {
-    const r = loginMode ? await post("login", { nick: n, code: $("#logincode").value }) : await post("register", { nick: n });
+    const r = loginMode ? await post("login", { nick: n, code: $("#logincode").value }) : await post("register", { nick: n, pin: $("#newpin").value });
     setIdentity(r.token, r.nick);
+    $("#newpin").value = ""; $("#logincode").value = "";
     $("#nickdlg").close();
     // Η ενέργεια που ζήτησε το ψευδώνυμο συνεχίζει μόνη της και ανανεώνει την οθόνη.
     nickResolve?.(true); nickResolve = null;
@@ -406,7 +416,7 @@ $("#nickform").addEventListener("submit", async (e) => {
     // Το ψευδώνυμο υπάρχει: μάλλον είναι δικό του από άλλη συσκευή, οπότε ανοίγει η είσοδος με κωδικό.
     if (!loginMode && err.status === 409) {
       setLoginMode(true);
-      $("#nickerr").textContent = `Το @${n} υπάρχει ήδη. Αν είναι δικό σου, γράψε τον κωδικό σύνδεσης· αλλιώς διάλεξε άλλο.`; $("#nickerr").hidden = false;
+      $("#nickerr").textContent = `Το @${n} υπάρχει ήδη. Αν είναι δικό σου, γράψε το PIN σου (ή κωδικό σύνδεσης)· αλλιώς διάλεξε άλλο.`; $("#nickerr").hidden = false;
       $("#logincode").focus();
     }
   }
@@ -416,6 +426,53 @@ $("#who").addEventListener("click", async () => {
   if (!token) { if (await needNick()) render(); return; }
   location.hash = "#/settings";
 });
+
+// ---------- PIN ----------
+// Όσοι γράφτηκαν πριν το PIN ορίζουν ένα από τη συσκευή όπου είναι ήδη μέσα.
+const pinNudge = () => token && mine?.user && !mine.user.hasPin
+  ? `<form class="nudge setpin" style="flex-wrap:wrap"><p style="flex:1 1 100%"><strong>Όρισε PIN</strong> για να μπαίνεις με το @${esc(nick)} από άλλο κινητό ή από την εφαρμογή στην αρχική οθόνη.</p>
+      <input type="password" name="pin" inputmode="numeric" pattern="\\d{6}" maxlength="6" autocomplete="new-password" placeholder="6 ψηφία" required style="flex:1;min-width:120px">
+      <button class="btn solid" type="submit">Αποθήκευση</button></form>` : "";
+document.addEventListener("submit", async (e) => {
+  const f = e.target.closest?.("form.setpin");
+  if (!f) return;
+  e.preventDefault();
+  try {
+    await post("setpin", { pin: f.pin.value });
+    if (mine?.user) mine.user.hasPin = true;
+    toast("Το PIN αποθηκεύτηκε. Με αυτό και το ψευδώνυμό σου μπαίνεις από οποιαδήποτε συσκευή.");
+    render();
+  } catch (err) { toast(err.message); }
+});
+
+// ---------- Εφαρμογή στην αρχική οθόνη (iPhone) ----------
+// Στο iPhone η εφαρμογή της αρχικής οθόνης δεν βλέπει τη μνήμη του Safari. Όσο είσαι μέσα στο Safari,
+// το manifest δείχνει διεύθυνση έναρξης με κλειδί μίας χρήσης (?tx=…), ώστε η εφαρμογή να μπαίνει μόνη της.
+const HANDOFF_KEY = "paok-tx-handoff";
+let handoffBusy = null;
+function prepareHandoff() { return (handoffBusy ??= prepareHandoffOnce().finally(() => { handoffBusy = null; })); }
+async function prepareHandoffOnce() {
+  if (!token || standalone || !isIOS) return;
+  let h = null;
+  try { h = JSON.parse(store.get(HANDOFF_KEY) || "null"); } catch {}
+  if (!h || h.nick !== nick || new Date(h.until).getTime() - Date.now() < 3 * 86400000) {
+    try { const r = await post("handoff", {}); h = { code: r.code, until: r.until, nick }; store.set(HANDOFF_KEY, JSON.stringify(h)); }
+    catch { return; }
+  }
+  document.querySelector('link[rel="manifest"]').href = `/api/manifest?app=tx&tx=${h.code}`;
+}
+async function useHandoffFromUrl() {
+  const m = /[?&]tx=([A-Za-z0-9]{16})/.exec(location.search);
+  if (!m) return;
+  try { history.replaceState(null, "", location.pathname + location.hash); } catch {}
+  if (token) return;
+  try {
+    const r = await post("handofflogin", { code: m[1] });
+    setIdentity(r.token, r.nick);
+    toast(`Μπήκες ως @${r.nick}.`);
+    render();
+  } catch {}
+}
 
 let toastTimer;
 function toast(msg) {
@@ -652,8 +709,8 @@ async function viewHome(section) {
       ${ICON.chev}
     </a>`;
   }).join("");
-  const nudges = token && !pushOn
-    ? `<div class="nudge"><p>Ενεργοποίησε τις <strong>ειδοποιήσεις</strong>: όταν σου βρεθεί θέση, έχεις περιορισμένο χρόνο να απαντήσεις.</p><a class="btn" href="#/settings">${ICON.bell} Ειδοποιήσεις</a></div>` : "";
+  const nudges = pinNudge() + (token && !pushOn
+    ? `<div class="nudge"><p>Ενεργοποίησε τις <strong>ειδοποιήσεις</strong>: όταν σου βρεθεί θέση, έχεις περιορισμένο χρόνο να απαντήσεις.</p><a class="btn" href="#/settings">${ICON.bell} Ειδοποιήσεις</a></div>` : "");
   $("#view").innerHTML = `${tabs(section)}
     <div class="info">${ICON.info}<p>Μπες στη <strong>λίστα</strong> ενός αγώνα για μία θύρα ή για οποιαδήποτε. Όποιος δηλώσει πρώτος παίρνει την επόμενη θέση που θα δοθεί. Η μεταβίβαση γίνεται στο Gov.gr Wallet, έως <strong>${cutoffHours} ώρες πριν</strong> τη σέντρα.</p></div>
     ${FREE_NOTE("margin-top:10px")}
@@ -932,6 +989,7 @@ async function viewMine() {
   const offers = (mine?.offers || []).filter((o) => recent(o.matchId));
   const claims = (mine?.claims || []).filter((c) => recent(c.matchId));
   $("#view").innerHTML = `${tabs("mine")}
+    ${pinNudge()}
     ${!pushOn ? `<div class="nudge" style="margin-bottom:6px"><p>Ενεργοποίησε τις ειδοποιήσεις: κάθε βήμα έχει περιορισμένο χρόνο.</p><a class="btn" href="#/settings">${ICON.bell} Ειδοποιήσεις</a></div>` : ""}
     ${FREE_NOTE("margin:10px 0")}
     <p class="label">Ψάχνω</p>
@@ -967,7 +1025,10 @@ async function viewSettings() {
     <div class="settings">
       <h3>Λογαριασμός</h3>
       <p>Ψευδώνυμο: <strong>@${esc(nick)}</strong> · κρατιέται σε αυτή τη συσκευή.</p>
-      <p class="small muted">Για να μπεις και από άλλο κινητό, browser ή την εφαρμογή στην αρχική οθόνη, πάρε κωδικό σύνδεσης και γράψ' τον εκεί στο «Έχω ήδη ψευδώνυμο».</p>
+      <p class="small muted">Από άλλο κινητό, browser ή την εφαρμογή στην αρχική οθόνη μπαίνεις με «Έχω ήδη ψευδώνυμο» και το PIN σου (ή με κωδικό σύνδεσης από εδώ).</p>
+      <p class="label" style="margin-top:12px">PIN ${mine?.user?.hasPin ? "· ορισμένο" : "· δεν έχει οριστεί"}</p>
+      <form class="setpin" style="display:flex;gap:8px;flex-wrap:wrap"><input type="password" name="pin" inputmode="numeric" pattern="\\d{6}" maxlength="6" autocomplete="new-password" placeholder="Νέο PIN (6 ψηφία)" required style="flex:1;min-width:140px">
+        <button class="btn" type="submit">${mine?.user?.hasPin ? "Αλλαγή" : "Αποθήκευση"}</button></form>
       <div id="codebox"></div>
       <div class="actions"><button class="btn" type="button" id="getcode">Σύνδεση σε άλλη συσκευή</button>
         <button class="btn" type="button" id="logout">Αποσύνδεση</button></div>
@@ -1048,6 +1109,7 @@ navigator.serviceWorker?.addEventListener("message", (e) => {
 });
 
 renderWho();
+useHandoffFromUrl().finally(prepareHandoff);
 // Πρώτα η σελίδα· ο έλεγχος ειδοποιήσεων γίνεται παράλληλα και ανανεώνει μόνο αν άλλαξε κάτι.
 loadMatches()
   .then(() => {

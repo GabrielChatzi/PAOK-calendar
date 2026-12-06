@@ -508,3 +508,12 @@ test("Ακαδημίες: το άθλημα βγαίνει σωστά στις �
   const v = { ...m, section: "volley-women-u18" };
   assert.match(admin.message(v, { event: "period", period: 1, home: 1, away: 0, set: { home: 25, away: 20 } }).payload.title, /\(25–20\)/);
 });
+
+test("api/manifest: απόλυτες διευθύνσεις και κλειδί μεταβιβάσεων στη διεύθυνση έναρξης", async () => {
+  const { absolutize } = await import("../api/manifest.js");
+  const m = absolutize({ id: "./", start_url: "./", scope: "./", icons: [{ src: "icons/a.png" }], shortcuts: [{ url: "./#/x", icons: [{ src: "icons/b.png" }] }] },
+    "https://paokalendar.gr/manifest.webmanifest");
+  assert.equal(m.start_url, "/"); assert.equal(m.scope, "/"); assert.equal(m.icons[0].src, "/icons/a.png"); assert.equal(m.shortcuts[0].url, "/#/x");
+  const t = absolutize({ id: "/metavivaseis/", start_url: "/metavivaseis/", icons: [{ src: "../icons/a.png" }] }, "https://paokalendar.gr/metavivaseis/manifest.webmanifest");
+  assert.equal(t.icons[0].src, "/icons/a.png");
+});

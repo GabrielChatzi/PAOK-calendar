@@ -26,7 +26,9 @@
 // Συλλογές MongoDB (ίδια βάση με τις ειδοποιήσεις):
 //   tx_users   {_id, nick, nickLower, tokenHash, tokens: [hash] (κλειδιά άλλων συσκευών), created,
 //               prefs.<football|basketball>.gate ("" = οποιαδήποτε),
-//               loginHash, loginUntil, loginTries (κωδικός σύνδεσης σε άλλη συσκευή: από τις Ρυθμίσεις ή τον διαχειριστή)}
+//               loginHash, loginUntil, loginTries (κωδικός σύνδεσης σε άλλη συσκευή: από τις Ρυθμίσεις ή τον διαχειριστή),
+//               pinHash (scrypt), pinTries, pinLockUntil (PIN 6 ψηφίων για είσοδο από οποιαδήποτε συσκευή),
+//               handoffs: [{h, until}] (κλειδιά μίας χρήσης στη διεύθυνση έναρξης της εφαρμογής στο iPhone)}
 //   tx_offers  {_id, matchId, section, matchStart, ownerId, gate, gateKey, block, row, seat, note, status,
 //               recipientId, claimId, step, due, late, rescued, afm, altNotified[], sent{}, created, updated}
 //              status: open → assigned → transferred → received → closed
@@ -179,6 +181,36 @@ export function loginCode(v) {
   const t = String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
   return t.length === 8 ? t : "";
 }
+// PIN: 6 ψηφία, όχι ίδια ή διαδοχικά (111111, 123456, 987654). Στη βάση scrypt με δικό του salt.
+const PIN_TRIES = 5;
+const PIN_LOCK = HOUR;
+export function pinError(v) {
+  const p = String(v ?? "");
+  if (!/^\d{6}$/.test(p)) return "Το PIN θέλει ακριβώς 6 ψηφία.";
+  const d = [...p].map(Number);
+  const step = d[1] - d[0];
+  if (Math.abs(step) <= 1 && d.every((x, i) => i === 0 || x - d[i - 1] === step)) return "Διάλεξε πιο δύσκολο PIN (όχι ίδια ή διαδοχικά ψηφία).";
+  return "";
+}
+export function pinHash(pin) {
+  const salt = crypto.randomBytes(12).toString("hex");
+  return `s1:${salt}:${crypto.scryptSync(pin, salt, 32).toString("hex")}`;
+}
+export function pinOk(pin, stored) {
+  const [v, salt, h] = String(stored || "").split(":");
+  if (v !== "s1" || !salt || !h || !/^\d{6}$/.test(String(pin))) return false;
+  const a = crypto.scryptSync(String(pin), salt, 32), b = Buffer.from(h, "hex");
+  return a.length === b.length && crypto.timingSafeEqual(a, b);
+}
+// Κλειδί μίας χρήσης για την εφαρμογή της αρχικής οθόνης (iPhone): μπαίνει στη διεύθυνση έναρξης.
+const HANDOFF_FOR = 30 * 24 * HOUR;
+const handoffCode = (v) => { const t = String(v || "").toUpperCase().replace(/[^A-Z0-9]/g, ""); return t.length === 16 ? t : ""; };
+async function newToken(c, userId) {
+  const token = crypto.randomBytes(24).toString("base64url");
+  await c.users.updateOne({ _id: userId }, { $push: { tokens: { $each: [hash(token)], $slice: -10 } } });
+  return token;
+}
+
 export async function newLoginCode(c, userId, ms) {
   const bytes = crypto.randomBytes(8);
   const code = Array.from(bytes, (b) => LOGIN_ABC[b % LOGIN_ABC.length]).join("");
@@ -248,6 +280,7 @@ async function cols() {
     c.users.createIndex({ nickLower: 1 }, { unique: true }),
     c.users.createIndex({ tokenHash: 1 }, { unique: true }),
     c.users.createIndex({ tokens: 1 }, { unique: true, sparse: true }),
+    c.users.createIndex({ "handoffs.h": 1 }, { sparse: true }),
     c.offers.createIndex({ matchId: 1, status: 1 }),
     c.offers.createIndex({ ownerId: 1 }),
     c.offers.createIndex({ recipientId: 1 }),
@@ -797,7 +830,7 @@ const actions = {
     const stepOf = (o) => ({ step: o.step || null, due: o.due || null, late: Boolean(o.late), rescued: Boolean(o.rescued) });
 
     return {
-      user: { nick: me.nick, prefs: { football: prefGate(me, "football"), basketball: prefGate(me, "basketball") }, devices },
+      user: { nick: me.nick, prefs: { football: prefGate(me, "football"), basketball: prefGate(me, "basketball") }, devices, hasPin: Boolean(me.pinHash) },
       offers: offers.map((o) => ({
         id: o._id, matchId: o.matchId, ...seatOf(o), note: o.note || "", status: o.status, ...stepOf(o),
         deadline: deadlineOf(o.matchStart),
@@ -832,34 +865,80 @@ const actions = {
     const nick = str(body.nick, 20, { required: true, label: "Ψευδώνυμο" });
     if (!/^[\p{L}\p{N}._-]{3,20}$/u.test(nick)) fail(400, "Ψευδώνυμο: 3–20 γράμματα, αριθμοί, τελεία, παύλα ή κάτω παύλα.");
     if (/^demo[_.-]/i.test(nick)) fail(400, "Τα ψευδώνυμα demo_ είναι για τους δοκιμαστικούς χρήστες.");
+    const bad = pinError(body.pin);
+    if (bad) fail(400, bad);
     const token = crypto.randomBytes(24).toString("base64url");
     try {
-      await c.users.insertOne({ _id: newId(), nick, nickLower: nick.toLocaleLowerCase("el"), tokenHash: hash(token), created: new Date() });
+      await c.users.insertOne({ _id: newId(), nick, nickLower: nick.toLocaleLowerCase("el"), tokenHash: hash(token),
+        pinHash: pinHash(String(body.pin)), created: new Date() });
     } catch (e) {
-      if (e?.code === 11000) fail(409, "Το ψευδώνυμο υπάρχει ήδη. Αν είναι δικό σου από άλλη συσκευή, πάτα «Έχω ήδη ψευδώνυμο» και μπες με κωδικό σύνδεσης.");
+      if (e?.code === 11000) fail(409, "Το ψευδώνυμο υπάρχει ήδη. Αν είναι δικό σου από άλλη συσκευή, πάτα «Έχω ήδη ψευδώνυμο» και μπες με το PIN σου.");
       throw e;
     }
     return { token, nick };
   },
 
-  // POST {nick, code}: είσοδος σε άλλη συσκευή με κωδικό σύνδεσης (από τις Ρυθμίσεις της παλιάς ή από τον
-  // διαχειριστή). Η παλιά συσκευή μένει συνδεδεμένη. Μετά από LOGIN_TRIES λάθη ο κωδικός ακυρώνεται.
+  // POST {nick, code}: είσοδος σε άλλη συσκευή με PIN (6 ψηφία) ή με κωδικό σύνδεσης (8 χαρακτήρες, από τις
+  // Ρυθμίσεις της παλιάς συσκευής ή από τον διαχειριστή). Η παλιά συσκευή μένει συνδεδεμένη.
+  // PIN: μετά από PIN_TRIES λάθη κλειδώνει για PIN_LOCK. Κωδικός: μετά από LOGIN_TRIES λάθη ακυρώνεται.
   async login(req, c, body) {
     const nick = str(body.nick, 20, { required: true, label: "Ψευδώνυμο" }).replace(/^@/, "");
-    const code = loginCode(body.code);
+    const raw = String(body.code || "").replace(/\s/g, "");
     const u = await c.users.findOne({ nickLower: nick.toLocaleLowerCase("el"), demo: { $ne: true } });
+    const now = new Date();
+    if (/^\d{6}$/.test(raw)) {
+      const wrong = "Λάθος ψευδώνυμο ή PIN.";
+      if (!u) fail(400, wrong);
+      if (u.pinLockUntil > now) fail(429, `Πολλές λάθος προσπάθειες. Δοκίμασε ξανά μετά τις ${fmtTime(u.pinLockUntil)}.`);
+      if (!u.pinHash) fail(400, "Αυτό το ψευδώνυμο δεν έχει PIN ακόμα. Μπες με κωδικό σύνδεσης: πάρ' τον από τη συσκευή όπου είσαι μέσα (Ρυθμίσεις → Σύνδεση σε άλλη συσκευή).");
+      if (!pinOk(raw, u.pinHash)) {
+        const tries = (u.pinTries || 0) + 1;
+        await c.users.updateOne({ _id: u._id }, tries >= PIN_TRIES
+          ? { $set: { pinTries: 0, pinLockUntil: new Date(now.getTime() + PIN_LOCK) } }
+          : { $set: { pinTries: tries } });
+        fail(400, tries >= PIN_TRIES ? `Λάθος PIN. Κλείδωσε για 1 ώρα, ως τις ${fmtTime(new Date(now.getTime() + PIN_LOCK))}.` : `${wrong} Απομένουν ${PIN_TRIES - tries} προσπάθειες.`);
+      }
+      await c.users.updateOne({ _id: u._id }, { $unset: { pinTries: "", pinLockUntil: "" } });
+      return { token: await newToken(c, u._id), nick: u.nick, hasPin: true };
+    }
+    const code = loginCode(raw);
     const wrong = "Λάθος ψευδώνυμο ή κωδικός, ή ο κωδικός έληξε.";
-    if (!u?.loginHash || !(u.loginUntil > new Date()) || (u.loginTries || 0) >= LOGIN_TRIES) fail(400, wrong);
+    if (!u?.loginHash || !(u.loginUntil > now) || (u.loginTries || 0) >= LOGIN_TRIES) fail(400, wrong);
     if (!code || hash(code) !== u.loginHash) {
       await c.users.updateOne({ _id: u._id }, { $inc: { loginTries: 1 } });
       fail(400, wrong);
     }
-    const token = crypto.randomBytes(24).toString("base64url");
-    await c.users.updateOne({ _id: u._id }, {
-      $push: { tokens: { $each: [hash(token)], $slice: -10 } },
-      $unset: { loginHash: "", loginUntil: "", loginTries: "" },
-    });
-    return { token, nick: u.nick };
+    await c.users.updateOne({ _id: u._id }, { $unset: { loginHash: "", loginUntil: "", loginTries: "" } });
+    return { token: await newToken(c, u._id), nick: u.nick, hasPin: Boolean(u.pinHash) };
+  },
+
+  // POST {pin}: ορίζω ή αλλάζω το PIN μου (από συσκευή όπου είμαι ήδη μέσα).
+  async setpin(req, c, body) {
+    const me = await currentUser(req, c);
+    const bad = pinError(body.pin);
+    if (bad) fail(400, bad);
+    await c.users.updateOne({ _id: me._id }, { $set: { pinHash: pinHash(String(body.pin)) }, $unset: { pinTries: "", pinLockUntil: "" } });
+    return { ok: true };
+  },
+
+  // POST: κλειδί μίας χρήσης για τη διεύθυνση έναρξης της εφαρμογής (iPhone, «Προσθήκη στην οθόνη Αφετηρίας»).
+  async handoff(req, c) {
+    const me = await currentUser(req, c);
+    const bytes = crypto.randomBytes(16);
+    const code = Array.from(bytes, (b) => LOGIN_ABC[b % LOGIN_ABC.length]).join("");
+    const until = new Date(Date.now() + HANDOFF_FOR);
+    await c.users.updateOne({ _id: me._id }, { $push: { handoffs: { $each: [{ h: hash(code), until }], $slice: -5 } } });
+    return { code, until };
+  },
+
+  // POST {code}: η εφαρμογή ανοίγει πρώτη φορά με το κλειδί της διεύθυνσης έναρξης → μπαίνει χωρίς PIN.
+  async handofflogin(req, c, body) {
+    const code = handoffCode(body.code);
+    if (!code) fail(400, "Άκυρο κλειδί.");
+    const h = hash(code);
+    const u = await c.users.findOneAndUpdate({ handoffs: { $elemMatch: { h, until: { $gt: new Date() } } } }, { $pull: { handoffs: { h } } });
+    if (!u) fail(400, "Το κλειδί χρησιμοποιήθηκε ή έληξε.");
+    return { token: await newToken(c, u._id), nick: u.nick, hasPin: Boolean(u.pinHash) };
   },
 
   // POST: κωδικός για να μπω με το ψευδώνυμό μου σε άλλη συσκευή (ισχύει LOGIN_FOR).

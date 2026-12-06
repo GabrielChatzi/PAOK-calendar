@@ -275,7 +275,7 @@ async function txOverview(db) {
 // Όλο το ιστορικό ενός χρήστη (και ακυρωμένα / παλιά), για να φαίνεται τι έγινε. Χωρίς ΑΦΜ.
 async function txUser(db, nick) {
   const u = await db.collection("tx_users").findOne({ nickLower: String(nick || "").trim().replace(/^@/, "").toLocaleLowerCase("el") },
-    { projection: { nick: 1, created: 1, tokens: 1, prefs: 1, demo: 1, pinHash: 1, pinLockUntil: 1, blocked: 1 } });
+    { projection: { nick: 1, created: 1, tokens: 1, prefs: 1, demo: 1, pinHash: 1, pinLockUntil: 1, blocked: 1, handoffs: 1, handoffUsed: 1 } });
   if (!u) return null;
   const [claims, offers, push] = await Promise.all([
     db.collection("tx_claims").find({ userId: u._id }).sort({ matchStart: -1 }).limit(50).toArray(),
@@ -288,6 +288,8 @@ async function txUser(db, nick) {
   return {
     nick: u.nick, created: u.created, devices: 1 + (u.tokens?.length || 0), push, prefs: u.prefs || {},
     pin: Boolean(u.pinHash), pinLocked: u.pinLockUntil > new Date() ? u.pinLockUntil : null, blocked: Boolean(u.blocked),
+    // Αυτόματη σύνδεση εφαρμογής iPhone: πόσα κλειδιά ετοίμασε το Safari και πόσες φορές άνοιξε η εφαρμογή με αυτά.
+    handoffs: (u.handoffs || []).length, handoffUsed: u.handoffUsed || 0,
     claims: claims.map((c) => ({ nt: c.matchId, section: c.section, start: c.matchStart, gate: c.gate || "", status: c.status,
       rescued: Boolean(c.rescued), offer: Boolean(c.offerId), created: c.created, updated: c.updated })),
     offers: offers.map((o) => ({ nt: o.matchId, section: o.section, start: o.matchStart, mine: o.ownerId === u._id,

@@ -1033,7 +1033,7 @@ const actions = {
     const code = handoffCode(body.code);
     if (!code) fail(400, "Άκυρο κλειδί.");
     const h = hash(code);
-    const u = await c.users.findOneAndUpdate({ handoffs: { $elemMatch: { h, until: { $gt: new Date() } } } }, { $pull: { handoffs: { h } } });
+    const u = await c.users.findOneAndUpdate({ handoffs: { $elemMatch: { h, until: { $gt: new Date() } } } }, { $pull: { handoffs: { h } }, $inc: { handoffUsed: 1 } });
     if (!u) fail(400, "Το κλειδί χρησιμοποιήθηκε ή έληξε.");
     return { token: await newToken(c, u._id), nick: u.nick, hasPin: Boolean(u.pinHash) };
   },

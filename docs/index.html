@@ -5902,6 +5902,7 @@
         (d.blocked ? txaBtn("Άρση αποκλεισμού", { op: "block", nick: d.nick, on: "0" }) : txaBtn("Αποκλεισμός", { op: "block", nick: d.nick, on: "1" }));
       box.innerHTML = '<p class="help">Γράφτηκε ' + esc(txaWhen(d.created)) + " · " + d.devices + " συσκευές · " + d.push + " με ειδοποιήσεις · " +
           (d.pin ? "έχει PIN" : "χωρίς PIN") + (d.pinLocked ? " (κλειδωμένο ως " + esc(txaWhen(d.pinLocked)) + ")" : "") + (d.blocked ? " · αποκλεισμένος" : "") + "</p>" +
+        '<p class="help">Εφαρμογή iPhone: ' + (d.handoffs || 0) + " κλειδιά από το Safari · μπήκε αυτόματα " + (d.handoffUsed || 0) + " φορές</p>" +
         '<div class="txa-acts">' + acts + '</div><div class="txa-codeout"></div>' +
         "<h4>Λίστες (" + d.claims.length + ")</h4>" +
         (d.claims.map(function (c) {

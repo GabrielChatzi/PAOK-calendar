@@ -940,10 +940,10 @@
      "logo": "https://apps.basket.gr/clubs/51/logo",
      "paok": false,
      "cells": [
-      "8",
-      "8-0",
-      "290",
-      "16"
+      "9",
+      "9-0",
+      "327",
+      "18"
      ]
     },
     {
@@ -1020,6 +1020,18 @@
     },
     {
      "pos": 8,
+     "team": "ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ ΣΥΚΕΩΝ",
+     "logo": "https://apps.basket.gr/clubs/802/logo",
+     "paok": false,
+     "cells": [
+      "9",
+      "3-6",
+      "-103",
+      "12"
+     ]
+    },
+    {
+     "pos": 9,
      "team": "ΑΟ ΑΜΥΝΤΑΣ",
      "logo": "https://apps.basket.gr/clubs/493/logo",
      "paok": false,
@@ -1031,31 +1043,7 @@
      ]
     },
     {
-     "pos": 9,
-     "team": "KRONOS BC PLASIS",
-     "logo": "https://apps.basket.gr/clubs/31/logo",
-     "paok": false,
-     "cells": [
-      "9",
-      "2-7",
-      "-109",
-      "11"
-     ]
-    },
-    {
      "pos": 10,
-     "team": "ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ ΣΥΚΕΩΝ",
-     "logo": "https://apps.basket.gr/clubs/802/logo",
-     "paok": false,
-     "cells": [
-      "8",
-      "3-5",
-      "-66",
-      "11"
-     ]
-    },
-    {
-     "pos": 11,
      "team": "ΠΑΝΣΕΡΡΑΙΚΟΣ FIBRAN",
      "logo": "https://apps.basket.gr/clubs/82/logo",
      "paok": false,
@@ -1063,6 +1051,18 @@
       "8",
       "3-5",
       "-95",
+      "11"
+     ]
+    },
+    {
+     "pos": 11,
+     "team": "KRONOS BC PLASIS",
+     "logo": "https://apps.basket.gr/clubs/31/logo",
+     "paok": false,
+     "cells": [
+      "9",
+      "2-7",
+      "-109",
       "11"
      ]
     },
@@ -2581,6 +2581,20 @@
     },
     {
      "pos": 13,
+     "team": "Ολυμπιακός Β",
+     "logo": "https://paokalendar.gr/crests/3336d8d5b5f80ac9.png",
+     "paok": false,
+     "cells": [
+      "14",
+      "2",
+      "5",
+      "7",
+      "15-25",
+      "11"
+     ]
+    },
+    {
+     "pos": 14,
      "team": "Απόλλων Καλαμαριάς",
      "logo": "https://paokalendar.gr/crests/5aaf016514977c07.png",
      "paok": false,
@@ -2594,7 +2608,7 @@
      ]
     },
     {
-     "pos": 14,
+     "pos": 15,
      "team": "ΠΑΣ Πύργος",
      "logo": "https://paokalendar.gr/crests/289f9867a3b8c278.png",
      "paok": false,
@@ -2608,30 +2622,16 @@
      ]
     },
     {
-     "pos": 15,
-     "team": "Ολυμπιακός Β",
-     "logo": "https://paokalendar.gr/crests/3336d8d5b5f80ac9.png",
-     "paok": false,
-     "cells": [
-      "13",
-      "1",
-      "5",
-      "7",
-      "14-25",
-      "8"
-     ]
-    },
-    {
      "pos": 16,
      "team": "Ζάκυνθος",
      "logo": "https://paokalendar.gr/crests/9b2ef52e0b4f74d0.png",
      "paok": false,
      "cells": [
-      "13",
+      "14",
       "0",
       "4",
-      "9",
-      "9-32",
+      "10",
+      "9-33",
       "4"
      ]
     }

@@ -1318,6 +1318,19 @@
     },
     {
      "pos": 5,
+     "team": "Ζ.Α.Ο.Ν.",
+     "logo": "",
+     "paok": false,
+     "cells": [
+      "8",
+      "5",
+      "3",
+      "18-13",
+      "13"
+     ]
+    },
+    {
+     "pos": 6,
      "team": "Ολυμπιακός Σ.Φ.Π.",
      "logo": "",
      "paok": false,
@@ -1330,7 +1343,7 @@
      ]
     },
     {
-     "pos": 6,
+     "pos": 7,
      "team": "Α.Σ.Π. Θέτις",
      "logo": "",
      "paok": false,
@@ -1340,19 +1353,6 @@
       "6",
       "12-21",
       "12"
-     ]
-    },
-    {
-     "pos": 7,
-     "team": "Ζ.Α.Ο.Ν.",
-     "logo": "",
-     "paok": false,
-     "cells": [
-      "7",
-      "4",
-      "3",
-      "15-12",
-      "11"
      ]
     },
     {
@@ -1387,11 +1387,11 @@
      "logo": "",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "2",
-      "6",
-      "12-21",
-      "10"
+      "7",
+      "13-24",
+      "11"
      ]
     },
     {
@@ -4558,14 +4558,14 @@
    "rows": [
     {
      "pos": 1,
-     "team": "ΑΝΑΤΟΛΙΑ ΣΑΑΚ",
-     "logo": "https://paokalendar.gr/crests/541bd9770cbd296d.png",
+     "team": "ΣΕΒΑΣΜΟΣ ΑΣ 1",
+     "logo": "https://paokalendar.gr/crests/a1e96876278022c0.png",
      "paok": false,
      "cells": [
       "8",
       "7",
       "1",
-      "+147",
+      "+255",
       "15"
      ]
     },
@@ -4575,24 +4575,24 @@
      "logo": "https://paokalendar.gr/crests/44e72a40b38b3daf.png",
      "paok": false,
      "cells": [
+      "8",
       "7",
-      "7",
-      "0",
-      "+197",
-      "14"
+      "1",
+      "+164",
+      "15"
      ]
     },
     {
      "pos": 3,
-     "team": "ΣΕΒΑΣΜΟΣ ΑΣ 1",
-     "logo": "https://paokalendar.gr/crests/a1e96876278022c0.png",
+     "team": "ΑΝΑΤΟΛΙΑ ΣΑΑΚ",
+     "logo": "https://paokalendar.gr/crests/541bd9770cbd296d.png",
      "paok": false,
      "cells": [
+      "8",
       "7",
-      "6",
       "1",
-      "+222",
-      "13"
+      "+147",
+      "15"
      ]
     },
     {
@@ -4887,6 +4887,19 @@
     },
     {
      "pos": 4,
+     "team": "ΑΝΑΓΕΝΝΗΣΗ Ν.ΡΥΣΙΟΥ ΑΜΣ",
+     "logo": "https://paokalendar.gr/crests/c8bdd46ed9f6061c.png",
+     "paok": false,
+     "cells": [
+      "7",
+      "3",
+      "4",
+      "+29",
+      "10"
+     ]
+    },
+    {
+     "pos": 5,
      "team": "ΧΑΝΘ",
      "logo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png",
      "paok": false,
@@ -4899,29 +4912,16 @@
      ]
     },
     {
-     "pos": 5,
-     "team": "ΑΝΑΓΕΝΝΗΣΗ Ν.ΡΥΣΙΟΥ ΑΜΣ",
-     "logo": "https://paokalendar.gr/crests/c8bdd46ed9f6061c.png",
-     "paok": false,
-     "cells": [
-      "6",
-      "2",
-      "4",
-      "-6",
-      "8"
-     ]
-    },
-    {
      "pos": 6,
      "team": "ΧΟΡΤΙΑΤΗΣ Α.Σ.",
      "logo": "https://paokalendar.gr/crests/098b3594f31398ad.png",
      "paok": false,
      "cells": [
-      "6",
+      "7",
       "1",
-      "5",
-      "-197",
-      "7"
+      "6",
+      "-232",
+      "8"
      ]
     },
     {

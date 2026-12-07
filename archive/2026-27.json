@@ -2382,7 +2382,7 @@
      "uid": "basketball-u16-ek-h4kdmQiSTV6ZyVMLycEGsA",
      "nt": "761c362e88",
      "section": "basketball-u16",
-     "start": "2026-12-11T00:10:00+02:00",
+     "start": "2026-12-11T19:45:00+02:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
      "away": "Α.Σ. ΑΡΗΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
@@ -6489,21 +6489,6 @@
      "awayLogo": "https://paokalendar.gr/crests/4f5350a97f9a34ed.png"
     },
     {
-     "uid": "basketball-women-u16-ek-TsCB_uN3479XxQeIkCON-A",
-     "nt": "bb99347409",
-     "section": "basketball-women-u16",
-     "start": "2026-12-10T18:00:00+02:00",
-     "timeKnown": false,
-     "home": "ΧΑΝΘ",
-     "away": "ΠΑΟΚ",
-     "paokHome": false,
-     "venue": "ΑΘΛΗΤΙΚΟ ΚΕΝΤΡΟ Χ.Α.Ν.Θ. \"ΜΙΜΗΣ ΤΣΙΚΙΝΑΣ\"",
-     "competition": "Κορασίδων (ΕΚΑΣΘ)",
-     "round": "6η αγωνιστική",
-     "url": "https://ekasth.gr/champs/matchcenter8/game.html?id=TsCB_uN3479XxQeIkCON-A",
-     "homeLogo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png"
-    },
-    {
      "uid": "basketball-women-u16-ek-Ovyy2N59x23EHzHWlz34Mw",
      "nt": "0b9633578a",
      "section": "basketball-women-u16",
@@ -6517,6 +6502,21 @@
      "round": "10η αγωνιστική",
      "url": "https://ekasth.gr/champs/matchcenter8/game.html?id=Ovyy2N59x23EHzHWlz34Mw",
      "homeLogo": "https://paokalendar.gr/crests/2200b2a00577dd9a.png"
+    },
+    {
+     "uid": "basketball-women-u16-ek-TsCB_uN3479XxQeIkCON-A",
+     "nt": "bb99347409",
+     "section": "basketball-women-u16",
+     "start": "2026-12-17T18:00:00+02:00",
+     "timeKnown": false,
+     "home": "ΧΑΝΘ",
+     "away": "ΠΑΟΚ",
+     "paokHome": false,
+     "venue": "ΑΘΛΗΤΙΚΟ ΚΕΝΤΡΟ Χ.Α.Ν.Θ. \"ΜΙΜΗΣ ΤΣΙΚΙΝΑΣ\"",
+     "competition": "Κορασίδων (ΕΚΑΣΘ)",
+     "round": "6η αγωνιστική",
+     "url": "https://ekasth.gr/champs/matchcenter8/game.html?id=TsCB_uN3479XxQeIkCON-A",
+     "homeLogo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png"
     },
     {
      "uid": "basketball-women-u16-ek-8W5sVZvUsv5vMRrz9wxKkA",
@@ -18217,5 +18217,5 @@
    ]
   }
  },
- "updated": "2026-12-07T12:04+02:00"
+ "updated": "2026-12-07T14:05+02:00"
 }

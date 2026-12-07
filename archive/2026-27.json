@@ -13259,6 +13259,20 @@
       },
       {
        "pos": 7,
+       "team": "ΓΕΡΜΑΝΙΚΗ ΑΚΑΔΗΜΙΑ",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "7",
+        "5",
+        "1",
+        "1",
+        "21-8",
+        "16"
+       ]
+      },
+      {
+       "pos": 8,
        "team": "ΠΑΝΣΕΡΡΑΪΚΟΣ",
        "logo": "https://paokalendar.gr/crests/cb6f27cd2b720060.png",
        "paok": false,
@@ -13272,7 +13286,7 @@
        ]
       },
       {
-       "pos": 8,
+       "pos": 9,
        "team": "ΑΚΡΙΤΕΣ ΣΥΚΕΩΝ",
        "logo": "https://paokalendar.gr/crests/",
        "paok": false,
@@ -13286,7 +13300,7 @@
        ]
       },
       {
-       "pos": 9,
+       "pos": 10,
        "team": "ΠΑΝΑΘΗΝΑΪΚΟΣ ΘΕΣΣΑΛΟΝΙΚΗΣ (1)",
        "logo": "",
        "paok": false,
@@ -13300,7 +13314,7 @@
        ]
       },
       {
-       "pos": 10,
+       "pos": 11,
        "team": "ΑΝΑΓΕΝΝΗΣΗ ΑΓ. ΙΩΑΝΝΗ",
        "logo": "",
        "paok": false,
@@ -13310,20 +13324,6 @@
         "0",
         "2",
         "24-9",
-        "15"
-       ]
-      },
-      {
-       "pos": 11,
-       "team": "ΓΕΡΜΑΝΙΚΗ ΑΚΑΔΗΜΙΑ",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "6",
-        "5",
-        "0",
-        "1",
-        "19-6",
         "15"
        ]
       },
@@ -13441,6 +13441,20 @@
       },
       {
        "pos": 20,
+       "team": "ΠΟΣΕΙΔΩΝΑΣ ΜΗΧΑΝΙΩΝΑΣ",
+       "logo": "https://paokalendar.gr/crests/b77de0c5f576bc2f.png",
+       "paok": false,
+       "cells": [
+        "7",
+        "3",
+        "3",
+        "1",
+        "28-11",
+        "12"
+       ]
+      },
+      {
+       "pos": 21,
        "team": "ΝΤΙΝΟΣ ΚΟΥΗΣ",
        "logo": "",
        "paok": false,
@@ -13454,7 +13468,7 @@
        ]
       },
       {
-       "pos": 21,
+       "pos": 22,
        "team": "ΧΑΝΘ",
        "logo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png",
        "paok": false,
@@ -13468,7 +13482,7 @@
        ]
       },
       {
-       "pos": 22,
+       "pos": 23,
        "team": "ΠΑΝΟΡΑΜΑ",
        "logo": "https://paokalendar.gr/crests/44e72a40b38b3daf.png",
        "paok": false,
@@ -13482,7 +13496,7 @@
        ]
       },
       {
-       "pos": 23,
+       "pos": 24,
        "team": "ΝΙΚΗ ΕΥΚΑΡΠΙΑΣ",
        "logo": "",
        "paok": false,
@@ -13493,20 +13507,6 @@
         "1",
         "16-12",
         "12"
-       ]
-      },
-      {
-       "pos": 24,
-       "team": "ΠΟΣΕΙΔΩΝΑΣ ΜΗΧΑΝΙΩΝΑΣ",
-       "logo": "https://paokalendar.gr/crests/b77de0c5f576bc2f.png",
-       "paok": false,
-       "cells": [
-        "6",
-        "3",
-        "2",
-        "1",
-        "26-9",
-        "11"
        ]
       },
       {
@@ -16589,30 +16589,30 @@
       },
       {
        "pos": 3,
-       "team": "ΣΕΙΡΗΝΕΣ ΓΡΕΒΕΝΩΝ",
-       "logo": "https://paokalendar.gr/crests/16e5636ed53cdc1d.png",
-       "paok": false,
-       "cells": [
-        "3",
-        "2",
-        "0",
-        "1",
-        "10-7",
-        "6"
-       ]
-      },
-      {
-       "pos": 4,
        "team": "ΑΣ ΘΕΣΣ/ΝΙΚΗ Ο ΑΡΗΣ",
        "logo": "https://paokalendar.gr/crests/d9444ca55c6608d9.png",
        "paok": false,
        "cells": [
-        "3",
+        "4",
+        "2",
         "1",
         "1",
-        "1",
-        "2-4",
-        "4"
+        "5-6",
+        "7"
+       ]
+      },
+      {
+       "pos": 4,
+       "team": "ΣΕΙΡΗΝΕΣ ΓΡΕΒΕΝΩΝ",
+       "logo": "https://paokalendar.gr/crests/16e5636ed53cdc1d.png",
+       "paok": false,
+       "cells": [
+        "4",
+        "2",
+        "0",
+        "2",
+        "12-10",
+        "6"
        ]
       },
       {
@@ -18217,5 +18217,5 @@
    ]
   }
  },
- "updated": "2026-12-07T06:05+02:00"
+ "updated": "2026-12-07T12:04+02:00"
 }

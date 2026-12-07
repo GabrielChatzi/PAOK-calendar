@@ -27,7 +27,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:futsal-eps-23955@paok-calendar
-DTSTAMP:20261207T180151Z
+DTSTAMP:20261207T200136Z
 DTSTART;TZID=Europe/Athens:20260927T180000
 DTEND;TZID=Europe/Athens:20260927T200000
 SUMMARY:🥅 ΠΑΟΚ 1-4 ΑΕΚ (ώρα αναμένεται)
@@ -39,7 +39,7 @@ URL:https://epssalas.gr/sport-event/23955/
 END:VEVENT
 BEGIN:VEVENT
 UID:futsal-eps-23983@paok-calendar
-DTSTAMP:20261207T180151Z
+DTSTAMP:20261207T200136Z
 DTSTART;TZID=Europe/Athens:20261011T180000
 DTEND;TZID=Europe/Athens:20261011T200000
 SUMMARY:🥅 ΠΑΟΚ 8-3 ΑΘΗΝΑ ’90 ΣΑΛΑΣ (ώρα αναμέν
@@ -52,7 +52,7 @@ URL:https://epssalas.gr/sport-event/23983/
 END:VEVENT
 BEGIN:VEVENT
 UID:futsal-eps-24023@paok-calendar
-DTSTAMP:20261207T180151Z
+DTSTAMP:20261207T200136Z
 DTSTART;TZID=Europe/Athens:20261101T180000
 DTEND;TZID=Europe/Athens:20261101T200000
 SUMMARY:🥅 ΠΑΟΚ 7-3 ΚΟΡΥΔΑΛΛΟΥ ΑΟΔ (ώρα αναμέν
@@ -65,7 +65,7 @@ URL:https://epssalas.gr/sport-event/24023/
 END:VEVENT
 BEGIN:VEVENT
 UID:futsal-eps-24043@paok-calendar
-DTSTAMP:20261207T180151Z
+DTSTAMP:20261207T200136Z
 DTSTART;TZID=Europe/Athens:20261115T180000
 DTEND;TZID=Europe/Athens:20261115T200000
 SUMMARY:🥅 ΠΑΟΚ 6-3 ΑΕΛ (ώρα αναμένεται)
@@ -77,7 +77,7 @@ URL:https://epssalas.gr/sport-event/24043/
 END:VEVENT
 BEGIN:VEVENT
 UID:futsal-eps-24063@paok-calendar
-DTSTAMP:20261207T180151Z
+DTSTAMP:20261207T200136Z
 DTSTART;TZID=Europe/Athens:20261129T180000
 DTEND;TZID=Europe/Athens:20261129T200000
 SUMMARY:🥅 ΠΑΟΚ 1-6 ΠΥΡΓΟΣ FUTSAL (ώρα αναμένεται)
@@ -89,7 +89,7 @@ URL:https://epssalas.gr/sport-event/24063/
 END:VEVENT
 BEGIN:VEVENT
 UID:futsal-manual-bc329f00b99e@paok-calendar
-DTSTAMP:20261207T180151Z
+DTSTAMP:20261207T200136Z
 DTSTART;TZID=Europe/Athens:20261203T143000
 DTEND;TZID=Europe/Athens:20261203T163000
 SUMMARY:🥅 ΠΑΟΚ 5-3 Ολυμπιάδα Αγίας Παρασκευή
@@ -102,7 +102,7 @@ URL:https://acpaok.gr/
 END:VEVENT
 BEGIN:VEVENT
 UID:futsal-eps-24073@paok-calendar
-DTSTAMP:20261207T180151Z
+DTSTAMP:20261207T200136Z
 DTSTART;TZID=Europe/Athens:20261206T180000
 DTEND;TZID=Europe/Athens:20261206T200000
 SUMMARY:🥅 ΠΑΟΚ – ΜΙΝΩΤΑΥΡΟΣ (ώρα αναμένεται
@@ -113,8 +113,21 @@ DESCRIPTION:Futsal Super League – 12η αγωνιστική\nΗ ώρα δ
 URL:https://epssalas.gr/sport-event/24073/
 END:VEVENT
 BEGIN:VEVENT
+UID:futsal-acpaok-be16e7cec1b0@paok-calendar
+DTSTAMP:20261207T200136Z
+DTSTART;TZID=Europe/Athens:20261215T200000
+DTEND;TZID=Europe/Athens:20261215T220000
+SUMMARY:🥅 ΠΑΟΚ – Μινώταυρος
+LOCATION:Μίκρα 3
+DESCRIPTION:Futsal Super League – 12η αγωνιστική\nTV: ΕΡΤ2 
+ ΣΠΟΡ HD
+URL:https://acpaok.gr/%cf%8c%cf%80%ce%bf%cf%85-%ce%ba%ce%b1%ce%b9-%ce%b1%ce
+ %bd-%cf%80%ce%b1%ce%af%ce%b6%ce%b5%ce%b9%cf%82-%cf%83-%ce%b1%ce%ba%ce%bf%c
+ e%bb%ce%bf%cf%85%ce%b8%ce%ac%ce%bc%ce%b5-31-03-05-04/
+END:VEVENT
+BEGIN:VEVENT
 UID:futsal-eps-24101@paok-calendar
-DTSTAMP:20261207T180151Z
+DTSTAMP:20261207T200136Z
 DTSTART;TZID=Europe/Athens:20261220T180000
 DTEND;TZID=Europe/Athens:20261220T200000
 SUMMARY:🥅 ΠΑΟΚ – ΤΡΑΧΩΝΕΣ ΑΛΙΜΟΥ (ώρα αναμέ
@@ -126,7 +139,7 @@ URL:https://epssalas.gr/sport-event/24101/
 END:VEVENT
 BEGIN:VEVENT
 UID:futsal-eps-24129@paok-calendar
-DTSTAMP:20261207T180151Z
+DTSTAMP:20261207T200136Z
 DTSTART;TZID=Europe/Athens:20270110T180000
 DTEND;TZID=Europe/Athens:20270110T200000
 SUMMARY:🥅 ΠΑΟΚ – ΠΑΝΑΘΗΝΑΪΚΟΣ ΑΟ (ώρα αναμέ
@@ -138,7 +151,7 @@ URL:https://epssalas.gr/sport-event/24129/
 END:VEVENT
 BEGIN:VEVENT
 UID:futsal-eps-24143@paok-calendar
-DTSTAMP:20261207T180151Z
+DTSTAMP:20261207T200136Z
 DTSTART;TZID=Europe/Athens:20270117T180000
 DTEND;TZID=Europe/Athens:20270117T200000
 SUMMARY:🥅 ΠΑΟΚ – ΕΡΜΗΣ ΖΩΓΡΑΦΟΥ (ώρα αναμέν
@@ -150,7 +163,7 @@ URL:https://epssalas.gr/sport-event/24143/
 END:VEVENT
 BEGIN:VEVENT
 UID:futsal-eps-24165@paok-calendar
-DTSTAMP:20261207T180151Z
+DTSTAMP:20261207T200136Z
 DTSTART;TZID=Europe/Athens:20270131T180000
 DTEND;TZID=Europe/Athens:20270131T200000
 SUMMARY:🥅 ΠΑΟΚ – ΣΑΛΑΜΙΝΑ ΓΣ (ώρα αναμένετα
@@ -162,7 +175,7 @@ URL:https://epssalas.gr/sport-event/24165/
 END:VEVENT
 BEGIN:VEVENT
 UID:futsal-eps-24185@paok-calendar
-DTSTAMP:20261207T180151Z
+DTSTAMP:20261207T200136Z
 DTSTART;TZID=Europe/Athens:20270214T180000
 DTEND;TZID=Europe/Athens:20270214T200000
 SUMMARY:🥅 ΠΑΟΚ – ΔΟΥΚΑ ΑΣΕ (ώρα αναμένεται)

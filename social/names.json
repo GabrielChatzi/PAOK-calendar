@@ -23,6 +23,10 @@
   "football-women:ΑΣΤΕΡΑΣ ΤΡΙΠΟΛΗΣ": {
    "name": "Αστέρας Τρίπολης"
   },
+  "football-women:ΜΑΡΚΟ": {
+   "name": "Μαρκό",
+   "logo": "marko-w.png"
+  },
   "football-women:ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ WFC": {
    "name": "Οδυσσέας Μοσχάτου",
    "logo": "odysseas-moschatou-w.png"
@@ -79,6 +83,10 @@
   "volley-women:Z.A.O.N.": {
    "name": "ΖΑΟΝ",
    "logo": "zaon-volley-w.png"
+  },
+  "volley:C.S. Arcada Galati": {
+   "name": "Arcada Galati",
+   "logo": "arcada-galati-volley.png"
   },
   "volley:Α.Ο.Καλαμάτα 80 Affidea": {
    "name": "Καλαμάτα 80",

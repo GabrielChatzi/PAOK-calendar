@@ -45,7 +45,7 @@ function html(spec, rows, story) {
   const acad = !!spec.academy;
   const secs = !acad && spec.sections || null;
   const n = acad ? rows.flat().length + spec.sections.length * 0.45 : secs ? rows.flat().length + secs.length * 0.9 : rows.length;
-  const sz = secs ? Math.round((story ? 330 : 260) * Math.min(1, 2 / secs.length)) : 0;
+  const sz = secs ? Math.round((story ? 285 : 260) * Math.min(1, 2 / secs.length)) : 0;
   // Λιγότεροι αγώνες → μεγαλύτερα στοιχεία.
   // Ακαδημίες: όσο μεγάλα χωράνε (περίπου 160px ανά αγώνα και 50px ανά μέρα, σε ~780px).
   const k = acad && !story ? Math.min(1.15, 780 / (rows.flat().length * 160 + spec.sections.length * 50)) : story ? Math.min(1.25, 1 + (6 - n) * 0.06) : n > 5 ? 1 - (n - 5) * 0.2 : Math.min(1.15, 1 + (5 - n) * 0.05);
@@ -80,7 +80,8 @@ body{display:flow-root;width:1080px;height:${H}px;color:#fff;font-family:F;overf
 .sec .head{position:relative;padding:0;height:auto;width:1080px}
 .sec .day{font-size:${secs ? Math.min(sz, Math.round(sz * 7.4 / Math.max(...secs.map((x) => [...x.day].length)))) : 0}px;margin-top:0}
 .sec .date{top:${Math.round(sz * 0.42)}px;font-size:${Math.round(sz * 0.5)}px}
-.sec .list{margin-top:${Math.round(sz * 0.42)}px}
+.sec .list{margin-top:${Math.round(sz * 0.28)}px}
+.sec+.sec{margin-top:${Math.round(sz * 0.22)}px}
 ${acad ? `.date{top:${top + 84 + Math.round(Math.min(330, 330 * 7.4 / [...spec.day].length) * 0.5)}px}` : ""}
 .ak{display:flex;align-items:center;justify-content:center;gap:24px;line-height:1}.pill{font-family:S;font-weight:900;font-size:50px;letter-spacing:9px;padding:8px 18px 6px 27px;background:#fff;color:#0b0b0b;line-height:1}
 .frame{position:absolute;z-index:1;inset:24px;border:1.5px solid rgba(255,255,255,.32);pointer-events:none}.frame:after{content:'';position:absolute;inset:8px;border:1px solid rgba(255,255,255,.14)}.dh{display:flex;align-items:center;gap:18px;font-weight:800;font-size:${26 * k}px;letter-spacing:8px;color:rgba(255,255,255,.62);margin-top:${6 * k}px}.dh:first-child{margin-top:0}.dh i{flex:1;height:1px;background:rgba(255,255,255,.28)}.dh b{font-weight:800;color:rgba(255,255,255,.95)}

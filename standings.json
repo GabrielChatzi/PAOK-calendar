@@ -2431,12 +2431,12 @@
      "logo": "https://paokalendar.gr/crests/e328c380b15e4f90.png",
      "paok": false,
      "cells": [
-      "13",
+      "14",
       "7",
-      "4",
+      "5",
       "2",
-      "15-8",
-      "25"
+      "16-9",
+      "26"
      ]
     },
     {
@@ -2455,20 +2455,6 @@
     },
     {
      "pos": 4,
-     "team": "Ελλάς Σύρου",
-     "logo": "https://paokalendar.gr/crests/a9f3c01b4b9d47c3.png",
-     "paok": false,
-     "cells": [
-      "14",
-      "7",
-      "4",
-      "3",
-      "22-11",
-      "25"
-     ]
-    },
-    {
-     "pos": 5,
      "team": "Πανσερραϊκός",
      "logo": "https://paokalendar.gr/crests/cb6f27cd2b720060.png",
      "paok": false,
@@ -2478,6 +2464,20 @@
       "2",
       "3",
       "27-17",
+      "25"
+     ]
+    },
+    {
+     "pos": 5,
+     "team": "Ελλάς Σύρου",
+     "logo": "https://paokalendar.gr/crests/a9f3c01b4b9d47c3.png",
+     "paok": false,
+     "cells": [
+      "14",
+      "7",
+      "4",
+      "3",
+      "22-11",
       "25"
      ]
     },
@@ -2539,6 +2539,20 @@
     },
     {
      "pos": 10,
+     "team": "Νέστος Χρυσούπολης",
+     "logo": "https://paokalendar.gr/crests/0603c210e2bd10b8.png",
+     "paok": false,
+     "cells": [
+      "14",
+      "4",
+      "3",
+      "7",
+      "15-17",
+      "15"
+     ]
+    },
+    {
+     "pos": 11,
      "team": "Αναγέννηση Καρδίτσας",
      "logo": "https://paokalendar.gr/crests/206cce345025deda.png",
      "paok": false,
@@ -2552,7 +2566,7 @@
      ]
     },
     {
-     "pos": 11,
+     "pos": 12,
      "team": "ΠΑΟΚ",
      "logo": "",
      "paok": true,
@@ -2566,21 +2580,21 @@
      ]
     },
     {
-     "pos": 12,
-     "team": "Νέστος Χρυσούπολης",
-     "logo": "https://paokalendar.gr/crests/0603c210e2bd10b8.png",
+     "pos": 13,
+     "team": "ΠΑΣ Πύργος",
+     "logo": "https://paokalendar.gr/crests/289f9867a3b8c278.png",
      "paok": false,
      "cells": [
-      "13",
-      "3",
-      "3",
+      "14",
+      "2",
+      "5",
       "7",
-      "12-17",
-      "12"
+      "11-19",
+      "11"
      ]
     },
     {
-     "pos": 13,
+     "pos": 14,
      "team": "Ολυμπιακός Β",
      "logo": "https://paokalendar.gr/crests/3336d8d5b5f80ac9.png",
      "paok": false,
@@ -2594,30 +2608,16 @@
      ]
     },
     {
-     "pos": 14,
+     "pos": 15,
      "team": "Απόλλων Καλαμαριάς",
      "logo": "https://paokalendar.gr/crests/5aaf016514977c07.png",
      "paok": false,
      "cells": [
-      "13",
+      "14",
       "2",
       "4",
-      "7",
-      "11-18",
-      "10"
-     ]
-    },
-    {
-     "pos": 15,
-     "team": "ΠΑΣ Πύργος",
-     "logo": "https://paokalendar.gr/crests/289f9867a3b8c278.png",
-     "paok": false,
-     "cells": [
-      "13",
-      "2",
-      "4",
-      "7",
-      "10-18",
+      "8",
+      "11-21",
       "10"
      ]
     },

@@ -20,6 +20,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.error
 import urllib.request
 
@@ -67,10 +68,19 @@ def when(t: dt.datetime) -> str:
 # ---------------------------------------------------------------- έλεγχοι
 
 def check_selftest() -> list[tuple[str, str]]:
-    try:
-        d = http_json(notify.SITE + "api/health?selftest=1")
-    except Exception as e:
-        return [("selftest", f"Ο server των ειδοποιήσεων δεν απαντά ({e}). Δεν αποθηκεύονται επιλογές ούτε φεύγουν ειδοποιήσεις.")]
+    # Μία αποτυχία δικτύου του runner (π.χ. 8/12/2026 «Temporary failure in name resolution») δεν είναι
+    # πρόβλημα του server: ξαναδοκιμάζουμε δύο φορές με 20″ διαφορά πριν ανοίξει issue.
+    err = None
+    for attempt in range(3):
+        try:
+            d = http_json(notify.SITE + "api/health?selftest=1")
+            break
+        except Exception as e:
+            err = e
+            if attempt < 2:
+                time.sleep(20)
+    else:
+        return [("selftest", f"Ο server των ειδοποιήσεων δεν απαντά ({err}). Δεν αποθηκεύονται επιλογές ούτε φεύγουν ειδοποιήσεις.")]
     if not d or not d.get("ok"):
         bad = ", ".join(f"{k}: {v}" for k, v in (d or {}).get("checks", {}).items() if v != "ok") or "άγνωστο σφάλμα"
         return [("selftest", f"Ο αυτοέλεγχος των ειδοποιήσεων απέτυχε ({bad}). Μάλλον δεν αποθηκεύονται οι επιλογές των συσκευών.")]

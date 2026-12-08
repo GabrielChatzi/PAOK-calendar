@@ -1,6 +1,8 @@
 // Reel (1080×1920, 30 fps, χωρίς ήχο: η μουσική μπαίνει στο Instagram), δύο θέματα:
 //   --topic notify (προεπιλογή): «Πώς βάζεις ειδοποίηση για έναν αγώνα»
 //   --topic history: «Τρόπαια και ιστορία» (Ιστορία → τρόπαια → αρχείο σεζόν → μια σεζόν, --season 1984-85)
+//   --topic tx: «Μεταβιβάσεις διαρκείας» (δίνω θέση → ΑΦΜ → Gov.gr Wallet → μπαίνω σε λίστα). Τα δεδομένα των
+//               μεταβιβάσεων είναι στημένα (ψευδώνυμα-παραδείγματα, ο ΑΦΜ δοκιμής 123456783), όχι πραγματικοί χρήστες.
 //
 //   node social/reel.mjs [--topic notify|history] [--out out/reel] [--nt <αγώνας>] [--docs <φάκελος>]
 //
@@ -82,13 +84,15 @@ const browser = await (await chromium()).launch();
 
 // Οι λήψεις μπορούν να γίνουν χωριστά (--capture dir, π.χ. στο GitHub, όπου φορτώνουν τα σήματα)
 // και το μοντάζ αλλού (--from dir).
-const SHOTS = TOPIC === "history" ? ["home", "history", "archive", "season", "nav"] : ["home", "menu", "sectionTop", "matchOff", "matchPre", "matchLive"];
+const SHOTS = TOPIC === "history" ? ["home", "history", "archive", "season", "nav"]
+  : TOPIC === "tx" ? ["txHome", "txGive", "txAfm", "txAfmShown", "txDone", "txMatch", "txMatchAny", "txJoined"]
+  : ["home", "menu", "sectionTop", "matchOff", "matchPre", "matchLive"];
 let shots;
 if (args.from) {
   shots = JSON.parse(fs.readFileSync(path.join(args.from, "meta.json"), "utf8"));
   for (const k of SHOTS) shots[k] = fs.readFileSync(path.join(args.from, `${k}.jpg`));
 } else {
-  shots = TOPIC === "history" ? await captureHistory() : await capture();
+  shots = TOPIC === "history" ? await captureHistory() : TOPIC === "tx" ? await captureTx() : await capture();
   if (args.capture) {
     fs.mkdirSync(args.capture, { recursive: true });
     const meta = { ...shots };
@@ -98,7 +102,7 @@ if (args.from) {
     await browser.close(); server.close(); process.exit(0);
   }
 }
-const { home, menu, sectionTop, matchOff, matchPre, matchLive, menuBtn, sectionLink, sectionScroll, matchLink, notifyTop, notifyBtn, sw } = shots;
+const { home, menu, sectionTop, matchOff, matchPre, matchLive, menuBtn, sectionLink, sectionScroll, matchLink, notifyTop, notifyBtn = null, sw = {} } = shots;
 const match = shots.match || { start: new Date().toISOString(), home: "", away: "" };
 const opponent = match.paokHome ? match.away : match.home;
 if (shots.match) console.log("Αγώνας:", match.home, "–", match.away, match.start);
@@ -142,6 +146,73 @@ async function captureHistory() {
   const season = await shot({ fullPage: true });
   await page.close();
   return { home, history, archive, season, nav, histTab, archTab, chip, pick, tableY, historyH, navH, titles };
+}
+
+// Λήψεις για τις «Μεταβιβάσεις»: η σελίδα /metavivaseis/ με στημένες απαντήσεις του /api/tx, ώστε να
+// φαίνεται όλη η διαδρομή χωρίς πραγματικούς χρήστες.
+async function captureTx() {
+  const now = Date.now();
+  const m = data.matches.find((x) => x.nt === args.nt) || data.matches.filter((x) => x.paokHome && x.section === "football" &&
+    new Date(x.start).getTime() - now > 7 * 3600e3).sort((a, b) => a.start.localeCompare(b.start))[0];
+  const deadline = new Date(new Date(m.start).getTime() - 6 * 3600e3).toISOString();
+  const user = { nick: "nikos_4", prefs: {}, devices: 2, hasPin: true };
+  const seat = { gate: "4", block: "", row: "12", seat: "8", note: "" };
+  const offer = (o) => ({ id: "o1", matchId: m.nt, ...seat, deadline, recipient: "toumba79", transferable: true, canNotAccepted: false, late: false, rescued: false, ...o });
+  const st = { mine: { user, offers: [], claims: [] }, match: null };
+  const page = await browser.newPage({ viewport: { width: 440, height: 956 }, deviceScaleFactor: DSF, isMobile: true, hasTouch: true,
+    timezoneId: "Europe/Athens", locale: "el-GR" });
+  await page.addInitScript(() => { try { localStorage.setItem("paok-tx-token", "T".repeat(32)); localStorage.setItem("paok-tx-nick", "nikos_4"); } catch (e) {} });
+  await page.route(/\/api\//, (r) => {
+    const u = new URL(r.request().url()), a = u.searchParams.get("a");
+    if (u.pathname !== "/api/tx") return r.abort();
+    if (a === "summary") return r.fulfill({ json: { matches: { [m.nt]: { offers: 7, seekers: 23 } }, cutoffHours: 6 } });
+    if (a === "mine") return r.fulfill({ json: st.mine });
+    if (a === "match") return r.fulfill({ json: st.match });
+    return r.fulfill({ json: {} });
+  });
+  await page.route(/_vercel/, (r) => r.abort());
+  const shot = async (opts = {}) => page.screenshot({ type: "jpeg", quality: 92, ...opts });
+  const settle = () => page.waitForTimeout(1300);
+  const quiet = () => page.addStyleTag({ content: ".nudge{display:none!important}" });
+  const at = (loc) => loc.first().evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + scrollY + r.height / 2 }; });
+  const go = async (hash) => { await page.goto(base + "metavivaseis/#/"); await page.goto(base + "metavivaseis/" + hash); await settle(); await quiet(); };
+
+  await go("#/football");
+  const txHome = await shot();
+  const cta = await at(page.locator("#cta-link"));
+  await go("#/give/" + m.nt);
+  await page.fill("#g-gate", "4"); await page.fill("#g-row", "12"); await page.fill("#g-seat", "8"); await page.check("#g-free");
+  await page.waitForTimeout(200);
+  const submit = await at(page.locator("#g-submit"));
+  const txGive = await shot({ fullPage: true });
+
+  st.mine = { user, claims: [], offers: [offer({ status: "assigned", step: "transfer", due: new Date(now + 2 * 3600e3).toISOString(), afm: "123456783" })] };
+  await go("#/mine");
+  const reveal = await at(page.locator('[data-act="reveal"]'));
+  const transferBtn = await at(page.getByRole("button", { name: "Έκανα τη μεταβίβαση" }));
+  const txAfm = await shot({ fullPage: true });
+  await page.click('[data-act="reveal"]'); await page.waitForTimeout(200);
+  const txAfmShown = await shot({ fullPage: true });
+  st.mine = { user, claims: [], offers: [offer({ status: "received", step: null, due: null })] };
+  await go("#/mine");
+  const doneTop = await at(page.locator("text=Παραδόθηκε"));
+  const txDone = await shot({ fullPage: true });
+
+  st.mine = { user, offers: [], claims: [] };
+  st.match = { deadline, transferable: true, seekers: 23, giving: false, prefGate: null, claim: null,
+    offers: [{ id: "x1", gate: "1", block: "", row: "", seat: "", note: "", created: new Date().toISOString(), owner: "aris_paok", given: 3, isMine: false }] };
+  await go("#/m/" + m.nt);
+  const anyRadio = await at(page.locator('form[data-join] input[value="any"]'));
+  const join = await at(page.locator("form[data-join] button[type=submit]"));
+  const txMatch = await shot({ fullPage: true });
+  await page.check('form[data-join] input[value="any"]'); await page.waitForTimeout(150);
+  const txMatchAny = await shot({ fullPage: true });
+  st.match = { ...st.match, claim: { status: "waiting", gate: "", rescued: false } };
+  st.mine = { user, offers: [], claims: [{ id: "c1", matchId: m.nt, status: "waiting", gate: "", rescued: false, offer: null, lateOffer: null, alts: [] }] };
+  await go("#/m/" + m.nt);
+  const txJoined = await shot({ fullPage: true });
+  await page.close();
+  return { txHome, txGive, txAfm, txAfmShown, txDone, txMatch, txMatchAny, txJoined, cta, submit, reveal, transferBtn, doneTop, anyRadio, join, match: m };
 }
 
 async function capture() {
@@ -205,7 +276,7 @@ const NAV_PNG = shots.nav;
 
 // ---------------------------------------------------------------- 2. οι σκηνές
 
-const scrollTo = Math.max(0, notifyTop - 150);
+const scrollTo = Math.max(0, (notifyTop || 0) - 150);
 const T = (t) => t;  // δευτερόλεπτα μέσα στη σκηνή
 // Πιο αργός ρυθμός: κάθε οθόνη μένει ~1″ πριν το πάτημα, ώστε να φαίνεται τι γίνεται (~21″ συνολικά).
 const H0 = HOMESCREEN ? 1.4 : 0;   // πόσο κρατά η αρχική οθόνη του κινητού
@@ -227,7 +298,34 @@ const historyScenes = TOPIC !== "history" ? [] : [
     taps: [{ t: 1.1, ...shots.pick }] },
   { name: "5-end", dur: 3.5, end: true },
 ];
-const scenes = TOPIC === "history" ? historyScenes : [
+// «Μεταβιβάσεις»: τα βήματα μετρούν 1, 2, 4 (όπως μετράμε οι ΠΑΟΚτσήδες).
+const txScenes = TOPIC !== "tx" ? [] : (() => {
+  const VIEW = 956;
+  const sGive = Math.max(0, shots.submit.y - 760);
+  const sAfm = Math.max(0, shots.reveal.y - 470);
+  const sTransfer = Math.max(sAfm, shots.transferBtn.y - 700);
+  const sDone = Math.max(0, shots.doneTop.y - 260);
+  const sMatch = Math.max(0, shots.join.y - 700);
+  return [
+    { name: "1-hook", dur: 3.6, lock: true, caption: ["Δεν πας στο ματς;", "Δώσε τη θέση σου"], zoom: [[0, 1], [3.6, 1.06]] },
+    { name: "2-give", dur: 6.4, caption: ["1", "Δήλωσε τη θέση σου"],
+      screens: [{ t: 0, src: "txHome" }, { t: 1.35, src: "txGive", y0: 0, y1: sGive, ys: 2.0, ye: 3.9 }],
+      taps: [{ t: 1.05, ...shots.cta }, { t: 5.4, x: shots.submit.x, y: shots.submit.y - sGive }] },
+    { name: "3-afm", dur: 5.0, caption: ["2", "Παίρνεις τον ΑΦΜ του"],
+      screens: [{ t: 0, src: "txAfm", y0: sAfm }, { t: 1.75, src: "txAfmShown", y0: sAfm, fade: 0 }],
+      taps: [{ t: 1.5, x: shots.reveal.x, y: shots.reveal.y - sAfm }],
+      zoomOn: { x: 220, y: shots.reveal.y - sAfm - 50 }, zoom: [[0, 1], [0.8, 1.3], [5.0, 1.36]] },
+    { name: "4-wallet", dur: 5.6, caption: ["4", "Μεταβίβαση στο Gov.gr Wallet"],
+      screens: [{ t: 0, src: "txAfmShown", y0: sAfm, y1: sTransfer, ys: 0.5, ye: 1.7 }, { t: 3.0, src: "txDone", y0: sDone }],
+      taps: [{ t: 2.7, x: shots.transferBtn.x, y: shots.transferBtn.y - sTransfer }] },
+    { name: "5-want", dur: 6.0, caption: ["Θες να πας;", "Μπες στη λίστα"],
+      screens: [{ t: 0, src: "txMatch", y0: 0, y1: sMatch, ys: 0.9, ye: 2.2 }, { t: 3.05, src: "txMatchAny", y0: sMatch, fade: 0 },
+        { t: 4.35, src: "txJoined", y0: sMatch }],
+      taps: [{ t: 2.8, x: shots.anyRadio.x, y: shots.anyRadio.y - sMatch }, { t: 4.05, x: shots.join.x, y: shots.join.y - sMatch }] },
+    { name: "6-end", dur: 3.8, end: true },
+  ];
+})();
+const scenes = TOPIC === "history" ? historyScenes : TOPIC === "tx" ? txScenes : [
   NOTIFS ? { name: "1-hook", dur: NOTIFS.at(-1).at + 2.2, lock: true, hook: { notifs: NOTIFS, line2: "Τη στιγμή που συμβαίνει.", line2At: NOTIFS.at(-1).at + 0.7 },
     zoom: [[0, 1], [NOTIFS.at(-1).at + 2.2, 1.05]] }
   : { name: "1-hook", dur: 3.2, lock: true, caption: ["Μάθε για το γκολ", "πριν το δεις στην TV"],
@@ -315,18 +413,21 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</st
   <div class="ov" id="ov0"><i></i></div><div class="ov" id="ov1"><i></i></div><div id="sbtime"></div><div id="island"></div><div class="tap" id="tap"></div>
 </div></div></div>
 <div id="end"><img src="${uri(icon, "image/png")}"><div class="name">PAOK<span>alendar</span></div>
-  <div class="sub">${TOPIC === "history" ? "ΟΛΗ Η ΙΣΤΟΡΙΑ ΤΟΥ ΠΑΟΚ" : NOTIFS ? "Ο ΠΑΟΚ, ΤΗ ΣΤΙΓΜΗ ΠΟΥ ΣΥΜΒΑΙΝΕΙ" : "ΟΛΑ ΤΑ ΤΜΗΜΑΤΑ, ΑΝΔΡΩΝ ΚΑΙ ΓΥΝΑΙΚΩΝ"}</div><div class="url">paokalendar.gr</div>
-  <div class="free">${TOPIC === "history" ? "Τρόπαια και σεζόν από το 1953 · Δωρεάν" : NOTIFS ? "Όλα τα τμήματα · Δωρεάν · Χωρίς λογαριασμό" : "Δωρεάν · Χωρίς λογαριασμό"}</div></div>
+  <div class="sub">${TOPIC === "history" ? "ΟΛΗ Η ΙΣΤΟΡΙΑ ΤΟΥ ΠΑΟΚ" : TOPIC === "tx" ? "ΜΕΤΑΒΙΒΑΣΕΙΣ ΔΙΑΡΚΕΙΑΣ" : NOTIFS ? "Ο ΠΑΟΚ, ΤΗ ΣΤΙΓΜΗ ΠΟΥ ΣΥΜΒΑΙΝΕΙ" : "ΟΛΑ ΤΑ ΤΜΗΜΑΤΑ, ΑΝΔΡΩΝ ΚΑΙ ΓΥΝΑΙΚΩΝ"}</div>
+  <div class="url"${TOPIC === "tx" ? ' style="font-size:58px;padding:28px 40px"' : ""}>${TOPIC === "tx" ? "paokalendar.gr/metavivaseis" : "paokalendar.gr"}</div>
+  <div class="free">${TOPIC === "history" ? "Τρόπαια και σεζόν από το 1953 · Δωρεάν" : TOPIC === "tx" ? "Ποδόσφαιρο και μπάσκετ · Μόνο δωρεάν" : NOTIFS ? "Όλα τα τμήματα · Δωρεάν · Χωρίς λογαριασμό" : "Δωρεάν · Χωρίς λογαριασμό"}</div></div>
 </body></html>`;
 
-const IMGS = TOPIC === "history"
+const IMGS = TOPIC === "tx" ? Object.fromEntries(SHOTS.map((k) => [k, uri(shots[k])])) : TOPIC === "history"
   ? { home: uri(home), history: uri(shots.history), archive: uri(shots.archive), season: uri(shots.season) }
   : { homescreen: HOMESCREEN ? uri(HOMESCREEN, "image/png") : "", home: uri(home), menu: uri(menu), section: uri(sectionTop), matchOff: uri(matchOff), matchPre: uri(matchPre), matchLive: uri(matchLive) };
-const clockTime = new Intl.DateTimeFormat("el-GR", { timeZone: "Europe/Athens", hour: "2-digit", minute: "2-digit", hourCycle: "h23" })
-  .format(new Date(new Date(match.start).getTime() + 23 * 60000));
-const dateText = new Intl.DateTimeFormat("el-GR", { timeZone: "Europe/Athens", weekday: "long", day: "numeric", month: "long" }).format(new Date(match.start));
-const scoreLine = GOAL ? GOAL_BODY : match.paokHome ? `ΠΑΟΚ 1–0 ${opponent}` : `${opponent} 0–1 ΠΑΟΚ`;
-const goalTitle = GOAL ? `ΓΚΟΛ ΤΟΥ ΠΑΟΚ! ${GOAL}` : "ΓΚΟΛ ΤΟΥ ΠΑΟΚ!";
+// Στο «Μεταβιβάσεις» η ειδοποίηση έρχεται δύο μέρες πριν τον αγώνα, βράδυ.
+const lockAt = TOPIC === "tx" ? new Date(new Date(match.start).getTime() - 2 * 864e5) : new Date(new Date(match.start).getTime() + 23 * 60000);
+const clockTime = TOPIC === "tx" ? "21:14" : new Intl.DateTimeFormat("el-GR", { timeZone: "Europe/Athens", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).format(lockAt);
+const dateText = new Intl.DateTimeFormat("el-GR", { timeZone: "Europe/Athens", weekday: "long", day: "numeric", month: "long" }).format(TOPIC === "tx" ? lockAt : new Date(match.start));
+const scoreLine = TOPIC === "tx" ? "Ο @nikos_4 δίνει τη θέση του (Θύρα 4, σειρά 12) στο ΠΑΟΚ – " + opponent + ". Στείλε τον ΑΦΜ σου."
+  : GOAL ? GOAL_BODY : match.paokHome ? `ΠΑΟΚ 1–0 ${opponent}` : `${opponent} 0–1 ΠΑΟΚ`;
+const goalTitle = TOPIC === "tx" ? "Σου βρέθηκε θέση!" : GOAL ? `ΓΚΟΛ ΤΟΥ ΠΑΟΚ! ${GOAL}` : "ΓΚΟΛ ΤΟΥ ΠΑΟΚ!";
 
 const stage = await browser.newPage({ viewport: { width: W, height: H } });
 await stage.setContent(html);
@@ -509,7 +610,7 @@ if (only) {
   await stage.evaluate(([sc, t]) => frame(sc, t), [scenes[0], TOPIC === "history" ? 0.5 : scenes[0].dur - 0.3]);
   // Στο grid του Instagram το εξώφυλλο κόβεται στο κέντρο σε 3:4 (1080×1440, χάνονται 240px πάνω και κάτω):
   // η λεζάντα κατεβαίνει μέσα σε αυτό το κομμάτι, και το κινητό λίγο πιο κάτω.
-  if (TOPIC === "history") await stage.evaluate(() => {
+  if (TOPIC === "history" || TOPIC === "tx") await stage.evaluate(() => {
     document.getElementById("cap").style.paddingTop = "370px";
     document.getElementById("phone").style.transform = "translateY(170px)";
   });

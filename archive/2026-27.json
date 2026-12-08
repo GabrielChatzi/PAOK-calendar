@@ -3729,11 +3729,12 @@
      "uid": "football-b-sl2-2627117",
      "nt": "163b7f6d2d",
      "section": "football-b",
-     "start": "2026-12-13T18:00:00+02:00",
-     "timeKnown": false,
+     "start": "2026-12-13T15:00:00+02:00",
+     "timeKnown": true,
      "home": "Καλλιθέα",
      "away": "ΠΑΟΚ",
      "paokHome": false,
+     "venue": "ΔΗΜΟΤΙΚΟ ΣΤΑΔΙΟ ΚΑΛΛΙΘΕΑΣ \"ΓΡΗΓΟΡΗΣ ΛΑΜΠΡΑΚΗΣ\"",
      "competition": "Super League 2",
      "round": "15η Αγωνιστική",
      "homeLogo": "https://paokalendar.gr/crests/e328c380b15e4f90.png"
@@ -15158,13 +15159,14 @@
      "start": "2026-12-13T17:00:00+02:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
-     "away": "Ολυμπιακός",
+     "away": "Ολυμπιακός Σ.Φ.Π.",
      "paokHome": true,
-     "venue": "Ε.Γ. Μίκρας 1",
-     "competition": "Volley League γυναικών",
-     "round": "10η αγωνιστική",
-     "url": "https://acpaok.gr/%cf%8c%cf%80%ce%bf%cf%85-%ce%ba%ce%b1%ce%b9-%ce%b1%ce%bd-%cf%80%ce%b1%ce%af%ce%b6%ce%b5%ce%b9%cf%82-%cf%83-%ce%b1%ce%ba%ce%bf%ce%bb%ce%bf%cf%85%ce%b8%ce%ac%ce%bc%ce%b5-31-03-05-04/",
-     "awayLogo": "https://www.volleyleague.gr/media/bearleague/logos/bl166625673654.gif"
+     "venue": "Mikra",
+     "competition": "Volley League Γυναικών",
+     "round": "10η Αγωνιστική",
+     "url": "https://eope-web.dataproject.com/MatchStatistics.aspx?mID=798&ID=19",
+     "homeLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_118.jpg",
+     "awayLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_117.jpg"
     }
    ],
    "standings": [
@@ -16142,11 +16144,12 @@
      "uid": "football-u16-sl2-1926271024",
      "nt": "1a3bb98500",
      "section": "football-u16",
-     "start": "2026-12-13T18:00:00+02:00",
-     "timeKnown": false,
+     "start": "2026-12-12T11:00:00+02:00",
+     "timeKnown": true,
      "home": "Νίκη Βόλου",
      "away": "ΠΑΟΚ",
      "paokHome": false,
+     "venue": "ΓΗΠΕΔΟ ΣΑΡΑΚΗΝΟΥ",
      "competition": "Super League 2 Κ19",
      "round": "8η Αγωνιστική",
      "homeLogo": "https://paokalendar.gr/crests/45c8d40c7b8bce10.png"
@@ -18248,5 +18251,5 @@
    ]
   }
  },
- "updated": "2026-12-08T12:05+02:00"
+ "updated": "2026-12-08T14:05+02:00"
 }

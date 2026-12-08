@@ -3969,6 +3969,19 @@
     },
     {
      "pos": 3,
+     "team": "ΒΟΡΕΙΟΣ ΑΣΤΕΡΑΣ",
+     "logo": "https://paokalendar.gr/crests/eaed84f681c3fdd7.png",
+     "paok": false,
+     "cells": [
+      "8",
+      "5",
+      "3",
+      "+22",
+      "13"
+     ]
+    },
+    {
+     "pos": 4,
      "team": "ΗΡΑΚΛΗΣ 1",
      "logo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
      "paok": false,
@@ -3977,19 +3990,6 @@
       "5",
       "1",
       "+27",
-      "11"
-     ]
-    },
-    {
-     "pos": 4,
-     "team": "ΒΟΡΕΙΟΣ ΑΣΤΕΡΑΣ",
-     "logo": "https://paokalendar.gr/crests/eaed84f681c3fdd7.png",
-     "paok": false,
-     "cells": [
-      "7",
-      "4",
-      "3",
-      "-1",
       "11"
      ]
     },
@@ -4038,11 +4038,11 @@
      "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
      "paok": false,
      "cells": [
-      "7",
+      "8",
       "1",
-      "6",
-      "-134",
-      "8"
+      "7",
+      "-157",
+      "9"
      ]
     },
     {

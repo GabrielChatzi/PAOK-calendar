@@ -3264,6 +3264,19 @@
       },
       {
        "pos": 3,
+       "team": "ΒΟΡΕΙΟΣ ΑΣΤΕΡΑΣ",
+       "logo": "https://paokalendar.gr/crests/eaed84f681c3fdd7.png",
+       "paok": false,
+       "cells": [
+        "8",
+        "5",
+        "3",
+        "+22",
+        "13"
+       ]
+      },
+      {
+       "pos": 4,
        "team": "ΗΡΑΚΛΗΣ 1",
        "logo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
        "paok": false,
@@ -3272,19 +3285,6 @@
         "5",
         "1",
         "+27",
-        "11"
-       ]
-      },
-      {
-       "pos": 4,
-       "team": "ΒΟΡΕΙΟΣ ΑΣΤΕΡΑΣ",
-       "logo": "https://paokalendar.gr/crests/eaed84f681c3fdd7.png",
-       "paok": false,
-       "cells": [
-        "7",
-        "4",
-        "3",
-        "-1",
         "11"
        ]
       },
@@ -3333,11 +3333,11 @@
        "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
        "paok": false,
        "cells": [
-        "7",
+        "8",
         "1",
-        "6",
-        "-134",
-        "8"
+        "7",
+        "-157",
+        "9"
        ]
       },
       {
@@ -8884,6 +8884,7 @@
      "venue": "PAOK Sports Arena",
      "competition": "EuroCup",
      "round": "Round 9",
+     "score": "92-71",
      "url": "https://www.eurocupbasketball.com/",
      "homeLogo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/0506e7c4-ec4b-460a-bc59-b033ad9e336c.png",
      "awayLogo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOJl/0024f0d4-55d9-4ed0-be41-68c0e90c41d5.png"
@@ -18251,5 +18252,5 @@
    ]
   }
  },
- "updated": "2026-12-08T22:05+02:00"
+ "updated": "2026-12-08T22:10+02:00"
 }

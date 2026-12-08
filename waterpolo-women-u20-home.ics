@@ -27,9 +27,9 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:waterpolo-women-u20-koe-20049db57d21@paok-calendar
-DTSTAMP:20261201T140106Z
-DTSTART;TZID=Europe/Athens:20261219T140000
-DTEND;TZID=Europe/Athens:20261219T160000
+DTSTAMP:20261208T100057Z
+DTSTART;TZID=Europe/Athens:20261219T203000
+DTEND;TZID=Europe/Athens:20261219T223000
 SUMMARY:🤽 ΠΑΟΚ – Άλιμος
 LOCATION:ΚΟΛΥΜΒΗΤΗΡΙΟ ΠΕΠΑΝΟΣ
 DESCRIPTION:Πανελλήνιο Πρωτάθλημα Νέων Γυναικ
@@ -39,9 +39,9 @@ URL:https://koe.org.gr/page/eidiki-prokirixi-agonon-idatosfairisis-neon-gin
 END:VEVENT
 BEGIN:VEVENT
 UID:waterpolo-women-u20-koe-c4144546fb41@paok-calendar
-DTSTAMP:20261201T140106Z
-DTSTART;TZID=Europe/Athens:20261219T210000
-DTEND;TZID=Europe/Athens:20261219T230000
+DTSTAMP:20261208T100057Z
+DTSTART;TZID=Europe/Athens:20261220T090000
+DTEND;TZID=Europe/Athens:20261220T110000
 SUMMARY:🤽 ΠΑΟΚ – Γλυφάδα
 LOCATION:ΚΟΛΥΜΒΗΤΗΡΙΟ ΠΕΠΑΝΟΣ
 DESCRIPTION:Πανελλήνιο Πρωτάθλημα Νέων Γυναικ

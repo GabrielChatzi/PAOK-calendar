@@ -18206,7 +18206,7 @@
      "uid": "waterpolo-women-u20-koe-20049db57d21",
      "nt": "943873dce2",
      "section": "waterpolo-women-u20",
-     "start": "2026-12-19T14:00:00+02:00",
+     "start": "2026-12-19T20:30:00+02:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
      "away": "Άλιμος",
@@ -18220,7 +18220,7 @@
      "uid": "waterpolo-women-u20-koe-c4144546fb41",
      "nt": "cc1819340b",
      "section": "waterpolo-women-u20",
-     "start": "2026-12-19T21:00:00+02:00",
+     "start": "2026-12-20T09:00:00+02:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
      "away": "Γλυφάδα",
@@ -18234,7 +18234,7 @@
      "uid": "waterpolo-women-u20-koe-3c9fce933463",
      "nt": "9339117b60",
      "section": "waterpolo-women-u20",
-     "start": "2026-12-20T11:00:00+02:00",
+     "start": "2026-12-20T17:00:00+02:00",
      "timeKnown": true,
      "home": "ΝΕ Πατρών",
      "away": "ΠΑΟΚ",
@@ -18248,5 +18248,5 @@
    ]
   }
  },
- "updated": "2026-12-08T10:04+02:00"
+ "updated": "2026-12-08T12:05+02:00"
 }

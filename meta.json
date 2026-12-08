@@ -1,0 +1,62 @@
+{
+ "txBtn": {
+  "x": 133,
+  "y": 479.09375
+ },
+ "matchCta": {
+  "x": 220,
+  "y": 837
+ },
+ "cta": {
+  "x": 220,
+  "y": 837
+ },
+ "submit": {
+  "x": 220,
+  "y": 916.09375
+ },
+ "reveal": {
+  "x": 159.5,
+  "y": 743.640625
+ },
+ "transferBtn": {
+  "x": 132,
+  "y": 1035.640625
+ },
+ "doneTop": {
+  "x": 360.5,
+  "y": 557.25
+ },
+ "anyRadio": {
+  "x": 54,
+  "y": 656.234375
+ },
+ "join": {
+  "x": 220,
+  "y": 715.234375
+ },
+ "match": {
+  "section": "football",
+  "uid": "football-espn-401896709",
+  "home": "ΠΑΟΚ",
+  "away": "Παναθηναϊκός",
+  "venue": "Τούμπα",
+  "competition": "Super League",
+  "round": "",
+  "score": "",
+  "tv": "Novasports Prime",
+  "url": "https://www.espn.com/soccer/match/_/gameId/401896709",
+  "live": {
+   "src": "espn",
+   "league": "gre.1",
+   "id": "401896709"
+  },
+  "start": "2026-12-13T19:30:00+02:00",
+  "timeKnown": true,
+  "paokHome": true,
+  "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
+  "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png",
+  "tvUrl": "",
+  "nt": "d29f8e9840"
+ }
+}

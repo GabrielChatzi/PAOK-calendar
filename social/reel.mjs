@@ -38,7 +38,14 @@ const OUT = path.resolve(args.out || "out/reel");
 const LIGHT = Boolean(args.light);
 // Προαιρετικά: στιγμιότυπα της κλειδωμένης και της αρχικής οθόνης ενός iPhone (1320×2868), με το
 // εικονίδιο του PAOKalendar. --icon x,y: το κέντρο του εικονιδίου σε px της αρχικής οθόνης.
-const LOCK = args.lock && fs.readFileSync(args.lock), HOMESCREEN = args.home && fs.readFileSync(args.home);
+// Οθόνες του κινητού του διαχειριστή (πραγματικά screenshots iPhone, 1320×2868) στο social/assets/:
+// lock.png (κλειδωμένη) και homescreen.png (αρχική, με το εικονίδιο του PAOKalendar στο ICON_AT). Μπαίνουν
+// αυτόματα· --lock / --home για άλλες, --no-assets για καθόλου. Η ώρα και η μέρα είναι ήδη στα screenshots,
+// οπότε δεν ζωγραφίζουμε δικές μας από πάνω (ASSET_CLOCK).
+const ASSETS = path.join(path.dirname(fileURLToPath(import.meta.url)), "assets");
+const asset = (flag, file) => (args[flag] ? fs.readFileSync(args[flag]) : !args["no-assets"] && fs.existsSync(path.join(ASSETS, file)) ? fs.readFileSync(path.join(ASSETS, file)) : null);
+const LOCK = asset("lock", "lock.png"), HOMESCREEN = asset("home", "homescreen.png");
+const ASSET_CLOCK = Boolean((LOCK || HOMESCREEN) && !args.lock && !args.home);
 const ICON_AT = (args.icon || "1125,1637").split(",").map(Number);
 // Η ειδοποίηση και η ώρα στο κινητό (π.χ. από πραγματικό γκολ): --goal "Ολυμπιακός 1–1 ΠΑΟΚ"
 // --goal-body "71' Ζίβκοβιτς" --clock 22:31 --date "Κυρ 8 Νοε". Χωρίς αυτά: ένα 1–0 στον αγώνα του Reel.
@@ -88,7 +95,7 @@ const browser = await (await chromium()).launch();
 // Οι λήψεις μπορούν να γίνουν χωριστά (--capture dir, π.χ. στο GitHub, όπου φορτώνουν τα σήματα)
 // και το μοντάζ αλλού (--from dir).
 const SHOTS = TOPIC === "history" ? ["home", "history", "archive", "season", "nav"]
-  : TOPIC === "tx" ? ["txHome", "txGive", "txAfm", "txAfmShown", "txDone", "txMatch", "txMatchAny", "txJoined"]
+  : TOPIC === "tx" ? ["txMain", "txMatchTop", "txHome", "txGive", "txAfm", "txAfmShown", "txDone", "txMatch", "txMatchAny", "txJoined"]
   : ["home", "menu", "sectionTop", "matchOff", "matchPre", "matchLive"];
 let shots;
 if (args.from) {
@@ -176,10 +183,21 @@ async function captureTx() {
   await page.route(/_vercel/, (r) => r.abort());
   const shot = async (opts = {}) => page.screenshot({ type: "jpeg", quality: 92, ...opts });
   const settle = () => page.waitForTimeout(1300);
-  const quiet = () => page.addStyleTag({ content: ".nudge{display:none!important}" });
+  // Το κάτω μέρος της οθόνης κρύβεται από το κάδρο του Reel: το «Δεν πάω — δίνω τη θέση μου» ανεβαίνει λίγο.
+  const quiet = () => page.addStyleTag({ content: ".nudge{display:none!important}.cta{bottom:84px!important}" });
   const at = (loc) => loc.first().evaluate((e) => { const r = e.getBoundingClientRect(); return { x: r.left + r.width / 2, y: r.top + scrollY + r.height / 2 }; });
   const go = async (hash) => { await page.goto(base + "metavivaseis/#/"); await page.goto(base + "metavivaseis/" + hash); await settle(); await quiet(); };
 
+  // Η αρχική του PAOKalendar (ακολουθεί ποδόσφαιρο): «Επόμενος αγώνας» με το κουμπί των μεταβιβάσεων.
+  await page.addInitScript(() => { try { localStorage.setItem("paok-follow", JSON.stringify({ keys: ["football"], ev: [] })); } catch (e) {} });
+  await page.goto(base + "#/"); await page.waitForTimeout(1800);
+  const txBtn = await at(page.locator('a[href^="/metavivaseis/#/m/"]'));
+  const txMain = await shot();
+  st.match = { deadline, transferable: true, seekers: 23, giving: false, prefGate: null, claim: null,
+    offers: [{ id: "x1", gate: "1", block: "", row: "", seat: "", note: "", created: new Date().toISOString(), owner: "aris_paok", given: 3, isMine: false }] };
+  await go("#/m/" + m.nt);
+  const txMatchTop = await shot();
+  const matchCta = await at(page.locator("#cta-link"));
   await go("#/football");
   const txHome = await shot();
   const cta = await at(page.locator("#cta-link"));
@@ -215,7 +233,7 @@ async function captureTx() {
   await go("#/m/" + m.nt);
   const txJoined = await shot({ fullPage: true });
   await page.close();
-  return { txHome, txGive, txAfm, txAfmShown, txDone, txMatch, txMatchAny, txJoined, cta, submit, reveal, transferBtn, doneTop, anyRadio, join, match: m };
+  return { txMain, txMatchTop, txBtn, matchCta, txHome, txGive, txAfm, txAfmShown, txDone, txMatch, txMatchAny, txJoined, cta, submit, reveal, transferBtn, doneTop, anyRadio, join, match: m };
 }
 
 async function capture() {
@@ -311,9 +329,12 @@ const txScenes = TOPIC !== "tx" ? [] : (() => {
   const sMatch = Math.max(0, shots.join.y - 700);
   return [
     { name: "1-hook", dur: 3.6, lock: true, caption: ["Δεν πας στο ματς;", "Δώσε τη θέση σου"], zoom: [[0, 1], [3.6, 1.06]] },
-    { name: "2-give", dur: 6.4, caption: ["1", "Δήλωσε τη θέση σου"],
-      screens: [{ t: 0, src: "txHome" }, { t: 1.35, src: "txGive", y0: 0, y1: sGive, ys: 2.0, ye: 3.9 }],
-      taps: [{ t: 1.05, ...shots.cta }, { t: 5.4, x: shots.submit.x, y: shots.submit.y - sGive }] },
+    // Από την αρχική του κινητού → PAOKalendar → «Επόμενος αγώνας» → μεταβιβάσεις του αγώνα → «Δεν πάω».
+    { name: "2-give", dur: H0 + 7.6, caption: ["1", "Δήλωσε τη θέση σου"],
+      screens: [...(HOMESCREEN ? [{ t: 0, src: "homescreen" }] : []), { t: H0, src: "txMain" }, { t: H0 + 1.35, src: "txMatchTop" },
+        { t: H0 + 2.7, src: "txGive", y0: 0, y1: sGive, ys: H0 + 3.3, ye: H0 + 5.0 }],
+      taps: [...(HOMESCREEN ? [{ t: 1.1, x: ICON_AT[0] / DSF, y: ICON_AT[1] / DSF }] : []), { t: H0 + 1.05, ...shots.txBtn },
+        { t: H0 + 2.4, ...shots.matchCta }, { t: H0 + 6.6, x: shots.submit.x, y: shots.submit.y - sGive }] },
     { name: "3-afm", dur: 5.0, caption: ["2", "Παίρνεις τον ΑΦΜ του"],
       screens: [{ t: 0, src: "txAfm", y0: sAfm }, { t: 1.75, src: "txAfmShown", y0: sAfm, fade: 0 }],
       taps: [{ t: 1.5, x: shots.reveal.x, y: shots.reveal.y - sAfm }],
@@ -434,7 +455,7 @@ const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</st
   <div class="free">${TOPIC === "history" ? "Τρόπαια και σεζόν από το 1953 · Δωρεάν" : TOPIC === "tx" ? "Ποδόσφαιρο και μπάσκετ · Μόνο δωρεάν" : NOTIFS ? "Όλα τα τμήματα · Δωρεάν · Χωρίς λογαριασμό" : "Δωρεάν · Χωρίς λογαριασμό"}</div></div>
 </body></html>`;
 
-const IMGS = TOPIC === "tx" ? Object.fromEntries(SHOTS.map((k) => [k, uri(shots[k])])) : TOPIC === "history"
+const IMGS = TOPIC === "tx" ? { ...Object.fromEntries(SHOTS.map((k) => [k, uri(shots[k])])), homescreen: HOMESCREEN ? uri(HOMESCREEN, "image/png") : "" } : TOPIC === "history"
   ? { home: uri(home), history: uri(shots.history), archive: uri(shots.archive), season: uri(shots.season) }
   : { homescreen: HOMESCREEN ? uri(HOMESCREEN, "image/png") : "", home: uri(home), menu: uri(menu), section: uri(sectionTop), matchOff: uri(matchOff), matchPre: uri(matchPre), matchLive: uri(matchLive) };
 // Στο «Μεταβιβάσεις» η ειδοποίηση έρχεται δύο μέρες πριν τον αγώνα, βράδυ.
@@ -447,7 +468,7 @@ const goalTitle = TOPIC === "tx" ? "Σου βρέθηκε θέση!" : GOAL ? `�
 
 const stage = await browser.newPage({ viewport: { width: W, height: H } });
 await stage.setContent(html);
-await stage.evaluate(({ emoji, notifs, IMGS, clockTime, dateText, scoreLine, goalTitle, DSF, lock }) => {
+await stage.evaluate(({ assetClock, emoji, notifs, IMGS, clockTime, dateText, scoreLine, goalTitle, DSF, lock }) => {
   document.querySelector("#notif .t").textContent = goalTitle;
   window.NOTIFS = notifs;
   if (notifs) {
@@ -469,6 +490,8 @@ await stage.evaluate(({ emoji, notifs, IMGS, clockTime, dateText, scoreLine, goa
     const l = document.getElementById("lock");
     l.classList.add("own"); l.style.backgroundImage = `url(${lock})`;
     l.style.setProperty("--ny", "392px");
+    // Ώρα και μέρα από το ίδιο το screenshot.
+    if (assetClock) { l.querySelector(".clock").style.visibility = "hidden"; l.querySelector(".date").style.visibility = "hidden"; window.ASSET_CLOCK = true; }
   }
   document.querySelector("#lock .clock").textContent = clockTime;
   document.querySelector("#lock .date").textContent = dateText.replace(/^./, (c) => c.toUpperCase());
@@ -544,7 +567,7 @@ await stage.evaluate(({ emoji, notifs, IMGS, clockTime, dateText, scoreLine, goa
       return y;
     };
     const cur = list[i], prev = list[i - 1];
-    document.getElementById("sbtime").style.display = cur && cur.src === "homescreen" ? "block" : "none";
+    document.getElementById("sbtime").style.display = cur && cur.src === "homescreen" && !window.ASSET_CLOCK ? "block" : "none";
     const fade = cur && prev && cur.fade !== 0 ? Math.min(1, (t - cur.t) / 0.15) : 1;
     place(b, fade < 1 ? prev : null);
     const y = place(a, cur);
@@ -591,7 +614,7 @@ await stage.evaluate(({ emoji, notifs, IMGS, clockTime, dateText, scoreLine, goa
     for (let j = 1; j < L.length; j++) if (t >= L[j - 1][0]) ly = L[j - 1][1] + (L[j][1] - L[j - 1][1]) * ease(Math.min(1, (t - L[j - 1][0]) / (L[j][0] - L[j - 1][0])));
     document.getElementById("phone").style.transform = ly ? `translateY(${ly}px)` : "";
   };
-}, { emoji: emojiSvgs(args.emoji), notifs: NOTIFS, IMGS, clockTime: CLOCK || clockTime, dateText: DATE || dateText, scoreLine, goalTitle, DSF, lock: LOCK ? uri(LOCK, "image/png") : "" });
+}, { assetClock: ASSET_CLOCK, emoji: emojiSvgs(args.emoji), notifs: NOTIFS, IMGS, clockTime: CLOCK || clockTime, dateText: DATE || dateText, scoreLine, goalTitle, DSF, lock: LOCK ? uri(LOCK, "image/png") : "" });
 await stage.evaluate(() => document.fonts.ready);
 
 // ---------------------------------------------------------------- 3. καρέ → βίντεο

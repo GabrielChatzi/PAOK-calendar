@@ -9,7 +9,7 @@ on:
         description: "Αγώνας (nt). Κενό: ο επόμενος αγώνας ποδοσφαίρου με live."
         required: false
       topic:
-        description: "Θέμα: notify (ειδοποιήσεις) ή history (τρόπαια και ιστορία)"
+        description: "Θέμα: notify (ειδοποιήσεις), history (τρόπαια και ιστορία) ή tx (μεταβιβάσεις διαρκείας)"
         required: false
         default: notify
 
@@ -40,6 +40,8 @@ jobs:
         run: |
           if [ "${{ inputs.topic }}" = "history" ]; then
             node social/reel.mjs --topic history --docs "$RUNNER_TEMP/site" --capture "$RUNNER_TEMP/shots"
+          elif [ "${{ inputs.topic }}" = "tx" ]; then
+            node social/reel.mjs --topic tx --capture "$RUNNER_TEMP/shots" ${{ inputs.nt && format('--nt {0}', inputs.nt) || '' }}
           else
             node social/reel.mjs --capture "$RUNNER_TEMP/shots" ${{ inputs.nt && format('--nt {0}', inputs.nt) || '' }}
           fi

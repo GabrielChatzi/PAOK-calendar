@@ -33,6 +33,9 @@ const DOCS = path.resolve(args.docs || path.join(HERE, "..", "docs"));
 const TOPIC = args.topic || "notify";
 const SEASON = args.season || "1984-85", SEASON_KEY = args["season-key"] || "football";
 const OUT = path.resolve(args.out || "out/reel");
+// --light: ανοιχτή εκδοχή (λευκό φόντο, μαύρα γράμματα, εξώφυλλο το κλείσιμο), για όταν στη σκακιέρα του
+// Instagram η σειρά είναι ⬜. Το κινητό μένει ίδιο.
+const LIGHT = Boolean(args.light);
 // Προαιρετικά: στιγμιότυπα της κλειδωμένης και της αρχικής οθόνης ενός iPhone (1320×2868), με το
 // εικονίδιο του PAOKalendar. --icon x,y: το κέντρο του εικονιδίου σε px της αρχικής οθόνης.
 const LOCK = args.lock && fs.readFileSync(args.lock), HOMESCREEN = args.home && fs.readFileSync(args.home);
@@ -401,6 +404,19 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:#0a0a0a}
 #end .sub{font:900 70px/1 S;color:#cfcfcf;margin-top:34px}
 #end .url{display:inline-block;font:800 72px/1 F;margin-top:90px;padding:30px 54px;border:5px solid #fff}
 #end .free{font:700 44px F;color:#9a9a9a;margin-top:44px}
+${LIGHT ? `html,body{background:#f4f4f2}
+#bg{background:radial-gradient(ellipse at 50% 30%,#ffffff 0%,#f1f1ef 62%,#e6e6e3 100%)}
+#stripes{background:repeating-linear-gradient(90deg,rgba(0,0,0,.045) 0 46px,transparent 46px 92px)}
+#cap{color:#0a0a0a;background:linear-gradient(180deg,rgba(246,246,244,.97) 0%,rgba(246,246,244,.92) 70%,rgba(246,246,244,0) 100%)}
+#cap .n{color:#0a0a0a}
+#cap .l2{color:#6b6b6b}
+#phone{box-shadow:0 0 0 3px #2a2a2a,0 40px 110px rgba(0,0,0,.28)}
+#end{color:#0a0a0a}
+#end img{box-shadow:0 0 0 4px #0a0a0a}
+#end .name span{color:#7a7a7a}
+#end .sub{color:#3a3a3a}
+#end .url{border-color:#0a0a0a}
+#end .free{color:#6b6b6b}` : ""}
 `;
 const html = `<!doctype html><html><head><meta charset="utf-8"><style>${css}</style></head><body>
 <div id="bg"></div><div id="stripes"></div>
@@ -606,11 +622,12 @@ if (only) {
     files.push(done);
     console.log(sc.name, n, "καρέ");
   }
-  // Εξώφυλλο: η ειδοποίηση στην κλειδωμένη οθόνη.
-  await stage.evaluate(([sc, t]) => frame(sc, t), [scenes[0], TOPIC === "history" ? 0.5 : scenes[0].dur - 0.3]);
+  // Εξώφυλλο: η ειδοποίηση στην κλειδωμένη οθόνη (στην ανοιχτή εκδοχή: το κλείσιμο, που είναι λευκό).
+  if (LIGHT) await stage.evaluate(([sc, t]) => frame(sc, t), [scenes.at(-1), scenes.at(-1).dur - 0.1]);
+  else await stage.evaluate(([sc, t]) => frame(sc, t), [scenes[0], TOPIC === "history" ? 0.5 : scenes[0].dur - 0.3]);
   // Στο grid του Instagram το εξώφυλλο κόβεται στο κέντρο σε 3:4 (1080×1440, χάνονται 240px πάνω και κάτω):
   // η λεζάντα κατεβαίνει μέσα σε αυτό το κομμάτι, και το κινητό λίγο πιο κάτω.
-  if (TOPIC === "history" || TOPIC === "tx") await stage.evaluate(() => {
+  if (!LIGHT && (TOPIC === "history" || TOPIC === "tx")) await stage.evaluate(() => {
     document.getElementById("cap").style.paddingTop = "370px";
     document.getElementById("phone").style.transform = "translateY(170px)";
   });

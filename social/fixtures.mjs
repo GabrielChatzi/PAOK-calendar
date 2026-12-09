@@ -71,8 +71,9 @@ body{display:flow-root;width:1080px;height:${H}px;color:#fff;font-family:F;overf
 .lg img{width:100%;height:100%;object-fit:contain}
 .tx{flex:1;min-width:0}
 .opp{text-wrap:balance;font-family:S;font-weight:900;font-size:${76 * k}px;line-height:.9}
-.info{font-weight:700;font-size:${23 * k}px;letter-spacing:4px;margin-top:6px;display:flex;align-items:center;gap:12px;color:#ddd;white-space:nowrap}
-.info b{color:#fff;font-weight:800}.info s{display:inline-block;width:2px;height:${22 * k}px;background:#888;text-decoration:none}
+.info{font-weight:700;font-size:${23 * k}px;letter-spacing:4px;margin-top:6px;display:flex;align-items:center;gap:12px;color:#ddd;flex-wrap:wrap;row-gap:${6 * k}px}
+.info>span{white-space:nowrap}
+.info b{color:#fff;font-weight:800}.info s{flex:none;display:inline-block;width:2px;height:${22 * k}px;background:#888;text-decoration:none}
 .ha{font-weight:700;font-size:${20 * k}px;letter-spacing:4px;color:#999;margin-top:4px;display:flex;align-items:center;gap:8px}
 .ktop{position:absolute;z-index:2;left:0;right:0;top:${top}px;text-align:center}
 .secs{position:absolute;z-index:2;left:0;right:0;top:${top + 60}px;bottom:${(story ? 210 : 44) + 70}px;display:flex;flex-direction:column;justify-content:space-evenly;align-items:center}
@@ -98,6 +99,13 @@ secs ? `<div class="ktop kick">${spec.kick || "ΠΡΟΓΡΑΜΜΑ ΑΓΩΝΩΝ"}
 <div class="foot"><b>PAOK</b><em>alendar</em></div><div class="grain"></div></body></html>`;
 }
 
+// Αν η γραμμή «άθλημα | διοργάνωση» δεν χωράει δίπλα στο σκορ, σπάει σε δύο σειρές·
+// η κάθετη που μένει στην άκρη μιας σειράς κρύβεται.
+const LONE_SEPS = () => document.querySelectorAll(".info s").forEach((s) => {
+  const a = s.previousElementSibling, b = s.nextElementSibling;
+  if (a && b && b.offsetTop > a.offsetTop + 2) s.style.visibility = "hidden";
+});
+
 // Βγάζει τις εικόνες ενός JSON (βλ. πάνω). base: ο φάκελος για τα σχετικά "logo".
 export async function render(spec, outDir, { browser, base = outDir, kinds = ["post", "story"] } = {}) {
   const missing = [];
@@ -105,7 +113,7 @@ export async function render(spec, outDir, { browser, base = outDir, kinds = ["p
     const src = await logo(m.logo, base).catch((e) => { missing.push(m.opponent); console.error(`  ! ${e.message}`); return ""; });
     rows.push(`<div class="m"><div class="lg">${src ? `<img src="${src}">` : ""}</div><div class="tx">
   <div class="opp">${UP(m.opponent)}</div>
-  <div class="info">${[m.when && `<b>${UP(m.when)}</b>`, UP(m.section), `<b>${m.time}</b>`, UP(m.tv)].filter((x) => x && x !== "<b></b>").join(" <s></s> ")}</div>
+  <div class="info">${[m.when && `<b>${UP(m.when)}</b>`, UP(m.section), `<b>${m.time}</b>`, UP(m.tv)].filter((x) => x && x !== "<b></b>").map((x) => `<span>${x}</span>`).join("<s></s>")}</div>
   <div class="ha">${m.home ? HOME : AWAY} ${m.home ? "ΕΝΤΟΣ" : "ΕΚΤΟΣ"}${m.venue ? ` · ${UP(m.venue)}` : ""}</div></div></div>`);
   } return rows; };
   const rows = spec.sections ? await Promise.all(spec.sections.map((x) => rowsOf(x.matches))) : await rowsOf(spec.matches);
@@ -116,6 +124,7 @@ export async function render(spec, outDir, { browser, base = outDir, kinds = ["p
   for (const story of kinds.map((k) => k === "story")) {
     const page = await browser.newPage({ viewport: { width: 1080, height: story ? 1920 : 1350 } });
     await page.setContent(html(spec, rows, story));
+    await page.evaluate(LONE_SEPS);
     await page.evaluate(MONO_CRESTS, 255);
     await page.waitForTimeout(400);
     const out = path.join(outDir, `${spec.file || "programma"}-${story ? "story" : "post"}.png`);

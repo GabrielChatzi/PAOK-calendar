@@ -78,8 +78,9 @@ body{display:flow-root;width:1080px;height:${H}px;color:#0b0b0b;font-family:F;ov
 .lg img{width:100%;height:100%;object-fit:contain}
 .tx{flex:1;min-width:0}
 .opp{text-wrap:balance;font-family:S;font-weight:900;font-size:${76 * k}px;line-height:.9}
-.info{font-weight:700;font-size:${23 * k}px;letter-spacing:4px;margin-top:6px;display:flex;align-items:center;gap:12px;color:#333;white-space:nowrap}
-.info b{color:#000;font-weight:800}.info s{display:inline-block;width:2px;height:${22 * k}px;background:#999;text-decoration:none}
+.info{font-weight:700;font-size:${23 * k}px;letter-spacing:4px;margin-top:6px;display:flex;align-items:center;gap:12px;color:#333;flex-wrap:wrap;row-gap:${6 * k}px}
+.info>span{white-space:nowrap}
+.info b{color:#000;font-weight:800}.info s{flex:none;display:inline-block;width:2px;height:${22 * k}px;background:#999;text-decoration:none}
 .ha{font-weight:700;font-size:${20 * k}px;letter-spacing:4px;color:#777;margin-top:4px;display:flex;align-items:center;gap:8px}
 .sc{margin-left:auto;text-align:center;flex:none}
 .tvc{text-align:right;line-height:1}.tvc b{display:block;font-family:S;font-weight:900;font-size:${46 * k}px;letter-spacing:1px;color:#0b0b0b;white-space:nowrap}
@@ -110,6 +111,13 @@ secs ? `<div class="ktop kick">${spec.kick || "ΑΠΟΤΕΛΕΣΜΑΤΑ"}</div><
 <div class="foot"><b>PAOK</b><em>alendar</em></div><div class="grain"></div></body></html>`;
 }
 
+// Αν η γραμμή «άθλημα | διοργάνωση» δεν χωράει δίπλα στο σκορ, σπάει σε δύο σειρές·
+// η κάθετη που μένει στην άκρη μιας σειράς κρύβεται.
+const LONE_SEPS = () => document.querySelectorAll(".info s").forEach((s) => {
+  const a = s.previousElementSibling, b = s.nextElementSibling;
+  if (a && b && b.offsetTop > a.offsetTop + 2) s.style.visibility = "hidden";
+});
+
 // Βγάζει τις εικόνες ενός JSON (βλ. πάνω). base: ο φάκελος για τα σχετικά "logo".
 export async function render(spec, outDir, { browser, base = outDir, kinds = ["post", "story"] } = {}) {
   const missing = [];
@@ -119,7 +127,7 @@ export async function render(spec, outDir, { browser, base = outDir, kinds = ["p
     const r = m.us > m.them ? ["W", "ΝΙΚΗ"] : m.us < m.them ? ["L", "ΗΤΤΑ"] : ["D", "ΙΣΟΠΑΛΙΑ"];
     rows.push(`<div class="m ${r[0]}"><div class="lg">${src ? `<img src="${src}">` : `<span class="ini">${ini}</span>`}</div><div class="tx">
   <div class="opp">${UP(m.opponent)}</div>
-  <div class="info">${[m.when && `<b>${UP(m.when)}</b>`, UP(m.section), UP(m.competition)].filter(Boolean).join(" <s></s> ")}</div>
+  <div class="info">${[m.when && `<b>${UP(m.when)}</b>`, UP(m.section), UP(m.competition)].filter(Boolean).map((x) => `<span>${x}</span>`).join("<s></s>")}</div>
   <div class="ha">${m.home ? HOME : AWAY} ${m.home ? "ΕΝΤΟΣ" : "ΕΚΤΟΣ"}${m.venue ? ` · ${UP(m.venue)}` : ""}</div></div>
   <div class="sc">${spec.tv ? `<div class="tvc"><b>${UP(m.tv || "—")}</b><span>${m.time || ""}</span></div>` : `<div class="box">${(() => { const win = m.us > m.them, lose = m.us < m.them; const us0 = win ? `<b>${m.us}</b>` : `<i>${m.us}</i>`, us = win || lose ? `<em>${us0}</em>` : us0, them = lose ? `<b>${m.them}</b>` : `<i>${m.them}</i>`; return m.home ? `${us}<u>–</u>${them}` : `${them}<u>–</u>${us}`; })()}</div>`}</div></div>`);
   } return rows; };
@@ -141,6 +149,7 @@ export async function render(spec, outDir, { browser, base = outDir, kinds = ["p
       const avail = s.clientHeight - 70 * (kids.length + 1);
       if (need > avail) kids.forEach((e) => { e.style.zoom = String(avail / need); });
     });
+    await page.evaluate(LONE_SEPS);
     await page.evaluate(MONO_CRESTS, 11);
     await page.waitForTimeout(400);
     const out = path.join(outDir, `${spec.file || "apotelesmata"}-apotelesmata-${story ? "story" : "post"}.png`);

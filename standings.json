@@ -862,6 +862,18 @@
     },
     {
      "pos": 4,
+     "team": "Lietkabelis",
+     "logo": "https://media-cdn.cortextech.io/ffcb6e37-31f4-48f6-91c2-a8c9a6f791a9.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "4",
+      "5",
+      "-54"
+     ]
+    },
+    {
+     "pos": 5,
      "team": "Ulm",
      "logo": "https://media-cdn.cortextech.io/5750bc8b-dd63-48e4-8586-10d4e5e2b4e2.png",
      "paok": false,
@@ -873,31 +885,7 @@
      ]
     },
     {
-     "pos": 5,
-     "team": "Roma",
-     "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS1/1e9e0379-db30-4234-89b0-19576709c285.png",
-     "paok": false,
-     "cells": [
-      "8",
-      "3",
-      "5",
-      "-47"
-     ]
-    },
-    {
      "pos": 6,
-     "team": "Lietkabelis",
-     "logo": "https://media-cdn.cortextech.io/ffcb6e37-31f4-48f6-91c2-a8c9a6f791a9.png",
-     "paok": false,
-     "cells": [
-      "8",
-      "3",
-      "5",
-      "-63"
-     ]
-    },
-    {
-     "pos": 7,
      "team": "Bosna",
      "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOJl/0024f0d4-55d9-4ed0-be41-68c0e90c41d5.png",
      "paok": false,
@@ -906,6 +894,18 @@
       "3",
       "6",
       "-28"
+     ]
+    },
+    {
+     "pos": 7,
+     "team": "Roma",
+     "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS1/1e9e0379-db30-4234-89b0-19576709c285.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "3",
+      "6",
+      "-56"
      ]
     },
     {
@@ -1318,28 +1318,28 @@
     },
     {
      "pos": 5,
-     "team": "Ζ.Α.Ο.Ν.",
-     "logo": "",
-     "paok": false,
-     "cells": [
-      "8",
-      "5",
-      "3",
-      "18-13",
-      "13"
-     ]
-    },
-    {
-     "pos": 6,
      "team": "Ολυμπιακός Σ.Φ.Π.",
      "logo": "",
      "paok": false,
      "cells": [
-      "8",
-      "5",
+      "9",
+      "6",
       "3",
-      "19-14",
-      "13"
+      "22-16",
+      "15"
+     ]
+    },
+    {
+     "pos": 6,
+     "team": "Ζ.Α.Ο.Ν.",
+     "logo": "",
+     "paok": false,
+     "cells": [
+      "9",
+      "5",
+      "4",
+      "20-16",
+      "14"
      ]
     },
     {
@@ -4690,6 +4690,19 @@
    "rows": [
     {
      "pos": 1,
+     "team": "ΠΑΟΚ",
+     "logo": "",
+     "paok": true,
+     "cells": [
+      "9",
+      "8",
+      "1",
+      "+462",
+      "17"
+     ]
+    },
+    {
+     "pos": 2,
      "team": "ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ ΣΥΚΕΩΝ",
      "logo": "https://paokalendar.gr/crests/f400cf509efbda6a.png",
      "paok": false,
@@ -4699,19 +4712,6 @@
       "0",
       "+471",
       "16"
-     ]
-    },
-    {
-     "pos": 2,
-     "team": "ΠΑΟΚ",
-     "logo": "",
-     "paok": true,
-     "cells": [
-      "8",
-      "7",
-      "1",
-      "+409",
-      "15"
      ]
     },
     {
@@ -4785,11 +4785,11 @@
      "logo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
      "paok": false,
      "cells": [
-      "6",
+      "7",
       "2",
-      "4",
-      "-66",
-      "8"
+      "5",
+      "-119",
+      "9"
      ]
     },
     {

@@ -5807,8 +5807,8 @@
     return '<h3 class="txa-h">Θέλει προσοχή' + (att.length ? " (" + att.length + ")" : "") + "</h3>" +
       (items ? '<ul class="txa-atts">' + items + "</ul>" : '<p class="txa-ok">Όλα καλά: τίποτα δεν περιμένει εσένα.</p>') +
       '<h3 class="txa-h">Τώρα</h3><div class="txa-kpis">' +
-        kpi(st.waitingNow || 0, "στη λίστα", "για επόμενους αγώνες") +
-        kpi(st.freeNow || 0, "ελεύθερες θέσεις", "χωρίς παραλήπτη ακόμα") +
+        kpi(st.waitingNow || 0, "στη λίστα", (st.waitingNoPush || 0) + " από αυτούς χωρίς ειδοποιήσεις") +
+        kpi(st.freeNow || 0, "ελεύθερες θέσεις", (st.givingNoPush || 0) + " κάτοχοι θέσεων χωρίς ειδοποιήσεις") +
         kpi(st.inProgress || 0, "σε εξέλιξη", "ΑΦΜ / μεταβίβαση / «Το πήρα»") +
         kpi(st.users || 0, "χρήστες", "+" + (st.newUsers7 || 0) + " τις τελευταίες 7 μέρες") +
       "</div>" +
@@ -5842,7 +5842,9 @@
             (o.status === "assigned" ? txaBtn("Στον επόμενο", { op: "offer-next", offer: o.id }) : "")
           : o.status === "assigned" ? txaBtn("Στον επόμενο", { op: "offer-next", offer: o.id }) : "";
         var seat = ["Θύρα " + (o.gate || "—"), o.block ? "Τμ. " + o.block : "", o.row ? "Σ. " + o.row : "", o.seat ? "Θ. " + o.seat : ""].filter(Boolean).join(" · ");
-        return '<li class="txa-row ' + (o.late ? "warn" : "") + '"><p><b>@' + esc(o.owner) + "</b> → " + (o.recipient ? "<b>@" + esc(o.recipient) + "</b>" : "—") +
+        var mute = ' <span class="chip warn" title="Χωρίς ειδοποιήσεις">🔕</span>';
+        return '<li class="txa-row ' + (o.late ? "warn" : "") + '"><p><b>@' + esc(o.owner) + "</b>" + (o.ownerPush ? "" : mute) + " → " +
+          (o.recipient ? "<b>@" + esc(o.recipient) + "</b>" + (o.recipientPush ? "" : mute) : "—") +
           "<br><small>" + esc(seat) + (o.note ? " · " + esc(o.note) : "") + "</small><br><span class=\"txa-st\">" + esc(st) + "</span></p>" +
           (acts ? '<div class="txa-acts">' + acts + "</div>" : "") + "</li>";
       }).join("");
@@ -5850,7 +5852,7 @@
         var st = TXA_CLAIM[c.status] || c.status;
         if (c.status === "waiting") st = (++pos) + "ος στη λίστα" + (c.rescued ? " · προτεραιότητα" : "");
         var acts = !past && c.status === "waiting" ? txaBtn("Έξω από τη λίστα", { op: "claim-cancel", claim: c.id }) : "";
-        return '<li class="txa-row"><p><b>@' + esc(c.nick) + "</b> · " + (c.gate ? "Θύρα " + esc(c.gate) : "οποιαδήποτε θύρα") +
+        return '<li class="txa-row"><p><b>@' + esc(c.nick) + "</b>" + (c.push ? "" : ' <span class="chip warn" title="Χωρίς ειδοποιήσεις">🔕</span>') + " · " + (c.gate ? "Θύρα " + esc(c.gate) : "οποιαδήποτε θύρα") +
           "<br><span class=\"txa-st\">" + esc(st) + "</span> <small>· από " + esc(txaWhen(c.created)) + "</small></p>" +
           (acts ? '<div class="txa-acts">' + acts + "</div>" : "") + "</li>";
       }).join("");

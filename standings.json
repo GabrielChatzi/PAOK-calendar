@@ -1099,50 +1099,50 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14110420042832.gif",
      "paok": false,
      "cells": [
-      "6",
-      "6",
+      "7",
+      "7",
       "0",
-      "18-4",
-      "16"
+      "21-6",
+      "18"
      ]
     },
     {
      "pos": 2,
-     "team": "Πανιώνιος Betsson",
-     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl17603494571792.gif",
-     "paok": false,
-     "cells": [
-      "6",
-      "5",
-      "1",
-      "15-6",
-      "14"
-     ]
-    },
-    {
-     "pos": 3,
      "team": "Ολυμπιακός Σ.Φ.Π. ONEX",
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl166625673654.gif",
      "paok": false,
      "cells": [
-      "6",
-      "4",
+      "7",
+      "5",
       "2",
-      "14-6",
-      "13"
+      "17-6",
+      "16"
      ]
     },
     {
-     "pos": 4,
+     "pos": 3,
      "team": "Φλοίσβος Members Paron",
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1718776924122.gif",
      "paok": false,
      "cells": [
-      "6",
-      "4",
+      "7",
+      "5",
       "2",
-      "15-8",
-      "13"
+      "18-9",
+      "16"
+     ]
+    },
+    {
+     "pos": 4,
+     "team": "Πανιώνιος Betsson",
+     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl17603494571792.gif",
+     "paok": false,
+     "cells": [
+      "7",
+      "5",
+      "2",
+      "17-9",
+      "15"
      ]
     },
     {
@@ -1151,11 +1151,11 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1568216313930.gif",
      "paok": false,
      "cells": [
-      "6",
+      "7",
       "4",
-      "2",
-      "13-6",
-      "12"
+      "3",
+      "15-9",
+      "13"
      ]
     },
     {
@@ -1164,10 +1164,10 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl151506935980.gif",
      "paok": false,
      "cells": [
-      "6",
+      "7",
       "4",
-      "2",
-      "15-10",
+      "3",
+      "15-13",
       "12"
      ]
     },
@@ -1177,37 +1177,37 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14724677852741.gif",
      "paok": true,
      "cells": [
-      "6",
+      "7",
       "3",
-      "3",
-      "10-12",
+      "4",
+      "11-15",
       "9"
      ]
     },
     {
      "pos": 8,
-     "team": "Α.Ο.Καλαμάτα 80 Affidea",
-     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl16909759871795.gif",
-     "paok": false,
-     "cells": [
-      "6",
-      "2",
-      "4",
-      "8-13",
-      "6"
-     ]
-    },
-    {
-     "pos": 9,
      "team": "Ν.Ο.Π.Ε. Ρεθύμνου",
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl17901894601105.gif",
      "paok": false,
      "cells": [
-      "6",
-      "2",
+      "7",
+      "3",
       "4",
-      "7-15",
-      "5"
+      "10-17",
+      "7"
+     ]
+    },
+    {
+     "pos": 9,
+     "team": "Α.Ο.Καλαμάτα 80 Affidea",
+     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl16909759871795.gif",
+     "paok": false,
+     "cells": [
+      "7",
+      "2",
+      "5",
+      "10-16",
+      "7"
      ]
     },
     {
@@ -1229,11 +1229,11 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1599421873423.gif",
      "paok": false,
      "cells": [
-      "6",
-      "1",
+      "7",
+      "2",
       "5",
-      "5-17",
-      "2"
+      "8-19",
+      "4"
      ]
     },
     {

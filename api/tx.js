@@ -121,7 +121,8 @@ function cleanAfm(v, { required = true } = {}) {
   if (!validAfm(afm) || (!DEMO && afm === TEST_AFM)) fail(400, "Ο ΑΦΜ δεν είναι έγκυρος (9 ψηφία).");
   return afm;
 }
-const hasPush = async (c, userId) => (await c.push.countDocuments({ userId }, { limit: 1 })) > 0;
+const hasPush = async (c, userId) => (await c.push.countDocuments({ userId }, { limit: 1 })) > 0
+  || (mailConfigured() && (await c.users.countDocuments({ _id: userId, email: { $exists: true }, emailOff: { $ne: true } }, { limit: 1 })) > 0);
 // Κάτοχος χωρίς ειδοποιήσεις: δεν μαθαίνει ότι ήρθε ο ΑΦΜ. Η προθεσμία του είναι 1 ενεργή ώρα, ώστε ο
 // παραλήπτης να μπαίνει νωρίς πρώτος στη λίστα (μπορεί να πάρει άλλη θέση)· ο κάτοχος μπορεί ακόμα να κάνει
 // τη μεταβίβαση ως το κλείσιμο και τότε ο παραλήπτης την κρατά (late / releaseLate).
@@ -331,18 +332,58 @@ async function nickOf(c, id) {
 
 // ---------- Ειδοποιήσεις web push ----------
 let keysPromise = null;
+// ---------- Email (Resend) ----------
+// Προαιρετικό, επιβεβαιωμένο με 6ψήφιο κωδικό. Χρησιμοποιείται για όσους ΔΕΝ έχουν ειδοποιήσεις σε καμία
+// συσκευή (ίδιο κείμενο με την ειδοποίηση) και για «Ξέχασα το PIN». Κάθε email έχει σύνδεσμο διαγραφής.
+const MAIL_FROM = process.env.MAIL_FROM || "PAOKalendar <noreply@paokalendar.gr>";
+const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i;
+export const mailConfigured = () => Boolean(process.env.RESEND_API_KEY);
+export async function sendMail(to, subject, text, { link, unsub } = {}) {
+  if (!mailConfigured()) return false;
+  const e = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
+  const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:520px;margin:0 auto;padding:20px;color:#0b0b0b">
+    <p style="font-size:22px;font-weight:800;margin:0 0 16px"><b>PAOK</b><span style="color:#888">alendar</span></p>
+    <p style="font-size:17px;font-weight:700;margin:0 0 8px">${e(subject)}</p>
+    <p style="font-size:16px;line-height:1.45;margin:0 0 18px">${e(text).replace(/\n/g, "<br>")}</p>
+    ${link ? `<p><a href="${e(link)}" style="display:inline-block;background:#0b0b0b;color:#fff;padding:12px 18px;text-decoration:none;font-weight:700">Άνοιγμα μεταβιβάσεων</a></p>` : ""}
+    <p style="font-size:12px;color:#888;margin-top:28px">Ανεπίσημη σελίδα φιλάθλων, δωρεάν. Δεν σχετίζεται με ΠΑΕ ΠΑΟΚ, ΚΑΕ ΠΑΟΚ, ΑΣ ΠΑΟΚ ή Gov.gr.${unsub ? ` <a href="${e(unsub)}" style="color:#888">Να μη μου ξαναστείλετε email</a>.` : ""}</p></div>`;
+  try {
+    const r = await fetch("https://api.resend.com/emails", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${process.env.RESEND_API_KEY}`, "Content-Type": "application/json" },
+      body: JSON.stringify({ from: MAIL_FROM, to: [to], subject, text: text + (link ? `\n\n${link}` : "") + (unsub ? `\n\nΔιαγραφή email: ${unsub}` : ""), html,
+        headers: unsub ? { "List-Unsubscribe": `<${unsub}>` } : undefined }),
+    });
+    if (!r.ok) console.error("resend", r.status, (await r.text()).slice(0, 300));
+    return r.ok;
+  } catch (err) {
+    console.error("resend", err.message);
+    return false;
+  }
+}
+const unsubLink = (u) => `${PAGE}#/unsub/${u._id}/${u.unsubToken}`;
+const maskEmail = (m) => String(m || "").replace(/^(.)(.*)(@.*)$/, (_, a, b, d) => a + "•".repeat(Math.min(6, b.length)) + d);
+
 async function notify(c, userIds, { title, body, tag, url }) {
   const ids = [...new Set(userIds.filter((id) => id && !DEMO_IDS.includes(id)))];
   if (!ids.length) return 0;
   const devices = await c.push.find({ userId: { $in: ids } }).toArray();
-  if (!devices.length) return 0;
+  // Όσοι δεν έχουν καμία συσκευή με ειδοποιήσεις: email, αν έχουν επιβεβαιωμένο.
+  const withDevice = new Set(devices.map((d) => d.userId));
+  const mailTo = ids.filter((id) => !withDevice.has(id));
+  let mailed = 0;
+  if (mailTo.length && mailConfigured()) {
+    const users = await c.users.find({ _id: { $in: mailTo }, email: { $exists: true }, emailOff: { $ne: true } }, { projection: { email: 1, unsubToken: 1 } }).toArray();
+    for (const u of users) if (await sendMail(u.email, title, String(body || ""), { link: url || `${PAGE}#/mine`, unsub: unsubLink(u) })) mailed++;
+  }
+  if (!devices.length) return mailed;
   keysPromise ??= vapidKeys().catch((e) => { keysPromise = null; throw e; });
   const keys = await keysPromise;
   const payload = { title: title.slice(0, 120), body: String(body || "").slice(0, 300), url: url || `${PAGE}#/mine`, tag };
   const results = await Promise.all(devices.map((d) => pushTo(d, payload, keys, 6 * 3600)));
   const gone = devices.filter((_, i) => results[i] === "gone").map((d) => d._id);
   if (gone.length) await c.push.deleteMany({ _id: { $in: gone } });
-  return results.filter((r) => r === "ok").length;
+  return results.filter((r) => r === "ok").length + mailed;
 }
 
 // ---------- Ανάθεση: πρώτος στη λίστα, πρώτος παίρνει ----------
@@ -999,7 +1040,8 @@ const actions = {
     const stepOf = (o) => ({ step: o.step || null, due: o.due || null, late: Boolean(o.late), rescued: Boolean(o.rescued) });
 
     return {
-      user: { nick: me.nick, prefs: { football: prefGate(me, "football"), basketball: prefGate(me, "basketball") }, devices, hasPin: Boolean(me.pinHash), push: await hasPush(c, me._id) },
+      user: { nick: me.nick, prefs: { football: prefGate(me, "football"), basketball: prefGate(me, "basketball") }, devices, hasPin: Boolean(me.pinHash), push: (await c.push.countDocuments({ userId: me._id }, { limit: 1 })) > 0,
+        email: me.email ? maskEmail(me.email) : null, emailPending: me.emailPending && me.emailCodeUntil > new Date() ? maskEmail(me.emailPending) : null, mail: mailConfigured() },
       offers: offers.map((o) => ({
         id: o._id, matchId: o.matchId, ...seatOf(o), note: o.note || "", status: o.status, ...stepOf(o),
         deadline: deadlineOf(o.matchStart),
@@ -1079,6 +1121,67 @@ const actions = {
     }
     await c.users.updateOne({ _id: u._id }, { $unset: { loginHash: "", loginUntil: "", loginTries: "" } });
     return { token: await newToken(c, u._id), nick: u.nick, hasPin: Boolean(u.pinHash) };
+  },
+
+  // POST {email}: στέλνει 6ψήφιο κωδικό στο email (ισχύει 30 λεπτά). Το email μπαίνει μόνο μετά την επιβεβαίωση.
+  async emailset(req, c, body) {
+    const me = await currentUser(req, c);
+    if (!mailConfigured()) fail(503, "Τα email δεν είναι διαθέσιμα αυτή τη στιγμή.");
+    const email = String(body.email || "").trim().toLowerCase();
+    if (!EMAIL_RE.test(email)) fail(400, "Το email δεν είναι έγκυρο.");
+    if ((me.emailSent || 0) >= 5 && me.emailSentDay === new Date().toISOString().slice(0, 10)) fail(429, "Πολλές προσπάθειες σήμερα. Δοκίμασε αύριο.");
+    const code = String(crypto.randomInt(0, 1e6)).padStart(6, "0");
+    const day = new Date().toISOString().slice(0, 10);
+    // Ως 5 κωδικοί τη μέρα ανά χρήστη (όριο της Resend: 100 email τη μέρα συνολικά).
+    await c.users.updateOne({ _id: me._id }, { $set: { emailPending: email, emailCodeHash: hash(code), emailCodeUntil: new Date(Date.now() + 30 * MIN),
+      emailTries: 0, emailSentDay: day, emailSent: me.emailSentDay === day ? (me.emailSent || 0) + 1 : 1 } });
+    const ok = await sendMail(email, `Κωδικός επιβεβαίωσης: ${code}`, `Γράψε τον κωδικό ${code} στις Ρυθμίσεις των μεταβιβάσεων για να επιβεβαιώσεις το email σου. Ισχύει 30 λεπτά.\nΑν δεν το ζήτησες εσύ, αγνόησέ το.`);
+    if (!ok) fail(502, "Δεν στάλθηκε το email. Δοκίμασε ξανά σε λίγο.");
+    return { ok: true, email: maskEmail(email) };
+  },
+
+  // POST {code}: επιβεβαίωση του email.
+  async emailverify(req, c, body) {
+    const me = await currentUser(req, c);
+    const code = String(body.code || "").replace(/\D/g, "");
+    if (!me.emailPending || !(me.emailCodeUntil > new Date()) || (me.emailTries || 0) >= 5) fail(400, "Ο κωδικός έληξε. Ζήτα νέο.");
+    if (hash(code) !== me.emailCodeHash) {
+      await c.users.updateOne({ _id: me._id }, { $inc: { emailTries: 1 } });
+      fail(400, "Λάθος κωδικός.");
+    }
+    await c.users.updateOne({ _id: me._id }, {
+      $set: { email: me.emailPending, emailAt: new Date(), unsubToken: me.unsubToken || crypto.randomBytes(12).toString("base64url") },
+      $unset: { emailPending: "", emailCodeHash: "", emailCodeUntil: "", emailTries: "", emailOff: "" },
+    });
+    return { ok: true, email: maskEmail(me.emailPending) };
+  },
+
+  // POST: σβήνω το email μου.
+  async emailremove(req, c) {
+    const me = await currentUser(req, c);
+    await c.users.updateOne({ _id: me._id }, { $unset: { email: "", emailPending: "", emailCodeHash: "", emailCodeUntil: "", emailTries: "", emailOff: "", emailAt: "" } });
+    return { ok: true };
+  },
+
+  // POST {u, t}: σύνδεσμος «Να μη μου ξαναστείλετε email» (χωρίς σύνδεση). Σβήνει το email.
+  async unsub(req, c, body) {
+    const u = await c.users.findOne({ _id: String(body.u || ""), unsubToken: String(body.t || "") });
+    if (u) await c.users.updateOne({ _id: u._id }, { $unset: { email: "", emailOff: "", emailAt: "" } });
+    return { ok: true };
+  },
+
+  // POST {nick}: «Ξέχασα το PIN»: κωδικός σύνδεσης (15 λεπτά) στο επιβεβαιωμένο email. Η απάντηση είναι ίδια
+  // είτε υπάρχει email είτε όχι, για να μη φαίνεται ποιος έχει.
+  async loginmail(req, c, body) {
+    const nick = str(body.nick, 21, { required: true, label: "Ψευδώνυμο" }).replace(/^@/, "");
+    const u = await c.users.findOne({ nickLower: nick.toLocaleLowerCase("el"), demo: { $ne: true }, email: { $exists: true } });
+    const recent = u?.loginMailAt && Date.now() - new Date(u.loginMailAt).getTime() < 2 * MIN;
+    if (u && !recent && mailConfigured()) {
+      const code = await newLoginCode(c, u._id, LOGIN_FOR);
+      await c.users.updateOne({ _id: u._id }, { $set: { loginMailAt: new Date() } });
+      await sendMail(u.email, `Κωδικός σύνδεσης: ${code}`, `Για να μπεις ως @${u.nick} στις μεταβιβάσεις: «Έχω ήδη ψευδώνυμο» → ψευδώνυμο και ο κωδικός ${code}. Ισχύει 15 λεπτά, μία φορά. Μετά όρισε νέο PIN από τις Ρυθμίσεις.\nΑν δεν το ζήτησες εσύ, αγνόησέ το.`);
+    }
+    return { ok: true };
   },
 
   // POST {pin}: ορίζω ή αλλάζω το PIN μου (από συσκευή όπου είμαι ήδη μέσα).

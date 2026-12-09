@@ -239,7 +239,7 @@
       <label for="logincode">PIN ή κωδικός σύνδεσης</label>
       <input type="text" id="logincode" autocomplete="one-time-code" autocapitalize="characters" maxlength="12" placeholder="6 ψηφία ή π.χ. K7MP-4QXR">
     </div>
-    <p class="small" style="margin:0 0 12px"><a href="#" id="nickmode">Έχω ήδη ψευδώνυμο από άλλη συσκευή</a></p>
+    <p class="small" style="margin:0 0 12px"><a href="#" id="nickmode">Έχω ήδη ψευδώνυμο από άλλη συσκευή</a><span id="forgotwrap" hidden> · <a href="#" id="forgot">Ξέχασα το PIN</a></span></p>
     <p class="small" id="nickerr" style="color:var(--danger);margin:0 0 10px" hidden></p>
     <div class="actions">
       <button class="btn solid" type="submit" value="ok">Συνέχεια</button>
@@ -388,9 +388,22 @@ function setLoginMode(on) {
   $("#newpin").required = !on;
   $("#logincode").required = on;
   $("#nickmode").textContent = on ? "Θέλω νέο ψευδώνυμο" : "Έχω ήδη ψευδώνυμο από άλλη συσκευή";
+  $("#forgotwrap").hidden = !on;
   $("#nickerr").hidden = true;
 }
 $("#nickmode").addEventListener("click", (e) => { e.preventDefault(); setLoginMode(!loginMode); (loginMode && $("#nick").value ? $("#logincode") : $("#nick")).focus(); });
+// «Ξέχασα το PIN»: κωδικός σύνδεσης στο email, αν ο λογαριασμός έχει επιβεβαιωμένο.
+$("#forgot").addEventListener("click", async (e) => {
+  e.preventDefault();
+  const n = $("#nick").value.trim().replace(/^@/, "");
+  if (!n) { $("#nick").focus(); toast("Γράψε πρώτα το ψευδώνυμό σου."); return; }
+  try {
+    await post("loginmail", { nick: n });
+    $("#nickerr").textContent = "Αν το ψευδώνυμο έχει email, σου στείλαμε κωδικό σύνδεσης (8 χαρακτήρες). Γράψ' τον στο πεδίο. Αν δεν έχει email, γράψε μας στο info@paokalendar.gr.";
+    $("#nickerr").hidden = false;
+    $("#logincode").focus();
+  } catch (err) { toast(err.message); }
+});
 function needNick() {
   if (token) return Promise.resolve(true);
   return new Promise((resolve) => {
@@ -432,16 +445,19 @@ $("#who").addEventListener("click", async () => {
 // βρεθεί θέση (AFM_QUICK στο api/tx.js). Του το λέμε καθαρά σε κάθε οθόνη, με το πώς τις ανοίγει.
 function pushWarn() {
   if (!token || pushOn || !mine?.user || mine.user.push) return "";
-  const n = (mine.claims || []).filter((c) => c.status === "waiting").length;
+  // Με ΑΦΜ στη λίστα δεν χρειάζεται απάντηση του παραλήπτη· η προειδοποίηση αφορά μόνο λίστες χωρίς ΑΦΜ.
+  const n = (mine.claims || []).filter((c) => c.status === "waiting" && !c.hasAfm).length;
   const g = (mine.offers || []).filter((o) => o.status === "open" || o.status === "assigned").length;
   if (!n && !g) return "";
   const how = isIOS && !standalone
     ? `Στο iPhone οι ειδοποιήσεις δουλεύουν μόνο από την εφαρμογή: <strong>Κοινοποίηση → Προσθήκη στην οθόνη Αφετηρίας</strong>, άνοιξέ την από εκεί (μπαίνεις με το PIN σου) και πάτα «Ειδοποιήσεις».`
     : `Πάτα «Ενεργοποίηση» και επίτρεψε τις ειδοποιήσεις.`;
+  const mail = mine.user.mail && !mine.user.email ? ` Ή πρόσθεσε <a href="#/settings"><strong>email</strong></a> στις Ρυθμίσεις και θα σε ενημερώνουμε εκεί.` : "";
   const parts = [];
   if (g) parts.push(`<strong>Δίνεις ${g === 1 ? "θέση" : g + " θέσεις"} χωρίς ειδοποιήσεις.</strong> Δεν θα μάθεις πότε σου στέλνει ο παραλήπτης τον ΑΦΜ του· αν δεν κάνεις τη μεταβίβαση μέσα σε <strong>1 ώρα</strong>, εκείνος αρχίζει να ψάχνει άλλη θέση. Μπες εδώ συχνά ή άνοιξε τις ειδοποιήσεις.`);
   if (n) parts.push(`<strong>Είσαι σε ${n === 1 ? "λίστα" : n + " λίστες"} χωρίς ειδοποιήσεις.</strong> Όταν σου βρεθεί θέση θα έχεις μόνο <strong>1 ώρα</strong> να στείλεις τον ΑΦΜ σου, αλλιώς πάει στον επόμενο.`);
-  return `<div class="info warn" style="margin:10px 0">${ICON.info}<div><p>${parts.join("</p><p style=\"margin-top:8px\">")} ${how}</p>
+  if (mine.user.email) return "";
+  return `<div class="info warn" style="margin:10px 0">${ICON.info}<div><p>${parts.join("</p><p style=\"margin-top:8px\">")} ${how}${mail}</p>
     ${isIOS && !standalone ? "" : `<button class="btn solid" type="button" data-act="pushon" style="margin-top:8px">${ICON.bell} Ενεργοποίηση</button>`}</div></div>`;
 }
 
@@ -466,6 +482,29 @@ document.addEventListener("submit", async (e) => {
     await refreshMine(); render();
   } catch (err) { toast(err.message); }
 });
+
+// ---------- Email ----------
+document.addEventListener("submit", async (e) => {
+  const f = e.target.closest?.("form.mailform");
+  if (!f) return;
+  e.preventDefault();
+  const btn = f.querySelector("button"); btn.disabled = true;
+  try {
+    if (f.dataset.step === "set") {
+      const r = await post("emailset", { email: f.email.value });
+      toast(`Στείλαμε κωδικό στο ${r.email}.`);
+    } else {
+      await post("emailverify", { code: f.code.value });
+      toast("Το email επιβεβαιώθηκε. Θα σου στέλνουμε όταν δεν έχεις ειδοποιήσεις.");
+    }
+    await refreshMine(); render();
+  } catch (err) { toast(err.message); btn.disabled = false; }
+});
+async function viewUnsub(u, t) {
+  $("#view").innerHTML = `<p class="empty">…</p>`; cta();
+  try { await post("unsub", { u, t }); $("#view").innerHTML = `<div class="info ok" style="margin-top:16px">${ICON.info}<p>Το email σου σβήστηκε. Δεν θα σου ξαναστείλουμε email. Μπορείς να το ξαναβάλεις όποτε θες από τις Ρυθμίσεις.</p></div>`; }
+  catch (err) { $("#view").innerHTML = `<p class="empty">${esc(err.message)}</p>`; }
+}
 
 // ---------- PIN ----------
 // Όσοι γράφτηκαν πριν το PIN ορίζουν ένα από τη συσκευή όπου είναι ήδη μέσα.
@@ -1081,6 +1120,18 @@ async function viewSettings() {
         : pushOn ? `<p><strong>Ενεργές σε αυτή τη συσκευή.</strong>${devices > 1 ? ` <span class="muted">(${devices} συσκευές συνολικά)</span>` : ""}</p>${btnAct("push-off", "Απενεργοποίηση", {}, { cls: "btn" })}`
         : `<p>Ανενεργές σε αυτή τη συσκευή.</p>${btnAct("push-on", `${ICON.bell} Ενεργοποίηση`, {})}`}
     </div>
+    ${mine?.user?.mail ? `<div class="settings">
+      <h3>Email</h3>
+      <p class="small muted">Προαιρετικό. Σου στέλνουμε email μόνο όταν δεν έχεις ειδοποιήσεις σε καμία συσκευή (π.χ. όταν σου βρεθεί θέση ή έρθει ο ΑΦΜ του παραλήπτη) και για «Ξέχασα το PIN». Δεν το βλέπει κανείς.</p>
+      ${mine.user.email ? `<p>Επιβεβαιωμένο: <strong>${esc(mine.user.email)}</strong></p>
+        <div class="actions">${btnAct("emailremove", "Αφαίρεση email", {}, { cls: "btn", confirm: "Να σβηστεί το email σου;", ok: "Το email σβήστηκε." })}</div>`
+      : mine.user.emailPending ? `<p class="small">Στείλαμε κωδικό στο <strong>${esc(mine.user.emailPending)}</strong> (δες και στα ανεπιθύμητα).</p>
+        <form class="mailform" data-step="verify" style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6ψήφιος κωδικός" required style="flex:1;min-width:140px">
+          <button class="btn solid" type="submit">Επιβεβαίωση</button></form>
+        <p class="small" style="margin-top:8px"><a href="#" id="mailagain">Άλλο email / νέος κωδικός</a></p>`
+      : `<form class="mailform" data-step="set" style="display:flex;gap:8px;flex-wrap:wrap"><input type="email" name="email" autocomplete="email" placeholder="το email σου" required style="flex:1;min-width:180px">
+          <button class="btn solid" type="submit">Αποστολή κωδικού</button></form>`}
+    </div>` : ""}
     <div class="settings">
       <h3>Η θύρα μου</h3>
       <p class="small muted">Προτείνεται αυτόματα όταν μπαίνεις σε λίστα ή δίνεις θέση.</p>
@@ -1101,6 +1152,7 @@ async function viewSettings() {
         <button class="btn" type="button" id="logout">Αποσύνδεση</button></div>
     </div>`;
   cta();
+  $("#mailagain")?.addEventListener("click", (e) => { e.preventDefault(); mine.user.emailPending = null; render(); });
   $("#getcode").addEventListener("click", async () => {
     try {
       const r = await post("logincode", {});
@@ -1142,6 +1194,7 @@ async function renderOnce() {
     else if (parts[0] === "give") await viewGive(parts[1]);
     else if (parts[0] === "mine") await viewMine();
     else if (parts[0] === "settings") await viewSettings();
+    else if (parts[0] === "unsub") await viewUnsub(parts[1], parts[2]);
     else await viewHome(parts[0] === "basketball" || parts[0] === "football" ? parts[0] : sportTab());
     for (const [id, v] of Object.entries(keep)) {
       const el = document.getElementById(id);

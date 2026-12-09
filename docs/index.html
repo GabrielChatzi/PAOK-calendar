@@ -2393,8 +2393,9 @@
       : "μήνυμα στη σελίδα PAOKalendar στο Instagram ή στο Facebook";
     function sec(title, body) { return "<h3>" + title + "</h3>" + body; }
     return '<a class="back" href="#/profile">‹ Προφίλ</a><div class="follow privacy"><div class="section-head"><h2>Απόρρητο και cookies</h2></div>' +
-      '<p class="help">Τελευταία ενημέρωση: 26 Νοεμβρίου 2026</p>' +
-      "<p>Το PAOKalendar είναι ανεπίσημη, μη εμπορική σελίδα φιλάθλων. Δεν έχει λογαριασμούς χρηστών, δεν ζητά όνομα ή email και δεν πουλά ούτε δίνει δεδομένα σε κανέναν.</p>" +
+      '<p class="help">Τελευταία ενημέρωση: 10 Δεκεμβρίου 2026</p>' +
+      "<p>Το PAOKalendar είναι ανεπίσημη, μη εμπορική σελίδα φιλάθλων. Δεν έχει λογαριασμούς χρηστών (εκτός από το ψευδώνυμο των μεταβιβάσεων, παρακάτω) και δεν πουλά ούτε δίνει δεδομένα σε κανέναν.</p>" +
+      sec("Μεταβιβάσεις διαρκείας", "<p>Αν χρησιμοποιήσεις τις <a href=\"/metavivaseis/\">μεταβιβάσεις</a>, κρατάμε: το <strong>ψευδώνυμο</strong> που διαλέγεις και ένα hash του <strong>PIN</strong> σου (όχι το ίδιο το PIN)· τον <strong>ΑΦΜ</strong> σου όταν μπαίνεις σε λίστα, που τον βλέπει μόνο ο κάτοχος που θα σου δώσει θέση, για να κάνει τη μεταβίβαση στο Gov.gr Wallet, και <strong>σβήνεται στο κλείσιμο των μεταβιβάσεων</strong> κάθε αγώνα· και, μόνο αν το προσθέσεις, το <strong>email</strong> σου, για ειδοποιήσεις όταν δεν έχεις ενεργές ειδοποιήσεις στο κινητό και για «Ξέχασα το PIN». Το email δεν φαίνεται σε κανέναν, στέλνεται μέσω της υπηρεσίας Resend (διακομιστές στην Ιρλανδία) και το σβήνεις όποτε θες από τις Ρυθμίσεις ή από τον σύνδεσμο σε κάθε email.</p>") +
       sec("Cookies", "<p>Η σελίδα <strong>δεν χρησιμοποιεί cookies</strong>, ούτε για διαφημίσεις ούτε για παρακολούθηση. Γι' αυτό δεν σου ζητά συναίνεση.</p>") +
       sec("Τι κρατά η συσκευή σου", "<p>Στη μνήμη του browser σου (local storage), μόνο στη δική σου συσκευή: τα φίλτρα που διάλεξες, τις επιλογές ειδοποιήσεων, αν θέλεις ώρα Ελλάδας ή τη δική σου, και αν έκλεισες την πρόταση εγκατάστασης. Τα σβήνεις όποτε θέλεις, σβήνοντας τα δεδομένα της σελίδας από τις ρυθμίσεις του browser.</p>") +
       sec("Ειδοποιήσεις", "<p>Αν ενεργοποιήσεις τις ειδοποιήσεις, αποθηκεύουμε τη «συνδρομή» της συσκευής σου (μια διεύθυνση που δίνει η Apple, η Google ή ο browser σου για να φτάνουν οι ειδοποιήσεις) και τι διάλεξες να μαθαίνεις (π.χ. «ποδόσφαιρο: τελικό»). Δεν περιέχει όνομα, τηλέφωνο ή email.</p>" +
@@ -3981,6 +3982,12 @@
       var el = document.querySelector('.txa-match[data-nt="' + b.dataset.nt + '"]'); if (el) el.scrollIntoView({ block: "start" }); return; }
     if (b.dataset.act === "txa-op") { txaOp(b); return; }
     if (b.dataset.act === "txa-pushfirst") { txaPushFirst(b); return; }
+    if (b.dataset.act === "txa-mailtest") {
+      b.disabled = true;
+      adminPost({ password: adminPass(), action: "tx-mailtest" }).then(function (x) { b.disabled = false; toast(x.r.ok ? x.d.text : ((x.d && x.d.error) || "Δεν στάλθηκε.")); })
+        .catch(function () { b.disabled = false; toast("Δεν στάλθηκε."); });
+      return;
+    }
     if (b.dataset.act === "txa-code") { txaCode(b); return; }
     if (b.dataset.act === "push-off") { disablePush(); return; }
     if (b.dataset.act === "move-code") { showMoveCodeEntry(); return; }
@@ -5837,6 +5844,7 @@
         kpi(st.done || 0, "μεταβιβάσεις ολοκληρώθηκαν", (st.rate || 0) + "% των θέσεων που δόθηκαν") +
         kpi(st.given || 0, "θέσεις δόθηκαν", (st.expired || 0) + " φορές δεν απάντησε κάποιος") +
         kpi(st.noPin || 0, "χρήστες χωρίς PIN", "δεν μπαίνουν από άλλη συσκευή") +
+        kpi(st.withEmail || 0, "με email", "ειδοποιούνται και χωρίς push") +
         kpi(st.blocked || 0, "αποκλεισμένοι", "") +
       "</div>" +
       (d.days && d.days.length ? '<h3 class="txa-h">Τελευταίες 14 μέρες</h3>' +
@@ -5903,7 +5911,7 @@
     var q = txaNorm(txaQuery);
     var rows = (d.people || []).map(function (u) {
       var tags = (u.blocked ? '<span class="chip warn">αποκλεισμένος</span>' : "") + (u.locked ? '<span class="chip warn">κλειδωμένο PIN</span>' : "") +
-        (u.pin ? "" : '<span class="chip">χωρίς PIN</span>') + (u.code ? '<span class="chip">ενεργός κωδικός</span>' : "");
+        (u.pin ? "" : '<span class="chip">χωρίς PIN</span>') + (u.email ? '<span class="chip">✉︎ email</span>' : "") + (u.code ? '<span class="chip">ενεργός κωδικός</span>' : "");
       return '<li class="txa-person" data-nick="' + esc(txaNorm(u.nick)) + '"' + (q && txaNorm(u.nick).indexOf(q) < 0 ? " hidden" : "") + ">" +
         '<button type="button" class="txa-pbtn" data-act="txa-user" data-nick="' + esc(u.nick) + '"><b>@' + esc(u.nick) + "</b>" +
         "<small>δίνει " + u.offers + " · ζητά " + u.claims + " · " + u.devices + (u.devices === 1 ? " συσκευή" : " συσκευές") + " · από " + esc(fmtShort.format(new Date(u.created))) + "</small>" +
@@ -5973,7 +5981,8 @@
     return head + '<div class="txa-tabs" role="tablist">' +
         tab("overview", "Επισκόπηση" + (att ? ' <span class="dot">' + att + "</span>" : "")) + tab("matches", "Αγώνες (" + upcoming + ")") + tab("people", "Χρήστες (" + d.users + ")") + "</div>" +
       (txaTab === "matches" ? txaMatches(d) : txaTab === "people" ? txaPeople(d) : txaOverview(d)) +
-      '<div class="actions" style="margin-top:20px"><a class="btn" href="/metavivaseis/">Άνοιγμα μεταβιβάσεων</a></div></div>' + footerHtml();
+      '<div class="actions" style="margin-top:20px"><a class="btn" href="/metavivaseis/">Άνοιγμα μεταβιβάσεων</a>' +
+      (txaTab === "overview" ? '<button type="button" class="btn" data-act="txa-mailtest">Δοκιμαστικό email</button>' : "") + "</div></div>" + footerHtml();
   }
 
   // ---- Στατιστικά (διαχειριστής)

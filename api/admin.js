@@ -59,7 +59,7 @@
 import crypto from "node:crypto";
 import { waitUntil } from "@vercel/functions";
 import { configured, deliver, getDb, readBody, send } from "./_lib.js";
-import { newLoginCode, LOGIN_FOR_ADMIN, adminOp } from "./tx.js";
+import { newLoginCode, LOGIN_FOR_ADMIN, adminOp, sendMail, mailConfigured } from "./tx.js";
 
 const EMOJI = {
   football: "⚽", "football-women": "⚽", basketball: "🏀", "basketball-women": "🏀",
@@ -178,7 +178,7 @@ async function txOverview(db) {
     db.collection("tx_claims").find({ matchStart: { $gte: since } }).toArray(),
   ]);
   const all = await db.collection("tx_users").find({ demo: { $ne: true } },
-    { projection: { nick: 1, created: 1, tokens: 1, loginUntil: 1, pinHash: 1, pinLockUntil: 1, blocked: 1 } }).sort({ created: -1 }).toArray();
+    { projection: { nick: 1, created: 1, tokens: 1, loginUntil: 1, pinHash: 1, pinLockUntil: 1, blocked: 1, email: 1 } }).sort({ created: -1 }).toArray();
   const users = new Map(all.map((u) => [u._id, u]));
   const withPush = new Set(await db.collection("tx_push").distinct("userId"));
   const nick = (id) => (id ? (users.get(id)?.nick || "—") : "");
@@ -259,7 +259,7 @@ async function txOverview(db) {
   }
   const stats = {
     users: all.length, newUsers7: all.filter((u) => now - new Date(u.created).getTime() < 7 * DAY).length,
-    noPin: all.filter((u) => !u.pinHash).length, blocked: all.filter((u) => u.blocked).length,
+    noPin: all.filter((u) => !u.pinHash).length, withEmail: all.filter((u) => u.email).length, blocked: all.filter((u) => u.blocked).length,
     given, done, rate: given ? Math.round((100 * done) / given) : 0,
     waitingNow: claims.filter((c) => c.status === "waiting" && new Date(c.matchStart).getTime() > now).length,
     givingNoPush: offers.filter((o) => ["open", "assigned"].includes(o.status) && new Date(o.matchStart).getTime() > now && !withPush.has(o.ownerId)).length,
@@ -274,7 +274,7 @@ async function txOverview(db) {
     { $group: { _id: "$" + field, n: { $sum: 1 } } }]).toArray()).map((r) => [r._id, r.n]));
   const [givenBy, askedBy] = await Promise.all([count("tx_offers", "ownerId"), count("tx_claims", "userId")]);
   const people = all.map((u) => ({ nick: u.nick, created: u.created, devices: 1 + (u.tokens?.length || 0),
-    code: u.loginUntil > nowD, pin: Boolean(u.pinHash), locked: u.pinLockUntil > nowD, blocked: Boolean(u.blocked),
+    code: u.loginUntil > nowD, pin: Boolean(u.pinHash), email: Boolean(u.email), locked: u.pinLockUntil > nowD, blocked: Boolean(u.blocked),
     offers: givenBy[u._id] || 0, claims: askedBy[u._id] || 0 }));
   return { matches, users: people.length, people, attention, stats, days };
 }
@@ -814,6 +814,12 @@ async function handle(req, res) {
 
   if (body.action === "stats") return send(res, 200, await stats(await getDb()));
   if (body.action === "tx") return send(res, 200, await txOverview(await getDb()));
+  // Δοκιμαστικό email (Resend) στο info@paokalendar.gr, για να φανεί αν δουλεύει η αποστολή.
+  if (body.action === "tx-mailtest") {
+    if (!mailConfigured()) return send(res, 503, { error: "Δεν υπάρχει RESEND_API_KEY στο Vercel." });
+    const ok = await sendMail("info@paokalendar.gr", "Δοκιμή email από το PAOKalendar", "Αν το βλέπεις, τα email των μεταβιβάσεων δουλεύουν.", { link: "https://paokalendar.gr/metavivaseis/" });
+    return send(res, ok ? 200 : 502, ok ? { ok: true, text: "Στάλθηκε στο info@paokalendar.gr." } : { error: "Η Resend δεν το δέχτηκε. Δες τα Logs στη Vercel." });
+  }
   if (body.action === "tx-act") {
     try {
       return send(res, 200, await adminOp(String(body.op || ""), body));

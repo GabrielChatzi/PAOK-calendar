@@ -282,6 +282,7 @@ async function cols() {
     offers: db.collection("tx_offers"),
     claims: db.collection("tx_claims"),
     push: db.collection("tx_push"),
+    flags: db.collection("tx_flags"), // {_id: matchId, pushFirst} ρυθμίσεις του διαχειριστή ανά αγώνα
   };
   indexesReady ??= Promise.all([
     c.users.createIndex({ nickLower: 1 }, { unique: true }),
@@ -340,15 +341,32 @@ async function notify(c, userIds, { title, body, tag, url }) {
 const OFFER_RESET = { recipientId: "", claimId: "", step: "", due: "", late: "", rescued: "", afm: "" };
 
 // Δίνει τις ελεύθερες θέσεις ενός αγώνα σε όσους περιμένουν, με τη σειρά δήλωσης.
+// «Πρώτοι όσοι έχουν ειδοποιήσεις» (ρύθμιση του διαχειριστή ανά αγώνα, tx_flags.pushFirst): οι θέσεις
+// κατόχων με ειδοποιήσεις μοιράζονται πρώτες, και σε κάθε θέση προηγούνται όσοι περιμένουν με ειδοποιήσεις
+// (με τη σειρά τους)· μετά οι υπόλοιποι, επίσης με τη σειρά τους.
+async function pushUsers(c, ids) {
+  return new Set(await c.push.distinct("userId", { userId: { $in: [...new Set(ids)] } }));
+}
+async function nextClaim(c, matchId, o, pushFirst) {
+  const q = { matchId, status: "waiting", userId: { $ne: o.ownerId }, gateKey: { $in: [o.gateKey, ""] } };
+  if (!pushFirst) return c.claims.find(q).sort({ priority: 1 }).limit(1).next();
+  const list = await c.claims.find(q).sort({ priority: 1 }).limit(300).toArray();
+  const on = await pushUsers(c, list.map((x) => x.userId));
+  return list.find((x) => on.has(x.userId)) || list[0] || null;
+}
 async function allocate(c, matchId) {
   const m = (await matches()).get(matchId);
   if (!m || Date.now() >= cutoffOf(m.start) - MIN_HANDOVER) return 0;
   let given = 0;
-  const offers = await c.offers.find({ matchId, status: "open" }).sort({ created: 1 }).toArray();
+  const pushFirst = Boolean((await c.flags.findOne({ _id: matchId }))?.pushFirst);
+  let offers = await c.offers.find({ matchId, status: "open" }).sort({ created: 1 }).toArray();
+  if (pushFirst && offers.length) {
+    const on = await pushUsers(c, offers.map((o) => o.ownerId));
+    offers = [...offers.filter((o) => on.has(o.ownerId)), ...offers.filter((o) => !on.has(o.ownerId))];
+  }
   for (const o of offers) {
     for (let tries = 0; tries < 5; tries++) {
-      const cl = await c.claims.find({ matchId, status: "waiting", userId: { $ne: o.ownerId }, gateKey: { $in: [o.gateKey, ""] } })
-        .sort({ priority: 1 }).limit(1).next();
+      const cl = await nextClaim(c, matchId, o, pushFirst);
       if (!cl) break;
       const r = await assign(c, o, cl, m);
       if (r) { given++; break; }
@@ -514,6 +532,29 @@ export async function adminOp(op, a = {}) {
         : { to: o.recipientId, title: "Πήρες το εισιτήριο;", body: "Αποδέξου το στο Gov.gr Wallet και πάτα «Το πήρα»." };
     const sent = await notify(c, [n.to], { title: n.title, body: n.body, tag: `seat-${o._id}` });
     return { ok: true, text: sent ? `Στάλθηκε υπενθύμιση στον @${await nickOf(c, n.to)}.` : `Ο @${await nickOf(c, n.to)} δεν έχει ενεργές ειδοποιήσεις· δεν στάλθηκε τίποτα.` };
+  }
+  // Μετρά (dry) ή ανοίγει / κλείνει το «πρώτοι όσοι έχουν ειδοποιήσεις» για έναν αγώνα.
+  if (op === "push-first") {
+    const nt = String(a.nt || "");
+    const m = (await matches()).get(nt);
+    if (!m) fail(404, "Δεν βρέθηκε ο αγώνας.");
+    const [claims, offers] = await Promise.all([
+      c.claims.find({ matchId: nt, status: "waiting" }, { projection: { userId: 1 } }).toArray(),
+      c.offers.find({ matchId: nt, status: { $in: ["open", "assigned", "transferred"] } }, { projection: { ownerId: 1, recipientId: 1, status: 1 } }).toArray(),
+    ]);
+    const on = await pushUsers(c, [...claims.map((x) => x.userId), ...offers.map((o) => o.ownerId)]);
+    const counts = {
+      waiting: claims.length, waitingPush: claims.filter((x) => on.has(x.userId)).length,
+      open: offers.filter((o) => o.status === "open").length, openPush: offers.filter((o) => o.status === "open" && on.has(o.ownerId)).length,
+      moving: offers.filter((o) => o.status !== "open").length, movingPush: offers.filter((o) => o.status !== "open" && on.has(o.ownerId)).length,
+      title: titleOf(m),
+    };
+    if (a.dry) return { ok: true, ...counts, on: Boolean((await c.flags.findOne({ _id: nt }))?.pushFirst) };
+    await c.flags.updateOne({ _id: nt }, { $set: { pushFirst: Boolean(a.on), updated: now } }, { upsert: true });
+    const given = a.on ? await allocate(c, nt) : 0;
+    return { ok: true, ...counts, text: a.on
+      ? `${counts.title}: πρώτοι όσοι έχουν ειδοποιήσεις (${counts.waitingPush} από ${counts.waiting} στη λίστα).${given ? ` Δόθηκαν τώρα ${given} θέσεις.` : ""}`
+      : `${counts.title}: κανονική σειρά λίστας.` };
   }
   if (op === "offer-next") {
     const o = await c.offers.findOne({ _id: String(a.offerId || ""), status: "assigned" });

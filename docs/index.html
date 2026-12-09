@@ -3980,6 +3980,7 @@
     if (b.dataset.act === "txa-goto") { txaTab = "matches"; txaOpen = {}; txaOpen[b.dataset.nt] = true; render();
       var el = document.querySelector('.txa-match[data-nt="' + b.dataset.nt + '"]'); if (el) el.scrollIntoView({ block: "start" }); return; }
     if (b.dataset.act === "txa-op") { txaOp(b); return; }
+    if (b.dataset.act === "txa-pushfirst") { txaPushFirst(b); return; }
     if (b.dataset.act === "txa-code") { txaCode(b); return; }
     if (b.dataset.act === "push-off") { disablePush(); return; }
     if (b.dataset.act === "move-code") { showMoveCodeEntry(); return; }
@@ -5774,6 +5775,26 @@
       txaData = null; txaState = ""; render();
     }).catch(function () { b.disabled = false; toast("Δεν έγινε. Δοκίμασε ξανά."); });
   }
+  // «Πρώτοι όσοι έχουν ειδοποιήσεις» για έναν αγώνα: πρώτα μετράει πόσοι είναι, μετά ρωτά.
+  function txaPushFirst(b) {
+    var on = b.dataset.on === "1", nt = b.dataset.nt;
+    b.disabled = true;
+    adminPost({ password: adminPass(), action: "tx-act", op: "push-first", nt: nt, dry: true }).then(function (x) {
+      b.disabled = false;
+      if (!x.r.ok) { toast((x.d && x.d.error) || "Δεν έγινε."); return; }
+      var d = x.d;
+      var q = d.title + "\n\nΣτη λίστα: " + d.waiting + " (με ειδοποιήσεις " + d.waitingPush + ", χωρίς " + (d.waiting - d.waitingPush) + ")" +
+        "\nΕλεύθερες θέσεις: " + d.open + " (κάτοχοι με ειδοποιήσεις " + d.openPush + ")" +
+        "\nΣε εξέλιξη: " + d.moving + " (κάτοχοι με ειδοποιήσεις " + d.movingPush + ")\n\n" +
+        (on ? "Οι θέσεις θα δίνονται πρώτα σε όσους έχουν ειδοποιήσεις, και πρώτα οι θέσεις κατόχων με ειδοποιήσεις. Όσες είναι ήδη σε εξέλιξη δεν αλλάζουν. Συνέχεια;"
+            : "Επιστροφή στην κανονική σειρά (όποιος μπήκε πρώτος). Συνέχεια;");
+      if (!confirm(q)) return;
+      adminPost({ password: adminPass(), action: "tx-act", op: "push-first", nt: nt, on: on }).then(function (y) {
+        toast(y.r.ok ? y.d.text : ((y.d && y.d.error) || "Δεν έγινε."));
+        txaData = null; txaState = ""; render();
+      });
+    }).catch(function () { b.disabled = false; toast("Δεν έγινε. Δοκίμασε ξανά."); });
+  }
   function txaBtn(label, attrs, solid) {
     var a = Object.keys(attrs).map(function (k) { return " data-" + k + '="' + esc(attrs[k]) + '"'; }).join("");
     return '<button type="button" class="btn sm' + (solid ? " solid" : "") + '" data-act="txa-op"' + a + ">" + label + "</button>";
@@ -5834,6 +5855,9 @@
       var done = x.offers.filter(function (o) { return o.status === "received" || o.status === "closed"; }).length;
       var waiting = x.claims.filter(function (c) { return c.status === "waiting"; }).length;
       var pos = 0;
+      // Με «πρώτοι όσοι έχουν ειδοποιήσεις» η σειρά της λίστας είναι πρώτα αυτοί (με τη σειρά τους).
+      if (x.pushFirst) x.claims = x.claims.filter(function (c) { return c.status === "waiting" && c.push; })
+        .concat(x.claims.filter(function (c) { return !(c.status === "waiting" && c.push); }));
       var offers = x.offers.map(function (o) {
         var st = o.status === "assigned" ? (TXA_STEP[o.step] || "Σε εξέλιξη") + (o.late ? " · αργεί" : "") : TXA_OFFER[o.status] || o.status;
         if (o.due && (o.status === "assigned" || o.status === "transferred")) st += " · ως " + txaWhen(o.due);
@@ -5861,7 +5885,9 @@
         "</span><small>" + esc(txaWhen(x.start)) + "</small><span class=\"txa-chips\">" +
         '<span class="chip">' + x.offers.length + " δίνουν</span>" + (free ? '<span class="chip">' + free + " ελεύθερες</span>" : "") +
         (moving ? '<span class="chip">' + moving + " σε εξέλιξη</span>" : "") + (done ? '<span class="chip">' + done + " ✓</span>" : "") +
-        '<span class="chip">' + waiting + " στη λίστα</span></span></summary>" +
+        '<span class="chip">' + waiting + " στη λίστα (" + (x.waitingPush || 0) + " 🔔)</span>" + (x.pushFirst ? '<span class="chip">πρώτοι με 🔔</span>' : "") + "</span></summary>" +
+        (past ? "" : '<div class="txa-acts" style="margin-top:10px"><button type="button" class="btn sm" data-act="txa-pushfirst" data-nt="' + esc(x.nt) + '" data-on="' + (x.pushFirst ? "0" : "1") + '">' +
+          (x.pushFirst ? "Κανονική σειρά λίστας" : "🔔 Πρώτοι όσοι έχουν ειδοποιήσεις") + "</button></div>") +
         '<h4>Δίνουν</h4><ul class="txa-rows">' + (offers || '<li class="txa-empty">Κανείς ακόμα.</li>') + "</ul>" +
         '<h4>Ζητούν</h4><ul class="txa-rows">' + (claims || '<li class="txa-empty">Κανείς ακόμα.</li>') + "</ul>" +
         '<p class="help"><a href="' + (m ? matchHref(m) : "#/") + '">Σελίδα αγώνα</a> · <a href="/metavivaseis/#/m/' + esc(x.nt) + '">Στις μεταβιβάσεις</a></p></details>';

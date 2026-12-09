@@ -197,6 +197,11 @@ async function txOverview(db) {
     });
   }
   const matches = Object.values(byMatch).sort((a, b) => new Date(a.start) - new Date(b.start));
+  const flags = new Map((await db.collection("tx_flags").find({ _id: { $in: matches.map((m) => m.nt) } }).toArray()).map((f) => [f._id, f]));
+  for (const m of matches) {
+    m.pushFirst = Boolean(flags.get(m.nt)?.pushFirst);
+    m.waitingPush = m.claims.filter((c) => c.status === "waiting" && c.push).length;
+  }
   for (const m of matches) {
     m.offers.sort((a, b) => new Date(a.created) - new Date(b.created));
     m.claims.sort((a, b) => new Date(a.priority) - new Date(b.priority));

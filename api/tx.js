@@ -462,7 +462,7 @@ async function assign(c, o, cl, m) {
   });
   await notify(c, [o.ownerId], {
     title: `Βρέθηκε παραλήπτης: @${recipient}`,
-    body: `${titleOf(m)} · ${seatLine(o)}. ` + (direct ? `Κάνε τη μεταβίβαση στον ΑΦΜ του στο Gov.gr Wallet ${fmtDue(due)}.`
+    body: `${titleOf(m)} · ${seatLine(o)}. ` + (direct ? `Κάνε τη μεταβίβαση στον ΑΦΜ του στο Gov.gr Wallet ${fmtDue(due)} και πάτα «Έκανα τη μεταβίβαση».`
       : canNow ? `Θα σου στείλει τον ΑΦΜ του ${fmtDue(due)}.` : "Θα σε ειδοποιήσουμε όταν ανοίξει η μεταβίβαση."),
     tag: `seat-${o._id}`,
   });
@@ -580,10 +580,10 @@ export async function adminOp(op, a = {}) {
     const m = (await matches()).get(o.matchId);
     const close = fmtTime(cutoffOf(o.matchStart));
     const n = o.step === "transfer"
-      ? { to: o.ownerId, title: "Κάνε τη μεταβίβαση", body: `Ο @${await nickOf(c, o.recipientId)} περιμένει το εισιτήριο για ${titleOf(m)}. Κάν' τη στο Gov.gr Wallet και πάτα «Το μεταβίβασα» ως τις ${close}.` }
+      ? { to: o.ownerId, title: "Κάνε τη μεταβίβαση", body: `Ο @${await nickOf(c, o.recipientId)} περιμένει το εισιτήριο για ${titleOf(m)}. Κάν' τη στο Gov.gr Wallet και πάτα «Έκανα τη μεταβίβαση» ως τις ${close}.` }
       : o.step === "afm"
         ? { to: o.recipientId, title: "Στείλε τον ΑΦΜ σου", body: `Για τη θέση σου στο ${titleOf(m)}. Οι μεταβιβάσεις κλείνουν στις ${close}.` }
-        : { to: o.recipientId, title: "Πήρες το εισιτήριο;", body: "Αποδέξου το στο Gov.gr Wallet και πάτα «Το πήρα»." };
+        : { to: o.recipientId, title: "Πήρες το εισιτήριο;", body: "Άνοιξε το Gov.gr Wallet → Εισιτήρια → Αιτήματα και πάτα «Αποδοχή»." };
     const sent = await notify(c, [n.to], { title: n.title, body: n.body, tag: `seat-${o._id}` });
     return { ok: true, text: sent ? `Στάλθηκε υπενθύμιση στον @${await nickOf(c, n.to)}.` : `Ο @${await nickOf(c, n.to)} δεν έχει ενεργές ειδοποιήσεις· δεν στάλθηκε τίποτα.` };
   }
@@ -628,7 +628,7 @@ async function doAfm(c, o, afm) {
   if (!r.modifiedCount) return false;
   await notify(c, [o.ownerId], {
     title: `Ο @${await nickOf(c, o.recipientId)} έστειλε τον ΑΦΜ του`,
-    body: `Κάνε τη μεταβίβαση στο Gov.gr Wallet ${fmtDue(due)}.`,
+    body: `Κάνε τη μεταβίβαση στο Gov.gr Wallet ${fmtDue(due)} και πάτα «Έκανα τη μεταβίβαση».`,
     tag: `seat-${o._id}`,
   });
   return true;
@@ -683,7 +683,7 @@ async function runTimers(c) {
       // Ο ΑΦΜ υπάρχει από τη λίστα: κατευθείαν στη μεταβίβαση.
       const due = transferDue(now, o.matchStart, !(await hasPush(c, o.ownerId)));
       const r = await c.offers.updateOne({ _id: o._id, step: "wait" }, { $set: { step: "transfer", afm: cl.afm, due, sent: {}, updated: nowD } });
-      if (r.modifiedCount) await notify(c, [o.ownerId], { title: "Άνοιξε η μεταβίβαση", body: `Κάνε τη μεταβίβαση για ${titleOf(m)} στον ΑΦΜ του @${await nickOf(c, o.recipientId)} ${fmtDue(due)}.`, tag: `seat-${o._id}` });
+      if (r.modifiedCount) await notify(c, [o.ownerId], { title: "Άνοιξε η μεταβίβαση", body: `Κάνε τη μεταβίβαση για ${titleOf(m)} στον ΑΦΜ του @${await nickOf(c, o.recipientId)} ${fmtDue(due)} και πάτα «Έκανα τη μεταβίβαση».`, tag: `seat-${o._id}` });
       continue;
     }
     const due = afmDue(now, o.matchStart, !(await hasPush(c, o.recipientId)));
@@ -699,7 +699,7 @@ async function runTimers(c) {
     for (const o of soon) {
       if (!(await once(c, o._id, `remind_${o.step}`))) continue;
       if (o.step === "afm") await notify(c, [o.recipientId], { title: "Μην ξεχάσεις τον ΑΦΜ", body: `Στείλε τον ΑΦΜ σου ${fmtDue(o.due)}, αλλιώς η θέση πάει στον επόμενο.`, tag: `seat-${o._id}` });
-      if (o.step === "transfer") await notify(c, [o.ownerId], { title: "Μην ξεχάσεις τη μεταβίβαση", body: `Κάνε τη μεταβίβαση στο Gov.gr Wallet ${fmtDue(o.due)}.`, tag: `seat-${o._id}` });
+      if (o.step === "transfer") await notify(c, [o.ownerId], { title: "Μην ξεχάσεις τη μεταβίβαση", body: `Κάνε τη μεταβίβαση στο Gov.gr Wallet ${fmtDue(o.due)} και πάτα «Έκανα τη μεταβίβαση».`, tag: `seat-${o._id}` });
       if (o.step === "accept") await notify(c, [o.recipientId], { title: "Αποδέξου το εισιτήριο", body: "Άνοιξε το Gov.gr Wallet → Εισιτήρια → Αιτήματα και πάτα «Αποδοχή».", tag: `seat-${o._id}` });
     }
   }

@@ -220,7 +220,7 @@ async function txOverview(db) {
     for (const o of m.offers) {
       const due = o.due ? new Date(o.due).getTime() : 0;
       if (o.status === "assigned" && o.step === "transfer" && o.late) attention.push({ level: "high", nt: m.nt, offer: o.id, kind: "late-owner",
-        text: `Ο κάτοχος @${o.owner} δεν έχει πατήσει «Το μεταβίβασα» για τον @${o.recipient}. Ο @${o.recipient} μπήκε πρώτος στη λίστα· αν ο κάτοχος τη στείλει ως τις ${closeAt(m.start)}, την κρατά.` });
+        text: `Ο κάτοχος @${o.owner} δεν έχει πατήσει «Έκανα τη μεταβίβαση» για τον @${o.recipient}. Ο @${o.recipient} μπήκε πρώτος στη λίστα· αν ο κάτοχος τη στείλει ως τις ${closeAt(m.start)}, την κρατά.` });
       else if (o.status === "assigned" && o.step === "afm" && due && due - now < H) attention.push({ level: "mid", nt: m.nt, offer: o.id, kind: "afm-soon", text: `Ο @${o.recipient} δεν έχει στείλει ΑΦΜ (λήγει σύντομα)` });
     }
     if (free.length && !waiting.length && start - now < 48 * H) attention.push({ level: "low", nt: m.nt, kind: "free", text: `${free.length} ελεύθερ${free.length === 1 ? "η θέση" : "ες θέσεις"} χωρίς κανέναν στη λίστα` });

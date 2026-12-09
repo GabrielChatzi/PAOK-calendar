@@ -983,7 +983,7 @@ function offerCard(o) {
           ? `Ψάχνουμε άλλη θέση για τον @${esc(o.recipient)}. Αν προλαβαίνεις, κάνε τη μεταβίβαση τώρα· αλλιώς η θέση σου θα πάει στον επόμενο μόλις του βρεθεί άλλη.`
           : `Έληξε ο χρόνος. Έχεις άλλη 1 ώρα, ${esc(dueText(o.due))}.`}</p></div>` : "";
     const s3 = step(o.step === "transfer" ? "now" : "todo", 3, "Κάνε τη μεταβίβαση στο Gov.gr Wallet",
-      o.step === "transfer" ? `${o.late ? "" : dueLine(o.due)}<p class="small" style="margin:4px 0 8px">Εισιτήρια › το διαρκείας σου › [⋮] › Μεταβίβαση, και επικόλλησε τον ΑΦΜ.</p>
+      o.step === "transfer" ? `${o.late ? "" : dueLine(o.due)}<p class="small" style="margin:4px 0 8px">Εισιτήρια › το διαρκείας σου › [⋮] › Μεταβίβαση, και επικόλλησε τον ΑΦΜ. Μετά γύρνα εδώ και πάτα <strong>«Έκανα τη μεταβίβαση»</strong>, για να ειδοποιηθεί ο @${esc(o.recipient)} να την αποδεχτεί.</p>
         <a class="btn" href="${WALLET}" target="_blank" rel="noopener">Άνοιγμα Gov.gr Wallet ${ICON.ext}</a>${lateBox}` : "");
     return `<div class="card">${head(o.step === "wait" ? "Κανονίστηκε" : o.late ? "Αργεί!" : "Σε εξέλιξη", o.step === "wait" ? "ok" : "warn")}
       <ol class="steps">

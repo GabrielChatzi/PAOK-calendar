@@ -427,6 +427,20 @@ $("#who").addEventListener("click", async () => {
   location.hash = "#/settings";
 });
 
+// ---------- Χωρίς ειδοποιήσεις ενώ είναι στη λίστα ----------
+// Όποιος περιμένει θέση χωρίς ειδοποιήσεις (σε καμία συσκευή) έχει μόνο 1 ώρα να στείλει ΑΦΜ όταν του
+// βρεθεί θέση (AFM_QUICK στο api/tx.js). Του το λέμε καθαρά σε κάθε οθόνη, με το πώς τις ανοίγει.
+function pushWarn() {
+  if (!token || pushOn || !mine?.user || mine.user.push) return "";
+  const n = (mine.claims || []).filter((c) => c.status === "waiting").length;
+  if (!n) return "";
+  const how = isIOS && !standalone
+    ? `Στο iPhone οι ειδοποιήσεις δουλεύουν μόνο από την εφαρμογή: <strong>Κοινοποίηση → Προσθήκη στην οθόνη Αφετηρίας</strong>, άνοιξέ την από εκεί (μπαίνεις με το PIN σου) και πάτα «Ειδοποιήσεις».`
+    : `Πάτα «Ενεργοποίηση» και επίτρεψε τις ειδοποιήσεις.`;
+  return `<div class="info warn" style="margin:10px 0">${ICON.info}<div><p><strong>Είσαι σε ${n === 1 ? "λίστα" : n + " λίστες"} χωρίς ειδοποιήσεις.</strong> Όταν σου βρεθεί θέση θα έχεις μόνο <strong>1 ώρα</strong> να στείλεις τον ΑΦΜ σου, αλλιώς πάει στον επόμενο. ${how}</p>
+    ${isIOS && !standalone ? "" : `<button class="btn solid" type="button" data-act="pushon" style="margin-top:8px">${ICON.bell} Ενεργοποίηση</button>`}</div></div>`;
+}
+
 // ---------- PIN ----------
 // Όσοι γράφτηκαν πριν το PIN ορίζουν ένα από τη συσκευή όπου είναι ήδη μέσα.
 const pinNudge = () => token && mine?.user && !mine.user.hasPin
@@ -542,6 +556,11 @@ document.addEventListener("click", async (e) => {
   e.preventDefault();
   const act = b.dataset.act;
   if (b.dataset.confirm && !confirm(b.dataset.confirm)) return;
+  if (act === "pushon") {
+    try { await enablePush(); toast("Οι ειδοποιήσεις άνοιξαν. Θα μάθεις αμέσως όταν σου βρεθεί θέση."); if (mine?.user) mine.user.push = true; render(); }
+    catch (err) { toast(err.message); }
+    return;
+  }
   if (act === "copy") {
     try { await navigator.clipboard.writeText(b.dataset.value); toast("Ο ΑΦΜ αντιγράφηκε."); } catch { toast("Δεν έγινε αντιγραφή· σημείωσέ τον."); }
     return;
@@ -709,8 +728,8 @@ async function viewHome(section) {
       ${ICON.chev}
     </a>`;
   }).join("");
-  const nudges = pinNudge() + (token && !pushOn
-    ? `<div class="nudge"><p>Ενεργοποίησε τις <strong>ειδοποιήσεις</strong>: όταν σου βρεθεί θέση, έχεις περιορισμένο χρόνο να απαντήσεις.</p><a class="btn" href="#/settings">${ICON.bell} Ειδοποιήσεις</a></div>` : "");
+  const nudges = pinNudge() + (pushWarn() || (token && !pushOn
+    ? `<div class="nudge"><p>Ενεργοποίησε τις <strong>ειδοποιήσεις</strong>: όταν σου βρεθεί θέση, έχεις περιορισμένο χρόνο να απαντήσεις.</p><a class="btn" href="#/settings">${ICON.bell} Ειδοποιήσεις</a></div>` : ""));
   $("#view").innerHTML = `${tabs(section)}
     <div class="info">${ICON.info}<p>Μπες στη <strong>λίστα</strong> ενός αγώνα για μία θύρα ή για οποιαδήποτε. Όποιος δηλώσει πρώτος παίρνει την επόμενη θέση που θα δοθεί. Η μεταβίβαση γίνεται στο Gov.gr Wallet, έως <strong>${cutoffHours} ώρες πριν</strong> τη σέντρα.</p></div>
     ${FREE_NOTE("margin-top:10px")}
@@ -773,6 +792,7 @@ async function viewMatch(id) {
     <h2 style="margin-top:0">${esc(title(m))}</h2>
     <p class="muted" style="margin-top:-4px">${esc(when(m))} · ${esc(m.venue || "")}</p>
     ${FREE_NOTE("margin:12px 0")}
+    ${pushWarn()}
     ${shut ? `<div class="info warn">${ICON.info}<p>Έκλεισαν οι μεταβιβάσεις για αυτόν τον αγώνα (γίνονται έως ${cutoffHours} ώρες πριν).</p></div>`
       : `<div class="info">${ICON.info}<p>Μεταβίβαση ${esc(deadlineText(m))}.${blocker(m) ? ` Ανοίγει ${esc(waitText(m))}· η θέση κανονίζεται από τώρα.` : ""}${data.seekers ? ` · ${data.seekers} στη λίστα.` : ""}</p></div>`}
     ${box}
@@ -990,7 +1010,8 @@ async function viewMine() {
   const claims = (mine?.claims || []).filter((c) => recent(c.matchId));
   $("#view").innerHTML = `${tabs("mine")}
     ${pinNudge()}
-    ${!pushOn ? `<div class="nudge" style="margin-bottom:6px"><p>Ενεργοποίησε τις ειδοποιήσεις: κάθε βήμα έχει περιορισμένο χρόνο.</p><a class="btn" href="#/settings">${ICON.bell} Ειδοποιήσεις</a></div>` : ""}
+    ${pushWarn()}
+    ${!pushOn && !pushWarn() ? `<div class="nudge" style="margin-bottom:6px"><p>Ενεργοποίησε τις ειδοποιήσεις: κάθε βήμα έχει περιορισμένο χρόνο.</p><a class="btn" href="#/settings">${ICON.bell} Ειδοποιήσεις</a></div>` : ""}
     ${FREE_NOTE("margin:10px 0")}
     <p class="label">Ψάχνω</p>
     ${claims.map(claimCard).join("") || `<p class="empty">Δεν είσαι σε καμία λίστα. Διάλεξε αγώνα από το <a href="#/football">ποδόσφαιρο</a> ή το <a href="#/basketball">μπάσκετ</a>.</p>`}

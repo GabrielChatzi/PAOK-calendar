@@ -65,3 +65,11 @@ test("PIN: 6 ψηφία, όχι ίδια ή διαδοχικά· scrypt με sal
   assert.ok(!tx.pinOk("482914", h));
   assert.ok(!tx.pinOk("482913", "παλιό"));
 });
+
+test("ΑΦΜ: 1 ενεργή ώρα για όποιον δεν έχει ειδοποιήσεις, αντί για το κανονικό βήμα", () => {
+  const now = Date.parse("2026-12-09T09:00:00Z"); // 11:00 ώρα Ελλάδας
+  const start = "2026-12-13T17:30:00Z";
+  const quick = tx.afmDue(now, start, true).getTime(), normal = tx.afmDue(now, start).getTime();
+  assert.equal(quick - now, 3600e3);
+  assert.ok(normal > quick);
+});

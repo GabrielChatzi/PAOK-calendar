@@ -104,12 +104,16 @@ export function addActive(t, ms) {
   return t;
 }
 const cutoffOf = (start) => new Date(start).getTime() - CUTOFF;
-function afmDue(now, start) {
+// Χωρίς ειδοποιήσεις ο παραλήπτης δεν μαθαίνει ότι βρέθηκε θέση· για να μη μένει «κλεισμένη» ώρες,
+// έχει 1 ενεργή ώρα (AFM_QUICK) αντί για STEP, και μετά πάει στον επόμενο.
+const AFM_QUICK = HOUR;
+export function afmDue(now, start, quick = false) {
   const cut = cutoffOf(start);
-  let due = Math.min(addActive(now, STEP), cut - AFM_BEFORE_CUTOFF);
+  let due = Math.min(addActive(now, quick ? AFM_QUICK : STEP), cut - AFM_BEFORE_CUTOFF);
   if (due < now + 20 * MIN) due = Math.min(now + 20 * MIN, cut - 15 * MIN); // παράδοση της τελευταίας στιγμής
   return new Date(due);
 }
+const hasPush = async (c, userId) => (await c.push.countDocuments({ userId }, { limit: 1 })) > 0;
 const transferDue = (now, start) => new Date(Math.min(addActive(now, STEP), cutoffOf(start)));
 const acceptDue = (now, start) => new Date(Math.min(addActive(now, STEP), new Date(start).getTime() - HOUR));
 
@@ -358,7 +362,7 @@ async function assign(c, o, cl, m) {
   if (!claim) return false;
   const canNow = await transferable(o.matchId, o.section);
   const step = canNow ? "afm" : "wait";
-  const due = canNow ? afmDue(now.getTime(), o.matchStart) : null;
+  const due = canNow ? afmDue(now.getTime(), o.matchStart, !(await hasPush(c, claim.userId))) : null;
   const res = await c.offers.findOneAndUpdate({ _id: o._id, status: "open" }, {
     $set: { status: "assigned", recipientId: claim.userId, claimId: claim._id, step, due, late: false, rescued: false, sent: {}, updated: now },
     $unset: { afm: "" },
@@ -573,7 +577,7 @@ async function runTimers(c) {
   // 1. Άνοιξε η μεταβίβαση για αγώνα που περίμενε: ο παραλήπτης στέλνει ΑΦΜ.
   for (const o of await c.offers.find({ status: "assigned", step: "wait" }).limit(200).toArray()) {
     if (!(await transferable(o.matchId, o.section))) continue;
-    const due = afmDue(now, o.matchStart);
+    const due = afmDue(now, o.matchStart, !(await hasPush(c, o.recipientId)));
     const r = await c.offers.updateOne({ _id: o._id, step: "wait" }, { $set: { step: "afm", due, sent: {}, updated: nowD } });
     if (r.modifiedCount) {
       const m = (await matches()).get(o.matchId);
@@ -927,7 +931,7 @@ const actions = {
     const stepOf = (o) => ({ step: o.step || null, due: o.due || null, late: Boolean(o.late), rescued: Boolean(o.rescued) });
 
     return {
-      user: { nick: me.nick, prefs: { football: prefGate(me, "football"), basketball: prefGate(me, "basketball") }, devices, hasPin: Boolean(me.pinHash) },
+      user: { nick: me.nick, prefs: { football: prefGate(me, "football"), basketball: prefGate(me, "basketball") }, devices, hasPin: Boolean(me.pinHash), push: await hasPush(c, me._id) },
       offers: offers.map((o) => ({
         id: o._id, matchId: o.matchId, ...seatOf(o), note: o.note || "", status: o.status, ...stepOf(o),
         deadline: deadlineOf(o.matchStart),

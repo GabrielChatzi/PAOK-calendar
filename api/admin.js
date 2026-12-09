@@ -180,6 +180,7 @@ async function txOverview(db) {
   const all = await db.collection("tx_users").find({ demo: { $ne: true } },
     { projection: { nick: 1, created: 1, tokens: 1, loginUntil: 1, pinHash: 1, pinLockUntil: 1, blocked: 1 } }).sort({ created: -1 }).toArray();
   const users = new Map(all.map((u) => [u._id, u]));
+  const withPush = new Set(await db.collection("tx_push").distinct("userId"));
   const nick = (id) => (id ? (users.get(id)?.nick || "—") : "");
   const byMatch = {};
   const slot = (o) => (byMatch[o.matchId] ??= { nt: o.matchId, section: o.section, start: o.matchStart, offers: [], claims: [] });
@@ -192,7 +193,7 @@ async function txOverview(db) {
   }
   for (const c of claims) {
     slot(c).claims.push({
-      id: c._id, nick: nick(c.userId), gate: c.gate || "", status: c.status, rescued: Boolean(c.rescued), priority: c.priority, created: c.created, updated: c.updated,
+      id: c._id, nick: nick(c.userId), push: withPush.has(c.userId), gate: c.gate || "", status: c.status, rescued: Boolean(c.rescued), priority: c.priority, created: c.created, updated: c.updated,
     });
   }
   const matches = Object.values(byMatch).sort((a, b) => new Date(a.start) - new Date(b.start));
@@ -257,6 +258,7 @@ async function txOverview(db) {
     noPin: all.filter((u) => !u.pinHash).length, blocked: all.filter((u) => u.blocked).length,
     given, done, rate: given ? Math.round((100 * done) / given) : 0,
     waitingNow: claims.filter((c) => c.status === "waiting" && new Date(c.matchStart).getTime() > now).length,
+    waitingNoPush: claims.filter((c) => c.status === "waiting" && new Date(c.matchStart).getTime() > now && !withPush.has(c.userId)).length,
     freeNow: offers.filter((o) => o.status === "open" && new Date(o.matchStart).getTime() > now).length,
     inProgress: offers.filter((o) => ["assigned", "transferred"].includes(o.status) && new Date(o.matchStart).getTime() > now).length,
     claimsDone: cs.done || 0, expired: (cs.expired || 0) + (cs.timedout || 0),

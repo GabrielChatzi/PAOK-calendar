@@ -23,8 +23,8 @@ jobs:
               t = re.sub(r"<br\s*/?>|</p>|</div>|</li>|</tr>", "\n", t)
               return re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
           out = open("probe/result.txt", "w")
-          pages = ["https://koe.org.gr/page/eidiki-prokirixi-agonon-idatosfairisis-neon-ginaikon-k20-a-fasi-2027"]
-          pdfs = set()
+          pages = ["https://koe.org.gr/sports/water-polo"]
+          pdfs = {"https://koe.org.gr/uploads/docs/26-%CF%85%CE%B4-%CE%B5%CE%B9%CE%B4-%CF%80%CF%81%CE%BF%CE%BA%CE%B7%CF%81%CF%85%CE%BE%CE%B7-%CE%B5%CF%86%CE%B7%CE%B2%CF%89%CE%BD-%CE%BA18-2026-26-%CE%B1-%CF%86%CE%B1%CF%83%CE%B7-091226pdf-783ea.pdf"}
           for p in pages:
               try:
                   b = get(p)
@@ -35,7 +35,7 @@ jobs:
                   i = t.find("ΥΔΑΤΟΣΦΑΙΡΙΣΗ") if "article" in p else 0
                   out.write("TEXT:\n" + re.sub(r"\n\s*\n+", "\n", t[max(0,i-200):i+15000]) + "\n")
                   for l in links:
-                      if ".pdf" in l.lower():
+                      if False:
                           l = urllib.parse.quote(html.unescape(l), safe=":/"); pdfs.add(l if l.startswith("http") else "https://koe.org.gr" + l)
               except Exception as e:
                   out.write(f"===== {p} ERR {e}\n")

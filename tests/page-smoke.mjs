@@ -17,7 +17,7 @@ const server = http.createServer((req, res) => {
 const base = `http://localhost:${server.address().port}/`;
 
 const routes = ["#/", "#/privacy", "#/football", "#/basketball/standings", "#/volley/results", "#/waterpolo-women/follow",
-  "#/notifications", "#/calendars", "#/app", "#/program", "#/sports", "#/history", "#/profile"];
+  "#/notifications", "#/calendars", "#/app", "#/program", "#/sports", "#/sports/players", "#/history", "#/profile"];
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const errors = [];
@@ -26,6 +26,11 @@ await page.route(/\/api\/|_vercel|fonts\.g/, (r) => r.abort());
 const data = JSON.parse(fs.readFileSync(path.join(root, "matches.json"), "utf8"));
 const someMatch = data.matches.find((m) => m.live) || data.matches[0];
 routes.push(`#/m/${someMatch.nt}`);
+// Σελίδα αθλητή, αν υπάρχει players.json (players.py).
+if (fs.existsSync(path.join(root, "players.json"))) {
+  const pl = JSON.parse(fs.readFileSync(path.join(root, "players.json"), "utf8")).players || [];
+  if (pl.length) routes.push(`#/a/${pl[0].id}`);
+}
 let failed = 0;
 for (const r of routes) {
   await page.goto(base + r);

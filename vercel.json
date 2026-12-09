@@ -41,8 +41,16 @@
       "destination": "/api/data?f=crests/:f"
     },
     {
-      "source": "/:name(matches|standings|status|events|trophies).json",
+      "source": "/:name(matches|standings|status|events|trophies|players).json",
       "destination": "/api/data?f=:name.json"
+    },
+    {
+      "source": "/athletes-sitemap.xml",
+      "destination": "/api/data?f=athletes-sitemap.xml"
+    },
+    {
+      "source": "/athlites/:id",
+      "destination": "/api/athlete?id=:id"
     },
     {
       "source": "/paok.ics",

@@ -24,6 +24,7 @@ import urllib.request
 from pathlib import Path
 
 import notify
+import players
 
 POLL_SECONDS = 20  # οι πηγές (και το CDN του api/live.js, 15'') αντέχουν· το τελικό φεύγει σε ~40''
 FAIL_ALERT = 15   # τόσες συνεχόμενες αποτυχίες μιας πηγής (~5') → ειδοποίηση λειτουργίας
@@ -346,6 +347,36 @@ def events(m: dict, old: dict | None, new: dict) -> list[tuple[str, str]]:
     return out
 
 
+# Τμήματα με live γκολ και σκόρερ (ESPN) → πρόθεμα του id αθλητή (βλ. players.py).
+ATHLETE_CODE = {"football": "f", "football-women": "f"}
+
+
+def athlete_goals(m: dict, old: dict | None, new: dict) -> list[tuple[str, str, str, str]]:
+    """Τα νέα γκολ του ΠΑΟΚ με σκόρερ, για όσους ακολουθούν τον αθλητή (θέμα p:<id>:live):
+    (τίτλος του γκολ όπως στο events(), id, όνομα, λεπτό). Χωρίς τα αυτογκόλ."""
+    code = ATHLETE_CODE.get(m.get("section", ""))
+    if old is None or not code or m["live"]["src"] != "espn" or new["state"] not in ("in", "post"):
+        return []
+    manual = players.load_manual()
+    seen = {g["id"] for g in old.get("goals", [])}
+    running = {"home": old.get("home", 0), "away": old.get("away", 0)}
+    e = notify.EMOJI.get(m["section"], "")
+    out = []
+    for g in new.get("goals", []):  # ίδια σειρά και ίδιο σκορ με το events(), ώστε να ταιριάζει το κλειδί «once»
+        if g["id"] in seen:
+            continue
+        running["home" if g.get("home") else "away"] += 1
+        if running["home"] > new["home"] or running["away"] > new["away"]:
+            running = {"home": new["home"], "away": new["away"]}
+        if "PAOK" not in g["team"].upper() or "(αυτογκόλ)" in g["text"]:
+            continue
+        name = g["text"].replace(" (πέναλτι)", "").strip()
+        pid = players.canonical(players.athlete_id(code, name), manual)
+        if pid and name:
+            out.append((f"{e} ΓΚΟΛ ΤΟΥ ΠΑΟΚ! {score_text(m, running)}", pid, name, g["clock"]))
+    return out
+
+
 def once_key(m: dict, title: str, final: bool) -> str | None:
     """Κλειδί για ειδοποιήσεις που πρέπει να φτάσουν μία φορά σε κάθε συσκευή (βλ. api/push.js):
     το τελικό, η έναρξη (και του 2ου ημιχρόνου), κάθε γκολ (και ακυρωμένο γκολ) με το σκορ του, το ημίχρονο και το τέλος κάθε
@@ -497,6 +528,11 @@ def main() -> int:
             if (old and old["state"] == "pre" and new["state"] == "in" and not (new["home"] or new["away"])
                     and now < dt.datetime.fromisoformat(m["start"]) - EARLY_START):
                 new = old
+            # Πρώτα σε όσους ακολουθούν τον σκόρερ, με το ίδιο κλειδί «once» με το γκολ του αγώνα: όποιος
+            # ακολουθεί και τον αγώνα παίρνει μόνο αυτή.
+            for title, pid, name, clock in athlete_goals(m, old, new):
+                notify._push([f"p:{pid}:live"], f"⚽ ΓΚΟΛ! {name}", " · ".join(x for x in (clock, title.split("! ", 1)[-1]) if x),
+                             f"/#/m/{m['nt']}", once=once_key(m, title, False))
             for title, message in events(m, old, new):
                 final = old is not None and old["state"] != "post" and new["state"] == "post" and "Τελικό" in title
                 # Το τελικό πηγαίνει και στο θέμα «result» του αγώνα.

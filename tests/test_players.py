@@ -1,0 +1,103 @@
+import datetime as dt
+import unittest
+from unittest import mock
+
+import players
+
+
+SECTIONS = {"football": {"key": "football", "sport": "Ποδόσφαιρο"}, "football-u19": {"key": "football-u19", "sport": "Ποδόσφαιρο", "academy": True},
+            "basketball": {"key": "basketball", "sport": "Μπάσκετ"}}
+
+
+def match(**kw):
+    m = {"section": "football", "uid": "football-espn-1", "nt": "0123456789", "home": "ΠΑΟΚ", "away": "Άρης", "paokHome": True,
+         "score": "2-0", "competition": "Super League", "start": "2026-12-01T19:00:00+02:00", "live": {"src": "espn", "league": "gre.1", "id": "1"}}
+    m.update(kw)
+    return m
+
+
+class PlayersTest(unittest.TestCase):
+    def test_slug_and_norm(self):
+        self.assertEqual(players.slug("Λευτέρης Τσάκωνας"), "levteris-tsakonas")
+        self.assertEqual(players.slug("Giannis Konstantelias"), "giannis-konstantelias")
+        self.assertEqual(players.athlete_id("b", "K. Mitoglou"), "b-k-mitoglou")
+        self.assertEqual(players.norm("Κ. Μήτογλου"), "κ μητογλου")
+
+    def test_el_name(self):
+        self.assertEqual(players.el_name("MITOGLOU, KONSTANTINOS"), "K. Mitoglou")
+
+    def test_medal_lines(self):
+        ev = {"title": "Πανελλήνιο", "results": "🏆 1η θέση ομαδικά\n🥇🥉 Νικόλαος Κουλουκουριώτης – -88kg (Πρωταθλητής Ελλάδος)\n"
+                                                 "🥈 Δημήτρης Παπαδημητρίου (100μ. T36)\n🥇 Ελευθεριάδου Ελένη (-57kg, U12)\n🥉 Ομαδικό 4x100"}
+        got = players.medal_lines(ev)
+        self.assertEqual([(x["name"], x["medals"], x["what"]) for x in got], [
+            ("Νικόλαος Κουλουκουριώτης", "🥇🥉", "-88kg (Πρωταθλητής Ελλάδος)"),
+            ("Δημήτρης Παπαδημητρίου", "🥈", "100μ. T36")])
+        self.assertEqual(players.medal_lines({"title": "Πανελλήνιο Παίδων", "results": "🥇 Γιώργος Παπάς"}), [])
+
+    def test_goals_rows_skip_own_goals(self):
+        m = match(goals={"home": [{"min": "3", "name": "Α"}, {"min": "9", "name": "Α"}, {"min": "50", "name": "Β", "og": True}], "away": []})
+        self.assertEqual(players.goals_rows(m), [{"name": "Α", "no": "", "st": False, "s": {"g": 2}}])
+
+    def test_update_boxes_and_build(self):
+        now = dt.datetime(2026, 12, 2, 12, tzinfo=dt.timezone.utc)
+        rows = [{"name": "Giannis Konstantelias", "no": "65", "st": True, "s": {"g": 1}}]
+        ms = [match(), match(uid="u19", section="football-u19", nt="1111111111"),
+              match(uid="fut", start="2026-12-02T13:30:00+02:00", score="")]
+        boxes = {}
+        with mock.patch.object(players, "fetch_rows", return_value=(rows, "espn")) as f:
+            fresh = players.update_boxes(ms, SECTIONS, boxes, now)
+            self.assertEqual(f.call_count, 1)  # όχι ακαδημίες, όχι αγώνες χωρίς σκορ
+            self.assertEqual(fresh, ["football-espn-1"])
+            # Δεύτερη φορά: δεν ξαναζητιέται.
+            self.assertEqual(players.update_boxes(ms, SECTIONS, boxes, now), [])
+            self.assertEqual(f.call_count, 1)
+        manual = {"merge": {}, "names": {}, "hide": set()}
+        d = players.build(boxes, {"events": [{"id": "e1", "sport": "athletics", "title": "Πανελλήνιο", "start": "2026-06-01",
+                                               "results": "🥇 Πολυζώης Ρήγας – 200m"}], "sports": [{"key": "athletics", "name": "Στίβος"}]},
+                          SECTIONS, manual)
+        by = {p["id"]: p for p in d["players"]}
+        self.assertEqual(by["f-giannis-konstantelias"]["tot"], {"apps": 1, "starts": 1, "g": 1})
+        self.assertEqual(by["f-giannis-konstantelias"]["m"][0]["opp"], "Άρης")
+        self.assertEqual(by["athletics-polyzois-rigas"]["tot"]["gold"], 1)
+        # Συγχώνευση και απόκρυψη από το players_manual.json.
+        manual = {"merge": {"f-giannis-konstantelias": "f-konstantelias"}, "names": {"f-konstantelias": "Κωνσταντέλιας"}, "hide": {"athletics-polyzois-rigas"}}
+        d = players.build(boxes, {}, SECTIONS, manual)
+        self.assertEqual([(p["id"], p["name"]) for p in d["players"]], [("f-konstantelias", "Κωνσταντέλιας")])
+
+    def test_failed_source_retries_then_keeps_scorers(self):
+        now = dt.datetime(2026, 12, 2, 12, tzinfo=dt.timezone.utc)
+        m = match(goals={"home": [{"min": "3", "name": "Α"}, {"min": "9", "name": "Β"}], "away": []})
+        boxes = {}
+        with mock.patch.object(players, "fetch_rows", return_value=(None, "espn")) as f:
+            players.update_boxes([m], SECTIONS, boxes, now)
+            self.assertEqual(boxes[m["uid"]]["via"], "goals")
+            players.update_boxes([m], SECTIONS, boxes, now + dt.timedelta(hours=1))
+            self.assertEqual(f.call_count, 1)  # περιμένει πριν ξαναδοκιμάσει
+            players.update_boxes([m], SECTIONS, boxes, now + dt.timedelta(hours=11))
+            self.assertEqual(f.call_count, 2)
+
+    def test_line_text(self):
+        self.assertEqual(players.line_text({"g": 2, "a": 1}, "Ποδόσφαιρο"), "2 γκολ, 1 ασίστ")
+        self.assertEqual(players.line_text({"pts": 1}, "Μπάσκετ"), "1 πόντος")
+
+
+if __name__ == "__main__":
+    unittest.main()
+
+
+class LiveAthleteGoalsTest(unittest.TestCase):
+    def test_new_paok_goal(self):
+        import live
+        m = match()
+        old = {"state": "in", "home": 0, "away": 0, "goals": []}
+        new = {"state": "in", "home": 1, "away": 1, "goals": [
+            {"id": "1", "clock": "12'", "team": "PAOK Salonika", "home": True, "text": "Giannis Konstantelias (πέναλτι)"},
+            {"id": "2", "clock": "30'", "team": "Aris", "home": False, "text": "Someone"}]}
+        got = live.athlete_goals(m, old, new)
+        self.assertEqual(got, [("⚽ ΓΚΟΛ ΤΟΥ ΠΑΟΚ! " + live.score_text(m, {"home": 1, "away": 0}), "f-giannis-konstantelias",
+                                "Giannis Konstantelias", "12'")])
+        # Ίδιο κλειδί «once» με την ειδοποίηση του αγώνα.
+        titles = [t for t, _ in live.events(m, old, new)]
+        self.assertIn(got[0][0], titles)
+        self.assertEqual(live.athlete_goals(m, None, new), [])

@@ -381,6 +381,40 @@ class Koe(unittest.TestCase):
         self.assertTrue(m.uid.startswith("waterpolo-women-u20-koe-"))
         self.assertIn("waterpolo-women-u20", b.SOURCES)
 
+    K18 = """                             ΕΙΔΙΚΗ ΠΡΟΚΗΡΥΞΗ                      ΕΦΗΒΩΝ K18
+                              ΥΔΑΤΟΣΦΑΙΡΙΣΗΣ                         Α΄ ΦΑΣΗ
+                                                                              09/12/2026
+                        ΑΓΩΝΙΣΤΙΚΟ ΠΡΟΓΡΑΜΜΑ
+3ος ΟΜΙΛΟΣ / ΘΕΣ/ΚΗ:
+ΚΟΛΥΜΒΗΤΗΡΙΟ ΝΕΑΠΟΛΗΣ
+  13    1 η    Κυ 27/12 16:00       ΠΑΟΚ              ΟΥΚ ΒΟΛΟΥ
+  14    1η     Κυ 27/12 17:30       ΟΦΘ               ΑΟ Π. ΦΑΛΗΡΟΥ
+  15    2η     Δε 28/12 09:00       ΠΑΟΚ              ΑΟ Π. ΦΑΛΗΡΟΥ
+  18    3 η    Δε 28/12 18:00       ΟΦΘ               ΠΑΟΚ
+"""
+
+    def test_u18_page_without_prokirixi(self):
+        """Η σελίδα των Εφήβων Κ18 (9/12/2026) δεν έχει «prokirixi» στη διεύθυνση."""
+        import build_calendars as b
+        import tempfile
+        from pathlib import Path
+        url = "https://koe.org.gr/page/efivon-k18-protathlima-2025-26"
+        pages = {"https://koe.org.gr/sports/water-polo": f'<a href="{url}">ΕΦΗΒΩΝ K18/ΠΡΩΤΑΘΛΗΜΑ 2027</a>' + self.LISTING,
+                 url: '<a href="https://koe.org.gr/uploads/docs/k18-091226pdf-783ea.pdf">ΕΙΔΙΚΗ ΠΡΟΚΗΡΥΞΗ</a>'}
+        with tempfile.TemporaryDirectory() as d:
+            with mock.patch.object(b, "KOE_STATE", Path(d) / "koe.json"), mock.patch.object(b, "fetch", lambda u: pages[u]), \
+                    mock.patch.object(b, "epesth_pdf_text", lambda u: self.K18):
+                self.assertEqual(b.koe_pages("waterpolo-u18"), [url])
+                self.assertEqual(b.koe_pages("waterpolo-u16"), [])
+                ms = sorted(b.koe_matches("waterpolo-u18", dt.date(2026, 12, 9)), key=lambda m: m.start())
+        self.assertEqual([(m.day, m.time, m.home, m.away) for m in ms], [
+            (dt.date(2026, 12, 27), dt.time(16), b.PAOK, "ΟΥΚ Βόλου"),
+            (dt.date(2026, 12, 28), dt.time(9), b.PAOK, "Παλαιό Φάληρο"),
+            (dt.date(2026, 12, 28), dt.time(18), "ΟΦ Θεσσαλονίκης", b.PAOK)])
+        self.assertEqual(ms[0].round, "Α' φάση, 3ος όμιλος, 1η αγωνιστική")
+        # Η ίδια προκήρυξη τον επόμενο χρόνο (παλιά σελίδα στη λίστα) δεν δίνει αγώνες.
+        self.assertEqual(b.koe_pdf_fixtures(self.K18, dt.date(2027, 12, 9)), [])
+
     def test_manual_replaced(self):
         """Ο όμιλος που μπήκε στο manual.json στη μέρα της κλήρωσης φεύγει όταν βγει το πρόγραμμα."""
         import build_calendars as b

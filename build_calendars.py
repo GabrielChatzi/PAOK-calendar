@@ -2059,7 +2059,7 @@ KOE_NAMES = {
     "ΕΘΝΙΚΟΣ ΟΦΠΦ": "Εθνικός Πειραιά", "ΝΟ ΒΟΥΛΙΑΓΜΕΝΗΣ": "Βουλιαγμένη", "ΠΑΝΙΩΝΙΟΣ ΓΣΣ": "Πανιώνιος",
     "ΝΟ ΧΑΝΙΩΝ": "ΝΟ Χανίων", "ΝΓΣ ΗΡΑΚΛΗΣ": "Ηρακλής", "ΓΣ Ν. ΗΡΑΚΛΗΣ": "Ηρακλής", "ΗΡΑΚΛΗΣ": "Ηρακλής",
     "ΗΛΥΣΙΑΚΟΣ ΑΟ": "Ηλυσιακός", "ΗΛΥΣΙΑΚΟΣ": "Ηλυσιακός", "ΠΑΝΑΘΗΝΑΙΚΟΣ ΑΟ": "Παναθηναϊκός",
-    "ΠΑΟ": "Παναθηναϊκός", "Π. ΦΑΛΗΡΟ": "Παλαιό Φάληρο", "ΟΦΘ": "ΟΦ Θεσσαλονίκης",
+    "ΠΑΟ": "Παναθηναϊκός", "Π. ΦΑΛΗΡΟ": "Παλαιό Φάληρο", "ΑΟ Π. ΦΑΛΗΡΟΥ": "Παλαιό Φάληρο", "ΟΦΘ": "ΟΦ Θεσσαλονίκης",
     "Ο. Φ. ΘΑΛΑΣΣΗΣ": "ΟΦ Θεσσαλονίκης", "ΟΥΚ ΒΟΛΟΥ": "ΟΥΚ Βόλου", "ΟΥΚ": "ΟΥΚ Βόλου",
     "ΑΡΗΣ ΘΕΣ.": "Άρης", "ΑΡΗΣ ΘΕΣ/ΚΗΣ": "Άρης", "ΝΟΠ": "ΝΟ Πατρών", "ΝΕΠ": "ΝΕ Πατρών", "ΑΝΟΓ": "Γλυφάδα",
     "ΝΟΒ": "Βουλιαγμένη", "ΠΕΡΙΣΤΕΡΙ": "Περιστέρι",
@@ -2077,6 +2077,14 @@ def koe_pdf_fixtures(text: str, today: dt.date | None = None) -> list[dict]:
     """Οι αγώνες του ΠΑΟΚ στο «ΑΓΩΝΙΣΤΙΚΟ ΠΡΟΓΡΑΜΜΑ» μιας ειδικής προκήρυξης (κείμενο του pdftotext -layout)."""
     start = season_start_year(today or dt.date.today())
     head = plain(text[:3000])
+    # Προκήρυξη άλλης σεζόν (π.χ. παλιά σελίδα που έμεινε στη λίστα): οι μέρες της θα έπεφταν σε λάθος χρονιά.
+    issued = re.search(r"\b(\d{1,2})/(\d{1,2})/(20\d\d)\b", head)
+    if issued:
+        try:
+            if season_start_year(dt.date(int(issued.group(3)), int(issued.group(2)), int(issued.group(1)))) != start:
+                return []
+        except ValueError:
+            pass
     phase = re.search(r"\b([ΑΒΓΔ])\W{0,2}\s*ΦΑΣΗ", head)
     phase = f"{phase.group(1)}' φάση" if phase else ("Τελική φάση" if "ΤΕΛΙΚΗ ΦΑΣΗ" in head else "")
     i = plain(text).find("ΑΓΩΝΙΣΤΙΚΟ ΠΡΟΓΡΑΜΜΑ")
@@ -2111,7 +2119,11 @@ def koe_pages(section: str) -> list[str]:
         listing = fetch(KOE + "sports/water-polo")
         for url, text in re.findall(r'<a[^>]+href="(https://koe\.org\.gr/page/[^"#?]+)"[^>]*>(.*?)</a>', listing, re.S):
             title = clean(html.unescape(re.sub(r"<[^>]+>", " ", text)))
-            if "prokirixi" in url and len(title) >= len(pages.get(url, "")):
+            # Οι σελίδες δεν έχουν πάντα «prokirixi» στη διεύθυνση (π.χ. /page/efivon-k18-protathlima-2025-26):
+            # μετρά και όποια ταιριάζει σε κάποιο τμήμα.
+            key = plain(url.rsplit("/", 1)[-1] + " " + title).upper()
+            if ("prokirixi" in url or any(r.search(key) for r in KOE_TEAMS.values())) \
+                    and len(title) >= len(pages.get(url, "")):
                 pages[url] = title
     except Exception as e:
         print(f"  ! ΚΟΕ: σελίδα υδατοσφαίρισης: {e}", file=sys.stderr)

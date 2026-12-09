@@ -122,7 +122,7 @@ function cleanAfm(v, { required = true } = {}) {
   return afm;
 }
 const hasPush = async (c, userId) => (await c.push.countDocuments({ userId }, { limit: 1 })) > 0
-  || (mailConfigured() && (await c.users.countDocuments({ _id: userId, email: { $exists: true }, emailOff: { $ne: true } }, { limit: 1 })) > 0);
+  || (mailConfigured() && (await c.users.countDocuments({ _id: userId, $or: [{ email: { $exists: true } }, { emailPending: { $exists: true }, emailCodeUntil: { $gt: new Date() } }], emailOff: { $ne: true } }, { limit: 1 })) > 0);
 // Κάτοχος χωρίς ειδοποιήσεις: δεν μαθαίνει ότι ήρθε ο ΑΦΜ. Η προθεσμία του είναι 1 ενεργή ώρα, ώστε ο
 // παραλήπτης να μπαίνει νωρίς πρώτος στη λίστα (μπορεί να πάρει άλλη θέση)· ο κάτοχος μπορεί ακόμα να κάνει
 // τη μεταβίβαση ως το κλείσιμο και τότε ο παραλήπτης την κρατά (late / releaseLate).
@@ -338,14 +338,16 @@ let keysPromise = null;
 const MAIL_FROM = process.env.MAIL_FROM || "PAOKalendar <noreply@paokalendar.gr>";
 const EMAIL_RE = /^[^\s@]{1,64}@[^\s@]{1,190}\.[a-z]{2,}$/i;
 export const mailConfigured = () => Boolean(process.env.RESEND_API_KEY);
-export async function sendMail(to, subject, text, { link, unsub } = {}) {
+export async function sendMail(to, subject, text, { link, unsub, linkLabel = "Άνοιγμα μεταβιβάσεων" } = {}) {
   if (!mailConfigured()) return false;
+  const abs = (u) => (u && u.startsWith("/") ? SITE + u : u);
+  link = abs(link); unsub = abs(unsub);
   const e = (t) => String(t).replace(/[&<>"]/g, (ch) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[ch]);
   const html = `<div style="font-family:-apple-system,Segoe UI,Roboto,Arial,sans-serif;max-width:520px;margin:0 auto;padding:20px;color:#0b0b0b">
     <p style="font-size:22px;font-weight:800;margin:0 0 16px"><b>PAOK</b><span style="color:#888">alendar</span></p>
     <p style="font-size:17px;font-weight:700;margin:0 0 8px">${e(subject)}</p>
     <p style="font-size:16px;line-height:1.45;margin:0 0 18px">${e(text).replace(/\n/g, "<br>")}</p>
-    ${link ? `<p><a href="${e(link)}" style="display:inline-block;background:#0b0b0b;color:#fff;padding:12px 18px;text-decoration:none;font-weight:700">Άνοιγμα μεταβιβάσεων</a></p>` : ""}
+    ${link ? `<p><a href="${e(link)}" style="display:inline-block;background:#0b0b0b;color:#fff;padding:12px 18px;text-decoration:none;font-weight:700">${e(linkLabel)}</a></p>` : ""}
     <p style="font-size:12px;color:#888;margin-top:28px">Ανεπίσημη σελίδα φιλάθλων, δωρεάν. Δεν σχετίζεται με ΠΑΕ ΠΑΟΚ, ΚΑΕ ΠΑΟΚ, ΑΣ ΠΑΟΚ ή Gov.gr.${unsub ? ` <a href="${e(unsub)}" style="color:#888">Να μη μου ξαναστείλετε email</a>.` : ""}</p></div>`;
   try {
     const r = await fetch("https://api.resend.com/emails", {
@@ -361,6 +363,40 @@ export async function sendMail(to, subject, text, { link, unsub } = {}) {
     return false;
   }
 }
+const cleanEmail = (v) => { const e = String(v || "").trim().toLowerCase(); return EMAIL_RE.test(e) ? e : ""; };
+// Ως 5 email επιβεβαίωσης τη μέρα ανά χρήστη. Ο κωδικός ισχύει 7 μέρες· ως τότε οι ειδοποιήσεις πάνε στο
+// email που έγραψε ο ίδιος (emailPending)· για το «Ξέχασα το PIN» χρειάζεται επιβεβαίωση.
+async function startEmail(c, me, email) {
+  const day = new Date().toISOString().slice(0, 10);
+  if ((me.emailSent || 0) >= 5 && me.emailSentDay === day) fail(429, "Πολλά email σήμερα. Δοκίμασε αύριο.");
+  const code = String(crypto.randomInt(0, 1e6)).padStart(6, "0");
+  const unsubToken = me.unsubToken || crypto.randomBytes(12).toString("base64url");
+  await c.users.updateOne({ _id: me._id }, { $set: { emailPending: email, emailCodeHash: hash(code), emailCodeUntil: new Date(Date.now() + 7 * 24 * HOUR),
+    emailTries: 0, unsubToken, emailSentDay: day, emailSent: me.emailSentDay === day ? (me.emailSent || 0) + 1 : 1 }, $unset: { emailOff: "" } });
+  return sendMail(email, "Επιβεβαίωσε το email σου",
+    `Πάτα το κουμπί για να επιβεβαιώσεις το email σου στις μεταβιβάσεις διαρκείας (ή γράψε τον κωδικό ${code} στις Ρυθμίσεις).\nΘα σου στέλνουμε email μόνο όταν δεν έχεις ειδοποιήσεις στο κινητό.\nΑν δεν το ζήτησες εσύ, αγνόησέ το.`,
+    { link: `${PAGE}#/everify/${me._id}/${code}`, linkLabel: "Επιβεβαίωση email", unsub: unsubLink({ _id: me._id, unsubToken }) });
+}
+async function verifyEmail(c, me, codeIn) {
+  const code = String(codeIn || "").replace(/\D/g, "");
+  if (me.email && !me.emailPending) return { ok: true, email: maskEmail(me.email) };
+  if (!me.emailPending || !(me.emailCodeUntil > new Date()) || (me.emailTries || 0) >= 5) fail(400, "Ο κωδικός έληξε. Ζήτα νέο από τις Ρυθμίσεις.");
+  if (hash(code) !== me.emailCodeHash) {
+    await c.users.updateOne({ _id: me._id }, { $inc: { emailTries: 1 } });
+    fail(400, "Λάθος κωδικός.");
+  }
+  await c.users.updateOne({ _id: me._id }, {
+    $set: { email: me.emailPending, emailAt: new Date(), unsubToken: me.unsubToken || crypto.randomBytes(12).toString("base64url") },
+    $unset: { emailPending: "", emailCodeHash: "", emailCodeUntil: "", emailTries: "", emailOff: "" },
+  });
+  return { ok: true, email: maskEmail(me.emailPending) };
+}
+// Email από τη φόρμα «Δίνω θέση» / «Μπαίνω στη λίστα»: μόνο αν δεν έχει ήδη. Επιστρέφει αν στάλθηκε.
+async function formEmail(c, me, email) {
+  if (!email || !mailConfigured() || me.email === email || me.emailPending === email) return false;
+  if (me.email) return false;
+  try { return await startEmail(c, me, email); } catch { return false; }
+}
 const unsubLink = (u) => `${PAGE}#/unsub/${u._id}/${u.unsubToken}`;
 const maskEmail = (m) => String(m || "").replace(/^(.)(.*)(@.*)$/, (_, a, b, d) => a + "•".repeat(Math.min(6, b.length)) + d);
 
@@ -373,8 +409,10 @@ async function notify(c, userIds, { title, body, tag, url }) {
   const mailTo = ids.filter((id) => !withDevice.has(id));
   let mailed = 0;
   if (mailTo.length && mailConfigured()) {
-    const users = await c.users.find({ _id: { $in: mailTo }, email: { $exists: true }, emailOff: { $ne: true } }, { projection: { email: 1, unsubToken: 1 } }).toArray();
-    for (const u of users) if (await sendMail(u.email, title, String(body || ""), { link: url || `${PAGE}#/mine`, unsub: unsubLink(u) })) mailed++;
+    // Επιβεβαιωμένο email, αλλιώς αυτό που έγραψε ο ίδιος σε φόρμα και δεν έχει πατήσει ακόμα τον σύνδεσμο.
+    const users = await c.users.find({ _id: { $in: mailTo }, $or: [{ email: { $exists: true } }, { emailPending: { $exists: true }, emailCodeUntil: { $gt: new Date() } }], emailOff: { $ne: true } },
+      { projection: { email: 1, emailPending: 1, unsubToken: 1 } }).toArray();
+    for (const u of users) if (u.unsubToken && await sendMail(u.email || u.emailPending, title, String(body || ""), { link: url || `${PAGE}#/mine`, unsub: unsubLink(u) })) mailed++;
   }
   if (!devices.length) return mailed;
   keysPromise ??= vapidKeys().catch((e) => { keysPromise = null; throw e; });
@@ -396,12 +434,20 @@ const OFFER_RESET = { recipientId: "", claimId: "", step: "", due: "", late: "",
 async function pushUsers(c, ids) {
   return new Set(await c.push.distinct("userId", { userId: { $in: [...new Set(ids)] } }));
 }
+// Σειρά: πρώτα όσοι έχουν ΑΦΜ στη λίστα (η μεταβίβαση γίνεται χωρίς να περιμένουμε απάντηση), μετά οι υπόλοιποι.
+// Με τον διακόπτη «πρώτοι με ειδοποιήσεις»: ΑΦΜ + ειδοποιήσεις, ΑΦΜ, ειδοποιήσεις, υπόλοιποι.
+export function pickClaim(list, on = null) {
+  const rank = (x) => (x.afm ? 0 : 2) + (on && !on.has(x.userId) ? 1 : 0);
+  let best = null;
+  for (const x of list) if (!best || rank(x) < rank(best)) best = x; // η λίστα είναι ήδη με σειρά προτεραιότητας
+  return best;
+}
 async function nextClaim(c, matchId, o, pushFirst) {
   const q = { matchId, status: "waiting", userId: { $ne: o.ownerId }, gateKey: { $in: [o.gateKey, ""] } };
-  if (!pushFirst) return c.claims.find(q).sort({ priority: 1 }).limit(1).next();
+  const withAfm = await c.claims.find({ ...q, afm: { $exists: true } }).sort({ priority: 1 }).limit(pushFirst ? 300 : 1).toArray();
+  if (!pushFirst && withAfm.length) return withAfm[0];
   const list = await c.claims.find(q).sort({ priority: 1 }).limit(300).toArray();
-  const on = await pushUsers(c, list.map((x) => x.userId));
-  return list.find((x) => on.has(x.userId)) || list[0] || null;
+  return pickClaim(list, pushFirst ? await pushUsers(c, list.map((x) => x.userId)) : null);
 }
 async function allocate(c, matchId) {
   const m = (await matches()).get(matchId);
@@ -1123,37 +1169,27 @@ const actions = {
     return { token: await newToken(c, u._id), nick: u.nick, hasPin: Boolean(u.pinHash) };
   },
 
-  // POST {email}: στέλνει 6ψήφιο κωδικό στο email (ισχύει 30 λεπτά). Το email μπαίνει μόνο μετά την επιβεβαίωση.
+  // POST {email}: στέλνει κωδικό και σύνδεσμο επιβεβαίωσης.
   async emailset(req, c, body) {
     const me = await currentUser(req, c);
     if (!mailConfigured()) fail(503, "Τα email δεν είναι διαθέσιμα αυτή τη στιγμή.");
-    const email = String(body.email || "").trim().toLowerCase();
-    if (!EMAIL_RE.test(email)) fail(400, "Το email δεν είναι έγκυρο.");
-    if ((me.emailSent || 0) >= 5 && me.emailSentDay === new Date().toISOString().slice(0, 10)) fail(429, "Πολλές προσπάθειες σήμερα. Δοκίμασε αύριο.");
-    const code = String(crypto.randomInt(0, 1e6)).padStart(6, "0");
-    const day = new Date().toISOString().slice(0, 10);
-    // Ως 5 κωδικοί τη μέρα ανά χρήστη (όριο της Resend: 100 email τη μέρα συνολικά).
-    await c.users.updateOne({ _id: me._id }, { $set: { emailPending: email, emailCodeHash: hash(code), emailCodeUntil: new Date(Date.now() + 30 * MIN),
-      emailTries: 0, emailSentDay: day, emailSent: me.emailSentDay === day ? (me.emailSent || 0) + 1 : 1 } });
-    const ok = await sendMail(email, `Κωδικός επιβεβαίωσης: ${code}`, `Γράψε τον κωδικό ${code} στις Ρυθμίσεις των μεταβιβάσεων για να επιβεβαιώσεις το email σου. Ισχύει 30 λεπτά.\nΑν δεν το ζήτησες εσύ, αγνόησέ το.`);
-    if (!ok) fail(502, "Δεν στάλθηκε το email. Δοκίμασε ξανά σε λίγο.");
+    const email = cleanEmail(body.email);
+    if (!email) fail(400, "Το email δεν είναι έγκυρο.");
+    if (!(await startEmail(c, me, email))) fail(502, "Δεν στάλθηκε το email. Δοκίμασε ξανά σε λίγο.");
     return { ok: true, email: maskEmail(email) };
   },
 
-  // POST {code}: επιβεβαίωση του email.
+  // POST {code}: επιβεβαίωση του email με τον κωδικό.
   async emailverify(req, c, body) {
     const me = await currentUser(req, c);
-    const code = String(body.code || "").replace(/\D/g, "");
-    if (!me.emailPending || !(me.emailCodeUntil > new Date()) || (me.emailTries || 0) >= 5) fail(400, "Ο κωδικός έληξε. Ζήτα νέο.");
-    if (hash(code) !== me.emailCodeHash) {
-      await c.users.updateOne({ _id: me._id }, { $inc: { emailTries: 1 } });
-      fail(400, "Λάθος κωδικός.");
-    }
-    await c.users.updateOne({ _id: me._id }, {
-      $set: { email: me.emailPending, emailAt: new Date(), unsubToken: me.unsubToken || crypto.randomBytes(12).toString("base64url") },
-      $unset: { emailPending: "", emailCodeHash: "", emailCodeUntil: "", emailTries: "", emailOff: "" },
-    });
-    return { ok: true, email: maskEmail(me.emailPending) };
+    return verifyEmail(c, me, body.code);
+  },
+
+  // POST {u, code}: επιβεβαίωση από τον σύνδεσμο του email (χωρίς σύνδεση· ίδιο όριο 5 προσπαθειών).
+  async everify(req, c, body) {
+    const u = await c.users.findOne({ _id: String(body.u || "") });
+    if (!u) fail(400, "Ο σύνδεσμος δεν ισχύει.");
+    return verifyEmail(c, u, body.code);
   },
 
   // POST: σβήνω το email μου.
@@ -1166,7 +1202,7 @@ const actions = {
   // POST {u, t}: σύνδεσμος «Να μη μου ξαναστείλετε email» (χωρίς σύνδεση). Σβήνει το email.
   async unsub(req, c, body) {
     const u = await c.users.findOne({ _id: String(body.u || ""), unsubToken: String(body.t || "") });
-    if (u) await c.users.updateOne({ _id: u._id }, { $unset: { email: "", emailOff: "", emailAt: "" } });
+    if (u) await c.users.updateOne({ _id: u._id }, { $unset: { email: "", emailPending: "", emailCodeHash: "", emailCodeUntil: "", emailOff: "", emailAt: "" } });
     return { ok: true };
   },
 
@@ -1236,8 +1272,12 @@ const actions = {
     // Ο ΑΦΜ χρειάζεται, εκτός αν υπάρχει ήδη από προηγούμενη δήλωση για τον ίδιο αγώνα (π.χ. αλλαγή θύρας).
     const had = await c.claims.findOne({ _id: `${me._id}:${m.nt}`, status: "waiting", afm: { $exists: true } }, { projection: { _id: 1 } });
     const afm = cleanAfm(body.afm, { required: !had });
+    const email = body.email ? cleanEmail(body.email) : "";
+    if (body.email && !email) fail(400, "Το email δεν είναι έγκυρο.");
+    // Πρώτα το email (μετρά ως κανάλι ειδοποίησης για τις προθεσμίες), μετά η λίστα.
+    const mailed = await formEmail(c, me, email);
     const cl = await joinList(c, me, m, gateFrom(body), afm);
-    return { status: cl.status };
+    return { status: cl.status, mailed };
   },
 
   // POST {matchId}: βγαίνω από τη λίστα.
@@ -1298,6 +1338,8 @@ const actions = {
     const row = str(body.row, 6, { label: "Σειρά" });
     const seat = str(body.seat, 6, { label: "Θέση" });
     const note = str(body.note, 140, { label: "Σημείωση" });
+    const email = body.email ? cleanEmail(body.email) : "";
+    if (body.email && !email) fail(400, "Το email δεν είναι έγκυρο.");
     const mineOpen = await c.offers.countDocuments({ ownerId: me._id, matchId: m.nt, status: { $in: ["open", "assigned", "transferred"] } });
     if (mineOpen >= MAX_OPEN_OFFERS_PER_MATCH) fail(429, `Έως ${MAX_OPEN_OFFERS_PER_MATCH} θέσεις ανά αγώνα.`);
     // Όποιος δίνει θέση δεν περιμένει στη λίστα του ίδιου αγώνα.
@@ -1308,10 +1350,11 @@ const actions = {
       _id: newId(), matchId: m.nt, section: m.section, matchStart: new Date(m.start), ownerId: me._id,
       gate, gateKey: gateKey(gate), block, row, seat, note, status: "open", sent: {}, created: now, updated: now,
     };
+    const mailed = await formEmail(c, me, email);
     await c.offers.insertOne(doc);
     await allocate(c, m.nt);
     const after = await c.offers.findOne({ _id: doc._id }, { projection: { status: 1 } });
-    return { id: doc._id, assigned: after.status === "assigned" };
+    return { id: doc._id, assigned: after.status === "assigned", mailed };
   },
 
   // POST {offerId}: «Τελικά θα πάω». Αν υπήρχε παραλήπτης, μπαίνει πρώτος για άλλη θέση.

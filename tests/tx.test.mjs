@@ -73,3 +73,13 @@ test("ΑΦΜ: 1 ενεργή ώρα για όποιον δεν έχει ειδο
   assert.equal(quick - now, 3600e3);
   assert.ok(normal > quick);
 });
+
+test("pickClaim: πρώτα όσοι έχουν ΑΦΜ, με τον διακόπτη και ειδοποιήσεις", async () => {
+  const { pickClaim } = await import("../api/tx.js");
+  const list = [{ userId: "a" }, { userId: "b", afm: "1" }, { userId: "c", afm: "1" }, { userId: "d" }];
+  assert.equal(pickClaim(list).userId, "b");
+  assert.equal(pickClaim(list, new Set(["c"])).userId, "c");
+  assert.equal(pickClaim(list, new Set(["d"])).userId, "b");
+  assert.equal(pickClaim([{ userId: "a" }, { userId: "d" }], new Set(["d"])).userId, "d");
+  assert.equal(pickClaim([]), null);
+});

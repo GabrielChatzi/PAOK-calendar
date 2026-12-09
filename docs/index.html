@@ -4002,6 +4002,7 @@
     if (b.dataset.act === "stats-reload") { statsData = null; statsState = ""; render(); return; }
     if (b.dataset.act === "txa-reload") { txaData = null; txaState = ""; render(); return; }
     if (b.dataset.act === "txa-user") { txaUser(b.dataset.nick, b.closest("li")); return; }
+    if (b.dataset.act === "txa-find") { txaQuery = b.dataset.nick; txaTab = "people"; render(); window.scrollTo(0, 0); return; }
     if (b.dataset.act === "txa-tab") { txaTab = b.dataset.tab; render(); window.scrollTo(0, 0); return; }
     if (b.dataset.act === "txa-goto") { txaTab = "matches"; txaOpen = {}; txaOpen[b.dataset.nt] = true; render();
       var el = document.querySelector('.txa-match[data-nt="' + b.dataset.nt + '"]'); if (el) el.scrollIntoView({ block: "start" }); return; }
@@ -5848,6 +5849,20 @@
         return '<span class="txa-bar" tabindex="0" title="' + esc(tip) + '" aria-label="' + esc(tip) + '"><i style="height:' + h + '%"></i></span>';
       }).join("") + '</div><div class="txa-trend-axis"><span>' + fmtD.format(new Date(days[0].day + "T12:00:00Z")) + "</span><span>Σήμερα</span></div></div>";
   }
+  // Όσοι δίνουν ή περιμένουν χωρίς ειδοποιήσεις και χωρίς email: για να τους στείλεις αν τους ξέρεις.
+  function txaNoChannel(list) {
+    if (!list.length) return "";
+    var what = function (x) {
+      if (x.role === "give") return x.status === "open" ? "δίνει θέση (ελεύθερη)" : x.step === "transfer" ? "<b>πρέπει να κάνει μεταβίβαση</b>" : x.step === "accept" ? "έκανε μεταβίβαση" : "δίνει θέση (σε εξέλιξη)";
+      return x.status === "assigned" ? "<b>του βρέθηκε θέση</b>" + (x.afm ? "" : " · χωρίς ΑΦΜ") : "στη λίστα" + (x.afm ? " · με ΑΦΜ" : " · <b>χωρίς ΑΦΜ</b>");
+    };
+    return '<h3 class="txa-h">Χωρίς ειδοποιήσεις και email (' + list.length + ")</h3>" +
+      '<p class="help">Δεν μαθαίνουν τίποτα αν δεν ανοίξουν τη σελίδα. Πάτα το όνομα για το ιστορικό.</p><ul class="txa-atts">' +
+      list.map(function (x) {
+        return '<li class="txa-att ' + (/<b>/.test(what(x)) ? "mid" : "") + '"><p><button type="button" class="linkbtn" data-act="txa-find" data-nick="' + esc(x.nick) + '"><b>@' + esc(x.nick) + "</b></button> " + what(x) +
+          "<br><small>" + esc(txaTitle(x.nt)) + "</small></p></li>";
+      }).join("") + "</ul>";
+  }
   function txaOverview(d) {
     var st = d.stats || {}, att = d.attention || [];
     var kpi = function (n, label, sub) { return '<div class="txa-kpi"><b>' + n + "</b><span>" + label + "</span>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>"; };
@@ -5863,10 +5878,11 @@
     }).join("");
     return '<h3 class="txa-h">Θέλει προσοχή' + (att.length ? " (" + att.length + ")" : "") + "</h3>" +
       (items ? '<ul class="txa-atts">' + items + "</ul>" : '<p class="txa-ok">Όλα καλά: τίποτα δεν περιμένει εσένα.</p>') +
+      txaNoChannel(d.noChannel || []) +
       '<h3 class="txa-h">Τώρα</h3><div class="txa-kpis">' +
         kpi(st.waitingNow || 0, "στη λίστα", (st.waitingNoPush || 0) + " από αυτούς χωρίς ειδοποιήσεις") +
         kpi(st.freeNow || 0, "ελεύθερες θέσεις", (st.givingNoPush || 0) + " κάτοχοι θέσεων χωρίς ειδοποιήσεις") +
-        kpi(st.inProgress || 0, "σε εξέλιξη", "ΑΦΜ / μεταβίβαση / «Το πήρα»") +
+        kpi(st.inProgress || 0, "σε εξέλιξη", "ΑΦΜ / μεταβίβαση / αποδοχή") +
         kpi(st.users || 0, "χρήστες", "+" + (st.newUsers7 || 0) + " τις τελευταίες 7 μέρες") +
       "</div>" +
       '<h3 class="txa-h">Από την αρχή</h3><div class="txa-kpis">' +

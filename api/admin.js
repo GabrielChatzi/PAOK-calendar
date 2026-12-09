@@ -178,10 +178,12 @@ async function txOverview(db) {
     db.collection("tx_claims").find({ matchStart: { $gte: since } }).toArray(),
   ]);
   const all = await db.collection("tx_users").find({ demo: { $ne: true } },
-    { projection: { nick: 1, created: 1, tokens: 1, loginUntil: 1, pinHash: 1, pinLockUntil: 1, blocked: 1, email: 1 } }).sort({ created: -1 }).toArray();
+    { projection: { nick: 1, created: 1, tokens: 1, loginUntil: 1, pinHash: 1, pinLockUntil: 1, blocked: 1, email: 1, emailPending: 1, emailCodeUntil: 1 } }).sort({ created: -1 }).toArray();
   const users = new Map(all.map((u) => [u._id, u]));
   const withPush = new Set(await db.collection("tx_push").distinct("userId"));
   const nick = (id) => (id ? (users.get(id)?.nick || "—") : "");
+  // Κανάλι ειδοποίησης: push, επιβεβαιωμένο email ή email που έγραψε σε φόρμα (ισχύει 7 μέρες).
+  const reach = (id) => withPush.has(id) || Boolean(users.get(id)?.email) || (Boolean(users.get(id)?.emailPending) && users.get(id).emailCodeUntil > nowD);
   const byMatch = {};
   const slot = (o) => (byMatch[o.matchId] ??= { nt: o.matchId, section: o.section, start: o.matchStart, offers: [], claims: [] });
   for (const o of offers) {
@@ -276,7 +278,14 @@ async function txOverview(db) {
   const people = all.map((u) => ({ nick: u.nick, created: u.created, devices: 1 + (u.tokens?.length || 0),
     code: u.loginUntil > nowD, pin: Boolean(u.pinHash), email: Boolean(u.email), locked: u.pinLockUntil > nowD, blocked: Boolean(u.blocked),
     offers: givenBy[u._id] || 0, claims: askedBy[u._id] || 0 }));
-  return { matches, users: people.length, people, attention, stats, days };
+  // Όσοι συμμετέχουν τώρα χωρίς κανένα κανάλι: δεν μαθαίνουν τίποτα αν δεν ανοίξουν τη σελίδα.
+  const noChannel = [];
+  for (const o of offers) if (["open", "assigned", "transferred"].includes(o.status) && new Date(o.matchStart).getTime() > now && !reach(o.ownerId))
+    noChannel.push({ nick: nick(o.ownerId), role: "give", nt: o.matchId, start: o.matchStart, status: o.status, step: o.step || "" });
+  for (const c of claims) if (["waiting", "assigned"].includes(c.status) && new Date(c.matchStart).getTime() > now && !reach(c.userId))
+    noChannel.push({ nick: nick(c.userId), role: "seek", nt: c.matchId, start: c.matchStart, status: c.status, afm: Boolean(c.afm) });
+  noChannel.sort((a, b) => new Date(a.start) - new Date(b.start) || (a.role === "give" ? -1 : 1));
+  return { matches, users: people.length, people, attention, stats, days, noChannel };
 }
 
 // Όλο το ιστορικό ενός χρήστη (και ακυρωμένα / παλιά), για να φαίνεται τι έγινε. Χωρίς ΑΦΜ.

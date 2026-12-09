@@ -139,7 +139,7 @@
 
   form .field { margin-bottom: 14px; }
   label { display: block; font-weight: 600; margin-bottom: 6px; }
-  input[type="text"], select, textarea {
+  input[type="text"], input[type="email"], select, textarea {
     width: 100%; min-height: 50px; padding: 10px 14px; border: 1.5px solid var(--ink); background: var(--paper); border-radius: 0;
   }
   textarea { resize: vertical; min-height: 70px; }
@@ -456,7 +456,7 @@ function pushWarn() {
   const parts = [];
   if (g) parts.push(`<strong>Δίνεις ${g === 1 ? "θέση" : g + " θέσεις"} χωρίς ειδοποιήσεις.</strong> Δεν θα μάθεις πότε σου στέλνει ο παραλήπτης τον ΑΦΜ του· αν δεν κάνεις τη μεταβίβαση μέσα σε <strong>1 ώρα</strong>, εκείνος αρχίζει να ψάχνει άλλη θέση. Μπες εδώ συχνά ή άνοιξε τις ειδοποιήσεις.`);
   if (n) parts.push(`<strong>Είσαι σε ${n === 1 ? "λίστα" : n + " λίστες"} χωρίς ειδοποιήσεις.</strong> Όταν σου βρεθεί θέση θα έχεις μόνο <strong>1 ώρα</strong> να στείλεις τον ΑΦΜ σου, αλλιώς πάει στον επόμενο.`);
-  if (mine.user.email) return "";
+  if (mine.user.email || mine.user.emailPending) return "";
   return `<div class="info warn" style="margin:10px 0">${ICON.info}<div><p>${parts.join("</p><p style=\"margin-top:8px\">")} ${how}${mail}</p>
     ${isIOS && !standalone ? "" : `<button class="btn solid" type="button" data-act="pushon" style="margin-top:8px">${ICON.bell} Ενεργοποίηση</button>`}</div></div>`;
 }
@@ -500,6 +500,15 @@ document.addEventListener("submit", async (e) => {
     await refreshMine(); render();
   } catch (err) { toast(err.message); btn.disabled = false; }
 });
+async function viewEverify(u, code) {
+  $("#view").innerHTML = `<p class="empty">…</p>`; cta();
+  try {
+    const r = await post("everify", { u, code });
+    $("#view").innerHTML = `<div class="info ok" style="margin-top:16px">${ICON.info}<p>Το email <strong>${esc(r.email)}</strong> επιβεβαιώθηκε. Θα σου στέλνουμε email όταν δεν έχεις ειδοποιήσεις, και μπορείς να το χρησιμοποιήσεις στο «Ξέχασα το PIN».</p></div>
+      <div class="actions"><a class="btn solid" href="#/mine">Οι μεταβιβάσεις μου</a></div>`;
+    if (mine?.user) refreshMine().catch(() => {});
+  } catch (err) { $("#view").innerHTML = `<p class="empty">${esc(err.message)}</p><div class="actions"><a class="btn" href="#/settings">Ρυθμίσεις</a></div>`; }
+}
 async function viewUnsub(u, t) {
   $("#view").innerHTML = `<p class="empty">…</p>`; cta();
   try { await post("unsub", { u, t }); $("#view").innerHTML = `<div class="info ok" style="margin-top:16px">${ICON.info}<p>Το email σου σβήστηκε. Δεν θα σου ξαναστείλουμε email. Μπορείς να το ξαναβάλεις όποτε θες από τις Ρυθμίσεις.</p></div>`; }
@@ -702,9 +711,11 @@ document.addEventListener("submit", async (e) => {
       await tryPush();
       const afm = (f.elements.afm?.value || "").replace(/\s/g, "");
       if (afm && !/^\d{9}$/.test(afm)) { toast("Ο ΑΦΜ θέλει 9 ψηφία."); f.elements.afm.focus(); btn.disabled = false; return; }
-      const r = await post("join", { matchId: f.dataset.join, ...body, ...(afm ? { afm } : {}) });
-      if (r.status === "assigned") { toast("Σου βρέθηκε θέση αμέσως! Δες τι ακολουθεί."); location.hash = "#/mine"; return; }
-      toast("Είσαι στη λίστα. Μόλις βρεθεί θέση, ο κάτοχος κάνει τη μεταβίβαση στον ΑΦΜ σου.");
+      const email = !pushOn ? (f.elements.email?.value || "").trim() : "";
+      const r = await post("join", { matchId: f.dataset.join, ...body, ...(afm ? { afm } : {}), ...(email ? { email } : {}) });
+      if (email) await refreshMine();
+      if (r.status === "assigned") { toast("Σου βρέθηκε θέση αμέσως! Δες τι ακολουθεί." + mailToast(r)); location.hash = "#/mine"; return; }
+      toast("Είσαι στη λίστα. Μόλις βρεθεί θέση, ο κάτοχος κάνει τη μεταβίβαση στον ΑΦΜ σου." + mailToast(r));
     } else {
       await post("prefs", { section: f.dataset.prefs, ...body });
       toast(`Αποθηκεύτηκε: ${gateLabel(body.any ? "" : body.gate.trim())}.`);
@@ -766,6 +777,16 @@ function afmField(id, saved) {
     <input type="text" name="afm" id="${id}-afm" inputmode="numeric" maxlength="11" autocomplete="off" placeholder="${saved ? "••••••••• (άφησέ το κενό για τον ίδιο)" : "9 ψηφία"}"${saved ? "" : " required"}>
     <p class="small muted" style="margin:6px 0 0">${ICON.lock} Τον βλέπει μόνο ο κάτοχος που θα σου δώσει θέση, για να κάνει κατευθείαν τη μεταβίβαση. Σβήνεται στο κλείσιμο των μεταβιβάσεων.</p></div>`;
 }
+// Email μέσα στις φόρμες, μόνο για όσους δεν έχουν ούτε ειδοποιήσεις ούτε email.
+const needMail = () => !pushOn && !mine?.user?.push && !mine?.user?.email && !mine?.user?.emailPending && mine?.user?.mail !== false;
+function emailField(id, required) {
+  return `<div class="field" style="margin-top:12px" data-mailfield><label for="${id}-email">Email ${required ? "" : '<span class="muted" style="font-weight:400">(προαιρετικά)</span>'}</label>
+    <input type="email" name="email" id="${id}-email" autocomplete="email" placeholder="για να σε ενημερώνουμε">
+    <p class="small muted" style="margin:6px 0 0">${required
+      ? "Δεν έχεις ειδοποιήσεις: χωρίς αυτές ή email δεν θα μάθεις πότε να κάνεις τη μεταβίβαση. Αν τις ενεργοποιήσεις, το email δεν χρειάζεται."
+      : "Αν δεν έχεις ειδοποιήσεις, σε ενημερώνουμε εδώ. Δεν το βλέπει κανείς."}</p></div>`;
+}
+const mailToast = (r) => (r?.mailed ? " Σου στείλαμε email: πάτα «Επιβεβαίωση email» μέσα σε αυτό." : "");
 function gateForm({ attr, gate, id, button, afm = null }) {
   const any = gate === "";
   return `<form ${attr} class="gateform">
@@ -775,6 +796,7 @@ function gateForm({ attr, gate, id, button, afm = null }) {
       <label class="radio"><input type="radio" name="kind" value="any"${any ? " checked" : ""}><span>Οποιαδήποτε θύρα</span></label>
     </div>
     ${afm ? afmField(id, afm.saved) : ""}
+    ${afm && needMail() ? emailField(id, false) : ""}
     <button class="btn solid block" type="submit">${button}</button>
   </form>`;
 }
@@ -904,6 +926,7 @@ async function viewGive(preselect) {
       </div>
       <div class="field"><label for="g-note">Σημείωση <span class="muted" style="font-weight:400">(προαιρετικά)</span></label>
         <textarea id="g-note" maxlength="140" placeholder="π.χ. Θα κάνω τη μεταβίβαση το πρωί"></textarea></div>
+      ${needMail() ? emailField("g", true) : ""}
       <label class="check"><input type="checkbox" id="g-free"><span>Δίνω τη θέση <strong>δωρεάν</strong>, χωρίς να ζητήσω χρήματα ή αντάλλαγμα.</span></label>
       <button class="btn solid block" type="submit" id="g-submit" disabled>Δημοσίευση θέσης</button>
       <p class="small muted" style="text-align:center" id="g-hint">Τσέκαρε ότι τη δίνεις δωρεάν για να συνεχίσεις.</p>
@@ -935,15 +958,23 @@ async function viewGive(preselect) {
     if (!$("#g-free").checked) return;
     if (!(await needNick())) return;
     await tryPush();
+    const mailIn = $("#g-email");
+    const email = mailIn ? mailIn.value.trim() : "";
+    if (mailIn && needMail() && !email) {
+      toast("Ενεργοποίησε τις ειδοποιήσεις ή γράψε email, για να μάθεις πότε να κάνεις τη μεταβίβαση.");
+      mailIn.focus(); return;
+    }
     const btn = $("#g-submit");
     btn.disabled = true;
     try {
       const r = await post("offer", {
+        ...(email && !pushOn ? { email } : {}),
         matchId: $("#g-match").value, gate: $("#g-gate").value,
         block: $("#g-blockwrap").hidden ? "" : $("#g-block").value, row: $("#g-row").value,
         seat: $("#g-seat").value, note: $("#g-note").value, free: $("#g-free").checked,
       });
-      toast(r.assigned ? "Η θέση δόθηκε αμέσως στον πρώτο της λίστας!" : "Η θέση δημοσιεύτηκε. Θα δοθεί αυτόματα στον πρώτο που θα μπει στη λίστα.");
+      toast((r.assigned ? "Η θέση δόθηκε αμέσως στον πρώτο της λίστας!" : "Η θέση δημοσιεύτηκε. Θα δοθεί αυτόματα στον πρώτο που θα μπει στη λίστα.") + mailToast(r));
+      await refreshMine();
       location.hash = "#/mine";
     } catch (err) { toast(err.message); btn.disabled = false; }
   });
@@ -1125,7 +1156,7 @@ async function viewSettings() {
       <p class="small muted">Προαιρετικό. Σου στέλνουμε email μόνο όταν δεν έχεις ειδοποιήσεις σε καμία συσκευή (π.χ. όταν σου βρεθεί θέση ή έρθει ο ΑΦΜ του παραλήπτη) και για «Ξέχασα το PIN». Δεν το βλέπει κανείς.</p>
       ${mine.user.email ? `<p>Επιβεβαιωμένο: <strong>${esc(mine.user.email)}</strong></p>
         <div class="actions">${btnAct("emailremove", "Αφαίρεση email", {}, { cls: "btn", confirm: "Να σβηστεί το email σου;", ok: "Το email σβήστηκε." })}</div>`
-      : mine.user.emailPending ? `<p class="small">Στείλαμε κωδικό στο <strong>${esc(mine.user.emailPending)}</strong> (δες και στα ανεπιθύμητα).</p>
+      : mine.user.emailPending ? `<p class="small">Στείλαμε email στο <strong>${esc(mine.user.emailPending)}</strong>: πάτα «Επιβεβαίωση email» μέσα σε αυτό ή γράψε εδώ τον κωδικό (δες και στα ανεπιθύμητα). Ως τότε σε ενημερώνουμε ήδη εκεί.</p>
         <form class="mailform" data-step="verify" style="display:flex;gap:8px;flex-wrap:wrap"><input type="text" name="code" inputmode="numeric" maxlength="6" autocomplete="one-time-code" placeholder="6ψήφιος κωδικός" required style="flex:1;min-width:140px">
           <button class="btn solid" type="submit">Επιβεβαίωση</button></form>
         <p class="small" style="margin-top:8px"><a href="#" id="mailagain">Άλλο email / νέος κωδικός</a></p>`
@@ -1195,6 +1226,7 @@ async function renderOnce() {
     else if (parts[0] === "mine") await viewMine();
     else if (parts[0] === "settings") await viewSettings();
     else if (parts[0] === "unsub") await viewUnsub(parts[1], parts[2]);
+    else if (parts[0] === "everify") await viewEverify(parts[1], parts[2]);
     else await viewHome(parts[0] === "basketball" || parts[0] === "football" ? parts[0] : sportTab());
     for (const [id, v] of Object.entries(keep)) {
       const el = document.getElementById(id);

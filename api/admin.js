@@ -186,7 +186,7 @@ async function txOverview(db) {
   const slot = (o) => (byMatch[o.matchId] ??= { nt: o.matchId, section: o.section, start: o.matchStart, offers: [], claims: [] });
   for (const o of offers) {
     slot(o).offers.push({
-      id: o._id, owner: nick(o.ownerId), gate: o.gate || "", block: o.block || "", row: o.row || "", seat: o.seat || "", note: o.note || "",
+      id: o._id, owner: nick(o.ownerId), ownerPush: withPush.has(o.ownerId), recipientPush: withPush.has(o.recipientId), gate: o.gate || "", block: o.block || "", row: o.row || "", seat: o.seat || "", note: o.note || "",
       status: o.status, step: o.step || "", late: Boolean(o.late), due: o.due || null, recipient: nick(o.recipientId),
       created: o.created, updated: o.updated,
     });
@@ -258,6 +258,7 @@ async function txOverview(db) {
     noPin: all.filter((u) => !u.pinHash).length, blocked: all.filter((u) => u.blocked).length,
     given, done, rate: given ? Math.round((100 * done) / given) : 0,
     waitingNow: claims.filter((c) => c.status === "waiting" && new Date(c.matchStart).getTime() > now).length,
+    givingNoPush: offers.filter((o) => ["open", "assigned"].includes(o.status) && new Date(o.matchStart).getTime() > now && !withPush.has(o.ownerId)).length,
     waitingNoPush: claims.filter((c) => c.status === "waiting" && new Date(c.matchStart).getTime() > now && !withPush.has(c.userId)).length,
     freeNow: offers.filter((o) => o.status === "open" && new Date(o.matchStart).getTime() > now).length,
     inProgress: offers.filter((o) => ["assigned", "transferred"].includes(o.status) && new Date(o.matchStart).getTime() > now).length,

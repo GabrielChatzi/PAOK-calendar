@@ -114,7 +114,10 @@ export function afmDue(now, start, quick = false) {
   return new Date(due);
 }
 const hasPush = async (c, userId) => (await c.push.countDocuments({ userId }, { limit: 1 })) > 0;
-const transferDue = (now, start) => new Date(Math.min(addActive(now, STEP), cutoffOf(start)));
+// Κάτοχος χωρίς ειδοποιήσεις: δεν μαθαίνει ότι ήρθε ο ΑΦΜ. Η προθεσμία του είναι 1 ενεργή ώρα, ώστε ο
+// παραλήπτης να μπαίνει νωρίς πρώτος στη λίστα (μπορεί να πάρει άλλη θέση)· ο κάτοχος μπορεί ακόμα να κάνει
+// τη μεταβίβαση ως το κλείσιμο και τότε ο παραλήπτης την κρατά (late / releaseLate).
+const transferDue = (now, start, quick = false) => new Date(Math.min(addActive(now, quick ? AFM_QUICK : STEP), cutoffOf(start)));
 const acceptDue = (now, start) => new Date(Math.min(addActive(now, STEP), new Date(start).getTime() - HOUR));
 
 // ---------- Αγώνες ----------
@@ -524,7 +527,7 @@ export async function adminOp(op, a = {}) {
 // ---------- Βήματα (κοινά για χρήστες και demo) ----------
 async function doAfm(c, o, afm) {
   const now = Date.now();
-  const due = transferDue(now, o.matchStart);
+  const due = transferDue(now, o.matchStart, !(await hasPush(c, o.ownerId)));
   const r = await c.offers.updateOne({ _id: o._id, status: "assigned", step: "afm" },
     { $set: { afm, step: "transfer", due, late: false, sent: {}, updated: new Date(now) } });
   if (!r.modifiedCount) return false;

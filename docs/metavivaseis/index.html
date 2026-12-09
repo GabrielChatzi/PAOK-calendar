@@ -433,11 +433,15 @@ $("#who").addEventListener("click", async () => {
 function pushWarn() {
   if (!token || pushOn || !mine?.user || mine.user.push) return "";
   const n = (mine.claims || []).filter((c) => c.status === "waiting").length;
-  if (!n) return "";
+  const g = (mine.offers || []).filter((o) => o.status === "open" || o.status === "assigned").length;
+  if (!n && !g) return "";
   const how = isIOS && !standalone
     ? `Στο iPhone οι ειδοποιήσεις δουλεύουν μόνο από την εφαρμογή: <strong>Κοινοποίηση → Προσθήκη στην οθόνη Αφετηρίας</strong>, άνοιξέ την από εκεί (μπαίνεις με το PIN σου) και πάτα «Ειδοποιήσεις».`
     : `Πάτα «Ενεργοποίηση» και επίτρεψε τις ειδοποιήσεις.`;
-  return `<div class="info warn" style="margin:10px 0">${ICON.info}<div><p><strong>Είσαι σε ${n === 1 ? "λίστα" : n + " λίστες"} χωρίς ειδοποιήσεις.</strong> Όταν σου βρεθεί θέση θα έχεις μόνο <strong>1 ώρα</strong> να στείλεις τον ΑΦΜ σου, αλλιώς πάει στον επόμενο. ${how}</p>
+  const parts = [];
+  if (g) parts.push(`<strong>Δίνεις ${g === 1 ? "θέση" : g + " θέσεις"} χωρίς ειδοποιήσεις.</strong> Δεν θα μάθεις πότε σου στέλνει ο παραλήπτης τον ΑΦΜ του· αν δεν κάνεις τη μεταβίβαση μέσα σε <strong>1 ώρα</strong>, εκείνος αρχίζει να ψάχνει άλλη θέση. Μπες εδώ συχνά ή άνοιξε τις ειδοποιήσεις.`);
+  if (n) parts.push(`<strong>Είσαι σε ${n === 1 ? "λίστα" : n + " λίστες"} χωρίς ειδοποιήσεις.</strong> Όταν σου βρεθεί θέση θα έχεις μόνο <strong>1 ώρα</strong> να στείλεις τον ΑΦΜ σου, αλλιώς πάει στον επόμενο.`);
+  return `<div class="info warn" style="margin:10px 0">${ICON.info}<div><p>${parts.join("</p><p style=\"margin-top:8px\">")} ${how}</p>
     ${isIOS && !standalone ? "" : `<button class="btn solid" type="button" data-act="pushon" style="margin-top:8px">${ICON.bell} Ενεργοποίηση</button>`}</div></div>`;
 }
 

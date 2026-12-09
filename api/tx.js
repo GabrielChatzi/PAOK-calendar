@@ -113,6 +113,14 @@ export function afmDue(now, start, quick = false) {
   if (due < now + 20 * MIN) due = Math.min(now + 20 * MIN, cut - 15 * MIN); // παράδοση της τελευταίας στιγμής
   return new Date(due);
 }
+// ΑΦΜ από την αρχή (όταν κάποιος μπαίνει στη λίστα): μόλις βρεθεί θέση, ο κάτοχος τον βλέπει αμέσως και
+// κάνει τη μεταβίβαση, χωρίς να περιμένει τον παραλήπτη. Σβήνεται στο κλείσιμο (βλ. closeMatches).
+function cleanAfm(v, { required = true } = {}) {
+  const afm = String(v ?? "").replace(/\s/g, "");
+  if (!afm && !required) return "";
+  if (!validAfm(afm) || (!DEMO && afm === TEST_AFM)) fail(400, "Ο ΑΦΜ δεν είναι έγκυρος (9 ψηφία).");
+  return afm;
+}
 const hasPush = async (c, userId) => (await c.push.countDocuments({ userId }, { limit: 1 })) > 0;
 // Κάτοχος χωρίς ειδοποιήσεις: δεν μαθαίνει ότι ήρθε ο ΑΦΜ. Η προθεσμία του είναι 1 ενεργή ώρα, ώστε ο
 // παραλήπτης να μπαίνει νωρίς πρώτος στη λίστα (μπορεί να πάρει άλλη θέση)· ο κάτοχος μπορεί ακόμα να κάνει
@@ -382,11 +390,14 @@ async function assign(c, o, cl, m) {
   const claim = await c.claims.findOneAndUpdate({ _id: cl._id, status: "waiting" }, { $set: { status: "assigned", offerId: o._id, updated: now } });
   if (!claim) return false;
   const canNow = await transferable(o.matchId, o.section);
-  const step = canNow ? "afm" : "wait";
-  const due = canNow ? afmDue(now.getTime(), o.matchStart, !(await hasPush(c, claim.userId))) : null;
+  const direct = canNow && Boolean(claim.afm);
+  const step = !canNow ? "wait" : direct ? "transfer" : "afm";
+  const due = !canNow ? null : direct ? transferDue(now.getTime(), o.matchStart, !(await hasPush(c, o.ownerId)))
+    : afmDue(now.getTime(), o.matchStart, !(await hasPush(c, claim.userId)));
   const res = await c.offers.findOneAndUpdate({ _id: o._id, status: "open" }, {
-    $set: { status: "assigned", recipientId: claim.userId, claimId: claim._id, step, due, late: false, rescued: false, sent: {}, updated: now },
-    $unset: { afm: "" },
+    $set: { status: "assigned", recipientId: claim.userId, claimId: claim._id, step, due, late: false, rescued: false, sent: {}, updated: now,
+      ...(direct ? { afm: claim.afm } : {}) },
+    ...(direct ? {} : { $unset: { afm: "" } }),
   });
   if (!res) {
     await c.claims.updateOne({ _id: claim._id, offerId: o._id }, { $set: { status: "waiting" }, $unset: { offerId: "" } });
@@ -402,14 +413,16 @@ async function assign(c, o, cl, m) {
   const n = canNow ? null : await nextFor(o.section);
   await notify(c, [claim.userId], {
     title: "Σου βρέθηκε θέση!",
-    body: `${titleOf(m)} · ${seatLine(o)} από @${owner}. ` + (canNow
-      ? `Στείλε τον ΑΦΜ σου ${fmtDue(due)}.`
-      : `Θα σου ζητηθεί ο ΑΦΜ μετά το ${titleOf(n)}.`),
+    body: `${titleOf(m)} · ${seatLine(o)} από @${owner}. ` + (direct
+      ? "Ο κάτοχος θα κάνει τη μεταβίβαση στον ΑΦΜ σου· θα σου έρθει αίτημα στο Gov.gr Wallet (Εισιτήρια → Αιτήματα → Αποδοχή)."
+      : canNow ? `Στείλε τον ΑΦΜ σου ${fmtDue(due)}.`
+      : `Η μεταβίβαση ανοίγει μετά το ${titleOf(n)}.`),
     tag: `seat-${o._id}`,
   });
   await notify(c, [o.ownerId], {
     title: `Βρέθηκε παραλήπτης: @${recipient}`,
-    body: `${titleOf(m)} · ${seatLine(o)}. ` + (canNow ? `Θα σου στείλει τον ΑΦΜ του ${fmtDue(due)}.` : "Ο ΑΦΜ θα σταλεί όταν ανοίξει η μεταβίβαση."),
+    body: `${titleOf(m)} · ${seatLine(o)}. ` + (direct ? `Κάνε τη μεταβίβαση στον ΑΦΜ του στο Gov.gr Wallet ${fmtDue(due)}.`
+      : canNow ? `Θα σου στείλει τον ΑΦΜ του ${fmtDue(due)}.` : "Θα σε ειδοποιήσουμε όταν ανοίξει η μεταβίβαση."),
     tag: `seat-${o._id}`,
   });
   return true;
@@ -591,9 +604,11 @@ async function doTransfer(c, o) {
   const r = await c.offers.updateOne({ _id: o._id, status: "assigned", step: "transfer", afm: { $exists: true } },
     { $set: { status: "transferred", step: "accept", due, late: false, rescued: false, sent: {}, updated: new Date(now) } });
   if (!r.modifiedCount) return false;
+  // Χωρίς «Το πήρα»: η αποδοχή γίνεται στο Wallet. Αν δεν γίνει, ο κάτοχος πατά «Δεν το αποδέχτηκε».
+  await c.claims.updateOne({ _id: o.claimId }, { $set: { status: "done", updated: new Date(now) } });
   await notify(c, [o.recipientId], {
     title: "Έγινε η μεταβίβαση!",
-    body: "Θα σου έρθει email από το Gov.gr Wallet. Αποδέξου το εισιτήριο και πάτα «Το πήρα».",
+    body: "Άνοιξε το Gov.gr Wallet → Εισιτήρια → Αιτήματα και πάτα «Αποδοχή».",
     tag: `seat-${o._id}`,
   });
   return true;
@@ -621,10 +636,18 @@ async function runTimers(c) {
   // 1. Άνοιξε η μεταβίβαση για αγώνα που περίμενε: ο παραλήπτης στέλνει ΑΦΜ.
   for (const o of await c.offers.find({ status: "assigned", step: "wait" }).limit(200).toArray()) {
     if (!(await transferable(o.matchId, o.section))) continue;
+    const cl = await c.claims.findOne({ _id: o.claimId }, { projection: { afm: 1 } });
+    const m = (await matches()).get(o.matchId);
+    if (cl?.afm) {
+      // Ο ΑΦΜ υπάρχει από τη λίστα: κατευθείαν στη μεταβίβαση.
+      const due = transferDue(now, o.matchStart, !(await hasPush(c, o.ownerId)));
+      const r = await c.offers.updateOne({ _id: o._id, step: "wait" }, { $set: { step: "transfer", afm: cl.afm, due, sent: {}, updated: nowD } });
+      if (r.modifiedCount) await notify(c, [o.ownerId], { title: "Άνοιξε η μεταβίβαση", body: `Κάνε τη μεταβίβαση για ${titleOf(m)} στον ΑΦΜ του @${await nickOf(c, o.recipientId)} ${fmtDue(due)}.`, tag: `seat-${o._id}` });
+      continue;
+    }
     const due = afmDue(now, o.matchStart, !(await hasPush(c, o.recipientId)));
     const r = await c.offers.updateOne({ _id: o._id, step: "wait" }, { $set: { step: "afm", due, sent: {}, updated: nowD } });
     if (r.modifiedCount) {
-      const m = (await matches()).get(o.matchId);
       await notify(c, [o.recipientId], { title: "Στείλε τον ΑΦΜ σου", body: `Άνοιξε η μεταβίβαση για ${titleOf(m)}. Στείλε τον ΑΦΜ σου ${fmtDue(due)}.`, tag: `seat-${o._id}` });
     }
   }
@@ -636,7 +659,7 @@ async function runTimers(c) {
       if (!(await once(c, o._id, `remind_${o.step}`))) continue;
       if (o.step === "afm") await notify(c, [o.recipientId], { title: "Μην ξεχάσεις τον ΑΦΜ", body: `Στείλε τον ΑΦΜ σου ${fmtDue(o.due)}, αλλιώς η θέση πάει στον επόμενο.`, tag: `seat-${o._id}` });
       if (o.step === "transfer") await notify(c, [o.ownerId], { title: "Μην ξεχάσεις τη μεταβίβαση", body: `Κάνε τη μεταβίβαση στο Gov.gr Wallet ${fmtDue(o.due)}.`, tag: `seat-${o._id}` });
-      if (o.step === "accept") await notify(c, [o.recipientId], { title: "Αποδέξου το εισιτήριο", body: "Άνοιξε το Gov.gr Wallet, αποδέξου το εισιτήριο και πάτα «Το πήρα».", tag: `seat-${o._id}` });
+      if (o.step === "accept") await notify(c, [o.recipientId], { title: "Αποδέξου το εισιτήριο", body: "Άνοιξε το Gov.gr Wallet → Εισιτήρια → Αιτήματα και πάτα «Αποδοχή».", tag: `seat-${o._id}` });
     }
   }
 
@@ -673,8 +696,7 @@ async function runTimers(c) {
     } else if (o.step === "accept" && !o.sent?.acceptDue) {
       // Ο παραλήπτης δεν πάτησε «Το πήρα»: υπενθύμιση· ο κάτοχος μπορεί να δηλώσει ότι δεν το αποδέχτηκε.
       if (!(await once(c, o._id, "acceptDue"))) continue;
-      await notify(c, [o.recipientId], { title: "Πήρες το εισιτήριο;", body: "Αν το αποδέχτηκες στο Gov.gr Wallet, πάτα «Το πήρα».", tag: `seat-${o._id}` });
-      await notify(c, [o.ownerId], { title: "Δεν έχει επιβεβαιώσει ακόμα", body: `Ο @${await nickOf(c, o.recipientId)} δεν πάτησε «Το πήρα». Δες στο Wallet αν το αποδέχτηκε.`, tag: `seat-${o._id}` });
+      await notify(c, [o.ownerId], { title: "Το αποδέχτηκε;", body: `Δες στο Gov.gr Wallet αν ο @${await nickOf(c, o.recipientId)} αποδέχτηκε το εισιτήριο. Αν όχι, κάνε ανάκληση και πάτα «Δεν το αποδέχτηκε» για να πάει στον επόμενο.`, tag: `seat-${o._id}` });
     }
   }
 
@@ -730,6 +752,7 @@ async function closeOut(c) {
     c.offers.updateMany({ status: { $in: ["transferred", "received"] }, matchStart: { $lt: ended } }, { $set: { status: "closed", updated: now }, $unset: { step: "", due: "" } }),
   ]);
   await c.offers.updateMany({ afm: { $exists: true }, $or: [{ matchStart: { $lt: closed } }, { status: { $nin: ["assigned", "transferred"] } }] }, { $unset: { afm: "" } });
+  await c.claims.updateMany({ afm: { $exists: true }, $or: [{ matchStart: { $lt: closed } }, { status: { $nin: ["waiting", "assigned"] } }] }, { $unset: { afm: "" } });
 }
 
 // Συντήρηση: κλείσιμο, χρονόμετρα, demo χρήστες.
@@ -848,7 +871,7 @@ function effective(o) {
 }
 
 // Μπαίνει (ή αλλάζει θύρα) στη λίστα ενός αγώνα. Κρατά τη σειρά του αν ήταν ήδη στη λίστα.
-async function joinList(c, me, m, { gate, gateKey: key }) {
+async function joinList(c, me, m, { gate, gateKey: key }, afm = "") {
   const _id = `${me._id}:${m.nt}`;
   const cur = await c.claims.findOne({ _id });
   if (cur?.status === "assigned") fail(409, "Έχεις ήδη θέση για αυτόν τον αγώνα.");
@@ -862,6 +885,7 @@ async function joinList(c, me, m, { gate, gateKey: key }) {
     $set: {
       userId: me._id, matchId: m.nt, section: m.section, matchStart: new Date(m.start), gate, gateKey: key, status: "waiting",
       priority: keep ? cur.priority : now, rescued: keep ? Boolean(cur.rescued) : false, updated: now,
+      ...(afm ? { afm } : {}),
     },
     $setOnInsert: { created: now },
     ...(keep ? {} : { $unset: { offerId: "", lateOfferId: "" } }),
@@ -944,7 +968,7 @@ const actions = {
       seekers,
       giving: mineActive > 0,
       prefGate: me ? prefGate(me, m.section) : null,
-      claim: claim ? { status: claim.status === "waiting" && !isOpen ? "expired" : claim.status, gate: claim.gate, rescued: Boolean(claim.rescued) } : null,
+      claim: claim ? { status: claim.status === "waiting" && !isOpen ? "expired" : claim.status, gate: claim.gate, rescued: Boolean(claim.rescued), hasAfm: Boolean(claim.afm) } : null,
       offers: offers.map((o) => ({
         id: o._id, ...seatOf(o), note: o.note || "", created: o.created,
         owner: people[o.ownerId] || "—", given: given[o.ownerId] || 0,
@@ -990,7 +1014,7 @@ const actions = {
         const o = theirById[cl.offerId];
         const late = cl.lateOfferId ? theirById[cl.lateOfferId] : null;
         return {
-          id: cl._id, matchId: cl.matchId, status: eff, gate: cl.gate, rescued: Boolean(cl.rescued),
+          id: cl._id, matchId: cl.matchId, status: eff, gate: cl.gate, rescued: Boolean(cl.rescued), hasAfm: Boolean(cl.afm),
           offer: o && o.recipientId === me._id ? {
             id: o._id, ...seatOf(o), owner: people[o.ownerId] || "—", status: o.status, ...stepOf(o),
             afmSent: Boolean(o.afm) || ["transfer", "accept"].includes(o.step), transferable: canTransfer[o._id], deadline: deadlineOf(o.matchStart),
@@ -1106,7 +1130,10 @@ const actions = {
     const me = await currentUser(req, c);
     const m = await openMatch(body.matchId);
     if (!m) fail(400, "Έκλεισαν οι μεταβιβάσεις για αυτόν τον αγώνα.");
-    const cl = await joinList(c, me, m, gateFrom(body));
+    // Ο ΑΦΜ χρειάζεται, εκτός αν υπάρχει ήδη από προηγούμενη δήλωση για τον ίδιο αγώνα (π.χ. αλλαγή θύρας).
+    const had = await c.claims.findOne({ _id: `${me._id}:${m.nt}`, status: "waiting", afm: { $exists: true } }, { projection: { _id: 1 } });
+    const afm = cleanAfm(body.afm, { required: !had });
+    const cl = await joinList(c, me, m, gateFrom(body), afm);
     return { status: cl.status };
   },
 
@@ -1128,7 +1155,8 @@ const actions = {
     if (o.ownerId === me._id) fail(400, "Είναι δική σου θέση.");
     const m = await openMatch(o.matchId);
     const prev = await c.claims.findOne({ _id: `${me._id}:${o.matchId}` });
-    const cl = await joinList(c, me, m, { gate: o.gate, gateKey: o.gateKey });
+    const afm = cleanAfm(body.afm, { required: !prev?.afm });
+    const cl = await joinList(c, me, m, { gate: o.gate, gateKey: o.gateKey }, afm);
     if (cl.status === "assigned") return { status: "assigned", same: cl.offerId === o._id };
     // Δεν την πήρε (την πρόλαβε άλλος): η δήλωσή του γυρνά όπως ήταν.
     if (prev?.status === "waiting") {
@@ -1207,6 +1235,20 @@ const actions = {
       await allocate(c, o.matchId);
     }
     return { ok: true, revoke: o.status !== "assigned" };
+  },
+
+  // POST {afm}: ΑΦΜ για όσες λίστες μου δεν έχουν (όσοι μπήκαν πριν ζητάμε ΑΦΜ από την αρχή). Αν κάποια θέση
+  // περιμένει ήδη τον ΑΦΜ μου, στέλνεται αμέσως στον κάτοχο.
+  async claimafm(req, c, body) {
+    const me = await currentUser(req, c);
+    const afm = cleanAfm(body.afm);
+    const open = new Date(Date.now() + CUTOFF);
+    const r = await c.claims.updateMany({ userId: me._id, status: { $in: ["waiting", "assigned"] }, matchStart: { $gt: open }, afm: { $exists: false } }, { $set: { afm } });
+    let sent = 0;
+    for (const o of await c.offers.find({ recipientId: me._id, status: "assigned", step: "afm" }).toArray()) {
+      if (await transferable(o.matchId, o.section) && await doAfm(c, o, afm)) sent++;
+    }
+    return { ok: true, claims: r.modifiedCount, sent };
   },
 
   // POST {offerId, afm}: ο παραλήπτης στέλνει τον ΑΦΜ του στον κάτοχο.

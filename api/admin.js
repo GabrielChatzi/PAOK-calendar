@@ -222,7 +222,6 @@ async function txOverview(db) {
       if (o.status === "assigned" && o.step === "transfer" && o.late) attention.push({ level: "high", nt: m.nt, offer: o.id, kind: "late-owner",
         text: `Ο κάτοχος @${o.owner} δεν έχει πατήσει «Το μεταβίβασα» για τον @${o.recipient}. Ο @${o.recipient} μπήκε πρώτος στη λίστα· αν ο κάτοχος τη στείλει ως τις ${closeAt(m.start)}, την κρατά.` });
       else if (o.status === "assigned" && o.step === "afm" && due && due - now < H) attention.push({ level: "mid", nt: m.nt, offer: o.id, kind: "afm-soon", text: `Ο @${o.recipient} δεν έχει στείλει ΑΦΜ (λήγει σύντομα)` });
-      else if (o.status === "transferred" && o.step === "accept" && due && due < now) attention.push({ level: "mid", nt: m.nt, offer: o.id, kind: "no-accept", text: `Ο @${o.recipient} δεν πάτησε «Το πήρα» (θέση του @${o.owner})` });
     }
     if (free.length && !waiting.length && start - now < 48 * H) attention.push({ level: "low", nt: m.nt, kind: "free", text: `${free.length} ελεύθερ${free.length === 1 ? "η θέση" : "ες θέσεις"} χωρίς κανέναν στη λίστα` });
     if (waiting.length && !free.length && start - now < 72 * H && !m.offers.some((o) => ["assigned", "transferred"].includes(o.status))) {
@@ -241,7 +240,7 @@ async function txOverview(db) {
   ]);
   const by = (rows) => Object.fromEntries(rows.map((r) => [r._id, r.n]));
   const os = by(offerStats), cs = by(claimStats);
-  const done = (os.received || 0) + (os.closed || 0);
+  const done = (os.received || 0) + (os.closed || 0) + (os.transferred || 0); // χωρίς «Το πήρα»: η μεταβίβαση είναι η ολοκλήρωση
   const given = Object.entries(os).filter(([k]) => k !== "withdrawn").reduce((n, [, v]) => n + v, 0);
   const from = new Date(now - 13 * DAY);
   const day = (field) => ({ $dateToString: { format: "%Y-%m-%d", date: "$" + field, timezone: "Europe/Athens" } });
@@ -251,7 +250,7 @@ async function txOverview(db) {
     series("tx_users", { demo: { $ne: true } }, "created"),
     series("tx_offers", { ownerId: { $not: /^demo/ } }, "created"),
     series("tx_claims", { userId: { $not: /^demo/ } }, "created"),
-    series("tx_offers", { ownerId: { $not: /^demo/ }, status: { $in: ["received", "closed"] } }, "updated"),
+    series("tx_offers", { ownerId: { $not: /^demo/ }, status: { $in: ["transferred", "received", "closed"] } }, "updated"),
   ]);
   const days = [];
   for (let t = from.getTime(); t <= now + 1; t += DAY) {

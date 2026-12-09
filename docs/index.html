@@ -5721,10 +5721,10 @@
   // Τρεις καρτέλες: Επισκόπηση (τι θέλει προσοχή, αριθμοί, 14 μέρες), Αγώνες (ανά αγώνα, με ενέργειες), Χρήστες.
   var txaData = null, txaState = "", txaQuery = "", txaTab = "overview", txaOpen = {};
   var TXA_OFFER = {
-    open: "Ελεύθερη", transferred: "Μεταβιβάστηκε, περιμένει «Το πήρα»", received: "Παραδόθηκε ✓", closed: "Ολοκληρώθηκε ✓",
+    open: "Ελεύθερη", transferred: "Μεταβιβάστηκε ✓ (αποδοχή στο Wallet)", received: "Παραδόθηκε ✓", closed: "Ολοκληρώθηκε ✓",
     withdrawn: "Αποσύρθηκε", reclaimed: "Ο κάτοχος θα πάει τελικά", expired: "Έληξε χωρίς παραλήπτη"
   };
-  var TXA_STEP = { wait: "Κλεισμένη, ΑΦΜ μετά τον προηγούμενο αγώνα", afm: "Περιμένει ΑΦΜ", transfer: "Περιμένει μεταβίβαση", accept: "Περιμένει «Το πήρα»" };
+  var TXA_STEP = { wait: "Κλεισμένη, μεταβίβαση μετά τον προηγούμενο αγώνα", afm: "Περιμένει ΑΦΜ", transfer: "Περιμένει μεταβίβαση", accept: "Αποδοχή στο Wallet" };
   var TXA_CLAIM = { waiting: "Στη λίστα", assigned: "Βρέθηκε θέση", done: "Πήρε θέση ✓", cancelled: "Ακυρώθηκε", timedout: "Δεν απάντησε εγκαίρως", expired: "Έμεινε χωρίς θέση" };
   function txaNorm(t) { return String(t || "").normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/^@/, ""); }
   function txaWhen(d) { return d ? fmtShort.format(new Date(d)) + ", " + fmtTime.format(new Date(d)) : ""; }

@@ -24,4 +24,15 @@ DTSTART:19701025T040000
 RRULE:FREQ=YEARLY;BYMONTH=10;BYDAY=-1SU
 END:STANDARD
 END:VTIMEZONE
+BEGIN:VEVENT
+UID:waterpolo-u18-koe-6fe6b738ad4c@paok-calendar
+DTSTAMP:20261209T120905Z
+DTSTART;TZID=Europe/Athens:20261228T180000
+DTEND;TZID=Europe/Athens:20261228T200000
+SUMMARY:🤽 ΟΦ Θεσσαλονίκης – ΠΑΟΚ
+LOCATION:ΚΟΛΥΜΒΗΤΗΡΙΟ ΝΕΑΠΟΛΗΣ
+DESCRIPTION:Πανελλήνιο Πρωτάθλημα Εφήβων Κ18 –
+  Α' φάση\, 3ος όμιλος\, 3η αγωνιστική
+URL:https://koe.org.gr/page/efivon-k18-protathlima-2025-26
+END:VEVENT
 END:VCALENDAR

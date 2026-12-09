@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:waterpolo-u18-manual-1801510f0348@paok-calendar
-DTSTAMP:20261125T084147Z
+DTSTAMP:20261209T120905Z
 DTSTART;TZID=Europe/Athens:20261123T180000
 DTEND;TZID=Europe/Athens:20261123T200000
 SUMMARY:🤽 ΠΑΟΚ 18-10 Ηλυσιακός (ώρα αναμένεται
@@ -39,5 +39,27 @@ DESCRIPTION:23ο Splash Waterpolo Tournament – Τελικός\nΤελικ
 URL:https://acpaok.gr/%cf%87%cf%81%cf%85%cf%83%ce%bf%ce%af-%ce%bf%ce%b9-%ce
  %ad%cf%86%ce%b7%ce%b2%ce%bf%ce%b9-%cf%84%ce%bf%cf%85-%cf%80%ce%b1%ce%bf%ce
  %ba-%cf%83%cf%84%ce%bf-23%ce%bf-splash-waterpolo-tournament/
+END:VEVENT
+BEGIN:VEVENT
+UID:waterpolo-u18-koe-8f0f9b6fdb1d@paok-calendar
+DTSTAMP:20261209T120905Z
+DTSTART;TZID=Europe/Athens:20261227T160000
+DTEND;TZID=Europe/Athens:20261227T180000
+SUMMARY:🤽 ΠΑΟΚ – ΟΥΚ Βόλου
+LOCATION:ΚΟΛΥΜΒΗΤΗΡΙΟ ΝΕΑΠΟΛΗΣ
+DESCRIPTION:Πανελλήνιο Πρωτάθλημα Εφήβων Κ18 –
+  Α' φάση\, 3ος όμιλος\, 1η αγωνιστική
+URL:https://koe.org.gr/page/efivon-k18-protathlima-2025-26
+END:VEVENT
+BEGIN:VEVENT
+UID:waterpolo-u18-koe-848a6fd7f98b@paok-calendar
+DTSTAMP:20261209T120905Z
+DTSTART;TZID=Europe/Athens:20261228T090000
+DTEND;TZID=Europe/Athens:20261228T110000
+SUMMARY:🤽 ΠΑΟΚ – Παλαιό Φάληρο
+LOCATION:ΚΟΛΥΜΒΗΤΗΡΙΟ ΝΕΑΠΟΛΗΣ
+DESCRIPTION:Πανελλήνιο Πρωτάθλημα Εφήβων Κ18 –
+  Α' φάση\, 3ος όμιλος\, 2η αγωνιστική
+URL:https://koe.org.gr/page/efivon-k18-protathlima-2025-26
 END:VEVENT
 END:VCALENDAR

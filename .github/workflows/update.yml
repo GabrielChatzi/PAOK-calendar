@@ -7,7 +7,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [build_calendars.py, standings.py, notify.py, club.py, events.py, trophies.py, archive.py, manual.json, events_manual.json, goals.json, crests.py, crests_manual.json, .github/workflows/update.yml]
+    paths: [build_calendars.py, standings.py, notify.py, club.py, events.py, trophies.py, archive.py, manual.json, events_manual.json, goals.json, players.py, players_manual.json, crests.py, crests_manual.json, .github/workflows/update.yml]
 
 permissions:
   contents: write
@@ -34,7 +34,7 @@ jobs:
       - name: Προηγούμενα δεδομένα
         run: |
           git fetch --depth=1 origin +refs/heads/data:refs/remotes/origin/data
-          for f in $(git ls-tree --name-only origin/data | grep -E '\.(json|ics)$'); do
+          for f in $(git ls-tree --name-only origin/data | grep -E '\.(json|ics|xml)$'); do
             git show "origin/data:$f" > "docs/$f"
           done
           # Τα αντίγραφα των σημάτων (crests.py): αλλιώς το rsync --delete της αποθήκευσης θα τα έσβηνε.
@@ -95,6 +95,14 @@ jobs:
       - name: Αρχείο σεζόν
         continue-on-error: true
         run: python3 archive.py
+
+      # Σελίδες αθλητών (players.py): τα στατιστικά κάθε τελειωμένου αγώνα (μία φορά) και τα μετάλλια των ατομικών,
+      # και ειδοποιήσεις σε όσους ακολουθούν έναν αθλητή.
+      - name: Αθλητές
+        continue-on-error: true
+        env:
+          PUSH: "1"
+        run: python3 players.py
 
       # Όλο το docs (σελίδα και δεδομένα) πηγαίνει στον κλάδο data: από εκεί τα διαβάζει η Vercel
       # (api/data.js) και τα σερβίρει το GitHub Pages (παλιά διεύθυνση). Ο main δεν αλλάζει.

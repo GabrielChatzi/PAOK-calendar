@@ -3,3 +3,4 @@ Allow: /
 Disallow: /api/
 
 Sitemap: https://paokalendar.gr/sitemap.xml
+Sitemap: https://paokalendar.gr/athletes-sitemap.xml

@@ -17,7 +17,7 @@ const server = http.createServer((req, res) => {
 const base = `http://localhost:${server.address().port}/`;
 
 const routes = ["#/", "#/privacy", "#/football", "#/basketball/standings", "#/volley/results", "#/waterpolo-women/follow",
-  "#/notifications", "#/calendars", "#/app", "#/program", "#/sports", "#/sports/players", "#/history", "#/profile"];
+  "#/notifications", "#/calendars", "#/app", "#/program", "#/sports", "#/athletes", "#/athletes?s=f&p=all&o=g", "#/athletes?s=b&o=ppg", "#/athletes?s=ind", "#/history", "#/profile"];
 const browser = await chromium.launch();
 const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
 const errors = [];

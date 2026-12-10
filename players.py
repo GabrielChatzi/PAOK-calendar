@@ -449,9 +449,25 @@ def build(boxes: dict, events: dict, sections: dict, manual: dict) -> dict:
         p["medals"].sort(key=lambda x: x["day"], reverse=True)
         nos = [x["no"] for x in p["m"] if x["no"]]
         seasons = sorted({x["season"] for x in p["m"]} | {season_of(x["day"]) for x in p["medals"] if x.get("day")})
+        # Σύνολα ανά σεζόν, για τα φίλτρα της σελίδας «Αθλητές» (φέτος, σεζόν, δεκαετία).
+        ss: dict[str, dict] = {}
+        for x in p["m"]:
+            t = ss.setdefault(x["season"], {})
+            if not x.get("only"):
+                t["apps"] = t.get("apps", 0) + 1
+                if x.get("st"):
+                    t["starts"] = t.get("starts", 0) + 1
+            for k, v in (x.get("s") or {}).items():
+                t[k] = t.get(k, 0) + v
+        for x in p["medals"]:
+            if x.get("day"):
+                t = ss.setdefault(season_of(x["day"]), {})
+                for c in x["medals"]:
+                    k = {"🥇": "gold", "🥈": "silver", "🥉": "bronze"}[c]
+                    t[k] = t.get(k, 0) + 1
         entry = {"id": p["id"], "name": name, "alt": sorted(set(p["names"]) - {name}), "sport": p["sport"], "secs": p["secs"],
                  "no": nos[0] if nos else "", "tot": p["tot"], "last": max([x["day"] for x in p["m"] + p["medals"] if x.get("day")] or [""]),
-                 "from": seasons[0] if seasons else "", "to": seasons[-1] if seasons else "", "m": p["m"], "medals": p["medals"]}
+                 "from": seasons[0] if seasons else "", "to": seasons[-1] if seasons else "", "ss": ss, "m": p["m"], "medals": p["medals"]}
         for k in ("para", "ind"):
             if p.get(k):
                 entry[k] = p[k]

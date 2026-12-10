@@ -270,13 +270,20 @@ async function txOverview(db) {
     inProgress: offers.filter((o) => ["assigned", "transferred"].includes(o.status) && new Date(o.matchStart).getTime() > now).length,
     claimsDone: cs.done || 0, expired: (cs.expired || 0) + (cs.timedout || 0),
   };
+  // Κανάλια ειδοποίησης όλων των χρηστών: μόνο push, μόνο email, και τα δύο, κανένα.
+  const ch = { push: 0, email: 0, both: 0, none: 0 };
+  for (const u of all) {
+    const p = withPush.has(u._id), e = Boolean(u.email);
+    ch[p && e ? "both" : p ? "push" : e ? "email" : "none"]++;
+  }
+  stats.channels = ch;
 
   // Όλοι οι χρήστες, με το πόσες θέσεις έδωσαν / λίστες μπήκαν (για να βρεθεί π.χ. διπλός λογαριασμός).
   const count = async (col, field) => Object.fromEntries((await db.collection(col).aggregate([
     { $group: { _id: "$" + field, n: { $sum: 1 } } }]).toArray()).map((r) => [r._id, r.n]));
   const [givenBy, askedBy] = await Promise.all([count("tx_offers", "ownerId"), count("tx_claims", "userId")]);
   const people = all.map((u) => ({ nick: u.nick, created: u.created, devices: 1 + (u.tokens?.length || 0),
-    code: u.loginUntil > nowD, pin: Boolean(u.pinHash), email: Boolean(u.email), locked: u.pinLockUntil > nowD, blocked: Boolean(u.blocked),
+    code: u.loginUntil > nowD, pin: Boolean(u.pinHash), email: Boolean(u.email), push: withPush.has(u._id), locked: u.pinLockUntil > nowD, blocked: Boolean(u.blocked),
     offers: givenBy[u._id] || 0, claims: askedBy[u._id] || 0 }));
   // Όσοι συμμετέχουν τώρα χωρίς κανένα κανάλι: δεν μαθαίνουν τίποτα αν δεν ανοίξουν τη σελίδα.
   const noChannel = [];

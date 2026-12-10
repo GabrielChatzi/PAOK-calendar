@@ -679,7 +679,9 @@ class SocialRemind(unittest.TestCase):
             plan, state = Path(d, "plan.json"), Path(d, "state.json")
             pushed = []
             run = lambda t: social_remind.main(plan, state, dt.datetime.fromisoformat(t).replace(tzinfo=b.ATHENS))
-            with mock.patch.object(social_remind.notify, "_push", lambda *a, **k: pushed.append(a[1:3])):
+            # Χωρίς τη σελίδα (done_ids → None): μία υπενθύμιση, όχι οι επαναλήψεις ώσπου να σημειωθεί «Ανέβηκε».
+            with mock.patch.object(social_remind.notify, "_push", lambda *a, **k: pushed.append(a[1:3])), \
+                    mock.patch.object(social_remind, "done_ids", lambda: None):
                 plan.write_text(json.dumps({"items": [it]}))
                 run("2026-11-20T13:00")
                 self.assertEqual(len(pushed), 1)               # η υπενθύμιση

@@ -263,6 +263,40 @@
   .txa-kpi b { font: 800 32px/1 var(--display); }
   .txa-kpi span { font-weight: 600; margin-top: 4px; }
   .txa-kpi small { color: var(--muted); font-size: 12px; margin-top: 2px; }
+  .txa-kpi.link { background: none; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+  .txa-kpi.link:hover, .txa-kpi.link:focus-visible { border-color: var(--ink); }
+  .txa-kpis.four { grid-template-columns: repeat(2, 1fr); }
+  .txa-hero { display: grid; grid-template-columns: repeat(2, 1fr); gap: 0; border: 2px solid var(--ink); margin-bottom: 14px; }
+  .txa-hero .txa-kpi { border: 0; padding: 14px; }
+  .txa-hero .txa-kpi:nth-child(odd) { border-right: 2px solid var(--ink); }
+  .txa-hero .txa-kpi:nth-child(-n+2) { border-bottom: 2px solid var(--ink); }
+  .txa-hero .txa-kpi b { font-size: 40px; }
+  .txa-card { border: 1px solid var(--rule); padding: 12px; margin-bottom: 6px; }
+  .txa-card .txa-h { margin: 0; }
+  .txa-card-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 10px; font-size: 14px; }
+  .txa-stack { display: flex; height: 14px; gap: 2px; }
+  .txa-stack i { display: block; min-width: 4px; }
+  .txa-legend { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px; margin-top: 10px; }
+  .txa-leg { display: flex; align-items: center; gap: 8px; min-height: 44px; padding: 6px 10px; border: 1px solid var(--rule); background: none; color: inherit; font: 14px var(--body); text-align: left; cursor: pointer; }
+  .txa-leg:hover, .txa-leg:focus-visible { border-color: var(--ink); }
+  .txa-leg i { width: 12px; height: 12px; flex: none; }
+  .txa-leg span { flex: 1; }
+  .txa-leg b { font-size: 16px; }
+  .txa-filters { display: flex; gap: 6px; margin: 4px -16px 14px; padding: 0 16px 4px; overflow-x: auto; scrollbar-width: none; }
+  .txa-filters::-webkit-scrollbar { display: none; }
+  .txa-fchip { flex: none; white-space: nowrap; min-height: 40px; padding: 6px 12px; border: 1px solid var(--ink); background: none; color: var(--ink); font: 600 13px var(--body); cursor: pointer; }
+  .txa-fchip b { font-weight: 800; margin-left: 2px; }
+  .txa-fchip[aria-pressed="true"] { background: var(--ink); color: var(--paper); }
+  .txa-trends { display: grid; grid-template-columns: 1fr; gap: 0 18px; }
+  @media (min-width: 640px) { .txa-filters { flex-wrap: wrap; margin: 4px 0 14px; padding: 0; } }
+  .chip.ok { border-color: #2e7d32; }
+  @media (min-width: 640px) {
+    .txa-hero { grid-template-columns: repeat(4, 1fr); }
+    .txa-hero .txa-kpi { border-bottom: 0 !important; border-right: 2px solid var(--ink); }
+    .txa-hero .txa-kpi:last-child { border-right: 0; }
+    .txa-kpis.four, .txa-legend { grid-template-columns: repeat(4, 1fr); }
+    .txa-trends { grid-template-columns: 1fr 1fr; }
+  }
   .txa-trend { margin: 0 0 14px; }
   .txa-trend-head { display: flex; justify-content: space-between; font-size: 14px; margin-bottom: 4px; }
   .txa-bars { display: flex; align-items: flex-end; gap: 2px; height: 48px; border-bottom: 1px solid var(--rule); }
@@ -4381,6 +4415,13 @@
     if (b.dataset.act === "txa-user") { txaUser(b.dataset.nick, b.closest("li")); return; }
     if (b.dataset.act === "txa-find") { txaQuery = b.dataset.nick; txaTab = "people"; render(); window.scrollTo(0, 0); return; }
     if (b.dataset.act === "txa-tab") { txaTab = b.dataset.tab; render(); window.scrollTo(0, 0); return; }
+    if (b.dataset.act === "txa-who") {
+      txaWho = b.dataset.who || "all";
+      if (txaTab !== "people") { txaTab = "people"; txaQuery = ""; render(); window.scrollTo(0, 0); return; }
+      if (!document.querySelector('.txa-fchip[data-who="' + txaWho + '"]') || document.querySelectorAll(".txa-fchip").length > TXA_WHO.length) { render(); return; }
+      document.querySelectorAll(".txa-fchip").forEach(function (c) { c.setAttribute("aria-pressed", String(c.dataset.who === txaWho)); });
+      txaFilter(); return;
+    }
     if (b.dataset.act === "txa-goto") { txaTab = "matches"; txaOpen = {}; txaOpen[b.dataset.nt] = true; render();
       var el = document.querySelector('.txa-match[data-nt="' + b.dataset.nt + '"]'); if (el) el.scrollIntoView({ block: "start" }); return; }
     if (b.dataset.act === "txa-op") { txaOp(b); return; }
@@ -6136,7 +6177,7 @@
 
   // ---- Μεταβιβάσεις διαρκείας (διαχειριστής): api/admin.js (action «tx», «tx-user», «tx-act», «tx-code», «tx-merge»).
   // Τρεις καρτέλες: Επισκόπηση (τι θέλει προσοχή, αριθμοί, 14 μέρες), Αγώνες (ανά αγώνα, με ενέργειες), Χρήστες.
-  var txaData = null, txaState = "", txaQuery = "", txaTab = "overview", txaOpen = {};
+  var txaData = null, txaState = "", txaQuery = "", txaTab = "overview", txaOpen = {}, txaWho = "all";
   var TXA_OFFER = {
     open: "Ελεύθερη", transferred: "Μεταβιβάστηκε ✓ (αποδοχή στο Wallet)", received: "Παραδόθηκε ✓", closed: "Ολοκληρώθηκε ✓",
     withdrawn: "Αποσύρθηκε", reclaimed: "Ο κάτοχος θα πάει τελικά", expired: "Έληξε χωρίς παραλήπτη"
@@ -6149,7 +6190,7 @@
   function txaFilter() {
     var q = txaNorm(txaQuery), shown = 0;
     document.querySelectorAll(".txa-person[data-nick]").forEach(function (el) {
-      var on = !q || el.getAttribute("data-nick").indexOf(q) >= 0;
+      var on = (!q || el.getAttribute("data-nick").indexOf(q) >= 0) && txaWhoMatch(el.getAttribute("data-tags") || "");
       el.hidden = !on; if (on) shown++;
     });
     var none = $("txa-search-none"); if (none) none.hidden = shown > 0;
@@ -6243,9 +6284,27 @@
           "<br><small>" + esc(txaTitle(x.nt)) + "</small></p></li>";
       }).join("") + "</ul>";
   }
+  // Κανάλια ειδοποίησης: μία μπάρα με τα τέσσερα κομμάτια· κάθε κομμάτι ανοίγει τους χρήστες του.
+  var TXA_CH = [["both", "Ειδοποιήσεις και email", "#1b5e20"], ["push", "Μόνο ειδοποιήσεις", "#43a047"], ["email", "Μόνο email", "#90a4ae"], ["none", "Κανένα κανάλι", "#c62828"]];
+  var TXA_CH_WHO = { both: "both", push: "pushonly", email: "emailonly", none: "none" };
+  function txaChannels(ch, total) {
+    if (!ch || !total) return "";
+    var pct = function (n) { return Math.round(100 * n / total); };
+    var reach = (ch.both || 0) + (ch.push || 0) + (ch.email || 0);
+    return '<div class="txa-card"><div class="txa-card-head"><h3 class="txa-h">Ειδοποιήσεις</h3><span><b>' + pct(reach) + "%</b> μαθαίνουν κάθε βήμα</span></div>" +
+      '<div class="txa-stack" role="img" aria-label="' + esc(TXA_CH.map(function (c) { return c[1] + " " + (ch[c[0]] || 0); }).join(", ")) + '">' +
+      TXA_CH.map(function (c) { var n = ch[c[0]] || 0; return n ? '<i style="flex:' + n + ";background:" + c[2] + '" title="' + esc(c[1] + ": " + n) + '"></i>' : ""; }).join("") + "</div>" +
+      '<div class="txa-legend">' + TXA_CH.map(function (c) {
+        return '<button type="button" class="txa-leg" data-act="txa-who" data-who="' + TXA_CH_WHO[c[0]] + '"><i style="background:' + c[2] + '"></i><span>' + c[1] +
+          "</span><b>" + (ch[c[0]] || 0) + "</b></button>";
+      }).join("") + "</div></div>";
+  }
   function txaOverview(d) {
     var st = d.stats || {}, att = d.attention || [];
-    var kpi = function (n, label, sub) { return '<div class="txa-kpi"><b>' + n + "</b><span>" + label + "</span>" + (sub ? "<small>" + sub + "</small>" : "") + "</div>"; };
+    var kpi = function (n, label, sub, who) {
+      var inner = "<b>" + n + "</b><span>" + label + "</span>" + (sub ? "<small>" + sub + "</small>" : "");
+      return who ? '<button type="button" class="txa-kpi link" data-act="txa-who" data-who="' + who + '">' + inner + "</button>" : '<div class="txa-kpi">' + inner + "</div>";
+    };
     var items = att.map(function (a) {
       var acts = "";
       // Όταν αργεί ο κάτοχος, ο παραλήπτης δεν φταίει: υπενθύμιση στον κάτοχο, όχι «στον επόμενο».
@@ -6256,25 +6315,26 @@
       return '<li class="txa-att ' + a.level + '"><p>' + esc(a.text) + (a.nt ? "<br><small>" + esc(txaTitle(a.nt)) + "</small>" : "") + "</p>" +
         (acts ? '<div class="txa-acts">' + acts + "</div>" : "") + "</li>";
     }).join("");
-    return '<h3 class="txa-h">Θέλει προσοχή' + (att.length ? " (" + att.length + ")" : "") + "</h3>" +
+    // Πρώτα τα νούμερα (χωρίς σκρολ), μετά ό,τι θέλει ενέργεια, και στο τέλος οι τάσεις.
+    return '<div class="txa-hero">' +
+        kpi(st.done || 0, "ολοκληρώθηκαν", (st.rate || 0) + "% από " + (st.given || 0) + " θέσεις") +
+        kpi(st.waitingNow || 0, "στη λίστα τώρα", (st.waitingNoPush || 0) + " χωρίς ειδοποιήσεις") +
+        kpi(st.freeNow || 0, "ελεύθερες θέσεις", (st.givingNoPush || 0) + " κάτοχοι χωρίς ειδοποιήσεις") +
+        kpi(st.inProgress || 0, "σε εξέλιξη", "ΑΦΜ · μεταβίβαση · αποδοχή") +
+      "</div>" +
+      txaChannels(st.channels, st.users || 0) +
+      '<h3 class="txa-h">Θέλει προσοχή' + (att.length ? " (" + att.length + ")" : "") + "</h3>" +
       (items ? '<ul class="txa-atts">' + items + "</ul>" : '<p class="txa-ok">Όλα καλά: τίποτα δεν περιμένει εσένα.</p>') +
       txaNoChannel(d.noChannel || []) +
-      '<h3 class="txa-h">Τώρα</h3><div class="txa-kpis">' +
-        kpi(st.waitingNow || 0, "στη λίστα", (st.waitingNoPush || 0) + " από αυτούς χωρίς ειδοποιήσεις") +
-        kpi(st.freeNow || 0, "ελεύθερες θέσεις", (st.givingNoPush || 0) + " κάτοχοι θέσεων χωρίς ειδοποιήσεις") +
-        kpi(st.inProgress || 0, "σε εξέλιξη", "ΑΦΜ / μεταβίβαση / αποδοχή") +
-        kpi(st.users || 0, "χρήστες", "+" + (st.newUsers7 || 0) + " τις τελευταίες 7 μέρες") +
+      '<h3 class="txa-h">Χρήστες</h3><div class="txa-kpis four">' +
+        kpi(st.users || 0, "χρήστες", "+" + (st.newUsers7 || 0) + " σε 7 μέρες", "all") +
+        kpi(st.noPin || 0, "χωρίς PIN", "μόνο από αυτή τη συσκευή", "nopin") +
+        kpi(st.expired || 0, "δεν απάντησαν", "έληξε κάποιο βήμα") +
+        kpi(st.blocked || 0, "αποκλεισμένοι", "", "blocked") +
       "</div>" +
-      '<h3 class="txa-h">Από την αρχή</h3><div class="txa-kpis">' +
-        kpi(st.done || 0, "μεταβιβάσεις ολοκληρώθηκαν", (st.rate || 0) + "% των θέσεων που δόθηκαν") +
-        kpi(st.given || 0, "θέσεις δόθηκαν", (st.expired || 0) + " φορές δεν απάντησε κάποιος") +
-        kpi(st.noPin || 0, "χρήστες χωρίς PIN", "δεν μπαίνουν από άλλη συσκευή") +
-        kpi(st.withEmail || 0, "με email", "ειδοποιούνται και χωρίς push") +
-        kpi(st.blocked || 0, "αποκλεισμένοι", "") +
-      "</div>" +
-      (d.days && d.days.length ? '<h3 class="txa-h">Τελευταίες 14 μέρες</h3>' +
+      (d.days && d.days.length ? '<h3 class="txa-h">Τελευταίες 14 μέρες</h3><div class="txa-trends">' +
         txaBars(d.days, "users", "Νέοι χρήστες") + txaBars(d.days, "claims", "Μπήκαν σε λίστα") +
-        txaBars(d.days, "offers", "Θέσεις δόθηκαν") + txaBars(d.days, "done", "Ολοκληρώθηκαν") : "");
+        txaBars(d.days, "offers", "Θέσεις δόθηκαν") + txaBars(d.days, "done", "Ολοκληρώθηκαν") + "</div>" : "");
   }
 
   // --- Αγώνες
@@ -6332,18 +6392,37 @@
   }
 
   // --- Χρήστες
+  // Φίλτρα χρηστών: κανάλι ειδοποίησης, PIN, αποκλεισμός (μαζί με την αναζήτηση).
+  var TXA_WHO = [["all", "Όλοι"], ["push", "🔔 Με ειδοποιήσεις"], ["nopush", "Χωρίς ειδοποιήσεις"], ["email", "✉︎ Με email"], ["none", "Κανένα κανάλι"], ["nopin", "Χωρίς PIN"], ["blocked", "Αποκλεισμένοι"]];
+  // Από την μπάρα των καναλιών (εμφανίζονται ως φίλτρο μόνο όταν είναι επιλεγμένα).
+  var TXA_WHO_MORE = { both: "Ειδοποιήσεις και email", pushonly: "Μόνο ειδοποιήσεις", emailonly: "Μόνο email" };
+  function txaTags(u) {
+    return [u.push ? "push" : "nopush", u.email ? "email" : "", !u.push && !u.email ? "none" : "", u.push && u.email ? "both" : "",
+      u.push && !u.email ? "pushonly" : "", u.email && !u.push ? "emailonly" : "", u.pin ? "" : "nopin", u.blocked ? "blocked" : ""].filter(Boolean).join(" ");
+  }
+  function txaWhoMatch(tags) { return txaWho === "all" || (" " + tags + " ").indexOf(" " + txaWho + " ") >= 0; }
   function txaPeople(d) {
-    var q = txaNorm(txaQuery);
-    var rows = (d.people || []).map(function (u) {
-      var tags = (u.blocked ? '<span class="chip warn">αποκλεισμένος</span>' : "") + (u.locked ? '<span class="chip warn">κλειδωμένο PIN</span>' : "") +
-        (u.pin ? "" : '<span class="chip">χωρίς PIN</span>') + (u.email ? '<span class="chip">✉︎ email</span>' : "") + (u.code ? '<span class="chip">ενεργός κωδικός</span>' : "");
-      return '<li class="txa-person" data-nick="' + esc(txaNorm(u.nick)) + '"' + (q && txaNorm(u.nick).indexOf(q) < 0 ? " hidden" : "") + ">" +
+    var q = txaNorm(txaQuery), people = d.people || [];
+    var who = TXA_WHO.slice();
+    if (TXA_WHO_MORE[txaWho]) who.splice(1, 0, [txaWho, TXA_WHO_MORE[txaWho]]);
+    var cnt = {}; who.forEach(function (w) { cnt[w[0]] = w[0] === "all" ? people.length : people.filter(function (u) { return (" " + txaTags(u) + " ").indexOf(" " + w[0] + " ") >= 0; }).length; });
+    var chips = '<div class="txa-filters" role="group" aria-label="Φίλτρο χρηστών">' + who.map(function (w) {
+      return '<button type="button" class="txa-fchip" data-act="txa-who" data-who="' + w[0] + '" aria-pressed="' + (txaWho === w[0]) + '">' + w[1] + " <b>" + cnt[w[0]] + "</b></button>";
+    }).join("") + "</div>";
+    var rows = people.map(function (u) {
+      var tags = txaTags(u);
+      var chipsU = (u.blocked ? '<span class="chip warn">αποκλεισμένος</span>' : "") + (u.locked ? '<span class="chip warn">κλειδωμένο PIN</span>' : "") +
+        (u.push ? '<span class="chip ok">🔔 ειδοποιήσεις</span>' : "") + (u.email ? '<span class="chip ok">✉︎ email</span>' : "") +
+        (!u.push && !u.email ? '<span class="chip warn">κανένα κανάλι</span>' : "") +
+        (u.pin ? "" : '<span class="chip">χωρίς PIN</span>') + (u.code ? '<span class="chip">ενεργός κωδικός</span>' : "");
+      var hide = (q && txaNorm(u.nick).indexOf(q) < 0) || !txaWhoMatch(tags);
+      return '<li class="txa-person" data-nick="' + esc(txaNorm(u.nick)) + '" data-tags="' + tags + '"' + (hide ? " hidden" : "") + ">" +
         '<button type="button" class="txa-pbtn" data-act="txa-user" data-nick="' + esc(u.nick) + '"><b>@' + esc(u.nick) + "</b>" +
         "<small>δίνει " + u.offers + " · ζητά " + u.claims + " · " + u.devices + (u.devices === 1 ? " συσκευή" : " συσκευές") + " · από " + esc(fmtShort.format(new Date(u.created))) + "</small>" +
-        (tags ? '<span class="txa-chips">' + tags + "</span>" : "") + "</button><div class=\"txa-pdetail\"></div></li>";
+        (chipsU ? '<span class="txa-chips">' + chipsU + "</span>" : "") + "</button><div class=\"txa-pdetail\"></div></li>";
     }).join("");
     return '<label class="adm-field wide"><span>Αναζήτηση</span><input id="txa-search" type="search" placeholder="ψευδώνυμο" autocomplete="off" autocapitalize="off" value="' + esc(txaQuery) + '"></label>' +
-      '<p class="help" id="txa-search-none" hidden>Κανένας χρήστης με αυτό.</p><ul class="txa-people">' + rows + "</ul>" +
+      chips + '<p class="help" id="txa-search-none" hidden>Κανένας χρήστης με αυτά τα φίλτρα.</p><ul class="txa-people">' + rows + "</ul>" +
       '<details class="txa-tools"><summary><h3 class="txa-h">Μεταφορά λογαριασμού</h3></summary>' +
         '<form class="admin-box" id="txa-merge-form"><p class="help">Όλες οι θέσεις, οι λίστες και οι συσκευές του πρώτου περνούν στον δεύτερο και ο πρώτος σβήνεται (π.χ. όποιος έφτιαξε δεύτερο ψευδώνυμο).</p>' +
         '<label class="adm-field"><span>Από (θα σβηστεί)</span><input id="txa-merge-from" type="text" autocomplete="off" autocapitalize="off"></label>' +

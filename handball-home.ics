@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:handball-ehf-202711020701030@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20260913T200000
 DTEND;TZID=Europe/Athens:20260913T220000
 SUMMARY:🤾 ΠΑΟΚ 29-21 HB Dudelange
@@ -38,7 +38,7 @@ URL:http://www.eurohandball.com/en/matches/202711020701030/ACPAOK-HBDudelan
 END:VEVENT
 BEGIN:VEVENT
 UID:handball-oxe-34615@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20261001T150000
 DTEND;TZID=Europe/Athens:20261001T170000
 SUMMARY:🤾 ΠΑΟΚ 42-19 Χ.Α.Ν.Θ
@@ -48,7 +48,7 @@ URL:http://statistics.handball.org.gr/gr/sportevents.asp
 END:VEVENT
 BEGIN:VEVENT
 UID:handball-oxe-34626@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20261010T180000
 DTEND;TZID=Europe/Athens:20261010T200000
 SUMMARY:🤾 ΠΑΟΚ 29-13 Ε.Γ.Σ.Ν ΖΑΦΕΙΡΑΚΗΣ
@@ -58,7 +58,7 @@ URL:http://statistics.handball.org.gr/gr/sportevents.asp
 END:VEVENT
 BEGIN:VEVENT
 UID:handball-ehf-202711020702027@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20261018T180000
 DTEND;TZID=Europe/Athens:20261018T200000
 SUMMARY:🤾 ΠΑΟΚ 38-19 RK Borac m:tel
@@ -70,7 +70,7 @@ URL:http://www.eurohandball.com/en/matches/202711020702027/ACPAOK-RKBoracmt
 END:VEVENT
 BEGIN:VEVENT
 UID:handball-oxe-34643@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20261021T150000
 DTEND;TZID=Europe/Athens:20261021T170000
 SUMMARY:🤾 ΠΑΟΚ 24-20 ΑΡΗΣ ΝΙΚΑΙΑΣ OLYMPIC DIAGNOSTIC
@@ -80,7 +80,7 @@ URL:http://statistics.handball.org.gr/gr/sportevents.asp
 END:VEVENT
 BEGIN:VEVENT
 UID:handball-oxe-34648@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20261116T170000
 DTEND;TZID=Europe/Athens:20261116T190000
 SUMMARY:🤾 ΠΑΟΚ 31-24 ΔΙΟΜΗΔΗΣ ΑΡΓΟΥΣ
@@ -90,7 +90,7 @@ URL:http://statistics.handball.org.gr/gr/sportevents.asp
 END:VEVENT
 BEGIN:VEVENT
 UID:handball-ehf-202711020703022@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20261128T170000
 DTEND;TZID=Europe/Athens:20261128T190000
 SUMMARY:🤾 ΠΑΟΚ 26-22 AS SGS Ramhat Hashron
@@ -102,7 +102,7 @@ URL:http://www.eurohandball.com/en/matches/202711020703022/ACPAOK-ASSGSRamh
 END:VEVENT
 BEGIN:VEVENT
 UID:handball-oxe-34659@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20261202T170000
 DTEND;TZID=Europe/Athens:20261202T190000
 SUMMARY:🤾 ΠΑΟΚ 32-32 ΟΛΥΜΠΙΑΚΟΣ ΟΜΙΛΟΣ ΞΥΝΗ
@@ -112,16 +112,17 @@ URL:http://statistics.handball.org.gr/gr/sportevents.asp
 END:VEVENT
 BEGIN:VEVENT
 UID:handball-oxe-34604@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20261212T180000
 DTEND;TZID=Europe/Athens:20261212T200000
 SUMMARY:🤾 ΠΑΟΚ – ΙΩΝΙΚΟΣ AUTOVALUE
-DESCRIPTION:Handball Premier – 1η Αγωνιστική
+LOCATION:Σπίτι του Χάντμπολ\, Μίκρα 3
+DESCRIPTION:Handball Premier – 1η Αγωνιστική\nTV: AC PAOK TV
 URL:http://statistics.handball.org.gr/gr/sportevents.asp
 END:VEVENT
 BEGIN:VEVENT
 UID:handball-oxe-34676@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20270206T180000
 DTEND;TZID=Europe/Athens:20270206T200000
 SUMMARY:🤾 ΠΑΟΚ – Α.Ε.Κ. (ώρα αναμένεται)
@@ -132,7 +133,7 @@ URL:http://statistics.handball.org.gr/gr/sportevents.asp
 END:VEVENT
 BEGIN:VEVENT
 UID:handball-oxe-34689@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20270220T180000
 DTEND;TZID=Europe/Athens:20270220T200000
 SUMMARY:🤾 ΠΑΟΚ – Α.Σ.Ε ΔΟΥΚΑ (ώρα αναμένεται)
@@ -143,7 +144,7 @@ URL:http://statistics.handball.org.gr/gr/sportevents.asp
 END:VEVENT
 BEGIN:VEVENT
 UID:handball-oxe-34702@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20270303T180000
 DTEND;TZID=Europe/Athens:20270303T200000
 SUMMARY:🤾 ΠΑΟΚ – GMC ΔΡΑΜΑ 1986 (ώρα αναμένεται)
@@ -154,7 +155,7 @@ URL:http://statistics.handball.org.gr/gr/sportevents.asp
 END:VEVENT
 BEGIN:VEVENT
 UID:handball-oxe-34716@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20270403T180000
 DTEND;TZID=Europe/Athens:20270403T200000
 SUMMARY:🤾 ΠΑΟΚ – ΑΘΗΝΑΙΚΟΣ Α.Σ.Β. (ώρα αναμέν
@@ -166,7 +167,7 @@ URL:http://statistics.handball.org.gr/gr/sportevents.asp
 END:VEVENT
 BEGIN:VEVENT
 UID:handball-oxe-34729@paok-calendar
-DTSTAMP:20261208T080053Z
+DTSTAMP:20261210T120958Z
 DTSTART;TZID=Europe/Athens:20270424T180000
 DTEND;TZID=Europe/Athens:20270424T200000
 SUMMARY:🤾 ΠΑΟΚ – Γ.Α.Σ ΚΙΛΚΙΣ (ώρα αναμένετα

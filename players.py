@@ -47,8 +47,8 @@ MANUAL = ROOT / "players_manual.json"
 SITE = notify.SITE
 # Κοινό User-Agent browser, όπως στο live.py: το ESPN απορρίπτει (403) όσα αναφέρουν το όνομα της σελίδας.
 UA = "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/130.0 Safari/537.36"
-STORE_VERSION = 2  # αλλάζει όταν μια διόρθωση πρέπει να ξαναδοκιμάσει αμέσως τους αγώνες χωρίς στατιστικά
-MAX_FETCH = 250    # κλήσεις σε πηγές ανά εκτέλεση: οι παλιές σεζόν συμπληρώνονται σε λίγες εκτελέσεις
+STORE_VERSION = 3  # αλλάζει όταν μια διόρθωση πρέπει να ξαναδοκιμάσει αμέσως τους αγώνες χωρίς στατιστικά
+MAX_FETCH = 400    # κλήσεις σε πηγές ανά εκτέλεση: οι παλιές σεζόν συμπληρώνονται σε λίγες εκτελέσεις
 OLD_TRIES = 2      # αγώνας παλιάς σεζόν χωρίς στατιστικά: δύο προσπάθειες και μετά μόνο οι σκόρερ
 PAOK = re.compile(r"P\.?\s?A\.?\s?O\.?\s?K|Π\.?Α\.?Ο\.?Κ", re.I)
 
@@ -137,6 +137,7 @@ def espn_rows(live: dict, paok_home: bool) -> list[dict] | None:
         if not (PAOK.search(team) or (not any(PAOK.search((x.get("team") or {}).get("displayName", ""))
                                               for x in d.get("rosters") or []) and (t.get("homeAway") == "home") == paok_home)):
             continue
+        goals, assists, known = espn_scorers(d, str((t.get("team") or {}).get("id", "")))
         rows = []
         for p in t.get("roster") or []:
             sub = p.get("subbedIn")
@@ -145,11 +146,33 @@ def espn_rows(live: dict, paok_home: bool) -> list[dict] | None:
             if not played or not name:
                 continue
             st = {x.get("name"): x.get("value") for x in p.get("stats") or []}
+            s = {k: num(st.get(f)) for k, f in (("g", "totalGoals"), ("a", "goalAssists"), ("y", "yellowCards"), ("r", "redCards"))}
+            if known:  # τα γκολ/ασίστ του αγώνα (keyEvents) αντί για τα στατιστικά της σύνθεσης, που συχνά λείπουν
+                s["g"], s["a"] = goals.get(name, 0), max(assists.get(name, 0), s["a"])
             rows.append({"name": name, "no": str(p.get("jersey") or ""), "st": bool(p.get("starter")),
-                         "s": {k: num(st.get(f)) for k, f in (("g", "totalGoals"), ("a", "goalAssists"),
-                                                              ("y", "yellowCards"), ("r", "redCards")) if num(st.get(f))}})
+                         "s": {k: v for k, v in s.items() if v}})
         return rows or None
     return None
+
+
+def espn_scorers(d: dict, team_id: str) -> tuple[dict, dict, bool]:
+    """Σκόρερ και ασίστ της ομάδας από τα keyEvents του ESPN (χωρίς αυτογκόλ). known=False αν το ESPN δεν
+    δίνει γεγονότα για τον αγώνα (τότε μένουν τα στατιστικά της σύνθεσης)."""
+    goals: dict[str, int] = {}
+    assists: dict[str, int] = {}
+    events = d.get("keyEvents") or []
+    for e in events:
+        if not e.get("scoringPlay") or str((e.get("team") or {}).get("id", "")) != team_id:
+            continue
+        kind = str((e.get("type") or {}).get("type", "")) + " " + str((e.get("type") or {}).get("text", ""))
+        if "own" in kind.lower():
+            continue
+        who = [((p.get("athlete") or {}).get("displayName") or "") for p in e.get("participants") or []]
+        if who and who[0]:
+            goals[who[0]] = goals.get(who[0], 0) + 1
+        if len(who) > 1 and who[1]:
+            assists[who[1]] = assists.get(who[1], 0) + 1
+    return goals, assists, bool(events)
 
 
 def el_name(s: str) -> str:
@@ -304,7 +327,7 @@ def update_boxes(matches: list[dict], sections: dict, boxes: dict, now: dt.datet
             continue
         old = boxes.get(m["uid"]) or {}
         meta = match_meta(m, sec)
-        if old.get("rows") and old.get("via") != "goals":
+        if old.get("rows") and old.get("via") != "goals" and not old.get("redo"):
             old.update(meta)  # π.χ. διορθώθηκε το σκορ ή η διοργάνωση
             continue
         has_source = (m.get("stats") or m.get("live") or {}).get("src") in ("espn", "euroleague", *API_SOURCES)
@@ -317,6 +340,11 @@ def update_boxes(matches: list[dict], sections: dict, boxes: dict, now: dt.datet
             tries += 0 if rows else 1
             at = now.isoformat(timespec="seconds")
             time.sleep(0.3)
+        if not rows and old.get("redo"):  # νέα προσπάθεια που δεν πέτυχε: μένουν τα προηγούμενα στοιχεία
+            old.update(meta, tries=tries, at=at)
+            if tries >= limit:
+                old.pop("redo", None)
+            continue
         if not rows:
             rows, via = goals_rows(m), "goals"
         if not rows:
@@ -326,8 +354,10 @@ def update_boxes(matches: list[dict], sections: dict, boxes: dict, now: dt.datet
                 boxes.pop(m["uid"], None)
             continue
         if old.get("rows") == rows and old.get("via") == via:
+            old.pop("redo", None)
             continue
         first = not old.get("rows") or (old.get("via") == "goals" and via != "goals")
+        old.pop("redo", None)
         boxes[m["uid"]] = {**meta, "via": via, "rows": rows, "tries": tries, "at": at}
         if first and now - start < FRESH:
             fresh.append(m["uid"])
@@ -379,20 +409,31 @@ def build(boxes: dict, events: dict, sections: dict, manual: dict) -> dict:
     def year(season: str) -> int:
         return int(season[:4])
 
+    # full[(άθλημα, επώνυμο)][ολόκληρο όνομα][έτος] = γκολ (από στατιστικά, όχι από σκόρερ)
     full: dict[tuple, dict] = {}
     for b in boxes.values():
         for r in b.get("rows") or []:
-            if len(r["name"].split()) > 1:
-                full.setdefault((b.get("sport"), norm(r["name"].split()[-1])), {}).setdefault(r["name"], set()).add(
-                    year(b.get("season") or season_of(b["day"])))
+            if len(r["name"].split()) > 1 and not re.fullmatch(r"\w\.?", r["name"].split()[0]) and b.get("via") != "goals":
+                ys = full.setdefault((b.get("sport"), norm(r["name"].split()[-1])), {}).setdefault(r["name"], {})
+                y = year(b.get("season") or season_of(b["day"]))
+                ys[y] = ys.get(y, 0) + (r.get("s") or {}).get("g", 0)
 
     def full_name(sport: str, name: str, season: str) -> str:
-        if len(name.split()) != 1:
+        """«Živković» ή «A. Živković» → «Andrija Zivkovic», όταν στην ίδια ή διπλανή σεζόν ταιριάζει ένας μόνο
+        (ή, αν ταιριάζουν πολλοί, ένας μόνο που σκοράρει)."""
+        parts = name.split()
+        if len(parts) == 1:
+            initial = ""
+        elif len(parts) == 2 and re.fullmatch(r"\w\.?", parts[0]):
+            initial = norm(parts[0])[:1]
+        else:
             return name
         y = year(season)
-        cands = {n for n, ys in full.get((sport, norm(name)), {}).items() if any(abs(y - x) <= 1 for x in ys)}
-        if len({norm(n) for n in cands}) == 1:
-            return sorted(cands)[0]
+        near = {n: sum(g for x, g in ys.items() if abs(y - x) <= 1) for n, ys in full.get((sport, norm(parts[-1])), {}).items()
+                if any(abs(y - x) <= 1 for x in ys) and (not initial or norm(n).startswith(initial))}
+        for pool in (near, {n: g for n, g in near.items() if g}):
+            if len({norm(n) for n in pool}) == 1:
+                return sorted(pool)[0]
         return name
 
     for uid, b in sorted(boxes.items(), key=lambda kv: kv[1].get("day", "")):
@@ -625,6 +666,12 @@ def main() -> int:
             if not b.get("rows") or b.get("via") == "goals":
                 b.pop("tries", None)
                 b.pop("at", None)
+        if state.get("v", 0) < 3:  # γκολ από τα keyEvents του ESPN: ξανά όλοι οι αγώνες του ESPN (κρατώντας τα παλιά ώσπου να έρθουν)
+            for b in boxes.values():
+                if b.get("via") == "espn":
+                    b["redo"] = True
+                    b.pop("tries", None)
+                    b.pop("at", None)
         state["v"] = STORE_VERSION
     sections = {s["key"]: s for s in md.get("sections") or []}
     matches = md.get("matches") or []

@@ -298,6 +298,7 @@
   /* Η δεύτερη σειρά καρτελών έχει 1 ή 2 καρτέλες: όσες στήλες όσες και οι καρτέλες, χωρίς κενά κελιά. */
   .tabs.history-tabs.n1 { grid-template-columns: 1fr; }
   .tabs.history-tabs.n2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .tabs.history-tabs.n3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tabs.history-tabs a { border-bottom: 0; }
   .tabs.history-tabs a:last-child { border-right: 0; }
   .trophies { list-style: none; padding: 0; margin: 0 0 18px; }
@@ -811,6 +812,22 @@
   .pl-games td { padding: 9px 4px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
   .pl-games td small { display: block; color: var(--muted); font-size: 12px; }
   .pl-games td.num { text-align: right; white-space: nowrap; font-weight: 600; }
+  .ath-chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-bottom: 8px; }
+  .ath-chips::-webkit-scrollbar { display: none; }
+  .ath-chips .chip { flex: 0 0 auto; }
+  .ath-sort .help { align-self: center; margin: 0 4px 0 0; white-space: nowrap; }
+  .ath-row { margin: 4px 0 10px; }
+  .ath-period { display: flex; align-items: center; gap: 10px; font-weight: 600; }
+  .ath-period select { flex: 1; padding: 9px 10px; font: inherit; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); border-radius: 0; }
+  .ath-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .ath-list li { border-bottom: 1px solid var(--rule); }
+  .ath-list a { display: grid; grid-template-columns: 28px 1fr auto; gap: 8px; align-items: center; padding: 9px 0; text-decoration: none; color: var(--ink); }
+  .ath-rank { color: var(--muted); font-variant-numeric: tabular-nums; text-align: right; }
+  .ath-name b { display: block; font-weight: 600; }
+  .ath-name small, .ath-val small { display: block; color: var(--muted); font-size: 12px; }
+  .ath-val { text-align: right; white-space: nowrap; }
+  .ath-val b { font: 800 20px/1.1 var(--display); }
+  .ath-val i { font-size: 12px; font-weight: 600; font-style: normal; color: var(--muted); }
   .pl-games tr.pl-season td { padding-top: 16px; border-bottom: 1.5px solid var(--ink); }
   .pl-games tr.pl-season small { display: inline; margin-left: 6px; }
   .pl-more summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
@@ -2351,8 +2368,10 @@
     var tabs = '<nav class="tabs" aria-label="' + esc(s.name) + '">' + TABS.map(function (t) {
       return '<a href="#/' + key + (t[0] ? "/" + t[0] : "") + '"' + (t[0] === tab ? ' aria-current="page"' : "") + ">" + t[1] + "</a>";
     }).join("") + "</nav>";
-    var histTabs = (canSeeTrophies() ? [["trophies", "Τρόπαια"]] : []).concat(canSeeHistory() ? [["archive", "Αρχείο σεζόν"]] : []);
+    var histTabs = (canSeeTrophies() ? [["trophies", "Τρόπαια"]] : []).concat(canSeeHistory() ? [["archive", "Αρχείο σεζόν"]] : [])
+      .concat(!s.academy && PLAYER_CODE[s.sport] ? [["athletes", "Αθλητές"]] : []);
     if (histTabs.length) tabs += '<nav class="tabs history-tabs n' + histTabs.length + '" aria-label="Ιστορία">' + histTabs.map(function (t) {
+      if (t[0] === "athletes") return '<a href="#/athletes?s=' + PLAYER_CODE[s.sport] + "&t=" + key + '">' + t[1] + "</a>";
       return '<a href="#/' + key + "/" + t[0] + '"' + (t[0] === tab ? ' aria-current="page"' : "") + ">" + t[1] + "</a>";
     }).join("") + "</nav>";
     var body;
@@ -2469,47 +2488,196 @@
     var names = (p.secs || []).map(function (k) { var s = data.sectionMap[k]; return s ? sectionLabel(s) : ""; }).filter(Boolean);
     return p.sport + (names.length ? " " + names.join(", ") : "") + (p.para ? " · ΑμεΑ" : "");
   }
-  function playersListHtml() {
-    if (!playersData) { loadPlayers(); return '<p class="empty">Φόρτωση…</p>'; }
-    var list = playersData.players;
-    if (!list.length) return '<p class="empty">Δεν υπάρχουν ακόμα αθλητές. Μπαίνουν μόνοι τους μετά τους αγώνες και τα μετάλλια.</p>';
-    var groups = {}, order = [];
-    list.forEach(function (p) {
-      if (!groups[p.sport]) { groups[p.sport] = []; order.push(p.sport); }
-      groups[p.sport].push(p);
+  // ==== Σελίδα «Αθλητές» (#/athletes?s=&t=&p=&o=): άθλημα, τμήμα/άθλημα ατομικών, περίοδος, ταξινόμηση, αναζήτηση.
+  // Οι αριθμοί αλλάζουν με την περίοδο (φέτος, μία σεζόν, μία δεκαετία, όλα τα χρόνια) από τα σύνολα ανά σεζόν (ss).
+  var ATH_DEFAULT = { s: "", t: "", p: "now", o: "", q: "", n: 50 };
+  var ath = Object.assign({}, ATH_DEFAULT);
+  var ATH_SPORTS = [["f", "Ποδόσφαιρο"], ["b", "Μπάσκετ"], ["v", "Βόλεϊ"], ["w", "Πόλο"], ["h", "Χάντμπολ"], ["fs", "Σάλας"], ["ind", "Ατομικά"]];
+  // Ταξινόμηση ανά άθλημα: [κλειδί, ετικέτα, σύντομη ετικέτα στη γραμμή].
+  var ATH_SORTS = {
+    "": [["apps", "Αγώνες", "αγ."], ["g", "Γκολ", "γκολ"], ["pts", "Πόντοι", "π."], ["med", "Μετάλλια", ""], ["name", "Α–Ω", ""]],
+    f: [["apps", "Αγώνες", "αγ."], ["g", "Γκολ", "γκολ"], ["a", "Ασίστ", "ασίστ"], ["starts", "Βασικός", "βασ."], ["name", "Α–Ω", ""]],
+    fs: [["g", "Γκολ", "γκολ"], ["apps", "Αγώνες", "αγ."], ["name", "Α–Ω", ""]],
+    b: [["pts", "Πόντοι", "π."], ["ppg", "Πόντοι/αγώνα", "π./αγ."], ["reb", "Ριμπάουντ", "ριμ."], ["ast", "Ασίστ", "ασ."], ["apps", "Αγώνες", "αγ."], ["name", "Α–Ω", ""]],
+    v: [["pts", "Πόντοι", "π."], ["ace", "Άσοι", "άσοι"], ["blk", "Μπλοκ", "μπλ."], ["apps", "Αγώνες", "αγ."], ["name", "Α–Ω", ""]],
+    w: [["g", "Γκολ", "γκολ"], ["apps", "Αγώνες", "αγ."], ["name", "Α–Ω", ""]],
+    h: [["g", "Γκολ", "γκολ"], ["apps", "Αγώνες", "αγ."], ["name", "Α–Ω", ""]],
+    ind: [["med", "Μετάλλια", ""], ["gold", "🥇 Χρυσά", "🥇"], ["name", "Α–Ω", ""]]
+  };
+  function athFromQuery(qs) {
+    var n = Object.assign({}, ATH_DEFAULT, { q: ath.q });
+    String(qs || "").split("&").forEach(function (kv) {
+      var i = kv.indexOf("="); if (i < 0) return;
+      var k = kv.slice(0, i), v = decodeURIComponent(kv.slice(i + 1));
+      if (k === "s" && /^(f|b|v|w|h|fs|ind)$/.test(v)) n.s = v;
+      if (k === "t" && /^[a-z0-9-]{1,40}$/.test(v)) n.t = v;
+      if (k === "p" && /^(now|all|d\d{4}|\d{4}-\d{2})$/.test(v)) n.p = v;
+      if (k === "o" && /^[a-z]{1,6}$/.test(v)) n.o = v;
     });
-    return '<p class="help">Όσοι αγωνίστηκαν με τον ΠΑΟΚ, από τα στατιστικά των αγώνων (και τους σκόρερ των παλιών σεζόν), και οι μεταλλιούχοι των ατομικών. Πάτα έναν αθλητή για αγώνες, στατιστικά και ειδοποιήσεις.</p>' +
-      '<input class="pl-search" id="pl-q" type="search" placeholder="Αναζήτηση αθλητή" autocomplete="off" aria-label="Αναζήτηση αθλητή">' +
-      order.map(function (sp) {
-        var li = function (p) {
-          return '<li data-q="' + esc(pnorm([p.name].concat(p.alt || []).join(" "))) + '"><a href="#/a/' + esc(p.id) + '"><span>' +
-            esc(p.name) + "</span><small>" + esc([playerSummary(p), playerYears(p)].filter(Boolean).join(" · ") || playerSecLabel(p)) + "</small></a></li>";
-        };
-        // Πρώτα όσοι αγωνίστηκαν την τελευταία σεζόν, μετά όλοι οι υπόλοιποι (σε «Όλοι», ανοίγει και με την αναζήτηση).
-        var latest = groups[sp].reduce(function (a, p) { return p.to > a ? p.to : a; }, "");
-        var now = groups[sp].filter(function (p) { return p.to === latest; }), rest = groups[sp].filter(function (p) { return p.to !== latest; });
-        return '<section class="pl-group"><h3>' + esc(sp) + "</h3>" + (now.length ? '<ul class="pl-list">' + now.map(li).join("") + "</ul>" : "") +
-          (rest.length ? '<details class="pl-more"><summary>Παλαιότεροι (' + rest.length + ")</summary><ul class=\"pl-list\">" + rest.map(li).join("") + "</ul></details>" : "") +
-          "</section>";
-      }).join("") + '<p class="help" id="pl-none" hidden>Κανένας αθλητής με αυτό το όνομα.</p>' +
-      '<p class="help">Τα στοιχεία έρχονται από τις επίσημες πηγές των αγώνων (δεν τα περνάμε με το χέρι). Οι ακαδημίες δεν έχουν σελίδες αθλητών.</p>';
+    if (n.s !== ath.s || n.t !== ath.t || n.p !== ath.p || n.o !== ath.o) n.n = ATH_DEFAULT.n;
+    else n.n = ath.n;
+    ath = n;
+  }
+  function athQuery() {
+    var q = [];
+    if (ath.s) q.push("s=" + ath.s);
+    if (ath.t) q.push("t=" + encodeURIComponent(ath.t));
+    if (ath.p !== "now") q.push("p=" + ath.p);
+    if (ath.o) q.push("o=" + ath.o);
+    return "#/athletes" + (q.length ? "?" + q.join("&") : "");
+  }
+  function athGo() { history.replaceState(null, "", athQuery()); render(); }
+  function currentSeason() {
+    var d = new Date(), y = d.getMonth() >= 6 ? d.getFullYear() : d.getFullYear() - 1;
+    return y + "-" + String((y + 1) % 100).padStart(2, "0");
+  }
+  function athCode(p) { return p.ind ? "ind" : p.id.split("-")[0]; }
+  // Τα σύνολα του αθλητή για την περίοδο του φίλτρου (null αν δεν αγωνίστηκε τότε).
+  function athStats(p) {
+    var ss = p.ss || {}, keys;
+    if (ath.p === "all") return p.tot || {};
+    if (ath.p === "now") keys = [currentSeason()];
+    else if (ath.p.charAt(0) === "d") { var d0 = +ath.p.slice(1); keys = Object.keys(ss).filter(function (k) { var y = +k.slice(0, 4); return y >= d0 && y < d0 + 10; }); }
+    else keys = [ath.p];
+    var out = null;
+    keys.forEach(function (k) {
+      if (!ss[k]) return;
+      out = out || {};
+      Object.keys(ss[k]).forEach(function (x) { out[x] = (out[x] || 0) + ss[k][x]; });
+    });
+    return out;
+  }
+  function athValue(t, key) {
+    if (key === "med") return (t.gold || 0) * 1e6 + (t.silver || 0) * 1e3 + (t.bronze || 0);
+    if (key === "ppg") return t.apps >= 3 ? (t.pts || 0) / t.apps : 0;
+    return t[key] || 0;
+  }
+  function athSorts() { return ATH_SORTS[ath.s] || ATH_SORTS[""]; }
+  function athSortKey() {
+    var list = athSorts();
+    if (list.some(function (x) { return x[0] === ath.o; })) return ath.o;
+    // Χωρίς επιλογή: η πρώτη κατάταξη του αθλήματος, εκτός αν δεν υπάρχουν «Αγώνες» για την περίοδο
+    // (π.χ. το ποδόσφαιρο πριν το 2006 έχει μόνο σκόρερ): τότε η επόμενη (γκολ / πόντοι / μετάλλια).
+    if (list[0][0] !== "apps") return list[0][0];
+    var anyApps = playersData.players.some(function (p) {
+      if (ath.s && athCode(p) !== ath.s) return false;
+      var t = athStats(p); return t && t.apps;
+    });
+    return anyApps ? "apps" : list[1][0];
+  }
+  function athList() {
+    var key = athSortKey(), q = pnorm(ath.q);
+    var rows = playersData.players.map(function (p) { return { p: p, t: athStats(p) }; }).filter(function (r) {
+      var p = r.p;
+      if (!r.t) return false;
+      if (ath.s && athCode(p) !== ath.s) return false;
+      if (ath.t && (ath.s === "ind" ? p.sport !== ath.t : (p.secs || []).indexOf(ath.t) < 0)) return false;
+      if (q && pnorm([p.name].concat(p.alt || []).join(" ")).indexOf(q) < 0) return false;
+      // Στις στήλες στατιστικών μένουν έξω όσοι έχουν 0 (π.χ. «Γκολ»: μόνο όσοι σκόραραν).
+      if (key !== "name" && key !== "apps" && !athValue(r.t, key)) return false;
+      return true;
+    });
+    rows.sort(key === "name" ? function (a, b) { return a.p.name.localeCompare(b.p.name, "el"); }
+      : function (a, b) { return athValue(b.t, key) - athValue(a.t, key) || (b.t.apps || 0) - (a.t.apps || 0) || a.p.name.localeCompare(b.p.name, "el"); });
+    return rows;
+  }
+  function athPeriodOptions() {
+    var seasons = {};
+    playersData.players.forEach(function (p) {
+      if (ath.s && athCode(p) !== ath.s) return;
+      Object.keys(p.ss || {}).forEach(function (k) { seasons[k] = true; });
+    });
+    var list = Object.keys(seasons).sort().reverse(), decades = {};
+    list.forEach(function (k) { decades[Math.floor(+k.slice(0, 4) / 10) * 10] = true; });
+    var opt = function (v, label) { return '<option value="' + v + '"' + (ath.p === v ? " selected" : "") + ">" + label + "</option>"; };
+    return opt("now", "Φέτος (" + currentSeason() + ")") + opt("all", "Όλα τα χρόνια") +
+      '<optgroup label="Δεκαετία">' + Object.keys(decades).sort().reverse().map(function (d) { return opt("d" + d, "Δεκαετία " + d); }).join("") + "</optgroup>" +
+      '<optgroup label="Σεζόν">' + list.map(function (k) { return opt(k, k); }).join("") + "</optgroup>";
+  }
+  function athSubChips() {
+    if (!ath.s) return "";
+    var opts;
+    if (ath.s === "ind") {
+      var seen = {};
+      playersData.players.forEach(function (p) { if (p.ind) seen[p.sport] = (seen[p.sport] || 0) + 1; });
+      opts = Object.keys(seen).sort(function (a, b) { return a.localeCompare(b, "el"); }).map(function (sp) { return [sp, sp]; });
+    } else {
+      var used = {};
+      playersData.players.forEach(function (p) { if (athCode(p) === ath.s) (p.secs || []).forEach(function (k) { used[k] = true; }); });
+      opts = data.sections.filter(function (x) { return used[x.key]; }).map(function (x) { return [x.key, sectionLabel(x)]; });
+    }
+    if (opts.length < 2) return "";
+    return '<div class="chips ath-chips">' + pickChip("data-ath-t", "", !ath.t, "Όλα") +
+      opts.map(function (o) { return pickChip("data-ath-t", o[0], ath.t === o[0], esc(o[1])); }).join("") + "</div>";
+  }
+  function athRowsHtml(rows) {
+    var key = athSortKey(), sorts = athSorts(), label = (sorts.filter(function (x) { return x[0] === key; })[0] || [])[2] || "";
+    var fmt = function (v) { return key === "ppg" ? (Math.round(v * 10) / 10).toString().replace(".", ",") : String(v); };
+    var med = function (t) {
+      return [["gold", "🥇"], ["silver", "🥈"], ["bronze", "🥉"]].filter(function (x) { return t[x[0]]; }).map(function (x) { return x[1] + t[x[0]]; }).join(" ");
+    };
+    var shown = rows.slice(0, ath.n);
+    return (rows.length ? '<ol class="ath-list">' + shown.map(function (r, i) {
+      var p = r.p, t = r.t, main, side;
+      if (key === "med" || (key === "name" && athCode(p) === "ind")) { main = med(t); side = ""; }
+      else if (key === "name") { main = ""; side = t.apps ? t.apps + " αγ." : ""; }
+      else { main = athValue(t, key) ? fmt(athValue(t, key)) : "–"; side = key === "apps" ? (t.g ? t.g + " γκολ" : t.pts ? t.pts + " π." : "") : (t.apps ? t.apps + " αγ." : ""); }
+      var sub = [ath.s ? "" : p.sport, (p.secs || []).length && ath.s && ath.s !== "ind" && !ath.t ? (p.secs || []).map(function (k) { var x = data.sectionMap[k]; return x ? sectionLabel(x) : ""; }).filter(Boolean).join(", ") : "",
+        ath.s === "ind" && !ath.t ? p.sport : "", p.para ? "ΑμεΑ" : "", playerYears(p)].filter(Boolean).join(" · ");
+      return '<li><a href="#/a/' + esc(p.id) + '"><span class="ath-rank">' + (key === "name" ? "" : i + 1) + "</span>" +
+        '<span class="ath-name"><b>' + esc(p.name) + "</b><small>" + esc(sub) + "</small></span>" +
+        '<span class="ath-val"><b>' + esc(main) + (main && label && key !== "med" ? " <i>" + esc(label) + "</i>" : "") + "</b><small>" + esc(side) + "</small></span></a></li>";
+    }).join("") + "</ol>" : '<p class="empty">Κανένας αθλητής με αυτά τα φίλτρα.</p>') +
+      (rows.length > shown.length ? '<div class="actions"><button type="button" class="btn" data-act="ath-more">Περισσότεροι (' + (rows.length - shown.length) + ")</button></div>" : "");
+  }
+  function athSummary(n) {
+    var sp = (ATH_SPORTS.filter(function (x) { return x[0] === ath.s; })[0] || [0, "Όλα τα αθλήματα"])[1];
+    var sec = ath.t ? (ath.s === "ind" ? ath.t : data.sectionMap[ath.t] ? sectionLabel(data.sectionMap[ath.t]) : "") : "";
+    var per = ath.p === "now" ? "φέτος" : ath.p === "all" ? "όλα τα χρόνια" : ath.p.charAt(0) === "d" ? "δεκαετία " + ath.p.slice(1) : ath.p;
+    return n + (n === 1 ? " αθλητής" : " αθλητές") + " · " + [sp, sec, per].filter(Boolean).join(" · ");
+  }
+  function athletesHtml() {
+    if (!playersData) { loadPlayers(); return '<div class="section-head"><h2>Αθλητές</h2></div><p class="empty">Φόρτωση…</p>'; }
+    if (!playersData.players.length) return '<div class="section-head"><h2>Αθλητές</h2></div><p class="empty">Δεν υπάρχουν ακόμα αθλητές.</p>' + footerHtml();
+    var rows = athList(), key = athSortKey();
+    return '<div class="section-head"><h2>Αθλητές</h2>' +
+      (navigator.share ? '<button type="button" class="btn small-btn" data-act="ath-share">Κοινοποίηση</button>' : "") + "</div>" +
+      '<label class="prog-search"><span class="sr">Αναζήτηση αθλητή</span><input id="ath-q" type="search" placeholder="Αναζήτηση αθλητή" value="' + esc(ath.q) + '" autocomplete="off"></label>' +
+      '<div class="chips ath-chips" role="group" aria-label="Άθλημα">' + pickChip("data-ath-s", "", !ath.s, "Όλα") +
+        ATH_SPORTS.map(function (x) { return pickChip("data-ath-s", x[0], ath.s === x[0], x[1]); }).join("") + "</div>" +
+      athSubChips() +
+      '<div class="ath-row"><label class="ath-period"><span>Περίοδος</span><select id="ath-p">' + athPeriodOptions() + "</select></label></div>" +
+      '<div class="chips ath-chips ath-sort" role="group" aria-label="Ταξινόμηση"><span class="help">Κατάταξη:</span>' +
+        athSorts().map(function (x) { return pickChip("data-ath-o", x[0], key === x[0], x[1]); }).join("") + "</div>" +
+      '<p class="help" id="ath-sum">' + esc(athSummary(rows.length)) + "</p>" +
+      '<div id="ath-results">' + athRowsHtml(rows) + "</div>" +
+      '<p class="help">Από τα στατιστικά των αγώνων και, για τις παλιές σεζόν του ποδοσφαίρου, από τους σκόρερ (Wikipedia): εκεί οι «Αγώνες» μετρούν μόνο όπου υπάρχουν στατιστικά. Οι ακαδημίες δεν έχουν σελίδες αθλητών.</p>' +
+      footerHtml();
+  }
+  function athClick(b) {
+    if (b.dataset.athS !== undefined) { ath.s = b.dataset.athS; ath.t = ""; ath.o = ""; ath.n = ATH_DEFAULT.n; athGo(); return true; }
+    if (b.dataset.athT !== undefined) { ath.t = b.dataset.athT; ath.n = ATH_DEFAULT.n; athGo(); return true; }
+    if (b.dataset.athO !== undefined) { ath.o = b.dataset.athO; ath.n = ATH_DEFAULT.n; athGo(); return true; }
+    if (b.dataset.act === "ath-more") { ath.n += 100; var r = $("ath-results"); if (r) r.innerHTML = athRowsHtml(athList()); return true; }
+    if (b.dataset.act === "ath-share") {
+      navigator.share({ title: "Αθλητές – PAOKalendar", text: athSummary(athList().length), url: location.origin + "/" + athQuery() }).catch(function () {});
+      return true;
+    }
+    return false;
   }
   document.addEventListener("input", function (e) {
-    if (!e.target || e.target.id !== "pl-q") return;
-    var q = pnorm(e.target.value), any = false;
-    document.querySelectorAll(".pl-group").forEach(function (g) {
-      var shown = 0;
-      g.querySelectorAll("li").forEach(function (li) {
-        var ok = !q || li.dataset.q.indexOf(q) >= 0;
-        li.hidden = !ok; if (ok) shown++;
-      });
-      g.hidden = !shown; if (shown) any = true;
-    });
-    document.querySelectorAll(".pl-more").forEach(function (d) { d.open = !!q; });
-    var none = $("pl-none"); if (none) none.hidden = any;
+    if (!e.target || e.target.id !== "ath-q") return;
+    ath.q = e.target.value; ath.n = ATH_DEFAULT.n;
+    var rows = athList(), r = $("ath-results"), sum = $("ath-sum");
+    if (r) r.innerHTML = athRowsHtml(rows);
+    if (sum) sum.textContent = athSummary(rows.length);
+  });
+  document.addEventListener("change", function (e) {
+    if (!e.target || e.target.id !== "ath-p") return;
+    ath.p = e.target.value; ath.n = ATH_DEFAULT.n; athGo();
   });
   function athleteHtml(id) {
-    var back = '<a class="back" href="#/sports/players">‹ Αθλητές</a>';
+    var back = '<a class="back" href="#/athletes">‹ Αθλητές</a>';
     if (!playersData) { loadPlayers(); return back + '<p class="empty">Φόρτωση…</p>'; }
     var base = playerById(id);
     if (!base) return back + '<p class="empty">Ο αθλητής δεν βρέθηκε.</p>' + footerHtml();
@@ -2907,12 +3075,15 @@
     var hashPath = location.hash.replace(/^#\/?/, ""), qIdx = hashPath.indexOf("?");
     if (qIdx >= 0) {
       if (data && hashPath.slice(0, qIdx) === "program") { progFromQuery(hashPath.slice(qIdx + 1)); history.replaceState(null, "", "#/program"); }
+      if (hashPath.slice(0, qIdx) === "athletes") athFromQuery(hashPath.slice(qIdx + 1));
       hashPath = hashPath.slice(0, qIdx);
     }
     var parts = hashPath.split("/");
     var key = parts[0], tab = parts[1] || "";
     if (key === "program") return { key: null, tab: "", page: "program" };
-    if (key === "sports") return { key: null, tab: /^(team|acad|ind|players)$/.test(tab) ? tab : "", page: "sports" };
+    if (key === "athletes") { if (qIdx < 0) athFromQuery(""); return { key: null, tab: "", page: "athletes" }; }
+    if (key === "sports" && tab === "players") { history.replaceState(null, "", "#/athletes"); athFromQuery(""); return { key: null, tab: "", page: "athletes" }; }
+    if (key === "sports") return { key: null, tab: /^(team|acad|ind)$/.test(tab) ? tab : "", page: "sports" };
     if (key === "history") return { key: null, tab: /^(trophies|archive)$/.test(tab) ? tab : "", page: "history" };
     if (key === "profile") return { key: null, tab: "", page: "profile" };
     if (key === "follow") return { key: null, tab: "", page: "follow" };
@@ -2996,6 +3167,7 @@
       : r.page === "atomika" ? (r.tab === "new" ? "Νέα διοργάνωση" : r.tab === "edit" ? "Αλλαγή διοργάνωσης" : r.tab === "e" && evById(r.sub) ? evById(r.sub).title : "Ατομικά αθλήματα") + " – PAOKalendar"
       : r.page === "academies" ? (r.tab === "new" ? "Νέος αγώνας" : r.tab === "edit" ? "Αλλαγή αγώνα" : r.tab === "crests" ? "Σήματα" : "Ακαδημίες") + " – PAOKalendar"
       : r.page === "athlete" ? (playerById(r.tab) ? playerById(r.tab).name : "Αθλητής") + " – PAOKalendar"
+      : r.page === "athletes" ? "Αθλητές – PAOKalendar"
       : match ? match.home + " – " + match.away + " – PAOKalendar"
       : r.key ? data.sectionMap[r.key].name + " – PAOKalendar" : "PAOKalendar";
     $("masthead").classList.toggle("academy-area", inAcademyArea(r));
@@ -3003,7 +3175,7 @@
       (r.page === "admin" ? adminPageHtml(r.tab) : r.page === "program" ? programHtml() : r.page === "sports" ? sportsHtml(r.tab) : r.page === "history" ? historyHtml(r.tab)
         : r.page === "profile" ? profileHtml() : r.page === "follow" ? followPageHtml() :
         r.page === "vs" ? vsHtml(r.tab) : r.page === "app" ? appHtml() : r.page === "notifications" ? notificationsHtml() : r.page === "calendars" ? calendarsHtml()
-        : r.page === "privacy" ? privacyHtml() : r.page === "stats" ? statsPageHtml() : r.page === "tx-admin" ? txAdminHtml() : r.page === "admin-app" ? adminAppHtml() : r.page === "admin-login" ? adminLoginHtml() : r.page === "trophies" ? allTrophiesHtml() : r.page === "atomika" ? (r.tab === "new" || r.tab === "edit" ? eventFormHtml(r) : r.tab === "e" ? eventPageHtml(r.sub) : eventsHtml(r.tab)) : r.page === "academies" ? (r.tab === "new" || r.tab === "edit" ? academyFormHtml(r) : r.tab === "crests" ? academyCrestsHtml() : academiesHtml(r.tab)) : r.page === "match" ? matchHtml(match) : r.page === "athlete" ? athleteHtml(r.tab) : r.key ? sectionHtml(r.key, r.tab) : newHomeHtml());
+        : r.page === "privacy" ? privacyHtml() : r.page === "stats" ? statsPageHtml() : r.page === "tx-admin" ? txAdminHtml() : r.page === "admin-app" ? adminAppHtml() : r.page === "admin-login" ? adminLoginHtml() : r.page === "trophies" ? allTrophiesHtml() : r.page === "atomika" ? (r.tab === "new" || r.tab === "edit" ? eventFormHtml(r) : r.tab === "e" ? eventPageHtml(r.sub) : eventsHtml(r.tab)) : r.page === "academies" ? (r.tab === "new" || r.tab === "edit" ? academyFormHtml(r) : r.tab === "crests" ? academyCrestsHtml() : academiesHtml(r.tab)) : r.page === "match" ? matchHtml(match) : r.page === "athlete" ? athleteHtml(r.tab) : r.page === "athletes" ? athletesHtml() : r.key ? sectionHtml(r.key, r.tab) : newHomeHtml());
     $("tabbar").innerHTML = tabbarHtml(r);
     countTab(tabOf(r));
     if (r.page !== "follow" && follow.set) fdraft = null;
@@ -3109,7 +3281,7 @@
     if (r.page === "atomika" && /^(new|edit)$/.test(r.tab)) return "admin";
     if (r.page === "program") return "program";
     if (r.page === "history" || r.page === "trophies" || (r.key && r.tab === "archive") || (r.key && r.tab === "trophies")) return "history";
-    if (r.page === "sports" || r.page === "academies" || r.page === "atomika" || r.page === "match" || r.page === "vs" || r.page === "athlete" || r.key) return "sports";
+    if (r.page === "sports" || r.page === "academies" || r.page === "atomika" || r.page === "match" || r.page === "vs" || r.page === "athlete" || r.page === "athletes" || r.key) return "sports";
     if (r.page && r.page !== "onboarding") return "profile";
     return "home";
   }
@@ -3474,12 +3646,11 @@
   function sportsHtml(tab) {
     tab = tab || "team";
     var tabs = '<div class="seg seg-links" role="group">' + [["team", "Ομαδικά"], ["acad", "Ακαδημίες"], ["ind", "Ατομικά"], ["players", "Αθλητές"]].map(function (t) {
+      if (t[0] === "players") return '<a href="#/athletes">' + t[1] + "</a>";
       return '<a href="#/sports/' + t[0] + '"' + (t[0] === tab ? ' aria-current="page"' : "") + ">" + t[1] + "</a>";
     }).join("") + "</div>";
     var body;
-    if (tab === "players") {
-      body = playersListHtml();
-    } else if (tab === "acad") {
+    if (tab === "acad") {
       body = '<p class="help">Β\' ομάδα και τμήματα υποδομής. Πάτα μια ομάδα για πρόγραμμα, βαθμολογία, τρόπαια και αρχείο.</p>' +
         academyGroups().map(function (g) {
           var keys = g.teams.map(function (s) { return s.key; });
@@ -3515,7 +3686,8 @@
   // ---- Ιστορία: τρόπαια και αρχείο σεζόν
   function historyHtml(tab) {
     tab = tab || "trophies";
-    var tabs = '<div class="seg seg-links" role="group">' + [["trophies", "Τρόπαια"], ["archive", "Αρχείο σεζόν"]].map(function (t) {
+    var tabs = '<div class="seg seg-links" role="group">' + [["trophies", "Τρόπαια"], ["archive", "Αρχείο σεζόν"], ["athletes", "Αθλητές"]].map(function (t) {
+      if (t[0] === "athletes") return '<a href="#/athletes?p=all">' + t[1] + "</a>";
       return '<a href="#/history/' + t[0] + '"' + (t[0] === tab ? ' aria-current="page"' : "") + ">" + t[1] + "</a>";
     }).join("") + "</div>";
     if (tab === "archive") {
@@ -4190,7 +4362,7 @@
   $("app").addEventListener("click", function (e) {
     var b = e.target.closest("button");
     if (!b) return;
-    if (liveConsoleClick(b) || pasteClick(b) || progClick(b) || followClick(b) || profileClick(b) || admClick(b)) return;
+    if (liveConsoleClick(b) || pasteClick(b) || progClick(b) || athClick(b) || followClick(b) || profileClick(b) || admClick(b)) return;
     if (b.dataset.act === "cal-follow") {
       calSel.keys = followedKeys().filter(function (k) { return data.sections.some(function (s) { return s.key === k; }); });
       saveCalSel(); render(); return;

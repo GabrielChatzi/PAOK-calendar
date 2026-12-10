@@ -137,3 +137,35 @@ class HistoryTest(unittest.TestCase):
             players.update_boxes(ms, SECTIONS, boxes, now, budget)
         self.assertEqual(f.call_count, 2)
         self.assertEqual(budget, [0])
+
+
+class EspnGoalsTest(unittest.TestCase):
+    SUMMARY = {
+        "rosters": [{"team": {"id": "605", "displayName": "PAOK Salonika"}, "homeAway": "home", "roster": [
+            {"starter": True, "jersey": "14", "athlete": {"displayName": "Andrija Zivkovic"}, "stats": []},
+            {"starter": True, "jersey": "9", "athlete": {"displayName": "Fedor Chalov"}, "stats": [{"name": "totalGoals", "value": 0}]},
+            {"starter": False, "subbedIn": False, "athlete": {"displayName": "Bench"}, "stats": []}]},
+            {"team": {"id": "1", "displayName": "Aris"}, "homeAway": "away", "roster": []}],
+        "keyEvents": [
+            {"scoringPlay": True, "team": {"id": "605"}, "type": {"type": "goal"},
+             "participants": [{"athlete": {"displayName": "Andrija Zivkovic"}}, {"athlete": {"displayName": "Fedor Chalov"}}]},
+            {"scoringPlay": True, "team": {"id": "605"}, "type": {"type": "penalty---scored"},
+             "participants": [{"athlete": {"displayName": "Andrija Zivkovic"}}]},
+            {"scoringPlay": True, "team": {"id": "605"}, "type": {"type": "own-goal"}, "participants": [{"athlete": {"displayName": "X"}}]},
+            {"scoringPlay": True, "team": {"id": "1"}, "type": {"type": "goal"}, "participants": [{"athlete": {"displayName": "Y"}}]}]}
+
+    def test_goals_from_key_events(self):
+        with mock.patch.object(players, "get_json", return_value=self.SUMMARY):
+            rows = players.espn_rows({"league": "all", "id": "1"}, True)
+        self.assertEqual([(r["name"], r["s"]) for r in rows], [("Andrija Zivkovic", {"g": 2}), ("Fedor Chalov", {"a": 1})])
+
+    def test_initial_and_ambiguous_surname(self):
+        manual = {"merge": {}, "names": {}, "hide": set()}
+        base = {"sec": "football", "sport": "Ποδόσφαιρο", "nt": "", "home": True, "opp": "Χ", "score": "1-0", "comp": "Κ", "season": "2022-23", "day": "2022-10-01"}
+        boxes = {"a": {**base, "via": "espn", "rows": [{"name": "Andrija Zivkovic", "s": {"g": 1}}, {"name": "Zivko Zivkovic", "s": {}}]},
+                 "b": {**base, "via": "goals", "rows": [{"name": "A. Živković", "s": {"g": 1}}]},
+                 "c": {**base, "via": "goals", "rows": [{"name": "Živković", "s": {"g": 1}}]}}
+        d = players.build(boxes, {}, SECTIONS, manual)
+        by = {p["id"]: p["tot"] for p in d["players"]}
+        self.assertEqual(by["f-andrija-zivkovic"]["g"], 3)
+        self.assertNotIn("f-zivkovic", by)

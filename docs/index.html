@@ -811,6 +811,9 @@
   .pl-games td { padding: 9px 4px 9px 0; border-bottom: 1px solid var(--rule); vertical-align: top; }
   .pl-games td small { display: block; color: var(--muted); font-size: 12px; }
   .pl-games td.num { text-align: right; white-space: nowrap; font-weight: 600; }
+  .pl-games tr.pl-season td { padding-top: 16px; border-bottom: 1.5px solid var(--ink); }
+  .pl-games tr.pl-season small { display: inline; margin-left: 6px; }
+  .pl-more summary { cursor: pointer; padding: 10px 0; font-weight: 600; }
   a.pl { color: inherit; text-decoration: underline; text-decoration-color: var(--rule); text-underline-offset: 3px; }
   .seg-links a { flex: 1; text-align: center; padding: 9px 6px; font-weight: 600; text-decoration: none; color: var(--ink); }
   .seg-links a + a { border-left: 1.5px solid var(--ink); }
@@ -2399,7 +2402,7 @@
   }
   // ==== Αθλητές: μία σελίδα για κάθε αθλητή (#/a/<id>) και λίστα (#/sports/players), από το players.json
   // (players.py). Οι αθλητές «υπάρχουν» όταν αγωνιστούν (στατιστικά αγώνων) ή πάρουν μετάλλιο· χωρίς ακαδημίες.
-  var playersData = null, playerIdx = null;
+  var playersData = null, playerIdx = null, playerDetail = {};
   // Ίδια προθέματα με το SPORT_CODE του players.py (το id είναι <πρόθεμα>-<όνομα με λατινικά>).
   var PLAYER_CODE = { "Ποδόσφαιρο": "f", "Μπάσκετ": "b", "Βόλεϊ": "v", "Πόλο": "w", "Χάντμπολ": "h", "Ποδόσφαιρο Σάλας": "fs" };
   var PL_STATS = [["apps", "Αγώνες"], ["starts", "Βασικός"], ["g", "Γκολ"], ["a", "Ασίστ"], ["pts", "Πόντοι"], ["reb", "Ριμπάουντ"],
@@ -2437,7 +2440,7 @@
   function medalLinks(e, html) {
     if (!playersData) { loadPlayers(); return html; }
     playersData.players.forEach(function (p) {
-      if (!(p.medals || []).some(function (x) { return x.ev === e.id; })) return;
+      if ((p.evs || []).indexOf(e.id) < 0) return;
       [p.name].concat(p.alt || []).forEach(function (n) {
         html = html.split(esc(n)).join('<a class="pl" href="#/a/' + esc(p.id) + '">' + esc(n) + "</a>");
       });
@@ -2457,6 +2460,11 @@
     if (med) out.push(med);
     return out.join(" · ");
   }
+  function playerYears(p) {
+    if (!p.from) return "";
+    var y = function (s) { return s.slice(0, 4); };
+    return p.from === p.to ? p.from : y(p.from) + "–" + (+y(p.to) + 1);
+  }
   function playerSecLabel(p) {
     var names = (p.secs || []).map(function (k) { var s = data.sectionMap[k]; return s ? sectionLabel(s) : ""; }).filter(Boolean);
     return p.sport + (names.length ? " " + names.join(", ") : "") + (p.para ? " · ΑμεΑ" : "");
@@ -2470,13 +2478,19 @@
       if (!groups[p.sport]) { groups[p.sport] = []; order.push(p.sport); }
       groups[p.sport].push(p);
     });
-    return '<p class="help">Όσοι αγωνίστηκαν με τον ΠΑΟΚ (από τα στατιστικά των αγώνων) και οι μεταλλιούχοι των ατομικών. Πάτα έναν αθλητή για αγώνες, στατιστικά και ειδοποιήσεις.</p>' +
+    return '<p class="help">Όσοι αγωνίστηκαν με τον ΠΑΟΚ, από τα στατιστικά των αγώνων (και τους σκόρερ των παλιών σεζόν), και οι μεταλλιούχοι των ατομικών. Πάτα έναν αθλητή για αγώνες, στατιστικά και ειδοποιήσεις.</p>' +
       '<input class="pl-search" id="pl-q" type="search" placeholder="Αναζήτηση αθλητή" autocomplete="off" aria-label="Αναζήτηση αθλητή">' +
       order.map(function (sp) {
-        return '<section class="pl-group"><h3>' + esc(sp) + "</h3><ul class=\"pl-list\">" + groups[sp].map(function (p) {
+        var li = function (p) {
           return '<li data-q="' + esc(pnorm([p.name].concat(p.alt || []).join(" "))) + '"><a href="#/a/' + esc(p.id) + '"><span>' +
-            (p.no ? "<small>" + esc(p.no) + "</small> " : "") + esc(p.name) + "</span><small>" + esc(playerSummary(p) || playerSecLabel(p)) + "</small></a></li>";
-        }).join("") + "</ul></section>";
+            esc(p.name) + "</span><small>" + esc([playerSummary(p), playerYears(p)].filter(Boolean).join(" · ") || playerSecLabel(p)) + "</small></a></li>";
+        };
+        // Πρώτα όσοι αγωνίστηκαν την τελευταία σεζόν, μετά όλοι οι υπόλοιποι (σε «Όλοι», ανοίγει και με την αναζήτηση).
+        var latest = groups[sp].reduce(function (a, p) { return p.to > a ? p.to : a; }, "");
+        var now = groups[sp].filter(function (p) { return p.to === latest; }), rest = groups[sp].filter(function (p) { return p.to !== latest; });
+        return '<section class="pl-group"><h3>' + esc(sp) + "</h3>" + (now.length ? '<ul class="pl-list">' + now.map(li).join("") + "</ul>" : "") +
+          (rest.length ? '<details class="pl-more"><summary>Παλαιότεροι (' + rest.length + ")</summary><ul class=\"pl-list\">" + rest.map(li).join("") + "</ul></details>" : "") +
+          "</section>";
       }).join("") + '<p class="help" id="pl-none" hidden>Κανένας αθλητής με αυτό το όνομα.</p>' +
       '<p class="help">Τα στοιχεία έρχονται από τις επίσημες πηγές των αγώνων (δεν τα περνάμε με το χέρι). Οι ακαδημίες δεν έχουν σελίδες αθλητών.</p>';
   }
@@ -2491,13 +2505,19 @@
       });
       g.hidden = !shown; if (shown) any = true;
     });
+    document.querySelectorAll(".pl-more").forEach(function (d) { d.open = !!q; });
     var none = $("pl-none"); if (none) none.hidden = any;
   });
   function athleteHtml(id) {
     var back = '<a class="back" href="#/sports/players">‹ Αθλητές</a>';
     if (!playersData) { loadPlayers(); return back + '<p class="empty">Φόρτωση…</p>'; }
-    var p = playerById(id);
-    if (!p) return back + '<p class="empty">Ο αθλητής δεν βρέθηκε.</p>' + footerHtml();
+    var base = playerById(id);
+    if (!base) return back + '<p class="empty">Ο αθλητής δεν βρέθηκε.</p>' + footerHtml();
+    if (!playerDetail[id]) {
+      histLoad("pl-" + id, "players/p/" + id + ".json", function (d) { playerDetail[id] = d || { m: [], medals: [] }; });
+      return back + '<div class="section-head"><h2>' + esc(base.name) + '</h2></div><p class="empty">Φόρτωση…</p>';
+    }
+    var p = Object.assign({}, base, { m: playerDetail[id].m || [], medals: playerDetail[id].medals || [] });
     var t = p.tot || {};
     var tiles = PL_STATS.filter(function (x) { return t[x[0]]; }).map(function (x) {
       return "<div><b>" + t[x[0]] + "</b><small>" + esc(x[1]) + "</small></div>";
@@ -2509,12 +2529,26 @@
       (football ? switchRow(["p:" + p.id + ":live"], "Κάθε γκολ", "Τη στιγμή που σκοράρει") : "") +
       switchRow(["p:" + p.id + ":result"], ind ? "Νέα μετάλλια" : "Μετά από κάθε αγώνα",
         ind ? "Μόλις ανακοινωθεί ένα μετάλλιο" : "Η γραμμή του (π.χ. γκολ, πόντοι) μόλις τελειώσει ο αγώνας") + "</ul></section>";
+    var lastSeason = "";
+    var bySeason = {};
+    (p.m || []).forEach(function (x) {
+      var b = bySeason[x.season] = bySeason[x.season] || { n: 0, s: {} };
+      if (!x.only) b.n++;
+      Object.keys(x.s || {}).forEach(function (k) { b.s[k] = (b.s[k] || 0) + x.s[k]; });
+    });
     var games = (p.m || []).map(function (x) {
+      var head = "";
+      if (x.season && x.season !== lastSeason) {
+        lastSeason = x.season;
+        var b = bySeason[x.season], sum = [b.n ? plPlural(b.n, "αγώνας", "αγώνες") : ""].concat(Object.keys(b.s).filter(function (k) { return k !== "y" && k !== "r"; })
+          .map(function (k) { return b.s[k] + " " + (PL_SHORT[k] || k); })).filter(Boolean).join(" · ");
+        head = '<tr class="pl-season"><td colspan="2"><b>' + esc(x.season) + "</b> <small>" + esc(sum) + "</small></td></tr>";
+      }
       var m = matchByNt(x.nt), teams = x.home ? "ΠΑΟΚ – " + x.opp : x.opp + " – ΠΑΟΚ";
       var d = new Date(x.day + "T12:00:00Z");
       var st = Object.keys(x.s || {}).map(function (k) { return x.s[k] + " " + (PL_SHORT[k] || k); }).join(", ");
       var s = data.sectionMap[x.sec];
-      return "<tr><td>" + (m ? '<a href="' + matchHref(m) + '">' : "") + esc(teams) + " " + esc(x.score) + (m ? "</a>" : "") +
+      return head + "<tr><td>" + (m ? '<a href="' + matchHref(m) + '">' : "") + esc(teams) + " " + esc(x.score) + (m ? "</a>" : "") +
         "<small>" + esc(new Intl.DateTimeFormat("el-GR", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" }).format(d)) +
         " · " + esc(x.comp) + ((p.secs || []).length > 1 && s ? " · " + esc(sectionLabel(s)) : "") + "</small></td>" +
         '<td class="num">' + esc(st || (x.only ? "" : x.st ? "Βασικός" : "Αλλαγή")) + "</td></tr>";
@@ -2527,11 +2561,11 @@
     var share = "https://paokalendar.gr/athlites/" + p.id;
     return back +
       '<div class="section-head"><h2>' + esc(p.name) + "</h2></div>" +
-      '<p class="pl-kicker">' + (p.no ? "#" + esc(p.no) + " · " : "") + esc(playerSecLabel(p)) + "</p>" +
+      '<p class="pl-kicker">' + (p.no ? "#" + esc(p.no) + " · " : "") + esc(playerSecLabel(p)) + (playerYears(p) ? " · " + esc(playerYears(p)) : "") + "</p>" +
       (tiles ? '<div class="pl-tiles">' + tiles + "</div>" : "") + notify +
       (medals ? "<h3>Μετάλλια</h3><table class=\"pl-games\"><tbody>" + medals + "</tbody></table>" : "") +
       (games ? "<h3>Αγώνες</h3><table class=\"pl-games\"><tbody>" + games + "</tbody></table>" +
-        '<p class="help">Από τα στατιστικά των αγώνων. Όπου η πηγή δίνει μόνο σκόρερ, ο αγώνας φαίνεται μόνο αν σκόραρε.</p>' : "") +
+        '<p class="help">Από τα στατιστικά των αγώνων. Όπου η πηγή δίνει μόνο σκόρερ (π.χ. οι παλιές σεζόν του ποδοσφαίρου από τη Wikipedia), ο αγώνας φαίνεται μόνο αν σκόραρε και δεν μετρά στους «Αγώνες».</p>' : "") +
       (p.alt && p.alt.length ? '<p class="help">Γράφεται και: ' + esc(p.alt.join(", ")) + "</p>" : "") +
       '<p class="help">Σύνδεσμος για κοινοποίηση: <a href="' + share + '">' + esc(share.replace("https://", "")) + "</a></p>" + footerHtml();
   }

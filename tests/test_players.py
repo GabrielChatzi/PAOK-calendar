@@ -101,3 +101,39 @@ class LiveAthleteGoalsTest(unittest.TestCase):
         titles = [t for t, _ in live.events(m, old, new)]
         self.assertIn(got[0][0], titles)
         self.assertEqual(live.athlete_goals(m, None, new), [])
+
+
+class HistoryTest(unittest.TestCase):
+    def test_pointer_from_uid(self):
+        self.assertEqual(players.pointer_from_uid("football-espn-429366"), {"src": "espn", "league": "all", "id": "429366"})
+        self.assertEqual(players.pointer_from_uid("basketball-eurocup-U2015_12"), {"src": "euroleague", "season": "U2015", "code": 12})
+        self.assertEqual(players.pointer_from_uid("handball-women-ehf-202412020902001"), {"src": "ehf", "id": "202412020902001"})
+        self.assertIsNone(players.pointer_from_uid("basketball-esake-8F4B2368"))
+
+    def test_clean_name(self):
+        self.assertEqual(players.clean_name("Pelkas 40'"), "Pelkas")
+        self.assertEqual(players.clean_name("Koudas (pen)"), "Koudas")
+
+    def test_surname_merges_with_full_name_nearby_season(self):
+        manual = {"merge": {}, "names": {}, "hide": set()}
+        base = {"sec": "football", "sport": "Ποδόσφαιρο", "nt": "", "home": True, "opp": "Χ", "score": "1-0", "comp": "Κύπελλο"}
+        boxes = {"a": {**base, "day": "2016-02-01", "season": "2015-16", "via": "goals",
+                       "rows": [{"name": "Pelkas", "no": "", "st": False, "s": {"g": 1}}]},
+                 "b": {**base, "day": "2016-09-01", "season": "2016-17", "via": "espn",
+                       "rows": [{"name": "Dimitris Pelkas", "no": "21", "st": True, "s": {"g": 2}}]},
+                 "c": {**base, "day": "1975-02-01", "season": "1974-75", "via": "goals",
+                       "rows": [{"name": "Pelkas", "no": "", "st": False, "s": {"g": 1}}]}}
+        d = players.build(boxes, {}, SECTIONS, manual)
+        by = {p["id"]: p for p in d["players"]}
+        self.assertEqual(by["f-dimitris-pelkas"]["tot"], {"apps": 1, "starts": 1, "g": 3})
+        self.assertEqual((by["f-dimitris-pelkas"]["from"], by["f-dimitris-pelkas"]["to"]), ("2015-16", "2016-17"))
+        self.assertEqual(by["f-pelkas"]["tot"]["g"], 1)  # άλλη εποχή: άλλος άνθρωπος
+
+    def test_budget(self):
+        now = dt.datetime(2026, 12, 2, 12, tzinfo=dt.timezone.utc)
+        ms = [match(uid=f"u{i}", nt=f"{i:010d}") for i in range(5)]
+        boxes, budget = {}, [2]
+        with mock.patch.object(players, "fetch_rows", return_value=(None, "espn")) as f:
+            players.update_boxes(ms, SECTIONS, boxes, now, budget)
+        self.assertEqual(f.call_count, 2)
+        self.assertEqual(budget, [0])

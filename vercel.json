@@ -45,6 +45,10 @@
       "destination": "/api/data?f=:name.json"
     },
     {
+      "source": "/players/p/:file",
+      "destination": "/api/data?f=players/p/:file"
+    },
+    {
       "source": "/athletes-sitemap.xml",
       "destination": "/api/data?f=athletes-sitemap.xml"
     },

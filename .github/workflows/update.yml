@@ -41,6 +41,8 @@ jobs:
           git archive origin/data crests 2>/dev/null | tar -x -C docs || true
           # Το αρχείο σεζόν (archive.py), για τον ίδιο λόγο.
           git archive origin/data archive 2>/dev/null | tar -x -C docs || true
+          # Οι αθλητές (players.py): τα στοιχεία κάθε αγώνα ανά σεζόν και μία σελίδα ανά αθλητή.
+          git archive origin/data players 2>/dev/null | tar -x -C docs || true
 
       # Τα προγράμματα της ΕΠΕΣΘ (βόλεϊ ακαδημίες) είναι PDF: pdftotext από το poppler-utils.
       # Αν αποτύχει (π.χ. τα αποθετήρια του Ubuntu δεν απαντούν), η ενημέρωση συνεχίζει: το βόλεϊ ακαδημιών
@@ -116,9 +118,11 @@ jobs:
             git worktree prune
             git worktree add --detach "$RUNNER_TEMP/data" origin/data
             rsync -a --delete --exclude .git --exclude vercel.json --exclude .nojekyll --exclude README.md \
-              --exclude __pycache__ --exclude archive/ docs/ "$RUNNER_TEMP/data/"
+              --exclude __pycache__ --exclude archive/ --exclude players/ docs/ "$RUNNER_TEMP/data/"
             # Το αρχείο σεζόν χωρίς --delete: ένα αρχείο που δεν κατέβηκε δεν σβήνεται.
             [ -d docs/archive ] && rsync -a docs/archive/ "$RUNNER_TEMP/data/archive/"
+            # Οι αθλητές: με --delete μόνο αν το players.py έτρεξε (υπάρχει ο κατάλογος), ώστε να φεύγουν όσοι συγχωνεύτηκαν.
+            [ -d docs/players/p ] && rsync -a --delete docs/players/ "$RUNNER_TEMP/data/players/"
             cd "$RUNNER_TEMP/data"
             git add -A
             if git diff --cached --quiet; then echo "Καμία αλλαγή."; return 0; fi

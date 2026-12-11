@@ -48,9 +48,11 @@ jobs:
 
       - name: Αποθήκευση στον κλάδο social
         run: |
-          if diff -rq "$RUNNER_TEMP/prev" "$RUNNER_TEMP/out" >/dev/null 2>&1; then echo "Καμία αλλαγή."; exit 0; fi
+          if diff -rq -x vercel.json "$RUNNER_TEMP/prev" "$RUNNER_TEMP/out" >/dev/null 2>&1; then echo "Καμία αλλαγή."; exit 0; fi
           cd "$RUNNER_TEMP/out"
           git init -q -b social
+          # Χωρίς deployment στη Vercel για αυτόν τον κλάδο (γέμιζε το Deployment Storage).
+          echo '{"git": {"deploymentEnabled": false}}' > vercel.json
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A

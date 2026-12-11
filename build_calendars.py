@@ -2683,6 +2683,11 @@ def manual_matches(section: str, official: list[Match]) -> list[Match]:
         day = dt.date.fromisoformat(e["date"])
         paok_home = is_paok(e["home"])
         opp = plain(e["away"] if paok_home else e["home"])
+        if e.get("from"):
+            # Αγώνας που μετατέθηκε (π.χ. εξ αναβολής): φεύγει ο αγώνας της πηγής στην παλιά μέρα, χωρίς σκορ,
+            # με την ίδια έδρα. Όταν η πηγή βάλει τη νέα μέρα, δεν υπάρχει πια στην παλιά και δεν αλλάζει τίποτα.
+            old = dt.date.fromisoformat(e["from"])
+            official[:] = [m for m in official if not (m.day == old and not m.score and m.paok_home == paok_home)]
         # Ίδια μέρα (±1) και έδρα, ή ίδιος αντίπαλος στις ίδιες μέρες (±3, π.χ. όμιλος τουρνουά που μπήκε στη
         # μέρα της κλήρωσης πριν βγει το πρόγραμμα).
         same = [m for m in official if (abs((m.day - day).days) <= 1 and m.paok_home == paok_home)
@@ -2698,7 +2703,7 @@ def manual_matches(section: str, official: list[Match]) -> list[Match]:
             section=section, uid=f"{section}-manual-{short_hash(e['date'], e['home'], e['away'])}",
             day=day, time=parse_time(e.get("time", "")), home=tidy_name(e["home"]), away=tidy_name(e["away"]),
             paok_home=paok_home, venue=e.get("venue", ""), competition=e.get("competition", ""),
-            round=e.get("round", ""), url=e.get("url", ""),
+            round=e.get("round", ""), url=e.get("url", ""), tv=e.get("tv", ""),
             score=parse_score(e.get("score", "")),  # π.χ. "2-1" (γηπεδούχος-φιλοξενούμενος), για αγώνα που έγινε
         ))
     return out

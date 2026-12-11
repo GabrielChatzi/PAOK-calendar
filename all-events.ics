@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:event-a1ea2026a001@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20260606
 DTEND;VALUE=DATE:20260608
 SUMMARY:🏃 AEGEAN Πανελλήνιο Πρωτάθλημα Παρα Στ
@@ -38,7 +38,7 @@ URL:https://www.instagram.com/acpaok_amea/
 END:VEVENT
 BEGIN:VEVENT
 UID:event-a1ea2026a002@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20260613
 DTEND;VALUE=DATE:20260614
 SUMMARY:🏋️ Πανελλήνιο Πρωτάθλημα Άρσης Βαρ
@@ -53,7 +53,7 @@ URL:https://www.instagram.com/acpaok_amea/
 END:VEVENT
 BEGIN:VEVENT
 UID:event-a1ea2026a003@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20260627
 DTEND;VALUE=DATE:20260628
 SUMMARY:🏃 4η Ημερίδα Παρα Στίβου «Ελπίδα 2026»
@@ -68,7 +68,7 @@ URL:https://www.instagram.com/acpaok_amea/
 END:VEVENT
 BEGIN:VEVENT
 UID:event-4f68f755b660@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20260628
 DTEND;VALUE=DATE:20260629
 SUMMARY:🏃 4η Ημερίδα Παρα Στίβου «ΕΛΠΙΔΑ 2026»
@@ -80,7 +80,7 @@ DESCRIPTION:ΠΑΟΚ Στίβος\n🥇 Δημήτρης Μαργαρίτη
 END:VEVENT
 BEGIN:VEVENT
 UID:event-d053b08fcc31@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20261011
 DTEND;VALUE=DATE:20261012
 SUMMARY:🥋 Οκτώ μετάλλια για το Judo του ΠΑΟΚ σ
@@ -98,7 +98,7 @@ URL:https://acpaok.gr/%ce%bf%ce%ba%cf%84%cf%8e-%ce%bc%ce%b5%cf%84%ce%ac%ce%
 END:VEVENT
 BEGIN:VEVENT
 UID:event-24da59efd1a1@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20261012
 DTEND;VALUE=DATE:20261013
 SUMMARY:🥊 Στο Πανευρωπαϊκό Πρωτάθλημα U17 οι 
@@ -110,7 +110,7 @@ URL:https://acpaok.gr/%cf%83%cf%84%ce%bf-%cf%80%ce%b1%ce%bd%ce%b5%cf%85%cf%
 END:VEVENT
 BEGIN:VEVENT
 UID:event-53a101a966a0@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20261016
 DTEND;VALUE=DATE:20261027
 SUMMARY:🥊 Στο Πανευρωπαϊκό Πρωτάθλημα U15 οι 
@@ -122,7 +122,7 @@ URL:https://acpaok.gr/%cf%83%cf%84%ce%bf-%cf%80%ce%b1%ce%bd%ce%b5%cf%85%cf%
 END:VEVENT
 BEGIN:VEVENT
 UID:event-d5b8b78d45d1@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20261031
 DTEND;VALUE=DATE:20261102
 SUMMARY:🤼 Με οκτώ αθλητές στο METEORA WRESTLING TOURNAME
@@ -134,7 +134,7 @@ URL:https://acpaok.gr/%ce%bc%ce%b5-%ce%bf%ce%ba%cf%84%cf%8e-%ce%b1%ce%b8%ce
 END:VEVENT
 BEGIN:VEVENT
 UID:event-322e1c1810b9@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20261111
 DTEND;VALUE=DATE:20261117
 SUMMARY:🥊 Με δύο μετάλλια και σημαντικές δι
@@ -148,7 +148,7 @@ URL:https://acpaok.gr/%cf%80%cf%85%ce%b3%ce%bc%ce%b1%cf%87%ce%af%ce%b1-%ce%
 END:VEVENT
 BEGIN:VEVENT
 UID:event-cc9839465bba@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20261113
 DTEND;VALUE=DATE:20261116
 SUMMARY:🥊 ΜΜΑ: «Φορτωμένος» μετάλλια επέστρ
@@ -161,7 +161,7 @@ URL:https://acpaok.gr/%ce%bc%ce%bc%ce%b1-%cf%86%ce%bf%cf%81%cf%84%cf%89%ce%
 END:VEVENT
 BEGIN:VEVENT
 UID:event-e1c36556700c@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20261119
 DTEND;VALUE=DATE:20261123
 SUMMARY:🏋️ Πανελλήνιο Πρωτάθλημα Άρσης Βαρ
@@ -181,7 +181,7 @@ URL:https://acpaok.gr/%ce%bc%ce%b5-%cf%83%cf%84%cf%8c%cf%87%ce%bf-%cf%84%ce
 END:VEVENT
 BEGIN:VEVENT
 UID:event-9b709431bbf6@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20261128
 DTEND;VALUE=DATE:20261130
 SUMMARY:🏊 Αλεξάνδρεια Junior 2026
@@ -194,7 +194,7 @@ URL:https://acpaok.gr/%ce%ba%ce%bf%ce%bb%cf%8d%ce%bc%ce%b2%ce%b7%cf%83%ce%b
 END:VEVENT
 BEGIN:VEVENT
 UID:event-a1841ce1c9f1@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20261202
 DTEND;VALUE=DATE:20261209
 SUMMARY:🥊 Με το εθνόσημο στο στήθος στο Παγκ
@@ -207,15 +207,32 @@ URL:https://acpaok.gr/%ce%bc%ce%b5-%cf%84%ce%bf-%ce%b5%ce%b8%ce%bd%cf%8c%cf
 END:VEVENT
 BEGIN:VEVENT
 UID:event-e8c3d5a79a86@paok-calendar
-DTSTAMP:20261204T165840Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261207
-SUMMARY:🏊 33α ΑΛΕΞΑΝΔΡΕΙΑ 2026: Ο ΠΑΟΚ Infotrust διο
- ργανώνει την κορυφαία κολυμβητική συνάν
- τηση της Βόρειας Ελλάδας
-DESCRIPTION:ΠΑΟΚ Κολύμβηση
+SUMMARY:🏊 33α Αλεξάνδρεια 2026
+LOCATION:Θεσσαλονίκη
+DESCRIPTION:ΠΑΟΚ Κολύμβηση\nΔιεθνής κολυμβητι
+ κή συνάντηση αγωνιστικών κατηγοριών\, δι
+ οργανωτής ο ΠΑΟΚ\n🏆 1η θέση στον πίνακα μ
+ εταλλίων της Open κατηγορίας (23 μετάλλια)\n
+ 🥇🥇🥇🥇🥇🥇🥇🥇🥇🥇 10 χρυσά\n🥈🥈🥈🥈
+ 🥈🥈🥈 7 αργυρά\n🥉🥉🥉🥉🥉🥉 6 χάλκινα
 URL:https://acpaok.gr/33%ce%b1-%ce%b1%ce%bb%ce%b5%ce%be%ce%b1%ce%bd%ce%b4%c
  f%81%ce%b5%ce%b9%ce%b1-2026-%ce%bf-%cf%80%ce%b1%ce%bf%ce%ba-infotrust-%ce%
  b4%ce%b9%ce%bf%cf%81%ce%b3%ce%b1%ce%bd%cf%8e%ce%bd%ce%b5%ce%b9-%cf%84/
+END:VEVENT
+BEGIN:VEVENT
+UID:event-c0e202612180@paok-calendar
+DTSTAMP:20261211T094327Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261221
+SUMMARY:🏊 Πανελλήνιο Χειμερινό Κύπελλο Κολ
+ ύμβησης 2026-27
+LOCATION:Θεσσαλονίκη
+DESCRIPTION:ΠΑΟΚ Κολύμβηση\nOpen Ανδρών – Γυναικ
+ ών και Νέων Ανδρών – Νέων Γυναικών (Κ19/23)\
+ , κολυμβητήριο 50μ. Αγώνες πρόκρισης για Π
+ αγκόσμια & Ευρωπαϊκά 2027.
 END:VEVENT
 END:VCALENDAR

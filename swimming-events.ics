@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:event-9b709431bbf6@paok-calendar
-DTSTAMP:20261125T140752Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20261128
 DTEND;VALUE=DATE:20261130
 SUMMARY:🏊 Αλεξάνδρεια Junior 2026
@@ -39,15 +39,32 @@ URL:https://acpaok.gr/%ce%ba%ce%bf%ce%bb%cf%8d%ce%bc%ce%b2%ce%b7%cf%83%ce%b
 END:VEVENT
 BEGIN:VEVENT
 UID:event-e8c3d5a79a86@paok-calendar
-DTSTAMP:20261125T140752Z
+DTSTAMP:20261211T094327Z
 DTSTART;VALUE=DATE:20261204
 DTEND;VALUE=DATE:20261207
-SUMMARY:🏊 33α ΑΛΕΞΑΝΔΡΕΙΑ 2026: Ο ΠΑΟΚ Infotrust διο
- ργανώνει την κορυφαία κολυμβητική συνάν
- τηση της Βόρειας Ελλάδας
-DESCRIPTION:ΠΑΟΚ Κολύμβηση
+SUMMARY:🏊 33α Αλεξάνδρεια 2026
+LOCATION:Θεσσαλονίκη
+DESCRIPTION:ΠΑΟΚ Κολύμβηση\nΔιεθνής κολυμβητι
+ κή συνάντηση αγωνιστικών κατηγοριών\, δι
+ οργανωτής ο ΠΑΟΚ\n🏆 1η θέση στον πίνακα μ
+ εταλλίων της Open κατηγορίας (23 μετάλλια)\n
+ 🥇🥇🥇🥇🥇🥇🥇🥇🥇🥇 10 χρυσά\n🥈🥈🥈🥈
+ 🥈🥈🥈 7 αργυρά\n🥉🥉🥉🥉🥉🥉 6 χάλκινα
 URL:https://acpaok.gr/33%ce%b1-%ce%b1%ce%bb%ce%b5%ce%be%ce%b1%ce%bd%ce%b4%c
  f%81%ce%b5%ce%b9%ce%b1-2026-%ce%bf-%cf%80%ce%b1%ce%bf%ce%ba-infotrust-%ce%
  b4%ce%b9%ce%bf%cf%81%ce%b3%ce%b1%ce%bd%cf%8e%ce%bd%ce%b5%ce%b9-%cf%84/
+END:VEVENT
+BEGIN:VEVENT
+UID:event-c0e202612180@paok-calendar
+DTSTAMP:20261211T094327Z
+DTSTART;VALUE=DATE:20261218
+DTEND;VALUE=DATE:20261221
+SUMMARY:🏊 Πανελλήνιο Χειμερινό Κύπελλο Κολ
+ ύμβησης 2026-27
+LOCATION:Θεσσαλονίκη
+DESCRIPTION:ΠΑΟΚ Κολύμβηση\nOpen Ανδρών – Γυναικ
+ ών και Νέων Ανδρών – Νέων Γυναικών (Κ19/23)\
+ , κολυμβητήριο 50μ. Αγώνες πρόκρισης για Π
+ αγκόσμια & Ευρωπαϊκά 2027.
 END:VEVENT
 END:VCALENDAR

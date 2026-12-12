@@ -15,7 +15,7 @@ import re
 from pathlib import Path
 
 from build_calendars import (
-    ACADEMY, EPSM_TEAMS, wpl_slug, dataproject_competitions, epsm_name, epsm_table_url, EKASTH, EKASTH_TEAMS, ekasth_channel, ekasth_logo, ekasth_phase, EPESTH, EPESTH_TEAMS, epesth_crest, epesth_season, epesth_tables, PAOKFC, PAOKFC_TEAMS, sl2_competitions, sl2_json, sl2_name, paokfc_fetch, paokfc_links, paokfc_team, paokfc_matches, paokfc_name, DATAPROJECT, EPO, ea_data, ea_team, oxe_logo, FOOTBALL_NAMES, HANDBALL, _parse_dataproject, absolute, basket_name, clean, fetch,
+    ACADEMY, SECTIONS, EPSM_TEAMS, wpl_slug, dataproject_competitions, epsm_name, epsm_table_url, EKASTH, EKASTH_TEAMS, ekasth_channel, ekasth_logo, ekasth_phase, EPESTH, EPESTH_TEAMS, epesth_crest, epesth_season, epesth_tables, PAOKFC, PAOKFC_TEAMS, sl2_competitions, sl2_json, sl2_name, paokfc_fetch, paokfc_links, paokfc_team, paokfc_matches, paokfc_name, DATAPROJECT, EPO, ea_data, ea_team, oxe_logo, FOOTBALL_NAMES, HANDBALL, _parse_dataproject, absolute, basket_name, clean, fetch,
     fetch_until,
     is_paok, latin_title, plain, season_start_year, tidy_name, volley_rows,
 )
@@ -442,7 +442,7 @@ def sl2_table(section: str) -> list[dict]:
         rows = sl2_json(f"competitions/{c['slug']}/standings")
         if not any(is_paok(r["team"]["name_el"]) for r in rows):
             continue
-        title = ACADEMY[section].get("league") or "Super League 2"
+        title = SECTIONS[section].get("league") or "Super League 2"
         group = re.search(r"([Α-Ω])' Όμιλος", c.get("title_el") or "")
         if group:
             title += f", {group.group(1)}' όμιλος"
@@ -467,7 +467,7 @@ def epesth_table(section: str) -> list[dict]:
         body = [r for r in rows[1:] if len(r) >= 7 and r[0].isdigit() and r[1]]
         if not any(r[1] == cfg["team"] for r in body):
             continue
-        return [table(ACADEMY[section].get("league") or ACADEMY[section]["name"], url, ["Αγ", "Ν", "Η", "Σετ", "Β"], [
+        return [table(SECTIONS[section].get("league") or SECTIONS[section]["name"], url, ["Αγ", "Ν", "Η", "Σετ", "Β"], [
             (int(r[0]), PAOK_NAME if r[1] == cfg["team"] else r[1], "" if r[1] == cfg["team"] else epesth_crest(r[1]),
              [r[2], r[3], r[4], r[5], r[6]]) for r in body])]
     raise RuntimeError("δεν βρέθηκε βαθμολογία με τον ΠΑΟΚ")
@@ -501,7 +501,7 @@ def epsm_table(section: str) -> list[dict]:
         renum.append((renum[-1][0] if last == r[0] else n + 1,) + r[1:])
         last = r[0]
     rows = renum
-    out = table(ACADEMY[section]["league"], url, ["Αγ", "Ν", "Ι", "Η", "Γκολ", "Β"], rows)
+    out = table(SECTIONS[section]["league"], url, ["Αγ", "Ν", "Ι", "Η", "Γκολ", "Β"], rows)
     for row, (_, team, _, _) in zip(out["rows"], rows):  # άλλες ομάδες «ΠΑΟΚ …» (π.χ. ΠΑΟΚ Σταυρού) μένουν ως έχουν
         if team != PAOK_NAME:
             row["team"], row["paok"] = team, False
@@ -546,7 +546,7 @@ def ekasth_table(section: str) -> list[dict]:
             rows = g.get("standings") or []
             if not any(r["team"] == team for r in rows):
                 continue
-            title = ACADEMY[section]["league"] if i == 0 else word.title() + " (ΕΚΑΣΘ)"
+            title = SECTIONS[section]["league"] if i == 0 else word.title() + " (ΕΚΑΣΘ)"
             phase = ekasth_phase(g.get("name", ""))
             title += f", {phase[:1].lower() + phase[1:]}" if phase else ""
             url = EKASTH + "competition.html?ch=" + ch["channel"]["id"]
@@ -569,7 +569,7 @@ def academy_table(section: str) -> list[dict]:
         if section in EPSM_TEAMS:
             return epsm_table(section)
         if section == "football-women-u17":
-            return epo_group_table(56, ACADEMY[section]["league"])
+            return epo_group_table(56, SECTIONS[section]["league"])
         return sl2_table(section) if section in ("football-b", "football-u16") else paokfc_table(section)
     except Exception as e:
         manual = manual_table(section)
@@ -593,10 +593,10 @@ def paokfc_table(section: str) -> list[dict]:
         raise RuntimeError("η σελίδα δεν έχει πίνακα")
     title = re.search(r'table-tab-header"><i[^>]*></i><span>([^<]+)', page)
     title = re.sub(r"\s*\d{4}-\d{4}$", "", clean(title.group(1))) if title else "Βαθμολογία"
-    if ACADEMY[section].get("league"):
-        title = ACADEMY[section]["league"]
+    if SECTIONS[section].get("league"):
+        title = SECTIONS[section]["league"]
     elif title == "Super League":
-        title += " " + ACADEMY[section]["name"]
+        title += " " + SECTIONS[section]["name"]
     # Ο πίνακας γράφει τα ονόματα με κεφαλαία χωρίς τόνους· όπου γίνεται, όπως στο πρόγραμμα (με σήμα).
     known = {plain(n): (n, "") for n in FOOTBALL_NAMES.values()}
     try:
@@ -649,6 +649,7 @@ STANDINGS = {
     "waterpolo-women": with_cups(lambda: waterpolo(True), lambda: ea_groups(True)),
     "futsal": futsal,
     # Οι ομάδες βόλεϊ «εκτός συναγωνισμού» δεν έχουν βαθμολογία.
+    "football-b": lambda: academy_table("football-b"),
     **{key: (lambda key=key: academy_table(key)) for key in ACADEMY
        if "es" not in key.rsplit("-", 1)[-1] and ACADEMY[key].get("table", True)},
 }

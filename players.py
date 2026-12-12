@@ -317,7 +317,7 @@ def update_boxes(matches: list[dict], sections: dict, boxes: dict, now: dt.datet
     fresh = []
     for m in matches:
         sec = sections.get(m.get("section"))
-        if not sec or sec.get("academy") or sec.get("sport") not in SPORT_CODE or not m.get("score"):
+        if not sec or sec.get("academy") or sec.get("second") or sec.get("sport") not in SPORT_CODE or not m.get("score"):
             continue
         try:
             start = dt.datetime.fromisoformat(m["start"])

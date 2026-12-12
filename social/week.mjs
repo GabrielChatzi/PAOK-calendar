@@ -34,7 +34,7 @@ const DATA_URL = "https://raw.githubusercontent.com/GabrielChatzi/PAOK-calendar/
 const STANDINGS_URL = "https://raw.githubusercontent.com/GabrielChatzi/PAOK-calendar/data/standings.json";
 
 export const LABEL = {
-  football: "Ποδόσφαιρο Ανδρών", "football-women": "Ποδόσφαιρο Γυναικών",
+  football: "Ποδόσφαιρο Ανδρών", "football-women": "Ποδόσφαιρο Γυναικών", "football-b": "Ποδόσφαιρο ΠΑΟΚ Β",
   basketball: "Μπάσκετ Ανδρών", "basketball-women": "Μπάσκετ Γυναικών",
   volley: "Βόλεϊ Ανδρών", "volley-women": "Βόλεϊ Γυναικών",
   handball: "Χάντμπολ Ανδρών", "handball-women": "Χάντμπολ Γυναικών",
@@ -776,7 +776,7 @@ export function weekGrid(main, acad, today, now, { names, prevItems = [], last =
 // Οι βαθμολογίες των κανονικών τμημάτων (το πρωτάθλημα, ο πρώτος πίνακας κάθε τμήματος): εξώφυλλο με τη
 // θέση του ΠΑΟΚ σε καθένα και μία κάρτα ανά τμήμα.
 export function standingsCards(st, day) {
-  const keys = Object.keys(LABEL).filter((k) => k !== "basketball-amea" && st[k]?.[0]?.rows?.some((r) => r.paok));
+  const keys = Object.keys(LABEL).filter((k) => k !== "basketball-amea" && k !== "football-b" && st[k]?.[0]?.rows?.some((r) => r.paok));
   const tab = (k) => st[k][0];
   const league = (t) => t.title.replace(/\s*\(ενημέρωση[^)]*\)/, "");
   const cover = { kind: "standings", file: `vathmologies-${day}-0`, spec: { cover: true, date: ddmm(day), file: `vathmologies-${day}-0`,

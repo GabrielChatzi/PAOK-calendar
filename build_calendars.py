@@ -59,6 +59,10 @@ SECTIONS = {
                  "liveNote": "Έναρξη, κάθε γκολ, ημίχρονο και τελικό (Super League και Ευρώπη)"},
     "football-women": {"emoji": "⚽", "name": "Ποδόσφαιρο Γυναικών", "sport": "Ποδόσφαιρο", "women": True, "live": True,
                        "liveNote": "Έναρξη, κάθε γκολ, ημίχρονο και τελικό (ευρωπαϊκοί αγώνες)"},
+    # ΠΑΟΚ Β (Super League 2): κανονικό τμήμα του ποδοσφαίρου, μετά τις Γυναίκες («second»). Πηγή το sl2.gr,
+    # όπως οι ακαδημίες (SOFT: όταν δεν απαντά, κρατάμε τα προηγούμενα χωρίς να «κοκκινίζει» η ενημέρωση).
+    "football-b": {"emoji": "⚽", "name": "ΠΑΟΚ Β", "sport": "Ποδόσφαιρο", "women": False, "second": True,
+                   "short": "ΠΑΟΚ Β"},
     "basketball": {"emoji": "🏀", "name": "Μπάσκετ", "sport": "Μπάσκετ", "women": False, "live": True,
                    "liveNote": "Έναρξη, τέλος κάθε περιόδου και τελικό (Basket League και EuroCup)"},
     "basketball-women": {"emoji": "🏀", "name": "Μπάσκετ Γυναικών", "sport": "Μπάσκετ", "women": True, "live": True,
@@ -83,11 +87,9 @@ SECTIONS = {
                         "short": "Special Team"},
 }
 
-# Β' ομάδα και ακαδημίες ποδοσφαίρου (paokfc.gr). Στη σελίδα φαίνονται μόνο σε λειτουργία διαχειριστή
+# Ακαδημίες ποδοσφαίρου (paokfc.gr). Στη σελίδα φαίνονται μόνο σε λειτουργία διαχειριστή
 # (σελίδα «Ακαδημίες»)· δεν μπαίνουν στην αρχική, στα συνδυαστικά ημερολόγια (api/cal.js) ή στα social.
 ACADEMY = {
-    "football-b": {"emoji": "⚽", "name": "ΠΑΟΚ Β", "sport": "Ποδόσφαιρο", "women": False, "academy": True,
-                   "short": "Β' ομάδα"},
     "football-u19": {"emoji": "⚽", "name": "Κ19", "sport": "Ποδόσφαιρο", "women": False, "academy": True,
                      "short": "Κ19"},
     "football-u17": {"emoji": "⚽", "name": "Κ17", "sport": "Ποδόσφαιρο", "women": False, "academy": True,
@@ -156,6 +158,8 @@ ACADEMY = {
                             "league": "Πανελλήνιο Πρωτάθλημα Νέων Γυναικών Κ20"},
 }
 SECTIONS.update(ACADEMY)
+# Τμήματα με πηγές που μπλοκάρουν κατά διαστήματα (paokfc.gr, sl2.gr): αποτυχία = προηγούμενα δεδομένα, όχι σφάλμα.
+SOFT = set(ACADEMY) | {"football-b"}
 
 # Ομάδες ΑμεΑ (στο SECTIONS πιο πάνω, με "amea": True): μόνο από τη φόρμα και το manual.json.
 AMEA = {k: v for k, v in SECTIONS.items() if v.get("amea")}
@@ -3030,10 +3034,10 @@ def main(only: list[str] | None = None) -> int:
                 ok = False
                 # Β' ομάδα και ακαδημίες: η πηγή (paokfc.gr) μπλοκάρει κατά διαστήματα τα αυτόματα αιτήματα
                 # (Cloudflare). Μένουν τα προηγούμενα δεδομένα, χωρίς να «κοκκινίζει» όλη η ενημέρωση.
-                if key not in ACADEMY:
+                if key not in SOFT:
                     failures.append(f"{key} / {label}: {e}")
                 print(f"! {key} / {label}: {e}", file=sys.stderr)
-        if not ok and key in ACADEMY:
+        if not ok and key in SOFT:
             # Ακαδημίες: όταν το paokfc.gr δεν απαντά, κρατάμε τους προηγούμενους αγώνες αλλά
             # περνάμε κανονικά τις χειροκίνητες καταχωρίσεις (manual.json) και του διαχειριστή.
             print(f"  {key}: οι προηγούμενοι αγώνες, μαζί με τις χειροκίνητες καταχωρίσεις.", file=sys.stderr)
@@ -3077,7 +3081,7 @@ def main(only: list[str] | None = None) -> int:
             print(f"  ! ΑΣ ΠΑΟΚ, αποτελέσματα / {key}: {e}", file=sys.stderr)
         try:
             import tvguide  # κανάλι από τα προγράμματα αθλητικών μεταδόσεων, όπου λείπει
-            tvguide.tv(key, unique, academy=key in ACADEMY)
+            tvguide.tv(key, unique, academy=key in SOFT)
         except Exception as e:
             print(f"  ! τηλεοπτικά / {key}: {e}", file=sys.stderr)
         # Ό,τι έγραψε ο διαχειριστής μετρά τελευταίο, πάνω από όλα.
@@ -3134,7 +3138,7 @@ def main(only: list[str] | None = None) -> int:
             summary = ", ".join(f"{t['title']} ({len(t['rows'])} ομάδες)" for t in tables)
             print(f"{key} / βαθμολογία: {summary}")
         except Exception as e:
-            if key not in ACADEMY:
+            if key not in SOFT:
                 failures.append(f"{key} / βαθμολογία: {e}")
             print(f"! {key} / βαθμολογία: {e}", file=sys.stderr)
     write_if_changed(st_path, json.dumps(new_st, ensure_ascii=False, indent=1) + "\n",

@@ -10,6 +10,7 @@ const RAW = "https://raw.githubusercontent.com/GabrielChatzi/PAOK-calendar/data/
 export const SECTIONS = [
   ["football", "Ποδόσφαιρο", "Ποδόσφαιρο"],
   ["football-women", "Ποδόσφαιρο Γυναικών", "Ποδόσφαιρο"],
+  ["football-b", "ΠΑΟΚ Β", "Ποδόσφαιρο"],
   ["basketball", "Μπάσκετ", "Μπάσκετ"],
   ["basketball-women", "Μπάσκετ Γυναικών", "Μπάσκετ"],
   ["volley", "Βόλεϊ", "Βόλεϊ"],
@@ -38,9 +39,10 @@ export function calName(keys, v) {
     const parts = [];
     for (const [key, name, sport] of SECTIONS) {
       if (!keys.includes(key)) continue;
-      // Ανδρών & Γυναικών: μόνο τα δύο κανονικά τμήματα του αθλήματος (όχι π.χ. το Special Team).
-      const peers = SECTIONS.filter((s) => s[2] === sport && !s[0].endsWith("-amea"));
-      const both = !key.endsWith("-amea") && peers.every((s) => keys.includes(s[0]));
+      // Ανδρών & Γυναικών: μόνο τα δύο κανονικά τμήματα του αθλήματος (όχι το Special Team ή η ΠΑΟΚ Β).
+      const extra = (k) => k.endsWith("-amea") || k === "football-b";
+      const peers = SECTIONS.filter((s) => s[2] === sport && !extra(s[0]));
+      const both = !extra(key) && peers.every((s) => keys.includes(s[0]));
       const pair = peers.length > 1;
       if (both && pair) { if (!key.endsWith("-women")) parts.push(`${sport} Ανδρών & Γυναικών`); }
       else parts.push(name);

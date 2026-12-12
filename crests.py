@@ -351,7 +351,7 @@ def main() -> int:
     DIR.mkdir(exist_ok=True)
     have = {p.stem: p.name for p in DIR.iterdir() if p.is_file()}
     data = json.loads(matches_path.read_text(encoding="utf-8"))
-    academy = {s["key"] for s in data.get("sections", []) if s.get("academy")}
+    academy = {s["key"] for s in data.get("sections", []) if s.get("academy") or s.get("second")}
 
     st = json.loads(standings_path.read_text(encoding="utf-8")) if standings_path.exists() else {}
     # Σήματα που λείπουν: πρώτα τα ονόματα με σήμα σε όλο το site (κάθε άθλημα), μετά ΕΠΟ και Wikipedia.

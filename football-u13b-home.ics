@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:football-u13b-epsm-ed5d02d7f4bc@paok-calendar
-DTSTAMP:20261205T183100Z
+DTSTAMP:20261212T072923Z
 DTSTART;TZID=Europe/Athens:20261010T111500
 DTEND;TZID=Europe/Athens:20261010T131500
 SUMMARY:⚽ ΠΑΟΚ 5-2 ΑΡΗΣ ΘΕΣΣΑΛΟΝΙΚΗΣ (2)
@@ -38,7 +38,7 @@ URL:https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LE
 END:VEVENT
 BEGIN:VEVENT
 UID:football-u13b-epsm-88afe277bc93@paok-calendar
-DTSTAMP:20261205T183100Z
+DTSTAMP:20261212T072923Z
 DTSTART;TZID=Europe/Athens:20261031T154500
 DTEND;TZID=Europe/Athens:20261031T174500
 SUMMARY:⚽ ΠΑΟΚ 12-0 ΠΡΩΤΕΑΣ (2)
@@ -50,7 +50,7 @@ URL:https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LE
 END:VEVENT
 BEGIN:VEVENT
 UID:football-u13b-epsm-0d65a55e0947@paok-calendar
-DTSTAMP:20261205T183100Z
+DTSTAMP:20261212T072923Z
 DTSTART;TZID=Europe/Athens:20261114T140000
 DTEND;TZID=Europe/Athens:20261114T160000
 SUMMARY:⚽ ΠΑΟΚ 9-0 ΣΚΙΟΥΡΟΙ (2)
@@ -62,7 +62,7 @@ URL:https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LE
 END:VEVENT
 BEGIN:VEVENT
 UID:football-u13b-epsm-24a595179d0e@paok-calendar
-DTSTAMP:20261205T183100Z
+DTSTAMP:20261212T072923Z
 DTSTART;TZID=Europe/Athens:20261205T160000
 DTEND;TZID=Europe/Athens:20261205T180000
 SUMMARY:⚽ ΠΑΟΚ 10-1 ΑΚΡΙΤΕΣ ΣΥΚΕΩΝ (2)
@@ -73,21 +73,8 @@ URL:https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LE
  AGUE+2
 END:VEVENT
 BEGIN:VEVENT
-UID:football-u13b-epsm-36fa653bddaa@paok-calendar
-DTSTAMP:20261205T183100Z
-DTSTART;TZID=Europe/Athens:20261213T180000
-DTEND;TZID=Europe/Athens:20261213T200000
-SUMMARY:⚽ ΠΑΟΚ – ΟΜΑΔΑ Α (ώρα αναμένεται)
-DESCRIPTION:Κ14 League 2 (ΕΠΣΜ) – 9η αγωνιστική\nΗ ώρ
- α δεν έχει οριστεί ακόμα (προσωρινά 18:00). 
- Θα ενημερωθεί αυτόματα όταν ανακοινωθεί
- .
-URL:https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LE
- AGUE+2
-END:VEVENT
-BEGIN:VEVENT
 UID:football-u13b-epsm-eb290633ceec@paok-calendar
-DTSTAMP:20261205T183100Z
+DTSTAMP:20261212T072923Z
 DTSTART;TZID=Europe/Athens:20261227T180000
 DTEND;TZID=Europe/Athens:20261227T200000
 SUMMARY:⚽ ΠΑΟΚ – ΑΚΑΔ. ΠΟΔ. ΘΕΣΣΑΛΟΝΙΚΗΣ 2020 (2
@@ -101,7 +88,7 @@ URL:https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LE
 END:VEVENT
 BEGIN:VEVENT
 UID:football-u13b-epsm-1c93e9fad9c3@paok-calendar
-DTSTAMP:20261205T183100Z
+DTSTAMP:20261212T072923Z
 DTSTART;TZID=Europe/Athens:20270110T180000
 DTEND;TZID=Europe/Athens:20270110T200000
 SUMMARY:⚽ ΠΑΟΚ – ΜΠΕΜΠΗΔΕΣ 2000 (2) (ώρα αναμένε
@@ -115,7 +102,7 @@ URL:https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LE
 END:VEVENT
 BEGIN:VEVENT
 UID:football-u13b-epsm-a2d35bfb4c71@paok-calendar
-DTSTAMP:20261205T183100Z
+DTSTAMP:20261212T072923Z
 DTSTART;TZID=Europe/Athens:20270124T180000
 DTEND;TZID=Europe/Athens:20270124T200000
 SUMMARY:⚽ ΠΑΟΚ – ΖΗΤΑ ΕΠΤΑ (2) (ώρα αναμένεται
@@ -129,7 +116,7 @@ URL:https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LE
 END:VEVENT
 BEGIN:VEVENT
 UID:football-u13b-epsm-c01d9c7c950c@paok-calendar
-DTSTAMP:20261205T183100Z
+DTSTAMP:20261212T072923Z
 DTSTART;TZID=Europe/Athens:20270131T180000
 DTEND;TZID=Europe/Athens:20270131T200000
 SUMMARY:⚽ ΠΑΟΚ – ΜΑΚΕΔΟΝΙΚΟΣ (2) (ώρα αναμένε

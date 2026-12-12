@@ -1517,7 +1517,7 @@
    ],
    "standings": [
     {
-     "title": "Super League Κ19 (ενημέρωση 2026-11-17)",
+     "title": "Super League Κ19",
      "url": "https://www.paokfc.gr/programma-kai-apotelesmata/2026-2027/k20-nchc/vathmologia-u20/",
      "columns": [
       "Αγ",
@@ -1530,8 +1530,22 @@
      "rows": [
       {
        "pos": 1,
+       "team": "ΑΕΚ",
+       "logo": "https://paokalendar.gr/crests/6e396cb6df92a9bf.png",
+       "paok": false,
+       "cells": [
+        "10",
+        "8",
+        "1",
+        "1",
+        "32-5",
+        "25"
+       ]
+      },
+      {
+       "pos": 2,
        "team": "Παναθηναϊκός",
-       "logo": "https://paokalendar.gr/crests/e43a14b59afb6504.png",
+       "logo": "https://paokalendar.gr/crests/2ab072c44000dfaf.png",
        "paok": false,
        "cells": [
         "9",
@@ -1543,49 +1557,49 @@
        ]
       },
       {
-       "pos": 2,
-       "team": "ΑΕΚ",
-       "logo": "https://paokalendar.gr/crests/6e396cb6df92a9bf.png",
-       "paok": false,
-       "cells": [
-        "8",
-        "7",
-        "0",
-        "1",
-        "26-4",
-        "21"
-       ]
-      },
-      {
        "pos": 3,
-       "team": "Βόλος",
-       "logo": "https://paokalendar.gr/crests/f10aab31ee2cf288.png",
+       "team": "Ολυμπιακός",
+       "logo": "https://paokalendar.gr/crests/eef3b46039a9b613.png",
        "paok": false,
        "cells": [
-        "9",
-        "6",
+        "10",
+        "7",
         "1",
         "2",
-        "17-5",
-        "19"
+        "24-11",
+        "22"
        ]
       },
       {
        "pos": 4,
-       "team": "Ολυμπιακός",
-       "logo": "https://paokalendar.gr/crests/3336d8d5b5f80ac9.png",
+       "team": "Βόλος",
+       "logo": "https://paokalendar.gr/crests/f10aab31ee2cf288.png",
        "paok": false,
        "cells": [
-        "8",
+        "11",
         "6",
-        "0",
         "2",
-        "21-9",
-        "18"
+        "3",
+        "19-8",
+        "20"
        ]
       },
       {
        "pos": 5,
+       "team": "Ατρόμητος",
+       "logo": "https://paokalendar.gr/crests/a0fe6c71e098e046.png",
+       "paok": false,
+       "cells": [
+        "10",
+        "5",
+        "4",
+        "1",
+        "15-7",
+        "19"
+       ]
+      },
+      {
+       "pos": 6,
        "team": "ΠΑΟΚ",
        "logo": "",
        "paok": true,
@@ -1599,59 +1613,45 @@
        ]
       },
       {
-       "pos": 6,
-       "team": "Ατρόμητος",
-       "logo": "https://paokalendar.gr/crests/a0fe6c71e098e046.png",
+       "pos": 7,
+       "team": "Κηφισιά",
+       "logo": "https://paokalendar.gr/crests/70df0998acfccb64.png",
        "paok": false,
        "cells": [
-        "8",
-        "4",
-        "4",
-        "0",
-        "10-4",
+        "11",
+        "5",
+        "1",
+        "5",
+        "14-15",
         "16"
        ]
       },
       {
-       "pos": 7,
+       "pos": 8,
        "team": "Άρης",
        "logo": "https://paokalendar.gr/crests/ec280d3a8cac721a.png",
        "paok": false,
        "cells": [
-        "9",
+        "10",
         "4",
-        "1",
-        "4",
-        "17-17",
-        "13"
-       ]
-      },
-      {
-       "pos": 8,
-       "team": "Ηρακλής",
-       "logo": "https://paokalendar.gr/crests/c2c8e8e821dbe01b.png",
-       "paok": false,
-       "cells": [
-        "9",
-        "3",
         "2",
         "4",
-        "12-26",
-        "11"
+        "18-18",
+        "14"
        ]
       },
       {
        "pos": 9,
-       "team": "Κηφισιά",
-       "logo": "https://paokalendar.gr/crests/720e661ff65a6ac8.png",
+       "team": "Ηρακλής",
+       "logo": "https://paokalendar.gr/crests/c2c8e8e821dbe01b.png",
        "paok": false,
        "cells": [
-        "9",
-        "3",
-        "1",
+        "11",
+        "4",
+        "2",
         "5",
-        "10-15",
-        "10"
+        "14-28",
+        "14"
        ]
       },
       {
@@ -1660,54 +1660,54 @@
        "logo": "https://paokalendar.gr/crests/7fb776a421e17cb0.png",
        "paok": false,
        "cells": [
-        "9",
+        "11",
         "3",
-        "1",
-        "5",
-        "8-15",
-        "10"
+        "2",
+        "6",
+        "10-18",
+        "11"
        ]
       },
       {
        "pos": 11,
-       "team": "Αστέρας Τρίπολης",
-       "logo": "https://paokalendar.gr/crests/574d5b94c9c8bf8e.png",
+       "team": "Παναιτωλικός",
+       "logo": "https://paokalendar.gr/crests/d66e60116a4b532f.png",
        "paok": false,
        "cells": [
-        "9",
-        "2",
+        "11",
+        "3",
         "1",
-        "6",
-        "10-15",
-        "7"
+        "7",
+        "13-20",
+        "10"
        ]
       },
       {
        "pos": 12,
        "team": "Λεβαδειακός",
-       "logo": "https://paokalendar.gr/crests/47cd4cfe33120758.png",
+       "logo": "https://paokalendar.gr/crests/f4772de737cbed84.png",
        "paok": false,
        "cells": [
-        "9",
-        "2",
-        "0",
-        "7",
-        "8-30",
-        "6"
+        "12",
+        "3",
+        "1",
+        "8",
+        "13-37",
+        "10"
        ]
       },
       {
        "pos": 13,
-       "team": "Παναιτωλικός",
-       "logo": "https://paokalendar.gr/crests/d66e60116a4b532f.png",
+       "team": "Αστέρας Τρίπολης",
+       "logo": "https://paokalendar.gr/crests/574d5b94c9c8bf8e.png",
        "paok": false,
        "cells": [
-        "9",
-        "1",
-        "1",
+        "12",
+        "2",
+        "3",
         "7",
-        "10-19",
-        "4"
+        "12-20",
+        "9"
        ]
       },
       {
@@ -1716,11 +1716,11 @@
        "logo": "https://paokalendar.gr/crests/6da2a2199d43d351.png",
        "paok": false,
        "cells": [
-        "9",
+        "12",
         "0",
         "1",
-        "8",
-        "3-26",
+        "11",
+        "3-33",
         "1"
        ]
       }
@@ -1924,7 +1924,7 @@
    ],
    "standings": [
     {
-     "title": "Super League Κ17 (ενημέρωση 2026-11-17)",
+     "title": "Super League Κ17",
      "url": "https://www.paokfc.gr/programma-kai-apotelesmata/2026-2027/k17-nchc/vathmologia-u17/",
      "columns": [
       "Αγ",
@@ -1938,7 +1938,7 @@
       {
        "pos": 1,
        "team": "Ολυμπιακός",
-       "logo": "https://paokalendar.gr/crests/3336d8d5b5f80ac9.png",
+       "logo": "https://paokalendar.gr/crests/eef3b46039a9b613.png",
        "paok": false,
        "cells": [
         "7",
@@ -2036,7 +2036,7 @@
       {
        "pos": 8,
        "team": "Παναθηναϊκός",
-       "logo": "https://paokalendar.gr/crests/e43a14b59afb6504.png",
+       "logo": "https://paokalendar.gr/crests/2ab072c44000dfaf.png",
        "paok": false,
        "cells": [
         "7",
@@ -2092,7 +2092,7 @@
       {
        "pos": 12,
        "team": "Λεβαδειακός",
-       "logo": "https://paokalendar.gr/crests/47cd4cfe33120758.png",
+       "logo": "https://paokalendar.gr/crests/f4772de737cbed84.png",
        "paok": false,
        "cells": [
         "7",
@@ -2106,7 +2106,7 @@
       {
        "pos": 13,
        "team": "Κηφισιά",
-       "logo": "https://paokalendar.gr/crests/720e661ff65a6ac8.png",
+       "logo": "https://paokalendar.gr/crests/b26dc10b7c38707d.png",
        "paok": false,
        "cells": [
         "6",
@@ -5035,7 +5035,7 @@
    ],
    "standings": [
     {
-     "title": "Super League Κ15 (ενημέρωση 2026-11-17)",
+     "title": "Super League Κ15",
      "url": "https://www.paokfc.gr/programma-kai-apotelesmata/2026-2027/k15-nchc/vathmologia-u15/",
      "columns": [
       "Αγ",
@@ -5048,58 +5048,58 @@
      "rows": [
       {
        "pos": 1,
-       "team": "Ολυμπιακός",
-       "logo": "https://paokalendar.gr/crests/3336d8d5b5f80ac9.png",
-       "paok": false,
-       "cells": [
-        "7",
-        "7",
-        "0",
-        "0",
-        "28-1",
-        "21"
-       ]
-      },
-      {
-       "pos": 2,
        "team": "ΑΕΚ",
        "logo": "https://paokalendar.gr/crests/6e396cb6df92a9bf.png",
        "paok": false,
        "cells": [
-        "7",
-        "6",
-        "1",
+        "12",
+        "9",
+        "3",
         "0",
         "27-6",
-        "19"
+        "30"
+       ]
+      },
+      {
+       "pos": 2,
+       "team": "Ολυμπιακός",
+       "logo": "https://paokalendar.gr/crests/eef3b46039a9b613.png",
+       "paok": false,
+       "cells": [
+        "11",
+        "9",
+        "2",
+        "0",
+        "35-4",
+        "29"
        ]
       },
       {
        "pos": 3,
-       "team": "ΠΑΟΚ",
-       "logo": "",
-       "paok": true,
+       "team": "Παναθηναϊκός",
+       "logo": "https://paokalendar.gr/crests/2ab072c44000dfaf.png",
+       "paok": false,
        "cells": [
-        "7",
-        "6",
+        "12",
+        "8",
+        "3",
         "1",
-        "0",
-        "21-1",
-        "19"
+        "16-4",
+        "27"
        ]
       },
       {
        "pos": 4,
-       "team": "Παναθηναϊκός",
-       "logo": "https://paokalendar.gr/crests/e43a14b59afb6504.png",
-       "paok": false,
+       "team": "ΠΑΟΚ",
+       "logo": "",
+       "paok": true,
        "cells": [
+        "11",
         "7",
-        "5",
+        "3",
         "1",
-        "1",
-        "16-4",
-        "16"
+        "21-1",
+        "24"
        ]
       },
       {
@@ -5108,124 +5108,124 @@
        "logo": "https://paokalendar.gr/crests/148daeb06fbce7ed.png",
        "paok": false,
        "cells": [
+        "11",
         "7",
-        "4",
-        "0",
+        "1",
         "3",
-        "16-10",
-        "12"
+        "25-11",
+        "22"
        ]
       },
       {
        "pos": 6,
-       "team": "Άρης",
-       "logo": "https://paokalendar.gr/crests/ec280d3a8cac721a.png",
+       "team": "ΟΦΗ",
+       "logo": "https://paokalendar.gr/crests/c07859b7a83b8a9a.png",
        "paok": false,
        "cells": [
-        "7",
+        "12",
+        "5",
         "3",
-        "2",
-        "2",
-        "7-11",
-        "11"
+        "4",
+        "14-15",
+        "18"
        ]
       },
       {
        "pos": 7,
-       "team": "ΟΦΗ",
-       "logo": "https://paokalendar.gr/crests/7fb776a421e17cb0.png",
+       "team": "Ηρακλής",
+       "logo": "https://paokalendar.gr/crests/c2c8e8e821dbe01b.png",
        "paok": false,
        "cells": [
-        "7",
-        "2",
-        "2",
-        "2",
-        "8-9",
-        "8"
+        "12",
+        "4",
+        "3",
+        "5",
+        "13-12",
+        "15"
        ]
       },
       {
        "pos": 8,
        "team": "Κηφισιά",
-       "logo": "https://paokalendar.gr/crests/720e661ff65a6ac8.png",
+       "logo": "https://paokalendar.gr/crests/70df0998acfccb64.png",
        "paok": false,
        "cells": [
-        "6",
-        "1",
-        "1",
+        "11",
         "4",
-        "10-10",
-        "7"
+        "3",
+        "4",
+        "15-12",
+        "15"
        ]
       },
       {
        "pos": 9,
-       "team": "ΑΤΡΟΜΗΤΟΣ ΑΘ.",
-       "logo": "",
+       "team": "Άρης",
+       "logo": "https://paokalendar.gr/crests/ec280d3a8cac721a.png",
        "paok": false,
        "cells": [
-        "7",
-        "2",
-        "1",
+        "12",
         "4",
-        "8-16",
-        "7"
+        "2",
+        "6",
+        "10-21",
+        "14"
        ]
       },
       {
        "pos": 10,
-       "team": "Παναιτωλικός",
-       "logo": "https://paokalendar.gr/crests/d66e60116a4b532f.png",
+       "team": "ΑΤΡΟΜΗΤΟΣ ΑΘ.",
+       "logo": "",
        "paok": false,
        "cells": [
-        "7",
+        "12",
+        "4",
         "2",
-        "0",
-        "5",
-        "6-18",
-        "6"
+        "6",
+        "15-23",
+        "14"
        ]
       },
       {
        "pos": 11,
-       "team": "Ηρακλής",
-       "logo": "https://paokalendar.gr/crests/c2c8e8e821dbe01b.png",
+       "team": "Παναιτωλικός",
+       "logo": "https://paokalendar.gr/crests/d66e60116a4b532f.png",
        "paok": false,
        "cells": [
-        "6",
-        "4",
-        "2",
+        "12",
         "3",
-        "5-7",
-        "5"
+        "3",
+        "6",
+        "11-24",
+        "10"
        ]
       },
       {
        "pos": 12,
-       "team": "ΒΟΛΟΣ ΝΠΣ",
-       "logo": "https://paokalendar.gr/crests/683d3f5c9faf3bb6.png",
+       "team": "Λεβαδειακός",
+       "logo": "https://paokalendar.gr/crests/f4772de737cbed84.png",
        "paok": false,
        "cells": [
-        "7",
+        "12",
+        "2",
         "1",
-        "1",
-        "5",
-        "5-14",
-        "4"
+        "9",
+        "8-32",
+        "7"
        ]
       },
       {
        "pos": 13,
-       "team": "Λεβαδειακός",
-       "logo": "https://paokalendar.gr/crests/47cd4cfe33120758.png",
+       "team": "ΒΟΛΟΣ ΝΠΣ",
+       "logo": "https://paokalendar.gr/crests/683d3f5c9faf3bb6.png",
        "paok": false,
        "cells": [
-        "7",
+        "12",
         "1",
-        "0",
-        "6",
-        "2-32",
-        "3"
+        "2",
+        "9",
+        "5-21",
+        "5"
        ]
       },
       {
@@ -5234,12 +5234,12 @@
        "logo": "https://paokalendar.gr/crests/6da2a2199d43d351.png",
        "paok": false,
        "cells": [
-        "7",
+        "12",
         "0",
-        "0",
-        "7",
-        "2-17",
-        "0"
+        "1",
+        "11",
+        "3-35",
+        "1"
        ]
       }
      ]
@@ -5943,7 +5943,7 @@
      "away": "ΚΟΡΥΔΑΛΛΟΥ ΑΟΔ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "6η αγωνιστική",
+     "round": "7η αγωνιστική",
      "score": "7-3",
      "url": "https://epssalas.gr/sport-event/24023/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2020/10/PNG-ΚΟΡΥΔΑΛΛΟΣ2.png"
@@ -5958,7 +5958,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "7η αγωνιστική",
+     "round": "8η αγωνιστική",
      "score": "3-10",
      "url": "https://epssalas.gr/sport-event/24033/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2023/07/olympakos-salaminas.png"
@@ -5973,7 +5973,7 @@
      "away": "ΑΕΛ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "8η αγωνιστική",
+     "round": "9η αγωνιστική",
      "score": "6-3",
      "url": "https://epssalas.gr/sport-event/24043/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/09/PNG-ΑΕΛ.png"
@@ -5988,7 +5988,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "9η αγωνιστική",
+     "round": "10η αγωνιστική",
      "score": "5-8",
      "url": "https://epssalas.gr/sport-event/24053/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2023/07/doukas.png"
@@ -6003,7 +6003,7 @@
      "away": "ΠΥΡΓΟΣ FUTSAL",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "10η αγωνιστική",
+     "round": "11η αγωνιστική",
      "score": "1-6",
      "url": "https://epssalas.gr/sport-event/24063/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2024/10/pyrgos.png"
@@ -6033,7 +6033,7 @@
      "away": "ΜΙΝΩΤΑΥΡΟΣ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "11η αγωνιστική",
+     "round": "12η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24073/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/01/PNG-ΜΙΝΩΤΑΥΡΟΣ-league-table.png"
     },
@@ -6062,7 +6062,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "12η αγωνιστική",
+     "round": "13η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24087/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2022/09/PNG-ΑΕΚ-1.png"
     },
@@ -6091,7 +6091,7 @@
      "away": "ΤΡΑΧΩΝΕΣ ΑΛΙΜΟΥ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "13η αγωνιστική",
+     "round": "14η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24101/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/01/PNG-ΤΡΑΧΩΝΕΣ-1-league-table.png"
     },
@@ -6105,7 +6105,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "14η αγωνιστική",
+     "round": "15η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24115/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2023/07/athina-90-2.png"
     },
@@ -6119,7 +6119,7 @@
      "away": "ΠΑΝΑΘΗΝΑΪΚΟΣ ΑΟ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "15η αγωνιστική",
+     "round": "16η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24129/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/01/PNG-ΠΑΟ-ΣΑΛΑΣ-league-table.png"
     },
@@ -6133,7 +6133,7 @@
      "away": "ΕΡΜΗΣ ΖΩΓΡΑΦΟΥ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "16η αγωνιστική",
+     "round": "17η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24143/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/01/PNG-ΕΡΜΗΣ-ΖΩΓΡΑΦΟΥ-league-table.png"
     },
@@ -6147,7 +6147,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "17η αγωνιστική",
+     "round": "18η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24155/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2020/10/PNG-ΚΟΡΥΔΑΛΛΟΣ2.png"
     },
@@ -6161,7 +6161,7 @@
      "away": "ΣΑΛΑΜΙΝΑ ΓΣ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "18η αγωνιστική",
+     "round": "19η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24165/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/07/olympakos-salaminas.png"
     },
@@ -6175,7 +6175,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "19η αγωνιστική",
+     "round": "20η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24175/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2023/09/PNG-ΑΕΛ.png"
     },
@@ -6189,7 +6189,7 @@
      "away": "ΔΟΥΚΑ ΑΣΕ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "20η αγωνιστική",
+     "round": "21η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24185/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/07/doukas.png"
     },
@@ -6203,7 +6203,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "21η αγωνιστική",
+     "round": "22η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24195/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2024/10/pyrgos.png"
     }
@@ -9694,6 +9694,7 @@
      "venue": "AIRDOME SKG BASKETBALL",
      "competition": "Κορασίδων (ΕΚΑΣΘ)",
      "round": "10η αγωνιστική",
+     "score": "79-14",
      "url": "https://ekasth.gr/champs/matchcenter8/game.html?id=YNnEP00ZrwrK3qKxPyZiZA",
      "awayLogo": "https://paokalendar.gr/crests/d4601a50f18689f5.png"
     },
@@ -9770,6 +9771,19 @@
       },
       {
        "pos": 2,
+       "team": "ΠΑΟΚ",
+       "logo": "",
+       "paok": true,
+       "cells": [
+        "9",
+        "6",
+        "3",
+        "+184",
+        "15"
+       ]
+      },
+      {
+       "pos": 3,
        "team": "ΣΥΚΕΩΝ ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ 1",
        "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
        "paok": false,
@@ -9779,19 +9793,6 @@
         "0",
         "+457",
         "14"
-       ]
-      },
-      {
-       "pos": 3,
-       "team": "ΠΑΟΚ",
-       "logo": "",
-       "paok": true,
-       "cells": [
-        "8",
-        "5",
-        "3",
-        "+119",
-        "13"
        ]
       },
       {
@@ -9813,11 +9814,11 @@
        "logo": "https://paokalendar.gr/crests/d4601a50f18689f5.png",
        "paok": false,
        "cells": [
-        "7",
+        "8",
         "2",
-        "5",
-        "-223",
-        "9"
+        "6",
+        "-288",
+        "10"
        ]
       },
       {
@@ -14304,6 +14305,20 @@
       },
       {
        "pos": 2,
+       "team": "ΑΓΙΟΣ ΝΙΚΟΛΑΟΣ",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "7",
+        "7",
+        "0",
+        "0",
+        "42-3",
+        "21"
+       ]
+      },
+      {
+       "pos": 3,
        "team": "ΑΚΡΙΤΕΣ ΣΥΚΕΩΝ (1)",
        "logo": "https://paokalendar.gr/crests/",
        "paok": false,
@@ -14317,7 +14332,7 @@
        ]
       },
       {
-       "pos": 3,
+       "pos": 4,
        "team": "ΟΜΟΝΟΙΑ ΣΤΑΥΡΟΥΠΟΛΗΣ",
        "logo": "",
        "paok": false,
@@ -14331,7 +14346,7 @@
        ]
       },
       {
-       "pos": 4,
+       "pos": 5,
        "team": "ΑΛΕΞΑΝΔΡΟΣ ΚΙΛΚΙΣ",
        "logo": "https://paokalendar.gr/crests/9aad27db940cf2b7.svg",
        "paok": false,
@@ -14345,36 +14360,36 @@
        ]
       },
       {
-       "pos": 5,
-       "team": "ΑΓΙΟΣ ΝΙΚΟΛΑΟΣ",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "6",
-        "6",
-        "0",
-        "0",
-        "41-3",
-        "18"
-       ]
-      },
-      {
        "pos": 6,
-       "team": "ΑΚΑΔ. ΠΟΔ. ΘΕΣΣΑΛΟΝΙΚΗΣ 2020 (1)",
+       "team": "ΑΚΑΔ. ΑΙΟΛΟΣ 2014",
        "logo": "",
        "paok": false,
        "cells": [
-        "6",
+        "7",
         "6",
         "0",
-        "0",
-        "37-3",
+        "1",
+        "36-3",
         "18"
        ]
       },
       {
        "pos": 7,
-       "team": "ΑΚΑΔ. ΑΙΟΛΟΣ 2014",
+       "team": "ΑΚΑΔ. ΠΟΔ. ΘΕΣΣΑΛΟΝΙΚΗΣ 2020 (1)",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "7",
+        "6",
+        "0",
+        "1",
+        "38-7",
+        "18"
+       ]
+      },
+      {
+       "pos": 8,
+       "team": "ΕΘΝΙΚΟΣ ΕΥΟΣΜΟΥ",
        "logo": "",
        "paok": false,
        "cells": [
@@ -14382,12 +14397,12 @@
         "6",
         "0",
         "0",
-        "36-2",
+        "35-5",
         "18"
        ]
       },
       {
-       "pos": 8,
+       "pos": 9,
        "team": "ΑΕ ΝΕΩΝ ΣΙΝΔΟΥ",
        "logo": "",
        "paok": false,
@@ -14401,7 +14416,7 @@
        ]
       },
       {
-       "pos": 9,
+       "pos": 10,
        "team": "ΟΛΥΜΠΙΑΚΟΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
        "logo": "https://paokalendar.gr/crests/175edf6005c951b2.png",
        "paok": false,
@@ -14415,7 +14430,21 @@
        ]
       },
       {
-       "pos": 10,
+       "pos": 11,
+       "team": "ΑΚΑΔ. Γ. ΚΟΥΔΑΣ",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "8",
+        "6",
+        "0",
+        "2",
+        "30-25",
+        "18"
+       ]
+      },
+      {
+       "pos": 12,
        "team": "ΠΑΟΚ",
        "logo": "",
        "paok": true,
@@ -14429,7 +14458,21 @@
        ]
       },
       {
-       "pos": 11,
+       "pos": 13,
+       "team": "ΜΠΕΜΠΗΔΕΣ 2000 (1)",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "7",
+        "5",
+        "1",
+        "1",
+        "30-6",
+        "16"
+       ]
+      },
+      {
+       "pos": 14,
        "team": "ΣΚΙΟΥΡΟΙ (1)",
        "logo": "https://paokalendar.gr/crests/79c866141c19bde5.png",
        "paok": false,
@@ -14443,21 +14486,7 @@
        ]
       },
       {
-       "pos": 12,
-       "team": "ΕΘΝΙΚΟΣ ΕΥΟΣΜΟΥ",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "5",
-        "5",
-        "0",
-        "0",
-        "27-4",
-        "15"
-       ]
-      },
-      {
-       "pos": 13,
+       "pos": 15,
        "team": "ΚΑΜΠΑΝΙΑΚΟΣ",
        "logo": "https://paokalendar.gr/crests/d7ad81ac6dc3c37f.png",
        "paok": false,
@@ -14471,22 +14500,8 @@
        ]
       },
       {
-       "pos": 14,
-       "team": "ΠΑΣ ΑΡΣΑΚΛΗ",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "6",
-        "5",
-        "0",
-        "1",
-        "16-6",
-        "15"
-       ]
-      },
-      {
-       "pos": 15,
-       "team": "ΑΚΑΔ. Γ. ΚΟΥΔΑΣ",
+       "pos": 16,
+       "team": "ΖΗΤΑ ΕΠΤΑ (1)",
        "logo": "",
        "paok": false,
        "cells": [
@@ -14494,26 +14509,26 @@
         "5",
         "0",
         "2",
-        "27-24",
+        "29-14",
         "15"
        ]
       },
       {
-       "pos": 16,
-       "team": "ΜΠΕΜΠΗΔΕΣ 2000 (1)",
+       "pos": 17,
+       "team": "ΠΑΣ ΑΡΣΑΚΛΗ",
        "logo": "",
        "paok": false,
        "cells": [
-        "6",
-        "4",
-        "1",
-        "1",
-        "26-5",
-        "13"
+        "7",
+        "5",
+        "0",
+        "2",
+        "16-7",
+        "15"
        ]
       },
       {
-       "pos": 17,
+       "pos": 18,
        "team": "ΔΟΞΑ ΠΕΝΤΑΛΟΦΟΥ",
        "logo": "https://paokalendar.gr/crests/0712481f728ae639.png",
        "paok": false,
@@ -14527,7 +14542,21 @@
        ]
       },
       {
-       "pos": 18,
+       "pos": 19,
+       "team": "ΑΝΑΓΕΝΝΗΣΗ ΧΑΛΚΗΔΟΝΑΣ",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "7",
+        "4",
+        "1",
+        "2",
+        "20-12",
+        "13"
+       ]
+      },
+      {
+       "pos": 20,
        "team": "ΑΟ ΝΕΑΣ ΕΥΚΑΡΠΙΑΣ",
        "logo": "",
        "paok": false,
@@ -14541,21 +14570,7 @@
        ]
       },
       {
-       "pos": 19,
-       "team": "ΖΗΤΑ ΕΠΤΑ (1)",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "6",
-        "4",
-        "0",
-        "2",
-        "26-12",
-        "12"
-       ]
-      },
-      {
-       "pos": 20,
+       "pos": 21,
        "team": "ΑΣΤΕΡΙΑ",
        "logo": "",
        "paok": false,
@@ -14569,21 +14584,21 @@
        ]
       },
       {
-       "pos": 21,
+       "pos": 22,
        "team": "ΚΙΣΣΟΣ ΧΟΡΤΙΑΤΗ",
        "logo": "",
        "paok": false,
        "cells": [
-        "7",
+        "8",
         "4",
         "0",
-        "3",
-        "14-19",
+        "4",
+        "15-22",
         "12"
        ]
       },
       {
-       "pos": 22,
+       "pos": 23,
        "team": "ΑΚΑΔ. ΠΟΔ. ΠΡΟ",
        "logo": "",
        "paok": false,
@@ -14593,20 +14608,6 @@
         "1",
         "2",
         "30-15",
-        "10"
-       ]
-      },
-      {
-       "pos": 23,
-       "team": "ΑΝΑΓΕΝΝΗΣΗ ΧΑΛΚΗΔΟΝΑΣ",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "6",
-        "3",
-        "1",
-        "2",
-        "19-12",
         "10"
        ]
       },
@@ -14738,20 +14739,6 @@
       },
       {
        "pos": 33,
-       "team": "ΜΑΡΑΘΩΝΑΣ",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "7",
-        "2",
-        "0",
-        "5",
-        "22-32",
-        "6"
-       ]
-      },
-      {
-       "pos": 34,
        "team": "ΑΟ ΚΑΡΔΙΑΣ",
        "logo": "",
        "paok": false,
@@ -14761,6 +14748,20 @@
         "0",
         "4",
         "13-23",
+        "6"
+       ]
+      },
+      {
+       "pos": 34,
+       "team": "ΜΑΡΑΘΩΝΑΣ",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "8",
+        "2",
+        "0",
+        "6",
+        "24-35",
         "6"
        ]
       },
@@ -14882,11 +14883,11 @@
        "logo": "https://paokalendar.gr/crests/e12600e7d637395b.svg",
        "paok": false,
        "cells": [
-        "5",
+        "6",
         "1",
         "0",
-        "4",
-        "8-29",
+        "5",
+        "9-37",
         "3"
        ]
       },
@@ -15246,6 +15247,19 @@
       },
       {
        "pos": 3,
+       "team": "Α.Ε.Κ.",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "10",
+        "7",
+        "3",
+        "23-12",
+        "17"
+       ]
+      },
+      {
+       "pos": 4,
        "team": "Πανιώνιος",
        "logo": "",
        "paok": false,
@@ -15255,19 +15269,6 @@
         "2",
         "24-11",
         "16"
-       ]
-      },
-      {
-       "pos": 4,
-       "team": "Α.Ε.Κ.",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "9",
-        "6",
-        "3",
-        "20-12",
-        "15"
        ]
       },
       {
@@ -15324,32 +15325,19 @@
       },
       {
        "pos": 9,
-       "team": "Α.Σ. Άρης",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "9",
-        "2",
-        "7",
-        "13-24",
-        "11"
-       ]
-      },
-      {
-       "pos": 10,
        "team": "Ο.Φ.Α. Απολλώνιος",
        "logo": "",
        "paok": false,
        "cells": [
-        "9",
+        "10",
         "2",
-        "7",
-        "11-25",
-        "11"
+        "8",
+        "11-28",
+        "12"
        ]
       },
       {
-       "pos": 11,
+       "pos": 10,
        "team": "Α.Ο. Μαρκοπούλου",
        "logo": "",
        "paok": false,
@@ -15358,6 +15346,19 @@
         "2",
         "7",
         "10-23",
+        "11"
+       ]
+      },
+      {
+       "pos": 11,
+       "team": "Α.Σ. Άρης",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "9",
+        "2",
+        "7",
+        "13-24",
         "11"
        ]
       },
@@ -18334,5 +18335,5 @@
    ]
   }
  },
- "updated": "2026-12-12T14:35+02:00"
+ "updated": "2026-12-12T16:06+02:00"
 }

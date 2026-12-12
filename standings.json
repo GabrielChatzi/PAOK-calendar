@@ -478,6 +478,20 @@
     },
     {
      "pos": 2,
+     "team": "ΠΑΝΑΘΗΝΑΪΚΟΣ ΑΟ",
+     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/2a679000b33763417294af0f84aab5c2.jpg?itok=xfpo0UxO",
+     "paok": false,
+     "cells": [
+      "9",
+      "7",
+      "1",
+      "1",
+      "22-6",
+      "22"
+     ]
+    },
+    {
+     "pos": 3,
      "team": "ΑΣΤΕΡΑΣ ΤΡΙΠΟΛΗΣ",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/b97ea823585e7a5a44d422f59974bac7.jpg?itok=50LQsRme",
      "paok": false,
@@ -487,20 +501,6 @@
       "1",
       "1",
       "27-3",
-      "19"
-     ]
-    },
-    {
-     "pos": 3,
-     "team": "ΠΑΝΑΘΗΝΑΪΚΟΣ ΑΟ",
-     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/2a679000b33763417294af0f84aab5c2.jpg?itok=xfpo0UxO",
-     "paok": false,
-     "cells": [
-      "8",
-      "6",
-      "1",
-      "1",
-      "19-4",
       "19"
      ]
     },
@@ -538,11 +538,11 @@
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/3dba66ead9b4b634ee1c60c4c6be0fca.jpg?itok=nLd-y_95",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "3",
       "1",
-      "4",
-      "8-9",
+      "5",
+      "10-12",
       "10"
      ]
     },

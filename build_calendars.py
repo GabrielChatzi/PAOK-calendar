@@ -2194,6 +2194,14 @@ def epsm_name(name: str) -> str:
     return re.sub(r"\s+", " ", name.replace("–", "-")).strip()
 
 
+# Κενή θέση της κλήρωσης («ΟΜΑΔΑ Α») σε όμιλο με μονό αριθμό ομάδων: όποιος «παίζει» μαζί της έχει ρεπό.
+_EPSM_EMPTY = re.compile(r"ΟΜΑΔΑ [Α-Ω]")
+
+
+def epsm_empty(name: str) -> bool:
+    return bool(_EPSM_EMPTY.fullmatch(plain(name).upper().strip()))
+
+
 def epsm_cat(line: str) -> str:
     """«ΚΑΤΗΓΟΡΙΑ Κ-15 LEAGUE1 (2012 και νεότεροι)» → «Κ15LEAGUE1»."""
     t = re.sub(r"\(.*?\)", "", line.replace("ΚΑΤΗΓΟΡΙΑ", ""))
@@ -2327,6 +2335,8 @@ def epsm_matches(section: str, state: dict | None = None, rounds: list[dict] | N
             continue
         home = g["home"] == cfg["team"]
         opp = g["away"] if home else g["home"]
+        if epsm_empty(opp):  # ρεπό, όχι αγώνας
+            continue
         rnd = int(g["round"])
         info = rows.get((g["home"], g["away"]))
         if info:

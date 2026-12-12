@@ -321,6 +321,14 @@ class Epsm(unittest.TestCase):
         self.assertEqual((by["5η αγωνιστική"].home, by["5η αγωνιστική"].time), ("ΣΚΙΟΥΡΟΙ (1)", dt.time(9)))
         self.assertEqual((by["6η αγωνιστική"].day, by["6η αγωνιστική"].time), (dt.date(2026, 11, 28), None))
 
+    def test_empty_slot(self):
+        """«ΟΜΑΔΑ Α»: κενή θέση της κλήρωσης, δηλαδή ρεπό — δεν είναι αγώνας."""
+        import build_calendars as b
+        rounds = b.epsm_rounds(self.ROUNDS + "<b>7</b><sup>η</sup> ΑΓΩΝΙΣΤΙΚΗ<td>ΠΑΕ ΠΑΟΚ Κ14 - ΟΜΑΔΑ Α -</td>")
+        ms = b.epsm_matches("football-u14", {"programs": {"1": b.epsm_program(self.PROGRAM)}}, rounds)
+        self.assertNotIn("7η αγωνιστική", {m.round for m in ms})
+        self.assertTrue(b.epsm_empty("ΟΜΑΔΑ Α") and b.epsm_empty("Ομάδα Β") and not b.epsm_empty("ΟΜΑΔΑ ΑΣΤΕΡΙΑ"))
+
 
 class Koe(unittest.TestCase):
     """Πόλο υποδομής από τις ειδικές προκηρύξεις της ΚΟΕ (κείμενο του pdftotext -layout)."""

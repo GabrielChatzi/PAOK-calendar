@@ -118,14 +118,30 @@ export function academyLabels(sections = []) {
   return out;
 }
 
+// Σήματα αντιπάλων που πέρασε ο διαχειριστής (#/academies/crests, api/admin.js, συλλογή crests), ανά άθλημα·
+// ταιριάζουν με το όνομα όπως στη σελίδα (crestWords/crestKey του docs/index.html), ώστε να βγαίνουν και εδώ.
+export function crestWords(name) {
+  const t = String(name || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toUpperCase()
+    .replace(/[ABEZHIKMNOPTYX]/g, (c) => "ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ"["ABEZHIKMNOPTYX".indexOf(c)]);
+  return (t.match(/[Α-ΩA-Z0-9]+/g) || []).filter((w) => w.length > 1 && !["ΑΟ", "ΑΣ", "ΓΣ", "ΠΑΕ", "ΠΑΣ", "ΑΠΣ", "ΝΠΣ", "ΠΟΤ", "ΦΚ"].includes(w))
+    .map((w) => w.slice(0, 6));
+}
+export const crestKey = (sport, name) => `${sport}|${crestWords(name).join(" ")}`;
+export function savedCrests(list = []) {
+  const out = {};
+  for (const c of list || []) if (c && c.url) out[crestKey(c.sport, c.name)] = c.url;
+  return out;
+}
+
 export function row(m, names) {
   const raw = m.paokHome ? m.away : m.home;
   const team = names.teams[`${m.section}:${raw}`] || {};
+  const saved = names.crests && names.sports?.[m.section] ? names.crests[crestKey(names.sports[m.section], raw)] : "";
   const t = local(new Date(m.start));
   const r = {
     section: LABEL[m.section] || names.labels?.[m.section] || m.section,
     opponent: team.name || cleanTeam(raw),
-    logo: team.logo ? path.join(HERE, "logos", team.logo) : (m.paokHome ? m.awayLogo : m.homeLogo) || "",
+    logo: team.logo ? path.join(HERE, "logos", team.logo) : saved || (m.paokHome ? m.awayLogo : m.homeLogo) || "",
     venue: m.venue ? cleanVenue(m.venue, names) : m.paokHome ? HOME_VENUE[m.section] || "" : "",
     tv: cleanTv(m.tv, names),
     home: m.paokHome,
@@ -786,6 +802,12 @@ async function main() {
   // Β' ομάδα και ακαδημίες: δικά τους post (academyPlan), όχι μέσα στο κανονικό πρόγραμμα.
   const academy = new Set((data.sections || []).filter((s) => s.academy).map((s) => s.key));
   names.labels = academyLabels(data.sections);
+  // Τα σήματα της σελίδας «Σήματα» του διαχειριστή (μόνο για τις ακαδημίες, όπως στη σελίδα).
+  names.sports = Object.fromEntries((data.sections || []).filter((s) => s.academy).map((s) => [s.key, s.sport]));
+  names.crests = await (async () => {
+    try { const r = await fetch(args.crests || "https://paokalendar.gr/api/admin"); return r.ok ? savedCrests((await r.json()).crests) : {}; }
+    catch { return {}; }
+  })();
   const main = data.matches.filter((m) => !academy.has(m.section)), acad = data.matches.filter((m) => academy.has(m.section));
   const n = local(new Date());
   const now = args.date && args.date !== n.day ? `${today}T12:00` : `${n.day}T${n.time}`;

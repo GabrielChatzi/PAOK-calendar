@@ -1,7 +1,7 @@
 // Οι κανόνες του πλάνου social (social/week.mjs), χωρίς εικόνες.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blockKey, cleanTeam, plan, row, weekGrid } from "../social/week.mjs";
+import { blockKey, cleanTeam, plan, row, savedCrests, weekGrid } from "../social/week.mjs";
 
 const NAMES = { teams: { "football:Ολυμπιακός": { name: "Ολυμπιακός", logo: "olympiakos.png" } }, venues: {}, tv: { "ΣΚΑΪ / SPORT FM TV 1": "ΣΚΑΪ" } };
 const M = (section, start, home, away, extra = {}) => ({
@@ -259,4 +259,14 @@ test("Όσα πέρασε η ώρα τους μένουν στο πλάνο γι
   assert.ok(a && a.posted && a.cards.length, "μένει με τις εικόνες του μετά τις 08:30");
   assert.ok(res(g("2026-12-02", "2026-12-02T08:00")), "μένει ως τις 08:30 της μεθεπόμενης μέρας");
   assert.equal(res(g("2026-12-02", "2026-12-02T08:31")), undefined, "μετά από 2 μέρες φεύγει");
+});
+
+test("ακαδημίες: τα σήματα του διαχειριστή (#/academies/crests) μπαίνουν και στις εικόνες", () => {
+  const names = { ...NAMES, sports: { "football-u13": "Ποδόσφαιρο" },
+    crests: savedCrests([{ sport: "Ποδόσφαιρο", name: "ΑΚΑΔ. ΠΟΔ. ΝΕΑΠΟΛΗΣ", url: "data:image/png;base64,AAAA" }]) };
+  const away = M("football-u13", "2026-12-13T13:30:00+02:00", "ΑΚΑΔ. ΠΟΔ. ΝΕΑΠΟΛΗΣ", "ΠΑΟΚ", { homeLogo: "https://x/y.png" });
+  assert.equal(row(away, names).logo, "data:image/png;base64,AAAA");
+  // Άλλο άθλημα ή άγνωστη ομάδα: το σήμα της πηγής.
+  assert.equal(row({ ...away, home: "ΠΡΩΤΕΑΣ (1)" }, names).logo, "https://x/y.png");
+  assert.equal(row({ ...away, section: "football" }, NAMES).logo, "https://x/y.png");
 });

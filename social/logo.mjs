@@ -30,6 +30,7 @@ async function get(url) {
 
 export async function logo(src, base) {
   if (!src) return "";
+  if (/^data:image\//.test(src)) return src;  // φωτογραφία που ανέβασε ο διαχειριστής
   let buf, t = "";
   if (/^https?:/.test(src)) {
     for (const u of [src, `https://wsrv.nl/?url=${encodeURIComponent(src)}`]) {

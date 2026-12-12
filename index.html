@@ -1516,13 +1516,14 @@
   }
 
   // ---- Μενού: τα τμήματα ομαδοποιημένα ανά άθλημα (Ανδρών / Γυναικών)
-  function sectionLabel(s) { return s.amea ? (s.short && s.short !== s.sport ? s.short : "Special Team") : s.women ? "Γυναικών" : "Ανδρών"; }
-  function groupList(g) { return [g.men, g.women, g.amea].filter(Boolean); }
+  function sectionLabel(s) { return s.second ? s.short || "ΠΑΟΚ Β" : s.amea ? (s.short && s.short !== s.sport ? s.short : "Special Team") : s.women ? "Γυναικών" : "Ανδρών"; }
+  // Σειρά σε κάθε άθλημα: Ανδρών, Γυναικών, ΠΑΟΚ Β (second), ΑμεΑ.
+  function groupList(g) { return [g.men, g.women, g.second, g.amea].filter(Boolean); }
   function sportGroups() {
     var groups = [], by = {};
     data.sections.forEach(function (s) {
       if (!by[s.sport]) { by[s.sport] = { sport: s.sport, emoji: s.emoji, men: null, women: null }; groups.push(by[s.sport]); }
-      by[s.sport][s.amea ? "amea" : s.women ? "women" : "men"] = s;
+      by[s.sport][s.second ? "second" : s.amea ? "amea" : s.women ? "women" : "men"] = s;
     });
     return groups;
   }
@@ -1551,7 +1552,8 @@
       '<button type="button" class="menu-close" data-close aria-label="Κλείσιμο μενού">✕</button></div>' +
       '<nav aria-label="Ομαδικά αθλήματα"><h3>Ομαδικά αθλήματα</h3><ul class="menu-sports">' + sportGroups().map(function (g) {
         return '<li class="menu-sport"><span class="menu-sport-name"><span aria-hidden="true">' + g.emoji + "</span>" + esc(g.sport) + "</span>" +
-          '<span class="menu-gender' + (g.amea ? " has-amea" : "") + '">' + link(g.men, "Ανδρών", g.sport) + link(g.women, "Γυναικών", g.sport) + link(g.amea, g.amea && sectionLabel(g.amea), g.sport) + "</span></li>";
+          '<span class="menu-gender' + (g.amea || g.second ? " has-amea" : "") + '">' + link(g.men, "Ανδρών", g.sport) + link(g.women, "Γυναικών", g.sport) +
+          link(g.second, g.second && sectionLabel(g.second), g.sport) + link(g.amea, g.amea && sectionLabel(g.amea), g.sport) + "</span></li>";
       }).join("") + "</ul></nav>" +
       '<nav aria-label="Ατομικά αθλήματα"><h3>Ατομικά αθλήματα</h3><div class="menu-ind">' +
         '<a class="menu-ind-all" href="#/atomika/s/all"' + (evHere === "all" ? ' aria-current="page"' : "") + ">Όλες οι διοργανώσεις</a>" +
@@ -1563,7 +1565,7 @@
         // Ένα μενού παντού: μέσα στις ακαδημίες ανοίγει η ομάδα όπου βρίσκεσαι, μαζί με τις σελίδες τους.
         ? '<nav aria-label="Ακαδημίες" class="menu-acad"><h3>Ακαδημίες</h3><ul class="menu-links">' +
           '<li><a href="' + acadGroupHref(null) + '"' + (acadHere === "academies" && acadGroupHere(r, null) ? ' aria-current="page"' : "") +
-            ">Όλες οι ακαδημίες ›<small>Β\' ομάδα και τμήματα υποδομής όλων των αθλημάτων</small></a></li></ul>" +
+            ">Όλες οι ακαδημίες ›<small>Τμήματα υποδομής όλων των αθλημάτων</small></a></li></ul>" +
           academyGroups().map(function (g) {
             var open = inAcad && (acadGroupHere(r, g) || g.teams.some(function (s) { return s.key === current; }));
             return "<details" + (open ? " open" : "") + "><summary><span aria-hidden=\"true\">" + g.emoji + "</span><span>" + esc(g.sport) + "</span></summary>" +
@@ -1669,7 +1671,7 @@
       '<h2 class="section-title">Μην χάσεις αγώνα</h2>' +
       '<div class="shortcuts">' + PAGES.slice(1).map(function (p) {
         return '<a class="shortcut" href="#/' + p[0] + '"><strong>' + p[1] + "</strong><span>" + p[2] + "</span></a>";
-      }).join("") + (data.academy.length ? '<a class="shortcut" href="#/academies"><strong>Ακαδημίες</strong><span>Β\' ομάδα και τμήματα υποδομής: ποδόσφαιρο, μπάσκετ, βόλεϊ</span></a>' : "") +
+      }).join("") + (data.academy.length ? '<a class="shortcut" href="#/academies"><strong>Ακαδημίες</strong><span>Τμήματα υποδομής: ποδόσφαιρο, μπάσκετ, βόλεϊ, πόλο</span></a>' : "") +
       '<a class="shortcut" href="#/atomika/s/all"><strong>Ατομικά αθλήματα</strong><span>Στίβος, κολύμβηση, πάλη, άρση βαρών και άλλα</span></a>' +
       "</div>" + footerHtml();
   }
@@ -1736,7 +1738,7 @@
     return false;
   }
   function academyBandHtml() {
-    return '<p class="area-band"><a href="#/academies"><strong>Ακαδημίες</strong></a><span>Β\' ομάδα και τμήματα υποδομής' + "</span></p>";
+    return '<p class="area-band"><a href="#/academies"><strong>Ακαδημίες</strong></a><span>Τμήματα υποδομής' + "</span></p>";
   }
   // Οι ομάδες των ακαδημιών ανά άθλημα, με τη σειρά του SECTIONS.
   function academyGroups() {
@@ -3256,7 +3258,7 @@
         localStorage.getItem("paok-push-topics") || localStorage.getItem("paok-ping-day"));
     } catch (e) {}
     if (!had) return;
-    var main = data.sections.filter(function (s) { return !s.amea; });
+    var main = data.sections.filter(function (s) { return !s.amea && !s.second; });
     main.filter(function (s) {
       if (prefs.sports.length && prefs.sports.indexOf(s.sport) < 0) return false;
       if (prefs.gender === "men" && s.women) return false;
@@ -3271,7 +3273,7 @@
   }
   function followedKeys() {
     return follow.set ? follow.keys.filter(function (k) { return data.sectionMap[k]; })
-      : data.sections.filter(function (s) { return !s.amea; }).map(function (s) { return s.key; });
+      : data.sections.filter(function (s) { return !s.amea && !s.second; }).map(function (s) { return s.key; });
   }
   function isFollowedKey(k) { return followedKeys().indexOf(k) >= 0; }
   function followSummary(max) {
@@ -3382,7 +3384,7 @@
       render(); return true;
     }
     if (act === "follow-save" || act === "onboard-done" || act === "onboard-skip") {
-      if (act === "onboard-skip") fdraft = { keys: data.sections.filter(function (s) { return !s.amea; }).map(function (s) { return s.key; }), ev: [] };
+      if (act === "onboard-skip") fdraft = { keys: data.sections.filter(function (s) { return !s.amea && !s.second; }).map(function (s) { return s.key; }), ev: [] };
       if (act !== "onboard-skip" && !fdraft.keys.length && !fdraft.ev.length) { toast("Διάλεξε τουλάχιστον μία ομάδα ή ένα άθλημα."); return true; }
       follow.keys = fdraft.keys.slice(); follow.ev = fdraft.ev.slice();
       saveFollow(); fdraft = null; ui.shown = PAGE;
@@ -3685,7 +3687,7 @@
     }).join("") + "</div>";
     var body;
     if (tab === "acad") {
-      body = '<p class="help">Β\' ομάδα και τμήματα υποδομής. Πάτα μια ομάδα για πρόγραμμα, βαθμολογία, τρόπαια και αρχείο.</p>' +
+      body = '<p class="help">Τμήματα υποδομής. Πάτα μια ομάδα για πρόγραμμα, βαθμολογία, τρόπαια και αρχείο.</p>' +
         academyGroups().map(function (g) {
           var keys = g.teams.map(function (s) { return s.key; });
           return '<section class="sport-card"><h3>' + g.emoji + " " + esc(g.sport) + '<small>' + g.teams.length + (g.teams.length === 1 ? " ομάδα" : " ομάδες") + "</small></h3>" +

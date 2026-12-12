@@ -1,14 +1,15 @@
 # Η Vercel χρειάζεται μόνο τη σελίδα (docs/), τις συναρτήσεις (api/) και τα package*.json / vercel.json.
 # Τα υπόλοιπα (social με τις μεγάλες εικόνες, scripts, τεστ, δεδομένα του repo) μένουν έξω, για να μη
 # γεμίζει το όριο «Deployment Storage» (10 GB στο δωρεάν πλάνο) με κάθε deployment.
-social/
-tests/
-.github/
-*.py
-README.md
-academy_standings.json
-crests_manual.json
-events_manual.json
-goals.json
-manual.json
-players_manual.json
+/social/
+/tests/
+/.github/
+/*.py
+/README.md
+/academy_standings.json
+/crests_manual.json
+/events_manual.json
+/goals.json
+/manual.json
+/players_manual.json
+# Με «/» μπροστά: μόνο στη ρίζα του repo. Χωρίς αυτό το «social/» έκοβε και το docs/social (σελίδα /social/ → 404).

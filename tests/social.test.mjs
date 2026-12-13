@@ -147,6 +147,30 @@ test("Ακαδημίες: πρόγραμμα Σάββατο 09:00, αποτελ�
   assert.equal(`${r.day} ${r.time}`, "2026-11-23 17:30"); assert.equal(r.missing.length, 3);
 });
 
+test("Ακαδημίες: χωριστά stories «Σήμερα» και «Αποτελέσματα ημέρας», κάθε μέρα με αγώνα", async () => {
+  const { academyStories, academyLabels } = await import("../social/week.mjs");
+  const names = { ...NAMES, labels: academyLabels([
+    { key: "football-u19", sport: "Ποδόσφαιρο", name: "Κ19", academy: true },
+    { key: "basketball-u18", sport: "Μπάσκετ", name: "Έφηβοι", academy: true }]) };
+  const ms = [
+    M("basketball-u18", "2026-11-21T11:00:00+02:00", "ΠΑΟΚ", "Ηρακλής", { score: "80-70" }),
+    M("football-u19", "2026-11-21T13:00:00+02:00", "Άρης", "ΠΑΟΚ"),
+    M("basketball-u18", "2026-11-25T18:00:00+02:00", "ΠΑΟΚ", "Μακεδονικός"),  // και μεσοβδόμαδα
+  ];
+  const items = academyStories(ms, "2026-11-19", { names, mainDays: new Set(["2026-11-21"]) });
+  const get = (what, day) => items.find((i) => i.what === what && i.day === day);
+  const t = get("academyToday", "2026-11-21");
+  assert.equal(t.type, "story"); assert.equal(t.time, "09:10");   // 10' μετά το «Σήμερα παίζει»
+  assert.deepEqual(t.cards.map((c) => [c.day, c.date, c.story, c.kick]),
+    [["Ποδόσφαιρο", "21.11", true, "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ"], ["Μπάσκετ", "21.11", true, "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ"]]);
+  const r = get("academyDayResults", "2026-11-21");
+  assert.equal(r.time, "15:30");   // ο τελευταίος (13:00 + 115') + 20', στη μισή ώρα
+  assert.deepEqual(r.cards.map((c) => c.day), ["Μπάσκετ"]);   // μόνο όσα έχουν σκορ
+  assert.deepEqual(r.missing, ["Άρης – ΠΑΟΚ"]);
+  assert.equal(get("academyToday", "2026-11-25").time, "09:00");   // χωρίς κανονικό αγώνα: ίδια ώρα
+  assert.notEqual(t.cards[0].file, "akadimies-2026-11-21-football");   // όχι ίδιο αρχείο με το post
+});
+
 test("Σκακιέρα: ακαδημίες μέσα στο carousel, τα αποτελέσματα πριν από δεύτερο πρόγραμμα στη σειρά", async () => {
   const { gridOrder, mergeAcademy } = await import("../social/week.mjs");
   const items = [

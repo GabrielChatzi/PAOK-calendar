@@ -16,6 +16,7 @@
 //   Post «Πρόγραμμα»: 09:00 την πρώτη μέρα του μπλοκ (Τρίτη / Σάββατο), μετά τα αποτελέσματα του
 //          προηγούμενου· το Σαββατοκύριακο Παρασκευή βράδυ όταν τα αποτελέσματα βγαίνουν τότε. Carousel.
 //   Story «Σήμερα»: κάθε πρωί με αγώνα. Story «Αποτελέσματα ημέρας»: μετά τον τελευταίο αγώνα.
+//   Ακαδημίες: τα ίδια δύο stories χωριστά (academyStories), με μία κάρτα ανά άθλημα.
 //   Ενδιάμεσα: Reel + post με θέμα, ένα ζευγάρι την εβδομάδα σε διαφορετικές μέρες (βλ. addPairs).
 //   Grid (σκακιέρα): ⬛ / ⬜ εναλλάσσονται. Τα αποτελέσματα ενός μπλοκ πάντα πριν από το πρόγραμμα του επόμενου.
 import fs from "node:fs";
@@ -304,7 +305,7 @@ export function plan(matches, today, { names = { teams: {}, venues: {}, tv: {} }
 // κανονικού προγράμματος/αποτελεσμάτων (mergeAcademy)· οι ώρες εδώ μετράνε μόνο όταν δεν υπάρχει κανονικό
 // post: πρόγραμμα Σάββατο 09:00, αποτελέσματα όπως τα κανονικά (ίδιο βράδυ ως τις 21:00, αλλιώς 08:30).
 // Αν αλλάξει κάτι αφού ανέβει το πρόγραμμα, το social_remind.py στέλνει ειδοποίηση (βλ. «lines»).
-const SPORT_NAME = { football: "Ποδόσφαιρο", basketball: "Μπάσκετ", volley: "Βόλεϊ" };
+const SPORT_NAME = { football: "Ποδόσφαιρο", basketball: "Μπάσκετ", volley: "Βόλεϊ", waterpolo: "Πόλο", handball: "Χάντμπολ" };
 const sportOf = (m) => m.section.split("-")[0];
 // «21.11», «21–22.11», «30.11–01.12»
 const span = (ds) => ds.length < 2 ? ddmm(ds[0]) : ds[0].slice(5, 7) === ds.at(-1).slice(5, 7)
@@ -312,6 +313,63 @@ const span = (ds) => ds.length < 2 ? ddmm(ds[0]) : ds[0].slice(5, 7) === ds.at(-
 function teamLabel(m, names) {
   if (m.section === "football-b") return "Β' Ομάδα";
   return (names.labels?.[m.section] || m.section).replace(/^(Ποδόσφαιρο|Μπάσκετ|Βόλεϊ) /, "");
+}
+
+// Μία κάρτα ανά άθλημα (ποδόσφαιρο, μπάσκετ, βόλεϊ) και από κάτω οι μέρες, για να μη μοιάζει με το
+// κανονικό πρόγραμμα (εκεί μία κάρτα ανά μέρα). Στις γραμμές μόνο η ομάδα («Κ19», «Κ15 Κοριτσιών»).
+const ACAD_SPORT = { football: 0, basketball: 1, volley: 2, waterpolo: 3, handball: 4 };
+function academyCards(kind, days, byDay, pick, names, tag = "") {
+  const SPORT = ACAD_SPORT;
+  const out = [];
+  const sports = [...new Set(days.flatMap((d) => pick(byDay.get(d))).map(sportOf))]
+    .sort((a, b) => (SPORT[a] ?? 9) - (SPORT[b] ?? 9));
+  for (const sport of sports) {
+    const rows = days.flatMap((day) => pick(byDay.get(day)).filter((m) => sportOf(m) === sport)
+      .map((m) => ({ day, r: { ...row(m, names), section: teamLabel(m, names) } })));
+    const chunks = [];
+    for (let i = 0; i < rows.length; i += MAX_PER_CARD) chunks.push(rows.slice(i, i + MAX_PER_CARD));
+    chunks.forEach((ch, i) => {
+      const ds = [...new Set(ch.map((x) => x.day))];
+      out.push({ kind, academy: true, kick: kind === "results" ? "ΑΚΑΔΗΜΙΕΣ · ΑΠΟΤΕΛΕΣΜΑΤΑ" : "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ",
+        day: SPORT_NAME[sport] || sport, date: span(ds),
+        file: `akadimies-${tag}${days[0]}-${sport}${chunks.length > 1 ? `-${i + 1}` : ""}`,
+        sections: ds.map((d) => ({ day: DAYS[weekday(d)], date: ddmm(d), matches: ch.filter((x) => x.day === d).map((x) => x.r) })),
+        matches: ch.map((x) => x.r) });
+    });
+  }
+  return out;
+}
+
+// Stories ακαδημιών, χωριστά από των κανονικών τμημάτων: «Σήμερα παίζουν οι ακαδημίες» το πρωί κάθε μέρας
+// με αγώνα ακαδημιών (10' μετά το «Σήμερα παίζει», ή στην ίδια ώρα όταν δεν παίζει κανονικό τμήμα) και
+// «Αποτελέσματα ημέρας ακαδημιών» 20' μετά τον τελευταίο τους αγώνα. Μία κάρτα ανά άθλημα, όπως στα post.
+export function academyStories(matches, today, { names = { teams: {}, venues: {}, tv: {} }, mainDays = new Set() } = {}) {
+  const from = addDays(today, -2), to = addDays(today, 6);
+  const byDay = new Map();
+  for (const m of matches) {
+    const { day } = local(new Date(m.start));
+    if (day < from || day > to) continue;
+    if (!byDay.has(day)) byDay.set(day, []);
+    byDay.get(day).push(m);
+  }
+  const items = [];
+  for (const day of [...byDay.keys()].sort()) {
+    const list = byDay.get(day).sort((a, b) => (ACAD_SPORT[sportOf(a)] ?? 9) - (ACAD_SPORT[sportOf(b)] ?? 9) || a.start.localeCompare(b.start));
+    const starts = list.map((m) => minutes(local(new Date(m.start)).time));
+    const base = Math.min(...starts) < 10 * 60 ? "08:00" : "09:00";
+    items.push({ type: "story", what: "academyToday", academy: true, day, time: mainDays.has(day) ? hhmm(minutes(base) + 10) : base,
+      title: "Σήμερα παίζουν οι ακαδημίες",
+      cards: academyCards("fixtures", [day], byDay, (l) => l, names, "story-").map((c) => ({ ...c, story: true })),
+      note: `Sticker «Σύνδεσμος» → ${SITE}` });
+    const end = Math.max(...list.map((m) => minutes(local(new Date(m.start)).time) + (DURATION[sportOf(m)] || 110)));
+    const done = list.filter((m) => /^\d+-\d+$/.test(m.score || ""));
+    items.push({ type: "story", what: "academyDayResults", academy: true, day, time: hhmm(Math.min(roundUp(end + 20), 23 * 60 + 59)),
+      title: "Αποτελέσματα ημέρας ακαδημιών",
+      cards: done.length ? academyCards("results", [day], byDay, (l) => l.filter((m) => done.includes(m)), names, "story-")
+        .map((c) => ({ ...c, story: true })) : [],
+      missing: list.filter((m) => !done.includes(m)).map((m) => `${m.home} – ${m.away}`) });
+  }
+  return items;
 }
 
 export function academyPlan(matches, today, { names = { teams: {}, venues: {}, tv: {} } } = {}) {
@@ -324,7 +382,7 @@ export function academyPlan(matches, today, { names = { teams: {}, venues: {}, t
     byDay.get(day).push(m);
   }
   // Ανά μέρα: πρώτα ποδόσφαιρο, μετά μπάσκετ, βόλεϊ· μέσα στο άθλημα με την ώρα.
-  const SPORT = { football: 0, basketball: 1, volley: 2 };
+  const SPORT = ACAD_SPORT;
   for (const list of byDay.values()) list.sort((a, b) => (SPORT[a.section.split("-")[0]] ?? 9) -
     (SPORT[b.section.split("-")[0]] ?? 9) || a.start.localeCompare(b.start));
   const blocks = new Map();
@@ -333,28 +391,7 @@ export function academyPlan(matches, today, { names = { teams: {}, venues: {}, t
     if (!blocks.has(k)) blocks.set(k, []);
     blocks.get(k).push(day);
   }
-  // Μία κάρτα ανά άθλημα (ποδόσφαιρο, μπάσκετ, βόλεϊ) και από κάτω οι μέρες, για να μη μοιάζει με το
-  // κανονικό πρόγραμμα (εκεί μία κάρτα ανά μέρα). Στις γραμμές μόνο η ομάδα («Κ19», «Κ15 Κοριτσιών»).
-  const cards = (kind, days, pick) => {
-    const out = [];
-    const sports = [...new Set(days.flatMap((d) => pick(byDay.get(d))).map(sportOf))]
-      .sort((a, b) => (SPORT[a] ?? 9) - (SPORT[b] ?? 9));
-    for (const sport of sports) {
-      const rows = days.flatMap((day) => pick(byDay.get(day)).filter((m) => sportOf(m) === sport)
-        .map((m) => ({ day, r: { ...row(m, names), section: teamLabel(m, names) } })));
-      const chunks = [];
-      for (let i = 0; i < rows.length; i += MAX_PER_CARD) chunks.push(rows.slice(i, i + MAX_PER_CARD));
-      chunks.forEach((ch, i) => {
-        const ds = [...new Set(ch.map((x) => x.day))];
-        out.push({ kind, academy: true, kick: kind === "results" ? "ΑΚΑΔΗΜΙΕΣ · ΑΠΟΤΕΛΕΣΜΑΤΑ" : "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ",
-          day: SPORT_NAME[sport] || sport, date: span(ds),
-          file: `akadimies-${days[0]}-${sport}${chunks.length > 1 ? `-${i + 1}` : ""}`,
-          sections: ds.map((d) => ({ day: DAYS[weekday(d)], date: ddmm(d), matches: ch.filter((x) => x.day === d).map((x) => x.r) })),
-          matches: ch.map((x) => x.r) });
-      });
-    }
-    return out;
-  };
+  const cards = (kind, days, pick) => academyCards(kind, days, byDay, pick, names);
   const items = [];
   for (const [key, days] of blocks) {
     const first = days[0], last = days.at(-1);
@@ -763,6 +800,7 @@ export function weekGrid(main, acad, today, now, { names, prevItems = [], last =
   p.items = p.items.filter((i) => !(i.type === "post" && i.posted && i.what === "results" && !recent(i)));
   p.lead = lead;
   p.keepFrom = keepFrom;
+  p.items.push(...academyStories(acad, today, { names, mainDays: gameDays }));
   for (const i of p.items) i.id = idOf(i);
   if (done?.length) {
     p.done = true;

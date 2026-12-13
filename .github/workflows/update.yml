@@ -22,6 +22,9 @@ concurrency:
 jobs:
   update:
     runs-on: ubuntu-latest
+    # Όριο για όλη την ενημέρωση (συνήθως ~5 λεπτά): αλλιώς μια κολλημένη πηγή την κρατά έως 6 ώρες
+    # και οι επόμενες περιμένουν στην ουρά (13/12/2026).
+    timeout-minutes: 40
     steps:
       - uses: actions/checkout@v4
 
@@ -62,11 +65,13 @@ jobs:
         continue-on-error: true
         env:
           PUSH: "1"
+        timeout-minutes: 15
         run: python3 build_calendars.py
 
       # Σήματα αντιπάλων των ακαδημιών: αντίγραφο στο docs/crests, για να μη χαθούν αν μια πηγή μπλοκάρει.
       - name: Σήματα ακαδημιών
         continue-on-error: true
+        timeout-minutes: 5
         run: python3 crests.py
 
       # Πόλο υποδομής: ειδοποίηση στον διαχειριστή όταν η ΚΟΕ βγάλει προκήρυξη ή πρόγραμμα (koe_watch.py).
@@ -75,6 +80,7 @@ jobs:
         env:
           PUSH: "1"
           GITHUB_TOKEN: ${{ github.token }}
+        timeout-minutes: 5
         run: python3 koe_watch.py
 
       # Ατομικά αθλήματα: διοργανώσεις από τις αναρτήσεις της ΑΣ ΠΑΟΚ και τη φόρμα του διαχειριστή (events.py),
@@ -83,6 +89,7 @@ jobs:
         continue-on-error: true
         env:
           PUSH: "1"
+        timeout-minutes: 5
         run: python3 events.py
 
       # Τρόπαια ανά τμήμα (trophies.py): η «τροπαιοθήκη» των σελίδων της ΑΣ ΠΑΟΚ, η σταθερή λίστα ΠΑΕ/ΚΑΕ και οι
@@ -91,11 +98,13 @@ jobs:
         continue-on-error: true
         env:
           PUSH: "1"
+        timeout-minutes: 5
         run: python3 trophies.py
 
       # Αρχείο σεζόν (archive.py): οι αγώνες και οι βαθμολογίες της σεζόν μένουν και όταν αλλάξει η σεζόν.
       - name: Αρχείο σεζόν
         continue-on-error: true
+        timeout-minutes: 5
         run: python3 archive.py
 
       # Σελίδες αθλητών (players.py): τα στατιστικά κάθε τελειωμένου αγώνα (μία φορά) και τα μετάλλια των ατομικών,
@@ -104,6 +113,7 @@ jobs:
         continue-on-error: true
         env:
           PUSH: "1"
+        timeout-minutes: 5
         run: python3 players.py
 
       # Όλο το docs (σελίδα και δεδομένα) πηγαίνει στον κλάδο data: από εκεί τα διαβάζει η Vercel

@@ -315,13 +315,43 @@ def fetch(url: str, data: list[tuple[str, str]] | None = None, encoding: str = "
 RETRY_STATUS = {429, 500, 502, 503, 504}
 RETRY_WAIT = (5, 20)
 
+# Το timeout του urlopen μετρά κάθε ανάγνωση χωριστά: ένας διακομιστής που στέλνει τη σελίδα «με το
+# σταγονόμετρο» δεν κόβεται ποτέ (13/12/2026 η ενημέρωση κόλλησε πάνω από 1,5 ώρα). Γι' αυτό υπάρχει και
+# όριο για όλη τη λήψη· όταν ένας διακομιστής το ξεπεράσει, οι επόμενες σελίδες του στην ίδια εκτέλεση
+# παραλείπονται αμέσως (η πηγή κρατά τα προηγούμενα δεδομένα της, όπως σε κάθε αποτυχία).
+FETCH_DEADLINE = 90
+_SLOW_HOSTS: set[str] = set()
+
+
+class SlowSource(TimeoutError):
+    """Η σελίδα δεν κατέβηκε μέσα στο FETCH_DEADLINE (δεν ξαναδοκιμάζεται)."""
+
+
+def _read_deadline(req: urllib.request.Request) -> bytes:
+    import time
+    host = urllib.parse.urlsplit(req.full_url).hostname or ""
+    if host in _SLOW_HOSTS:
+        raise SlowSource(f"{host}: παραλείπεται, ήταν πολύ αργός νωρίτερα σε αυτή την εκτέλεση")
+    end = time.monotonic() + FETCH_DEADLINE
+    chunks: list[bytes] = []
+    with urllib.request.urlopen(req, timeout=min(60, FETCH_DEADLINE)) as r:
+        while True:
+            if time.monotonic() > end:
+                _SLOW_HOSTS.add(host)
+                raise SlowSource(f"{req.full_url}: δεν κατέβηκε σε {FETCH_DEADLINE}s")
+            chunk = r.read1(65536)  # read1: ό,τι έφτασε, χωρίς να περιμένει να γεμίσουν 64 KB
+            if not chunk:
+                return b"".join(chunks)
+            chunks.append(chunk)
+
 
 def _open_retry(req: urllib.request.Request, retry: bool = True) -> bytes:
     import time
     for wait in ((*RETRY_WAIT, None) if retry else (None,)):
         try:
-            with urllib.request.urlopen(req, timeout=60) as r:
-                return r.read()
+            return _read_deadline(req)
+        except SlowSource:
+            raise
         except urllib.error.HTTPError as e:
             if wait is None or e.code not in RETRY_STATUS:
                 raise
@@ -329,6 +359,9 @@ def _open_retry(req: urllib.request.Request, retry: bool = True) -> bytes:
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             # Μόνο διακοπή/λήξη χρόνου σύνδεσης· όχι π.χ. άγνωστο όνομα ή απόρριψη από proxy.
             reason = getattr(e, "reason", e)
+            if wait is None and isinstance(reason, TimeoutError):
+                # Λήξη χρόνου και στην τελευταία προσπάθεια: οι υπόλοιπες σελίδες του παραλείπονται.
+                _SLOW_HOSTS.add(urllib.parse.urlsplit(req.full_url).hostname or "")
             if wait is None or not isinstance(reason, (TimeoutError, ConnectionError)):
                 raise
             print(f"  … {req.full_url}: {e}, νέα προσπάθεια σε {wait}s", file=sys.stderr)

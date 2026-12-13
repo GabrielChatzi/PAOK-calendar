@@ -3958,8 +3958,8 @@
    ],
    "standings": [
     {
-     "title": "Super League 2 (ενημέρωση 2026-11-17)",
-     "url": "https://www.paokfc.gr/programma-kai-apotelesmata/2026-2027/paok-b-nchc/vathmologia-paok-b/",
+     "title": "Super League 2",
+     "url": "https://www.sl2.gr/rating",
      "columns": [
       "Αγ",
       "Ν",
@@ -3975,12 +3975,12 @@
        "logo": "https://paokalendar.gr/crests/6df3648d8faae8e0.png",
        "paok": false,
        "cells": [
-        "11",
+        "15",
         "9",
-        "2",
+        "6",
         "0",
-        "25-6",
-        "29"
+        "28-9",
+        "33"
        ]
       },
       {
@@ -3989,26 +3989,26 @@
        "logo": "https://paokalendar.gr/crests/e328c380b15e4f90.png",
        "paok": false,
        "cells": [
-        "11",
-        "6",
-        "3",
+        "15",
+        "8",
+        "5",
         "2",
-        "13-7",
-        "21"
+        "18-9",
+        "29"
        ]
       },
       {
        "pos": 3,
-       "team": "Νίκη Βόλου",
-       "logo": "https://paokalendar.gr/crests/45c8d40c7b8bce10.png",
+       "team": "Πανιώνιος",
+       "logo": "https://paokalendar.gr/crests/31a122ba141db854.png",
        "paok": false,
        "cells": [
-        "11",
-        "6",
-        "2",
+        "15",
+        "8",
+        "4",
         "3",
-        "16-10",
-        "20"
+        "20-11",
+        "28"
        ]
       },
       {
@@ -4017,166 +4017,166 @@
        "logo": "https://paokalendar.gr/crests/28bfa54c724e10bc.png",
        "paok": false,
        "cells": [
-        "11",
-        "5",
-        "5",
-        "1",
-        "15-6",
-        "20"
+        "15",
+        "7",
+        "6",
+        "2",
+        "19-11",
+        "27"
        ]
       },
       {
        "pos": 5,
-       "team": "Πανιώνιος",
-       "logo": "https://paokalendar.gr/crests/31a122ba141db854.png",
-       "paok": false,
-       "cells": [
-        "11",
-        "6",
-        "2",
-        "3",
-        "15-9",
-        "20"
-       ]
-      },
-      {
-       "pos": 6,
-       "team": "Ελλάς Σύρου",
-       "logo": "https://paokalendar.gr/crests/a9f3c01b4b9d47c3.png",
-       "paok": false,
-       "cells": [
-        "11",
-        "5",
-        "4",
-        "2",
-        "18-9",
-        "19"
-       ]
-      },
-      {
-       "pos": 7,
        "team": "Πανσερραϊκός",
        "logo": "https://paokalendar.gr/crests/cb6f27cd2b720060.png",
        "paok": false,
        "cells": [
-        "11",
-        "6",
-        "2",
+        "15",
+        "9",
         "3",
-        "16-14",
-        "16"
+        "3",
+        "28-18",
+        "26"
+       ]
+      },
+      {
+       "pos": 6,
+       "team": "Νίκη Βόλου",
+       "logo": "https://paokalendar.gr/crests/45c8d40c7b8bce10.png",
+       "paok": false,
+       "cells": [
+        "15",
+        "7",
+        "4",
+        "4",
+        "19-14",
+        "25"
+       ]
+      },
+      {
+       "pos": 7,
+       "team": "Ελλάς Σύρου",
+       "logo": "https://paokalendar.gr/crests/a9f3c01b4b9d47c3.png",
+       "paok": false,
+       "cells": [
+        "15",
+        "7",
+        "4",
+        "4",
+        "22-13",
+        "25"
        ]
       },
       {
        "pos": 8,
-       "team": "Αστέρας Τρίπολης Β",
-       "logo": "https://paokalendar.gr/crests/574d5b94c9c8bf8e.png",
-       "paok": false,
-       "cells": [
-        "11",
-        "4",
-        "4",
-        "3",
-        "14-11",
-        "16"
-       ]
-      },
-      {
-       "pos": 9,
        "team": "Πανθρακικός",
        "logo": "https://paokalendar.gr/crests/e32caebe67764286.png",
        "paok": false,
        "cells": [
-        "11",
-        "3",
+        "15",
+        "5",
+        "6",
         "4",
-        "4",
-        "12-14",
-        "13"
+        "17-16",
+        "21"
+       ]
+      },
+      {
+       "pos": 9,
+       "team": "Αστέρας Τρίπολης Β",
+       "logo": "https://paokalendar.gr/crests/4aef824c428dfe2b.png",
+       "paok": false,
+       "cells": [
+        "15",
+        "5",
+        "5",
+        "5",
+        "18-15",
+        "20"
        ]
       },
       {
        "pos": 10,
-       "team": "Αναγέννηση Καρδίτσας",
-       "logo": "https://paokalendar.gr/crests/206cce345025deda.png",
-       "paok": false,
-       "cells": [
-        "11",
-        "3",
-        "3",
-        "5",
-        "8-12",
-        "12"
-       ]
-      },
-      {
-       "pos": 11,
-       "team": "ΠΑΟΚ",
-       "logo": "",
-       "paok": true,
-       "cells": [
-        "11",
-        "3",
-        "3",
-        "5",
-        "10-17",
-        "12"
-       ]
-      },
-      {
-       "pos": 12,
        "team": "Νέστος Χρυσούπολης",
        "logo": "https://paokalendar.gr/crests/0603c210e2bd10b8.png",
        "paok": false,
        "cells": [
-        "11",
-        "2",
+        "14",
+        "4",
         "3",
+        "7",
+        "15-17",
+        "15"
+       ]
+      },
+      {
+       "pos": 11,
+       "team": "Αναγέννηση Καρδίτσας",
+       "logo": "https://paokalendar.gr/crests/206cce345025deda.png",
+       "paok": false,
+       "cells": [
+        "14",
+        "3",
+        "5",
         "6",
-        "9-15",
-        "9"
+        "8-14",
+        "14"
+       ]
+      },
+      {
+       "pos": 12,
+       "team": "Ολυμπιακός Β",
+       "logo": "https://paokalendar.gr/crests/3336d8d5b5f80ac9.png",
+       "paok": false,
+       "cells": [
+        "15",
+        "3",
+        "5",
+        "7",
+        "20-27",
+        "14"
        ]
       },
       {
        "pos": 13,
-       "team": "Απόλλων Καλαμαριάς",
-       "logo": "https://paokalendar.gr/crests/5aaf016514977c07.png",
-       "paok": false,
+       "team": "ΠΑΟΚ",
+       "logo": "",
+       "paok": true,
        "cells": [
-        "11",
-        "2",
+        "15",
         "3",
-        "6",
-        "8-14",
-        "9"
+        "4",
+        "8",
+        "12-24",
+        "13"
        ]
       },
       {
        "pos": 14,
-       "team": "ΠΥΡΓΟΣ",
-       "logo": "https://paokalendar.gr/crests/c9a5354765460e75.gif",
+       "team": "ΠΑΣ Πύργος",
+       "logo": "https://paokalendar.gr/crests/289f9867a3b8c278.png",
        "paok": false,
        "cells": [
-        "11",
+        "15",
         "2",
-        "3",
-        "6",
-        "9-16",
-        "9"
+        "5",
+        "8",
+        "13-24",
+        "11"
        ]
       },
       {
        "pos": 15,
-       "team": "Ολυμπιακός Β",
-       "logo": "https://paokalendar.gr/crests/eef3b46039a9b613.png",
+       "team": "Απόλλων Καλαμαριάς",
+       "logo": "https://paokalendar.gr/crests/5aaf016514977c07.png",
        "paok": false,
        "cells": [
-        "11",
-        "1",
-        "3",
-        "7",
-        "13-24",
-        "6"
+        "15",
+        "2",
+        "4",
+        "9",
+        "11-22",
+        "10"
        ]
       },
       {
@@ -4185,12 +4185,12 @@
        "logo": "https://paokalendar.gr/crests/9b2ef52e0b4f74d0.png",
        "paok": false,
        "cells": [
-        "11",
+        "15",
         "0",
-        "4",
-        "7",
-        "7-24",
-        "4"
+        "5",
+        "10",
+        "9-33",
+        "5"
        ]
       }
      ]
@@ -5735,16 +5735,44 @@
        "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/19d71df6850c19084f7494c63a2cab42.jpg?itok=GD7IlB_0",
        "paok": false,
        "cells": [
-        "8",
+        "9",
         "3",
-        "2",
         "3",
-        "10-10",
-        "11"
+        "3",
+        "11-11",
+        "12"
        ]
       },
       {
        "pos": 6,
+       "team": "ΑΟ ΡΕΑ",
+       "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/37d919ce977355c09f73baf583cac5a1.jpg?itok=JTQx6kLi",
+       "paok": false,
+       "cells": [
+        "8",
+        "3",
+        "2",
+        "3",
+        "8-9",
+        "11"
+       ]
+      },
+      {
+       "pos": 7,
+       "team": "ΣΕΙΡΗΝΕΣ ΓΡΕΒΕΝΩΝ",
+       "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/fb84f8acc0b35a20cf5eddd3d801eaf8.jpg?itok=DIJr-APp",
+       "paok": false,
+       "cells": [
+        "9",
+        "3",
+        "2",
+        "4",
+        "7-15",
+        "11"
+       ]
+      },
+      {
+       "pos": 8,
        "team": "ΑΟ ΑΓ.ΠΑΡΑΣΚΕΥΗΣ",
        "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/3dba66ead9b4b634ee1c60c4c6be0fca.jpg?itok=nLd-y_95",
        "paok": false,
@@ -5754,34 +5782,6 @@
         "1",
         "5",
         "10-12",
-        "10"
-       ]
-      },
-      {
-       "pos": 7,
-       "team": "ΑΟ ΡΕΑ",
-       "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/37d919ce977355c09f73baf583cac5a1.jpg?itok=JTQx6kLi",
-       "paok": false,
-       "cells": [
-        "7",
-        "3",
-        "1",
-        "3",
-        "8-9",
-        "10"
-       ]
-      },
-      {
-       "pos": 8,
-       "team": "ΣΕΙΡΗΝΕΣ ΓΡΕΒΕΝΩΝ",
-       "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/fb84f8acc0b35a20cf5eddd3d801eaf8.jpg?itok=DIJr-APp",
-       "paok": false,
-       "cells": [
-        "8",
-        "3",
-        "1",
-        "4",
-        "7-15",
         "10"
        ]
       },
@@ -5801,6 +5801,20 @@
       },
       {
        "pos": 10,
+       "team": "ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ WFC",
+       "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/d073e52756ee5f17232394ecaf0b0ec1.jpg?itok=nBEwX0il",
+       "paok": false,
+       "cells": [
+        "9",
+        "1",
+        "2",
+        "6",
+        "4-18",
+        "5"
+       ]
+      },
+      {
+       "pos": 11,
        "team": "ΚΗΦΙΣΙΑ",
        "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/f43120ba1ac31aa09a5c4afec55ab75e.jpg?itok=SNdaav55",
        "paok": false,
@@ -5811,20 +5825,6 @@
         "6",
         "5-26",
         "5"
-       ]
-      },
-      {
-       "pos": 11,
-       "team": "ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ WFC",
-       "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/d073e52756ee5f17232394ecaf0b0ec1.jpg?itok=nBEwX0il",
-       "paok": false,
-       "cells": [
-        "8",
-        "1",
-        "1",
-        "6",
-        "3-17",
-        "4"
        ]
       },
       {
@@ -18367,5 +18367,5 @@
    ]
   }
  },
- "updated": "2026-12-13T22:07+02:00"
+ "updated": "2026-12-14T00:04+02:00"
 }

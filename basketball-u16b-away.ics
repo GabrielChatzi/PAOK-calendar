@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:basketball-u16b-ek-C83nv59SLWZu6H819KBoFQ@paok-calendar
-DTSTAMP:20261206T100050Z
+DTSTAMP:20261213T191554Z
 DTSTART;TZID=Europe/Athens:20261011T150000
 DTEND;TZID=Europe/Athens:20261011T170000
 SUMMARY:🏀 ΣΕΒΑΣΜΟΣ ΑΣ 1 79-48 ΠΑΟΚ
@@ -38,7 +38,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=C83nv59SLWZu6H819KBo
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-3y356QI_xYKUvRMSjnigPw@paok-calendar
-DTSTAMP:20261206T100050Z
+DTSTAMP:20261213T191554Z
 DTSTART;TZID=Europe/Athens:20261206T100000
 DTEND;TZID=Europe/Athens:20261206T120000
 SUMMARY:🏀 ΑΡΕΤΣΟΥ ΑΟ 36-65 ΠΑΟΚ
@@ -50,18 +50,19 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=3y356QI_xYKUvRMSjnig
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-q57kD-BKjxqtyY-JwYRmQQ@paok-calendar
-DTSTAMP:20261206T100050Z
+DTSTAMP:20261213T191554Z
 DTSTART;TZID=Europe/Athens:20261213T143000
 DTEND;TZID=Europe/Athens:20261213T163000
-SUMMARY:🏀 ΜΑΛΑΚΟΠΗΣ ΑΟ – ΠΑΟΚ
+SUMMARY:🏀 ΜΑΛΑΚΟΠΗΣ ΑΟ 45-50 ΠΑΟΚ
 LOCATION:ΚΛΕΙΣΤΟ Δ.Α.Κ. ΠΥΛΑΙΑΣ
-DESCRIPTION:Παίδων (ΕΚΑΣΘ) – 10η αγωνιστική
+DESCRIPTION:Παίδων (ΕΚΑΣΘ) – 10η αγωνιστική\nΤελ
+ ικό σκορ: ΜΑΛΑΚΟΠΗΣ ΑΟ 45-50 ΠΑΟΚ
 URL:https://ekasth.gr/champs/matchcenter8/game.html?id=q57kD-BKjxqtyY-JwYRm
  QQ
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-dh2JoiU6Gf9xZom__W2Cjw@paok-calendar
-DTSTAMP:20261206T100050Z
+DTSTAMP:20261213T191554Z
 DTSTART;TZID=Europe/Athens:20270110T163000
 DTEND;TZID=Europe/Athens:20270110T183000
 SUMMARY:🏀 ΑΜΣ ΤΟ ΠΑΝΟΡΑΜΑ – ΠΑΟΚ
@@ -72,7 +73,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=dh2JoiU6Gf9xZom__W2C
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-zyF_jyDQIsqQO6SPc2VfVQ@paok-calendar
-DTSTAMP:20261206T100050Z
+DTSTAMP:20261213T191554Z
 DTSTART;TZID=Europe/Athens:20270117T163000
 DTEND;TZID=Europe/Athens:20270117T183000
 SUMMARY:🏀 ΠΑΝΟΡΑΜΑ ΑΣ 1 – ΠΑΟΚ
@@ -83,7 +84,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=zyF_jyDQIsqQO6SPc2Vf
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-4o6m2Zr0TBg_b-0BVPbROA@paok-calendar
-DTSTAMP:20261206T100050Z
+DTSTAMP:20261213T191554Z
 DTSTART;TZID=Europe/Athens:20270124T180000
 DTEND;TZID=Europe/Athens:20270124T200000
 SUMMARY:🏀 ΠΥΛΑΙΑΣ ΑΕ – ΠΑΟΚ (ώρα αναμένεται)
@@ -97,7 +98,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=4o6m2Zr0TBg_b-0BVPbR
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-EeMK-BvAed_2zHHbz_o2lA@paok-calendar
-DTSTAMP:20261206T100050Z
+DTSTAMP:20261213T191554Z
 DTSTART;TZID=Europe/Athens:20270131T143000
 DTEND;TZID=Europe/Athens:20270131T163000
 SUMMARY:🏀 ΜΕΝ ΤΟΥΜΠΑΣ – ΠΑΟΚ
@@ -108,7 +109,7 @@ URL:https://ekasth.gr/champs/matchcenter8/game.html?id=EeMK-BvAed_2zHHbz_o2
 END:VEVENT
 BEGIN:VEVENT
 UID:basketball-u16b-ek-Fc9M1Ahw6tzxRVpj1bHQOw@paok-calendar
-DTSTAMP:20261206T100050Z
+DTSTAMP:20261213T191554Z
 DTSTART;TZID=Europe/Athens:20270214T163000
 DTEND;TZID=Europe/Athens:20270214T183000
 SUMMARY:🏀 ΑΝΑΤΟΛΙΑ ΣΑΑΚ – ΠΑΟΚ

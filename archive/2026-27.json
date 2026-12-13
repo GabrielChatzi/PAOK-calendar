@@ -430,6 +430,7 @@
      "paokHome": true,
      "venue": "Τούμπα",
      "competition": "Super League",
+     "score": "1-2",
      "url": "https://www.espn.com/soccer/match/_/gameId/401896709",
      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
      "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/443.png"
@@ -18366,5 +18367,5 @@
    ]
   }
  },
- "updated": "2026-12-13T21:36+02:00"
+ "updated": "2026-12-13T21:41+02:00"
 }

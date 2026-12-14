@@ -54,6 +54,8 @@ UA = ("Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 "
 
 # Τα κλειδιά είναι και ονόματα αρχείων (π.χ. football-home.ics) — μην τα αλλάξεις,
 # γιατί χαλάνε οι υπάρχουσες συνδρομές.
+# "sponsor": ο χορηγός της ομάδας του ΠΑΟΚ, δίπλα στο «ΠΑΟΚ» στο site, στα ημερολόγια και στα κείμενα των social
+# (π.χ. «ΠΑΟΚ MATECO»). Τα ονόματα στο matches.json μένουν «ΠΑΟΚ» (από αυτό εξαρτώνται σήματα, σύνδεσμοι, έλεγχοι).
 SECTIONS = {
     "football": {"emoji": "⚽", "name": "Ποδόσφαιρο", "sport": "Ποδόσφαιρο", "women": False, "live": True,
                  "liveNote": "Έναρξη, κάθε γκολ, ημίχρονο και τελικό (Super League και Ευρώπη)"},
@@ -65,21 +67,21 @@ SECTIONS = {
                    "short": "ΠΑΟΚ Β"},
     "basketball": {"emoji": "🏀", "name": "Μπάσκετ", "sport": "Μπάσκετ", "women": False, "live": True,
                    "liveNote": "Έναρξη, τέλος κάθε περιόδου και τελικό (Basket League και EuroCup)"},
-    "basketball-women": {"emoji": "🏀", "name": "Μπάσκετ Γυναικών", "sport": "Μπάσκετ", "women": True, "live": True,
+    "basketball-women": {"emoji": "🏀", "name": "Μπάσκετ Γυναικών", "sport": "Μπάσκετ", "sponsor": "AIRPARK4YOU", "women": True, "live": True,
                          "liveNote": "Έναρξη και τέλος κάθε περιόδου (το τελικό με το επίσημο αποτέλεσμα)"},
-    "volley": {"emoji": "🏐", "name": "Βόλεϊ", "sport": "Βόλεϊ", "women": False, "live": True,
+    "volley": {"emoji": "🏐", "name": "Βόλεϊ", "sport": "Βόλεϊ", "sponsor": "MATECO", "women": False, "live": True,
                "liveNote": "Έναρξη, τέλος κάθε σετ και τελικό (πρωτάθλημα και κύπελλα Ελλάδας)"},
-    "volley-women": {"emoji": "🏐", "name": "Βόλεϊ Γυναικών", "sport": "Βόλεϊ", "women": True, "live": True,
+    "volley-women": {"emoji": "🏐", "name": "Βόλεϊ Γυναικών", "sport": "Βόλεϊ", "sponsor": "F&U", "women": True, "live": True,
                      "liveNote": "Έναρξη, τέλος κάθε σετ και τελικό (πρωτάθλημα και κύπελλο Ελλάδας)"},
     "handball": {"emoji": "🤾", "name": "Χάντμπολ", "sport": "Χάντμπολ", "women": False, "live": True,
                  "liveNote": "Έναρξη, ημίχρονο και τελικό (ευρωπαϊκοί αγώνες)"},
     "handball-women": {"emoji": "🤾", "name": "Χάντμπολ Γυναικών", "sport": "Χάντμπολ", "women": True, "live": True,
                        "liveNote": "Έναρξη, ημίχρονο και τελικό (ευρωπαϊκοί αγώνες)"},
-    "waterpolo": {"emoji": "🤽", "name": "Πόλο", "sport": "Πόλο", "women": False, "live": True,
+    "waterpolo": {"emoji": "🤽", "name": "Πόλο", "sport": "Πόλο", "sponsor": "DOMUS ERGO", "women": False, "live": True,
                   "liveNote": "Έναρξη, τέλος κάθε περιόδου και τελικό"},
-    "waterpolo-women": {"emoji": "🤽", "name": "Πόλο Γυναικών", "sport": "Πόλο", "women": True, "live": True,
+    "waterpolo-women": {"emoji": "🤽", "name": "Πόλο Γυναικών", "sport": "Πόλο", "sponsor": "INFOTRUST", "women": True, "live": True,
                         "liveNote": "Έναρξη, τέλος κάθε περιόδου και τελικό"},
-    "futsal": {"emoji": "🥅", "name": "Ποδόσφαιρο Σάλας", "sport": "Ποδόσφαιρο Σάλας", "women": False},
+    "futsal": {"emoji": "🥅", "name": "Ποδόσφαιρο Σάλας", "sport": "Ποδόσφαιρο Σάλας", "sponsor": "PAYSPOTLABRAKI", "women": False},
     # PAOK Special Team (μπάσκετ, ΑμεΑ): κανονικό τμήμα, παντού όπως τα άλλα. Χωρίς πηγή που διαβάζεται
     # (ανακοινώνονται στο Instagram @acpaok_amea): οι αγώνες από τη φόρμα «Νέος αγώνας» και το manual.json.
     # Το κλειδί μένει (αρχεία .ics, αγώνες στη βάση): μην το αλλάξεις.
@@ -205,6 +207,7 @@ class Match:
         d["awayLogo"] = d.pop("away_logo")
         d["tvUrl"] = d.pop("tv_url")
         d["nt"] = match_topic_id(self.uid)
+        d["home"], d["away"] = no_sponsor(self.home), no_sponsor(self.away)
         for k in ("live", "stats", "status", "note", "periods"):
             if not d[k]:
                 del d[k]
@@ -416,6 +419,36 @@ def is_paok(name: str) -> bool:
     n = re.sub(r"[.\s]", "", plain(name))
     n = re.sub(r"^AC(?=PAOK)", "", n)  # «A.C. PAOK» (ΑΣ ΠΑΟΚ) στις ευρωπαϊκές ομοσπονδίες
     return n.startswith("PAOK") or greekish(n).startswith("ΠΑΟΚ")
+
+
+# Χορηγοί των αντιπάλων με ελληνικά γράμματα, που δεν πιάνει ο κανόνας των λατινικών λέξεων (στο τέλος του ονόματος).
+OPP_SPONSORS_GR = ["ΟΜΙΛΟΣ ΞΥΝΗ", "ΑΥΡΑ"]
+
+
+def no_sponsor(name: str) -> str:
+    """Το όνομα του αντιπάλου χωρίς τον χορηγό, για εμφάνιση: σε ελληνικό όνομα φεύγουν οι λατινικές λέξεις
+    («ΙΩΝΙΚΟΣ AUTOVALUE» → «ΙΩΝΙΚΟΣ», «ΑΕΛ-NOVIBET ΑΕ» → «ΑΕΛ», «GMC ΔΡΑΜΑ 1986» → «ΔΡΑΜΑ 1986») και οι
+    γνωστοί ελληνικοί χορηγοί (OPP_SPONSORS_GR). Μένουν τα ξένα ονόματα (Lietkabelis) και ως 3 κεφαλαία
+    λατινικά που μοιάζουν ελληνικά («AEK»). Το uid του αγώνα βγαίνει πριν από αυτό, άρα δεν αλλάζει."""
+    if not name or is_paok(name) or not re.search(r"[Α-Ωα-ωά-ώ]", name):
+        return name
+    out = re.sub(r"(?<![\w.’'])[A-Za-z][\w&:']*(?![\w.])",
+                 lambda m: m.group(0) if re.fullmatch(r"[ABEZHIKMNOPTYX]{1,3}", m.group(0)) else " ", name)
+    for sp in OPP_SPONSORS_GR:
+        out = re.sub(rf"\s+{re.escape(sp)}\s*$", "", out)
+    out = re.sub(r"\s*-\s*(?=\s|$)|(?<=\s)-\s*", " ", out)  # παύλα που έμεινε μόνη («ΑΕΛ- ΑΕ»)
+    out = re.sub(r"\s+", " ", out).strip(" -")
+    if out != name.strip():
+        out = re.sub(r"\s+ΑΕ$", "", out)  # «ΑΕΛ ΑΕ» → «ΑΕΛ» (η ΑΕ ανήκε στην επωνυμία με τον χορηγό)
+    return out if re.search(r"[Α-ΩA-Z]", out.upper()) else name
+
+
+def shown_name(name: str, section: str) -> str:
+    """Όνομα για εμφάνιση (ημερολόγια): ο ΠΑΟΚ με τον χορηγό του τμήματος, ο αντίπαλος χωρίς τον δικό του."""
+    if is_paok(name):
+        sp = SECTIONS.get(section, {}).get("sponsor")
+        return f"{PAOK} {sp}" if sp and name == PAOK else name
+    return no_sponsor(name)
 
 
 def tidy_name(name: str) -> str:
@@ -2649,7 +2682,8 @@ def build_ics(cal_name: str, matches: list[Match], stamp: str) -> str:
     for m in sorted(matches, key=lambda m: (m.start(), m.uid)):
         emoji = SECTIONS[m.section]["emoji"]
         middle = f" {m.score} " if m.score else " – "
-        summary = f"{emoji} {m.home}{middle}{m.away}"
+        home, away = shown_name(m.home, m.section), shown_name(m.away, m.section)
+        summary = f"{emoji} {home}{middle}{away}"
         if m.status:
             word = unicodedata.normalize("NFD", STATUS_TEXT.get(m.status, m.status).upper())
             summary = f"{''.join(c for c in word if not unicodedata.combining(c))}: {summary}"  # ελληνικά κεφαλαία χωρίς τόνο
@@ -2660,7 +2694,7 @@ def build_ics(cal_name: str, matches: list[Match], stamp: str) -> str:
         desc = [x for x in (m.competition, m.round) if x]
         desc = [" – ".join(desc)] if desc else []
         if m.score:
-            desc.append(f"Τελικό σκορ: {m.home} {m.score} {m.away}" + (f" ({m.note})" if m.note else ""))
+            desc.append(f"Τελικό σκορ: {home} {m.score} {away}" + (f" ({m.note})" if m.note else ""))
         elif m.status:
             desc.append(STATUS_TEXT.get(m.status, m.status) + (f": {m.note}" if m.note else ""))
         if m.tv or m.tv_url:

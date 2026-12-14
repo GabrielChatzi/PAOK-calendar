@@ -2539,30 +2539,30 @@
     },
     {
      "pos": 10,
-     "team": "Νέστος Χρυσούπολης",
-     "logo": "https://paokalendar.gr/crests/0603c210e2bd10b8.png",
-     "paok": false,
-     "cells": [
-      "14",
-      "4",
-      "3",
-      "7",
-      "15-17",
-      "15"
-     ]
-    },
-    {
-     "pos": 11,
      "team": "Αναγέννηση Καρδίτσας",
      "logo": "https://paokalendar.gr/crests/206cce345025deda.png",
      "paok": false,
      "cells": [
-      "14",
-      "3",
+      "15",
+      "4",
       "5",
       "6",
-      "8-14",
-      "14"
+      "10-15",
+      "17"
+     ]
+    },
+    {
+     "pos": 11,
+     "team": "Νέστος Χρυσούπολης",
+     "logo": "https://paokalendar.gr/crests/0603c210e2bd10b8.png",
+     "paok": false,
+     "cells": [
+      "15",
+      "4",
+      "3",
+      "8",
+      "16-19",
+      "15"
      ]
     },
     {

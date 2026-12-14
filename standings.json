@@ -88,16 +88,30 @@
      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
      "paok": false,
      "cells": [
-      "13",
+      "14",
       "7",
-      "2",
+      "3",
       "4",
-      "17-14",
-      "23"
+      "19-16",
+      "24"
      ]
     },
     {
      "pos": 7,
+     "team": "Κηφισιά",
+     "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21969.png",
+     "paok": false,
+     "cells": [
+      "14",
+      "5",
+      "4",
+      "5",
+      "23-24",
+      "19"
+     ]
+    },
+    {
+     "pos": 8,
      "team": "Καλαμάτα",
      "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/132429.png",
      "paok": false,
@@ -108,20 +122,6 @@
       "5",
       "22-24",
       "19"
-     ]
-    },
-    {
-     "pos": 8,
-     "team": "Κηφισιά",
-     "logo": "https://a.espncdn.com/i/teamlogos/soccer/500/21969.png",
-     "paok": false,
-     "cells": [
-      "13",
-      "5",
-      "3",
-      "5",
-      "21-22",
-      "18"
      ]
     },
     {

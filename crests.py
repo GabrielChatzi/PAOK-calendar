@@ -96,8 +96,19 @@ def plain(text: str) -> str:
     return t.translate(str.maketrans("ABEZHIKMNOPTYX", "ΑΒΕΖΗΙΚΜΝΟΡΤΥΧ"))
 
 
+def no_sponsor(name: str) -> str:
+    """Χωρίς τον χορηγό: σε ελληνικό όνομα οι λατινικές λέξεις («ΗΡΑΚΛΗΣ Ro Accessories», «ΙΩΝΙΚΟΣ AUTOVALUE»)·
+    όχι όμως λέξεις γραμμένες με λατινικά που μοιάζουν ελληνικά («AEK» με λατινικά A, E, K μένει)."""
+    if not re.search(r"[Α-Ωα-ωά-ώ]", name):
+        return name
+    rest = re.sub(r"(?<![\w.])[A-Za-z][A-Za-z0-9'&-]*(?![\w.])",
+                  lambda m: m.group(0) if re.fullmatch(r"[ABEZHIKMNOPTYX0-9]+", m.group(0)) else " ", name)
+    return rest if re.search(r"[Α-Ωα-ωά-ώA-Z]", rest) else name
+
+
 def words(name: str) -> frozenset[str]:
-    """Οι λέξεις που ξεχωρίζουν το όνομα (6 πρώτα γράμματα): χωρίς «Α.Σ.», «(1)», «Κ17», χρονιές, «(ποδόσφαιρο)»."""
+    """Οι λέξεις που ξεχωρίζουν το όνομα (6 πρώτα γράμματα): χωρίς «Α.Σ.», «(1)», «Κ17», χρονιές, «(ποδόσφαιρο)», χορηγό."""
+    name = no_sponsor(name)
     # Αρχικά με τελείες γίνονται μία λέξη («Μ.Ε.Ν.» → «ΜΕΝ», «Α.Σ.» → «ΑΣ»)· ένα μόνο γράμμα πριν από λέξη
     # χάνεται («Μ.ΑΛΕΞΑΝΔΡΟΣ» → «ΑΛΕΞΑΝΔΡΟΣ»).
     t = re.sub(r"(?<![Α-ΩA-Z])((?:[Α-ΩA-Z]\.\s?){2,})", lambda m: re.sub(r"[.\s]", "", m.group(1)) + " ", plain(name))
@@ -300,6 +311,22 @@ def pick_common(pool: dict[frozenset, collections.Counter], w: frozenset) -> str
     return count.most_common(1)[0][0] if count else ""
 
 
+def from_site(names: dict[str, str], known: dict[str, dict[frozenset, collections.Counter]]) -> dict[str, str]:
+    """Για τα ανδρικά/γυναικεία τμήματα: μόνο σήματα που έχει ήδη το site (πρώτα από το ίδιο άθλημα), χωρίς
+    εξωτερική αναζήτηση· π.χ. ο Ηρακλής στο Κύπελλο χάντμπολ παίρνει το σήμα του από τις ακαδημίες μπάσκετ."""
+    merged: dict[frozenset, collections.Counter] = {}
+    for pool_ in known.values():
+        for k, c in pool_.items():
+            merged.setdefault(k, collections.Counter()).update(c)
+    out = {}
+    for n, sp in names.items():
+        url = pick_common(known.get(sp, {}), words(n)) or pick_common(merged, words(n))
+        if url:
+            out[n] = url
+            print(f"  {n}: site {url}")
+    return out
+
+
 def find_missing(names: dict[str, str], known: dict[str, dict[frozenset, collections.Counter]]) -> dict[str, str]:
     """Σήματα για ονόματα χωρίς σήμα· γράφει/διαβάζει το docs/crest_lookup.json."""
     cache = json.loads(LOOKUP.read_text(encoding="utf-8")) if LOOKUP.exists() else {}
@@ -354,10 +381,12 @@ def main() -> int:
     academy = {s["key"] for s in data.get("sections", []) if s.get("academy") or s.get("second")}
 
     st = json.loads(standings_path.read_text(encoding="utf-8")) if standings_path.exists() else {}
-    # Σήματα που λείπουν: πρώτα τα ονόματα με σήμα σε όλο το site (κάθε άθλημα), μετά ΕΠΟ και Wikipedia.
+    # Σήματα που λείπουν: πρώτα τα ονόματα με σήμα σε όλο το site (κάθε άθλημα), μετά ΕΠΟ και Wikipedia (μόνο ακαδημίες·
+    # τα ανδρικά/γυναικεία τμήματα παίρνουν μόνο ό,τι έχει ήδη το site και το crests_manual.json).
     sport = {x["key"]: x.get("sport", "") for x in data.get("sections", [])}
     known: dict[str, dict[frozenset, collections.Counter]] = {}  # ανά άθλημα
     missing: dict[str, str] = {}
+    missing_senior: dict[str, str] = {}  # ανδρών/γυναικών: μόνο από το site
 
     def note(name: str, logo: str, section: str) -> None:
         if not name or "ΠΑΟΚ" in plain(name):
@@ -366,6 +395,8 @@ def main() -> int:
             known.setdefault(sport.get(section, ""), {}).setdefault(words(name), collections.Counter())[logo] += 1
         elif section in academy:
             missing.setdefault(name, sport.get(section, ""))
+        elif section:
+            missing_senior.setdefault(name, sport.get(section, ""))
     for m in data.get("matches", []):
         note(m.get("home", ""), m.get("homeLogo", ""), m.get("section"))
         note(m.get("away", ""), m.get("awayLogo", ""), m.get("section"))
@@ -373,7 +404,8 @@ def main() -> int:
         for t in tables if isinstance(tables, list) else []:
             for row in t.get("rows", []):
                 note(row.get("team", ""), row.get("logo", ""), key)
-    found = find_missing(missing, known) if missing else {}
+    found = from_site({n: sp for n, sp in missing_senior.items() if n not in missing}, known) if missing_senior else {}
+    found.update(find_missing(missing, known) if missing else {})
     # Τα δικά μας σήματα (crests_manual.json) υπερισχύουν.
     manual_path = Path(__file__).resolve().parent / "crests_manual.json"
     if manual_path.exists():
@@ -386,11 +418,11 @@ def main() -> int:
 
     changed = 0
     for m in data.get("matches", []):
-        if m.get("section") not in academy:
-            continue
         for side in ("home", "away"):
             if not m.get(side + "Logo") and found.get(m.get(side, "")):
-                m[side + "Logo"] = found[m[side]]
+                m[side + "Logo"], changed = found[m[side]], changed + 1
+        if m.get("section") not in academy:
+            continue
         for k in ("homeLogo", "awayLogo"):
             new = swap(m.get(k) or "")
             if new != (m.get(k) or ""):

@@ -17,7 +17,7 @@ from pathlib import Path
 from build_calendars import (
     ACADEMY, SECTIONS, EPSM_TEAMS, wpl_slug, dataproject_competitions, epsm_name, epsm_table_url, EKASTH, EKASTH_TEAMS, ekasth_channel, ekasth_logo, ekasth_phase, EPESTH, EPESTH_TEAMS, epesth_crest, epesth_season, epesth_tables, PAOKFC, PAOKFC_TEAMS, sl2_competitions, sl2_json, sl2_name, paokfc_fetch, paokfc_links, paokfc_team, paokfc_matches, paokfc_name, DATAPROJECT, EPO, ea_data, ea_team, oxe_logo, FOOTBALL_NAMES, HANDBALL, _parse_dataproject, absolute, basket_name, clean, fetch,
     fetch_until,
-    is_paok, latin_title, plain, season_start_year, tidy_name, volley_rows,
+    is_paok, latin_title, no_sponsor, plain, season_start_year, tidy_name, volley_rows,
 )
 
 
@@ -25,7 +25,7 @@ def table(title: str, url: str, columns: list[str], rows: list[tuple]) -> dict:
     """rows: (θέση, ομάδα, σήμα, [κελιά])"""
     return {
         "title": title, "url": url, "columns": columns,
-        "rows": [{"pos": pos, "team": PAOK_NAME if is_paok(team) else team, "logo": logo,
+        "rows": [{"pos": pos, "team": PAOK_NAME if is_paok(team) else no_sponsor(team), "logo": logo,
                   "paok": is_paok(team), "cells": [str(c) for c in cells]}
                  for pos, team, logo, cells in rows],
     }

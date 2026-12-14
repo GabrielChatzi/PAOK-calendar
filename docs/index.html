@@ -940,6 +940,7 @@
   .paste-list li.skip { opacity: .55; }
   #paste-text { width: 100%; font: 15px/1.4 var(--body); padding: 10px; border: 1.5px solid var(--ink); background: var(--paper); color: var(--ink); }
   .prof-item em { font-style: normal; font-weight: 600; font-size: 14px; flex: none; }
+.spon{font-weight:600;font-size:.78em;letter-spacing:.02em;opacity:.7;white-space:nowrap}
 </style>
 </head>
 <body>
@@ -1163,8 +1164,17 @@
     return '<img class="crest" src="' + esc(url) + '" alt="" loading="lazy" referrerpolicy="no-referrer" ' +
       'onerror="this.outerHTML=this.dataset.f" data-f="' + esc(fallback) + '">';
   }
+  // Ο χορηγός της ομάδας του ΠΑΟΚ (sections[].sponsor στο matches.json), δίπλα στο «ΠΑΟΚ».
+  function sponsorOf(section) {
+    var s = data.sectionMap && data.sectionMap[section];
+    return s && s.sponsor ? s.sponsor : "";
+  }
+  function paokHtml(section) {
+    var sp = sponsorOf(section);
+    return "<b>ΠΑΟΚ</b>" + (sp ? ' <span class="spon">' + esc(sp) + "</span>" : "");
+  }
   function teamHtml(name, logo, section) {
-    return crest(logo, name, section) + (name === "ΠΑΟΚ" ? "<b>ΠΑΟΚ</b>" : esc(name));
+    return crest(logo, name, section) + (name === "ΠΑΟΚ" ? paokHtml(section) : esc(name));
   }
 
   // ---- Λίστα αγώνων
@@ -5336,7 +5346,7 @@
       var pts = live && det && det.current ? det.current[side] : null;  // βόλεϊ: πόντοι του τρέχοντος σετ
       return '<div class="mh-row' + (lose === side ? " lose" : "") + (pts != null ? " vb" : "") + '">' + crest(logo, name, m.section) +
         (side === (m.paokHome ? "home" : "away") && data.sectionMap[m.section]
-          ? '<a class="mh-name mh-paok" href="#/' + m.section + '">' + esc(name) + "</a>"
+          ? '<a class="mh-name mh-paok" href="#/' + m.section + '">' + esc(name) + (name === "ΠΑΟΚ" && sponsorOf(m.section) ? ' <span class="spon">' + esc(sponsorOf(m.section)) + "</span>" : "") + "</a>"
           : name === "ΠΑΟΚ" ? '<span class="mh-name">ΠΑΟΚ</span>' : '<a class="mh-name mh-opp" href="' + vsHref(name) + '">' + esc(name) + "</a>") +
         (pts != null ? '<span class="mh-pts" aria-label="Πόντοι στο σετ">' + pts + "</span>" : "") +
         '<span class="mh-score"' + (pts != null ? ' aria-label="Σετ"' : "") + ">" + (sc == null ? "" : sc) + "</span></div>";

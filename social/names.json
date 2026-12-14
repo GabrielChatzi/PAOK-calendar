@@ -5,7 +5,7 @@
    "name": "Πρωτέας Βούλας",
    "logo": "protea-voulas-w.png"
   },
-  "basketball-women:ΑΘΗΝΑΙΚΟΣ QUALCO": {
+  "basketball-women:ΑΘΗΝΑΙΚΟΣ": {
    "name": "Αθηναϊκός",
    "logo": "athinaikos-w.png"
   },
@@ -27,7 +27,7 @@
    "name": "Μαρκό",
    "logo": "marko-w.png"
   },
-  "football-women:ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ WFC": {
+  "football-women:ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ": {
    "name": "Οδυσσέας Μοσχάτου",
    "logo": "odysseas-moschatou-w.png"
   },
@@ -52,7 +52,7 @@
    "name": "Κορυδαλλός",
    "logo": "korydallos-futsal.png"
   },
-  "futsal:ΠΥΡΓΟΣ FUTSAL": {
+  "futsal:ΠΥΡΓΟΣ": {
    "logo": "pyrgos-futsal.png"
   },
   "futsal:ΣΑΛΑΜΙΝΑ ΓΣ": {
@@ -76,7 +76,7 @@
   "handball:ΔΙΟΜΗΔΗΣ ΑΡΓΟΥΣ": {
    "name": "Διομήδης Άργους"
   },
-  "handball:ΗΡΑΚΛΗΣ Ro Accessories": {
+  "handball:ΗΡΑΚΛΗΣ": {
    "name": "Ηρακλής"
   },
   "volley-women:PANATHINAIKOS A.O.": {
@@ -91,7 +91,7 @@
    "name": "Arcada Galati",
    "logo": "arcada-galati-volley.png"
   },
-  "volley:Α.Ο.Καλαμάτα 80 Affidea": {
+  "volley:Α.Ο.Καλαμάτα 80": {
    "name": "Καλαμάτα 80",
    "logo": "kalamata-80-volley.jpg"
   },

@@ -227,6 +227,31 @@ def friendly_match(section: str, e: dict, paok_home: bool | None, known: list[Ma
                  url=e["link"], tv=e.get("channel", ""))
 
 
+SAME_GAME_DAYS = 14
+
+
+def _opp_words(name: str) -> set[str]:
+    """Οι λέξεις του αντιπάλου που τον ξεχωρίζουν (4+ γράμματα, χωρίς τελείες): «Ο.Φ. Ν. ΙΩΝΙΑΣ» → {ΙΩΝΙΑΣ}."""
+    return {w for w in re.findall(r"[Α-ΩA-Z0-9]+", greekish(plain(name or ""))) if len(w) >= 4 and "ΠΑΟΚ" not in w}
+
+
+def same_game(e: dict, m: Match) -> bool:
+    """Αν μια ανακοίνωση της ΑΣ ΠΑΟΚ και ένας αγώνας της επίσημης πηγής είναι ο ίδιος αγώνας σε άλλη μέρα:
+    κοινή λέξη στο όνομα του αντιπάλου, και όχι διαφορετική αγωνιστική ή διοργάνωση (π.χ. ο ίδιος
+    αντίπαλος στο Κύπελλο και στο πρωτάθλημα μέσα σε δύο εβδομάδες είναι δύο αγώνες)."""
+    rnd = lambda t: (re.search(r"\d+", t or "") or [None])[0]
+    if rnd(e.get("round")) and rnd(m.round) and rnd(e.get("round")) != rnd(m.round):
+        return False
+    cup = lambda t: "ΚΥΠΕΛΛ" in plain(t or "")
+    if e.get("competition") and m.competition and cup(e["competition"]) != cup(m.competition):
+        return False
+    if e["kind"] == "program":
+        opp = e["away"] if is_paok(e["home"]) else e["home"]
+    else:
+        opp = e.get("opponent") or ""
+    return bool(_opp_words(opp) & _opp_words(m.away if m.paok_home else m.home))
+
+
 def reconcile(section: str, official: list[Match], checks: list[str], label: str) -> list[Match]:
     """Συμπληρώνει το πρόγραμμα ενός τμήματος από την ΑΣ ΠΑΟΚ. Επιστρέφει τους αγώνες που προστέθηκαν.
 
@@ -259,6 +284,22 @@ def reconcile(section: str, official: list[Match], checks: list[str], label: str
         candidates = [m for m in official + added
                       if abs((m.day - e["day"]).days) <= (3 if m.time is None else 1)
                       and (paok_home is None or m.paok_home == paok_home)]
+        if not candidates:
+            # Ίδιος αγώνας σε άλλη εβδομάδα: η επίσημη πηγή έχει τον ίδιο αντίπαλο (ή την ίδια αγωνιστική)
+            # με την ίδια έδρα λίγες μέρες πιο πέρα, π.χ. αγώνας που μετατέθηκε ενώ η ΑΣ ΠΑΟΚ τον έγραψε στην
+            # παλιά μέρα (Χάντμπολ Γυναικών ΠΑΟΚ – ΟΦΝ Ιωνίας: ΑΣ ΠΑΟΚ 14/12, ΟΧΕ 21/12). Κρατάμε την επίσημη
+            # μέρα και το καταγράφουμε· όχι νέος αγώνας.
+            same = [m for m in official
+                    if not m.score and abs((m.day - e["day"]).days) <= SAME_GAME_DAYS
+                    and (paok_home is None or m.paok_home == paok_home) and same_game(e, m)]
+            if same:
+                m = min(same, key=lambda m: abs((m.day - e["day"]).days))
+                if m.uid not in seen:
+                    seen.add(m.uid)
+                    checks.append(f"- **{label}** {m.home} – {m.away}: η επίσημη πηγή γράφει {fmt(m.day, m.time)}, "
+                                  f"η ΑΣ ΠΑΟΚ {fmt(e['day'], e['time'])} ([ανακοίνωση]({e['link']})) · "
+                                  f"κρατήθηκε η μέρα της επίσημης πηγής")
+                continue
         if candidates:
             m = min(candidates, key=lambda m: abs((m.day - e["day"]).days))
             if not m.tv and e.get("channel"):

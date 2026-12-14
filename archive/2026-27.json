@@ -6104,6 +6104,20 @@
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/01/PNG-ΤΡΑΧΩΝΕΣ-1-league-table.png"
     },
     {
+     "uid": "futsal-manual-da39fce765cb",
+     "nt": "0c9ee8ac3f",
+     "section": "futsal",
+     "start": "2026-12-22T21:00:00+02:00",
+     "timeKnown": true,
+     "home": "ΑΕΚ",
+     "away": "ΠΑΟΚ",
+     "paokHome": false,
+     "competition": "Futsal Super League",
+     "round": "13η αγωνιστική",
+     "url": "https://epssalas.gr/sport-event/24087/",
+     "homeLogo": "https://epssalas.gr/wp-content/uploads/2022/09/PNG-ΑΕΚ-1.png"
+    },
+    {
      "uid": "futsal-eps-24115",
      "nt": "a66142b3e0",
      "section": "futsal",
@@ -15221,6 +15235,19 @@
      "competition": "Volley League Γυναικών",
      "round": "12η Αγωνιστική",
      "homeLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_122.jpg"
+    },
+    {
+     "uid": "volley-women-manual-8bc8d6e028d3",
+     "nt": "f6a3ead68d",
+     "section": "volley-women",
+     "start": "2027-01-10T17:00:00+02:00",
+     "timeKnown": true,
+     "home": "ΠΑΟΚ",
+     "away": "ΑΕΚ",
+     "paokHome": true,
+     "venue": "Μίκρα",
+     "competition": "Volley League Γυναικών",
+     "awayLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_111.jpg"
     }
    ],
    "standings": [
@@ -18371,5 +18398,5 @@
    ]
   }
  },
- "updated": "2026-12-14T12:57+02:00"
+ "updated": "2026-12-14T13:02+02:00"
 }

@@ -71,3 +71,29 @@ class WaterpoloAcademyTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+class UnreachableAndBudget(unittest.TestCase):
+    """14/12/2026: acpaok.gr «Network is unreachable» και η ενημέρωση κόπηκε στα 15' χωρίς να σώσει τίποτα."""
+
+    def setUp(self):
+        p = mock.patch.object(bc, "_SLOW_HOSTS", set())
+        p.start()
+        self.addCleanup(p.stop)
+
+    def test_unreachable_host_skipped_after_first(self):
+        import errno
+        err = urllib.error.URLError(OSError(errno.ENETUNREACH, "Network is unreachable"))
+        with mock.patch("urllib.request.urlopen", side_effect=err) as op:
+            with self.assertRaises(urllib.error.URLError):
+                bc._open_retry(urllib.request.Request("https://acpaok.gr/a"))
+            with self.assertRaises(bc.SlowSource):
+                bc._open_retry(urllib.request.Request("https://acpaok.gr/b"))
+        self.assertEqual(op.call_count, 1)
+
+    def test_budget(self):
+        with mock.patch.object(bc, "_BUDGET", 1), mock.patch.object(bc, "_STARTED", bc._STARTED - 5), \
+                mock.patch("urllib.request.urlopen") as op:
+            with self.assertRaises(bc.SlowSource):
+                bc._open_retry(urllib.request.Request("https://example.org/"))
+        op.assert_not_called()

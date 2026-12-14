@@ -325,6 +325,16 @@ RETRY_WAIT = (5, 20)
 FETCH_DEADLINE = 90
 _SLOW_HOSTS: set[str] = set()
 
+# Όριο για όλες τις λήψεις μιας εκτέλεσης (δευτερόλεπτα, από τη μεταβλητή FETCH_BUDGET· μόνο στο workflow).
+# Στις 14/12/2026 η ενημέρωση κόπηκε δύο φορές στο όριο των 15' του βήματος χωρίς να σώσει τίποτα: μετά το
+# όριο κάθε νέα λήψη αποτυγχάνει αμέσως, οι πηγές που μένουν κρατούν τα προηγούμενα δεδομένα τους και η
+# ενημέρωση τελειώνει με όσα κατέβηκαν. Όχι στο archive.py (εκεί δεν ορίζεται).
+_BUDGET = float(os.environ.get("FETCH_BUDGET") or 0)
+_STARTED = __import__("time").monotonic()
+# Σφάλματα δικτύου που δεν περνούν με νέα προσπάθεια μέσα στην ίδια εκτέλεση (π.χ. «Network is unreachable»
+# για το acpaok.gr): ο διακομιστής παραλείπεται για τις υπόλοιπες σελίδες του, όπως ένας αργός.
+_UNREACHABLE_ERRNOS = {101, 113}  # ENETUNREACH, EHOSTUNREACH
+
 
 class SlowSource(TimeoutError):
     """Η σελίδα δεν κατέβηκε μέσα στο FETCH_DEADLINE (δεν ξαναδοκιμάζεται)."""
@@ -334,7 +344,9 @@ def _read_deadline(req: urllib.request.Request) -> bytes:
     import time
     host = urllib.parse.urlsplit(req.full_url).hostname or ""
     if host in _SLOW_HOSTS:
-        raise SlowSource(f"{host}: παραλείπεται, ήταν πολύ αργός νωρίτερα σε αυτή την εκτέλεση")
+        raise SlowSource(f"{host}: παραλείπεται, ήταν πολύ αργός ή εκτός δικτύου νωρίτερα σε αυτή την εκτέλεση")
+    if _BUDGET and time.monotonic() - _STARTED > _BUDGET:
+        raise SlowSource(f"{req.full_url}: παραλείπεται, πέρασε το όριο χρόνου της ενημέρωσης ({_BUDGET:.0f}s)")
     end = time.monotonic() + FETCH_DEADLINE
     chunks: list[bytes] = []
     with urllib.request.urlopen(req, timeout=min(60, FETCH_DEADLINE)) as r:
@@ -362,6 +374,9 @@ def _open_retry(req: urllib.request.Request, retry: bool = True) -> bytes:
         except (urllib.error.URLError, TimeoutError, ConnectionError) as e:
             # Μόνο διακοπή/λήξη χρόνου σύνδεσης· όχι π.χ. άγνωστο όνομα ή απόρριψη από proxy.
             reason = getattr(e, "reason", e)
+            if getattr(reason, "errno", None) in _UNREACHABLE_ERRNOS:
+                _SLOW_HOSTS.add(urllib.parse.urlsplit(req.full_url).hostname or "")
+                raise
             if wait is None and isinstance(reason, TimeoutError):
                 # Λήξη χρόνου και στην τελευταία προσπάθεια: οι υπόλοιπες σελίδες του παραλείπονται.
                 _SLOW_HOSTS.add(urllib.parse.urlsplit(req.full_url).hostname or "")

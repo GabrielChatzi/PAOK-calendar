@@ -1466,20 +1466,34 @@
     },
     {
      "pos": 3,
-     "team": "ΙΩΝΙΚΟΣ",
-     "logo": "https://www.handball.org.gr/media/yootheme/cache/5a/ionikos-logo-2026-5a6732d4.jpg",
-     "paok": false,
+     "team": "ΠΑΟΚ",
+     "logo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
+     "paok": true,
      "cells": [
-      "10",
+      "11",
       "8",
-      "0",
+      "1",
       "2",
-      "281-250",
-      "16"
+      "333-254",
+      "17"
      ]
     },
     {
      "pos": 4,
+     "team": "ΙΩΝΙΚΟΣ",
+     "logo": "https://www.handball.org.gr/media/yootheme/cache/5a/ionikos-logo-2026-5a6732d4.jpg",
+     "paok": false,
+     "cells": [
+      "11",
+      "8",
+      "0",
+      "3",
+      "301-276",
+      "16"
+     ]
+    },
+    {
+     "pos": 5,
      "team": "ΔΙΟΜΗΔΗΣ ΑΡΓΟΥΣ",
      "logo": "https://www.handball.org.gr/media/yootheme/cache/d9/diomidis-01-d9660914.jpg",
      "paok": false,
@@ -1490,20 +1504,6 @@
       "4",
       "382-369",
       "16"
-     ]
-    },
-    {
-     "pos": 5,
-     "team": "ΠΑΟΚ",
-     "logo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "paok": true,
-     "cells": [
-      "10",
-      "7",
-      "1",
-      "2",
-      "307-234",
-      "15"
      ]
     },
     {
@@ -3789,11 +3789,11 @@
      "logo": "",
      "paok": true,
      "cells": [
-      "8",
-      "8",
+      "9",
+      "9",
       "0",
-      "24-0",
-      "16"
+      "27-0",
+      "18"
      ]
     },
     {
@@ -3802,11 +3802,11 @@
      "logo": "https://paokalendar.gr/crests/74ba218c5b6fb9e6.gif",
      "paok": false,
      "cells": [
-      "9",
-      "7",
+      "10",
+      "8",
       "2",
-      "23-7",
-      "16"
+      "26-7",
+      "18"
      ]
     },
     {
@@ -3815,11 +3815,11 @@
      "logo": "https://paokalendar.gr/crests/157aab7aec347343.gif",
      "paok": false,
      "cells": [
-      "8",
-      "6",
+      "9",
+      "7",
       "2",
-      "19-6",
-      "14"
+      "22-6",
+      "16"
      ]
     },
     {
@@ -3828,11 +3828,11 @@
      "logo": "https://paokalendar.gr/crests/130b4d39e358485d.gif",
      "paok": false,
      "cells": [
-      "8",
-      "6",
+      "9",
+      "7",
       "2",
-      "18-8",
-      "14"
+      "21-8",
+      "16"
      ]
     },
     {
@@ -3841,15 +3841,41 @@
      "logo": "https://paokalendar.gr/crests/650b5739185c662d.jpg",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "5",
-      "3",
-      "15-13",
-      "13"
+      "4",
+      "15-16",
+      "14"
      ]
     },
     {
      "pos": 6,
+     "team": "ΕΟΣ",
+     "logo": "https://paokalendar.gr/crests/7cbdd29c28a19fa5.jpg",
+     "paok": false,
+     "cells": [
+      "9",
+      "4",
+      "5",
+      "14-19",
+      "13"
+     ]
+    },
+    {
+     "pos": 7,
+     "team": "ΑΕΝ ΠΑΝΟΡΑΜΑΤΟΣ",
+     "logo": "https://paokalendar.gr/crests/4365a4ed96c7e519.gif",
+     "paok": false,
+     "cells": [
+      "9",
+      "3",
+      "6",
+      "11-19",
+      "12"
+     ]
+    },
+    {
+     "pos": 8,
      "team": "ΠΑΝΕΛΛΗΝΙΟΣ",
      "logo": "https://paokalendar.gr/crests/671a667a21ed9b09.jpg",
      "paok": false,
@@ -3862,42 +3888,16 @@
      ]
     },
     {
-     "pos": 7,
-     "team": "ΑΕΝ ΠΑΝΟΡΑΜΑΤΟΣ",
-     "logo": "https://paokalendar.gr/crests/4365a4ed96c7e519.gif",
-     "paok": false,
-     "cells": [
-      "8",
-      "3",
-      "5",
-      "11-16",
-      "11"
-     ]
-    },
-    {
-     "pos": 8,
-     "team": "ΕΟΣ",
-     "logo": "https://paokalendar.gr/crests/7cbdd29c28a19fa5.jpg",
-     "paok": false,
-     "cells": [
-      "8",
-      "3",
-      "5",
-      "11-17",
-      "11"
-     ]
-    },
-    {
      "pos": 9,
      "team": "ΑΠΣ ΑΙΑΣ",
      "logo": "https://paokalendar.gr/crests/217de571443cb8c2.gif",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "3",
-      "5",
-      "11-17",
-      "11"
+      "6",
+      "11-20",
+      "12"
      ]
     },
     {
@@ -3906,11 +3906,11 @@
      "logo": "https://paokalendar.gr/crests/13dcd700c3951554.gif",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "1",
-      "7",
-      "4-21",
-      "9"
+      "8",
+      "6-24",
+      "10"
      ]
     },
     {
@@ -3919,11 +3919,11 @@
      "logo": "https://paokalendar.gr/crests/0922c8c42a5bd55a.gif",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "0",
-      "8",
-      "0-24",
-      "8"
+      "9",
+      "0-27",
+      "9"
      ]
     }
    ]

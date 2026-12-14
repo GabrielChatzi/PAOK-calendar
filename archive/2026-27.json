@@ -4704,20 +4704,34 @@
       },
       {
        "pos": 3,
-       "team": "ΙΩΝΙΚΟΣ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/5a/ionikos-logo-2026-5a6732d4.jpg",
-       "paok": false,
+       "team": "ΠΑΟΚ",
+       "logo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
+       "paok": true,
        "cells": [
-        "10",
+        "11",
         "8",
-        "0",
+        "1",
         "2",
-        "281-250",
-        "16"
+        "333-254",
+        "17"
        ]
       },
       {
        "pos": 4,
+       "team": "ΙΩΝΙΚΟΣ",
+       "logo": "https://www.handball.org.gr/media/yootheme/cache/5a/ionikos-logo-2026-5a6732d4.jpg",
+       "paok": false,
+       "cells": [
+        "11",
+        "8",
+        "0",
+        "3",
+        "301-276",
+        "16"
+       ]
+      },
+      {
+       "pos": 5,
        "team": "ΔΙΟΜΗΔΗΣ ΑΡΓΟΥΣ",
        "logo": "https://www.handball.org.gr/media/yootheme/cache/d9/diomidis-01-d9660914.jpg",
        "paok": false,
@@ -4728,20 +4742,6 @@
         "4",
         "382-369",
         "16"
-       ]
-      },
-      {
-       "pos": 5,
-       "team": "ΠΑΟΚ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-       "paok": true,
-       "cells": [
-        "10",
-        "7",
-        "1",
-        "2",
-        "307-234",
-        "15"
        ]
       },
       {
@@ -5937,7 +5937,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "6η αγωνιστική",
+     "round": "7η αγωνιστική",
      "score": "7-1",
      "url": "https://epssalas.gr/sport-event/24011/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2023/01/PNG-ΕΡΜΗΣ-ΖΩΓΡΑΦΟΥ-league-table.png"
@@ -5952,7 +5952,7 @@
      "away": "ΚΟΡΥΔΑΛΛΟΥ ΑΟΔ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "7η αγωνιστική",
+     "round": "8η αγωνιστική",
      "score": "7-3",
      "url": "https://epssalas.gr/sport-event/24023/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2020/10/PNG-ΚΟΡΥΔΑΛΛΟΣ2.png"
@@ -5967,7 +5967,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "8η αγωνιστική",
+     "round": "9η αγωνιστική",
      "score": "3-10",
      "url": "https://epssalas.gr/sport-event/24033/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2023/07/olympakos-salaminas.png"
@@ -5982,7 +5982,7 @@
      "away": "ΑΕΛ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "9η αγωνιστική",
+     "round": "10η αγωνιστική",
      "score": "6-3",
      "url": "https://epssalas.gr/sport-event/24043/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/09/PNG-ΑΕΛ.png"
@@ -5997,7 +5997,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "10η αγωνιστική",
+     "round": "11η αγωνιστική",
      "score": "5-8",
      "url": "https://epssalas.gr/sport-event/24053/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2023/07/doukas.png"
@@ -6012,7 +6012,7 @@
      "away": "ΠΥΡΓΟΣ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "11η αγωνιστική",
+     "round": "12η αγωνιστική",
      "score": "1-6",
      "url": "https://epssalas.gr/sport-event/24063/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2024/10/pyrgos.png"
@@ -6042,7 +6042,7 @@
      "away": "ΜΙΝΩΤΑΥΡΟΣ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "12η αγωνιστική",
+     "round": "13η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24073/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/01/PNG-ΜΙΝΩΤΑΥΡΟΣ-league-table.png"
     },
@@ -6115,7 +6115,7 @@
      "away": "ΤΡΑΧΩΝΕΣ ΑΛΙΜΟΥ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "14η αγωνιστική",
+     "round": "15η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24101/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/01/PNG-ΤΡΑΧΩΝΕΣ-1-league-table.png"
     },
@@ -6143,7 +6143,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "15η αγωνιστική",
+     "round": "16η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24115/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2023/07/athina-90-2.png"
     },
@@ -6157,7 +6157,7 @@
      "away": "ΠΑΝΑΘΗΝΑΪΚΟΣ ΑΟ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "16η αγωνιστική",
+     "round": "17η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24129/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/01/PNG-ΠΑΟ-ΣΑΛΑΣ-league-table.png"
     },
@@ -6171,7 +6171,7 @@
      "away": "ΕΡΜΗΣ ΖΩΓΡΑΦΟΥ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "17η αγωνιστική",
+     "round": "18η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24143/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/01/PNG-ΕΡΜΗΣ-ΖΩΓΡΑΦΟΥ-league-table.png"
     },
@@ -6185,7 +6185,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "18η αγωνιστική",
+     "round": "19η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24155/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2020/10/PNG-ΚΟΡΥΔΑΛΛΟΣ2.png"
     },
@@ -6199,7 +6199,7 @@
      "away": "ΣΑΛΑΜΙΝΑ ΓΣ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "19η αγωνιστική",
+     "round": "20η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24165/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/07/olympakos-salaminas.png"
     },
@@ -6213,7 +6213,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "20η αγωνιστική",
+     "round": "21η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24175/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2023/09/PNG-ΑΕΛ.png"
     },
@@ -6227,7 +6227,7 @@
      "away": "ΔΟΥΚΑ ΑΣΕ",
      "paokHome": true,
      "competition": "Futsal Super League",
-     "round": "21η αγωνιστική",
+     "round": "22η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24185/",
      "awayLogo": "https://epssalas.gr/wp-content/uploads/2023/07/doukas.png"
     },
@@ -6241,7 +6241,7 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
-     "round": "22η αγωνιστική",
+     "round": "23η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24195/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2024/10/pyrgos.png"
     }
@@ -11470,11 +11470,11 @@
        "logo": "",
        "paok": true,
        "cells": [
-        "8",
-        "8",
+        "9",
+        "9",
         "0",
-        "24-0",
-        "16"
+        "27-0",
+        "18"
        ]
       },
       {
@@ -11483,11 +11483,11 @@
        "logo": "https://paokalendar.gr/crests/74ba218c5b6fb9e6.gif",
        "paok": false,
        "cells": [
-        "9",
-        "7",
+        "10",
+        "8",
         "2",
-        "23-7",
-        "16"
+        "26-7",
+        "18"
        ]
       },
       {
@@ -11496,11 +11496,11 @@
        "logo": "https://paokalendar.gr/crests/157aab7aec347343.gif",
        "paok": false,
        "cells": [
-        "8",
-        "6",
+        "9",
+        "7",
         "2",
-        "19-6",
-        "14"
+        "22-6",
+        "16"
        ]
       },
       {
@@ -11509,11 +11509,11 @@
        "logo": "https://paokalendar.gr/crests/130b4d39e358485d.gif",
        "paok": false,
        "cells": [
-        "8",
-        "6",
+        "9",
+        "7",
         "2",
-        "18-8",
-        "14"
+        "21-8",
+        "16"
        ]
       },
       {
@@ -11522,15 +11522,41 @@
        "logo": "https://paokalendar.gr/crests/650b5739185c662d.jpg",
        "paok": false,
        "cells": [
-        "8",
+        "9",
         "5",
-        "3",
-        "15-13",
-        "13"
+        "4",
+        "15-16",
+        "14"
        ]
       },
       {
        "pos": 6,
+       "team": "ΕΟΣ",
+       "logo": "https://paokalendar.gr/crests/7cbdd29c28a19fa5.jpg",
+       "paok": false,
+       "cells": [
+        "9",
+        "4",
+        "5",
+        "14-19",
+        "13"
+       ]
+      },
+      {
+       "pos": 7,
+       "team": "ΑΕΝ ΠΑΝΟΡΑΜΑΤΟΣ",
+       "logo": "https://paokalendar.gr/crests/4365a4ed96c7e519.gif",
+       "paok": false,
+       "cells": [
+        "9",
+        "3",
+        "6",
+        "11-19",
+        "12"
+       ]
+      },
+      {
+       "pos": 8,
        "team": "ΠΑΝΕΛΛΗΝΙΟΣ",
        "logo": "https://paokalendar.gr/crests/671a667a21ed9b09.jpg",
        "paok": false,
@@ -11543,42 +11569,16 @@
        ]
       },
       {
-       "pos": 7,
-       "team": "ΑΕΝ ΠΑΝΟΡΑΜΑΤΟΣ",
-       "logo": "https://paokalendar.gr/crests/4365a4ed96c7e519.gif",
-       "paok": false,
-       "cells": [
-        "8",
-        "3",
-        "5",
-        "11-16",
-        "11"
-       ]
-      },
-      {
-       "pos": 8,
-       "team": "ΕΟΣ",
-       "logo": "https://paokalendar.gr/crests/7cbdd29c28a19fa5.jpg",
-       "paok": false,
-       "cells": [
-        "8",
-        "3",
-        "5",
-        "11-17",
-        "11"
-       ]
-      },
-      {
        "pos": 9,
        "team": "ΑΠΣ ΑΙΑΣ",
        "logo": "https://paokalendar.gr/crests/217de571443cb8c2.gif",
        "paok": false,
        "cells": [
-        "8",
+        "9",
         "3",
-        "5",
-        "11-17",
-        "11"
+        "6",
+        "11-20",
+        "12"
        ]
       },
       {
@@ -11587,11 +11587,11 @@
        "logo": "https://paokalendar.gr/crests/13dcd700c3951554.gif",
        "paok": false,
        "cells": [
-        "8",
+        "9",
         "1",
-        "7",
-        "4-21",
-        "9"
+        "8",
+        "6-24",
+        "10"
        ]
       },
       {
@@ -11600,11 +11600,11 @@
        "logo": "https://paokalendar.gr/crests/0922c8c42a5bd55a.gif",
        "paok": false,
        "cells": [
-        "8",
+        "9",
         "0",
-        "8",
-        "0-24",
-        "8"
+        "9",
+        "0-27",
+        "9"
        ]
       }
      ]
@@ -18443,5 +18443,5 @@
    ]
   }
  },
- "updated": "2026-12-14T14:04+02:00"
+ "updated": "2026-12-14T14:09+02:00"
 }

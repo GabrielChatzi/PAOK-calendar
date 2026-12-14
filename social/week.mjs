@@ -372,6 +372,28 @@ export function academyStories(matches, today, { names = { teams: {}, venues: {}
   return items;
 }
 
+// Τα stories των ακαδημιών μέσα στα κανονικά («Σήμερα παίζει», «Αποτελέσματα ημέρας»), ως επιπλέον κάρτες
+// στο τέλος. Μέρα χωρίς κανονικό αγώνα: το story των ακαδημιών μόνο του, με τον ίδιο τίτλο. Τα αποτελέσματα
+// ανεβαίνουν όταν έχουν τελειώσει και οι δύο (η πιο αργή ώρα).
+export function mergeStories(items, stories) {
+  const out = [...items];
+  for (const a of stories) {
+    const what = a.what === "academyToday" ? "today" : "dayResults";
+    const host = out.find((i) => i.type === "story" && i.what === what && i.day === a.day && !i.academy);
+    if (!host) {
+      out.push({ ...a, what, title: what === "today" ? "Σήμερα παίζει" : "Αποτελέσματα ημέρας" });
+      continue;
+    }
+    host.cards = [...host.cards, ...a.cards];
+    host.academyCards = a.cards.length;
+    if (what === "dayResults") {
+      if (a.time > host.time) host.time = a.time;
+      host.missing = [...(host.missing || []), ...(a.missing || [])];
+    }
+  }
+  return out;
+}
+
 export function academyPlan(matches, today, { names = { teams: {}, venues: {}, tv: {} } } = {}) {
   const from = addDays(today, -2), to = addDays(today, 6);
   const byDay = new Map();
@@ -800,7 +822,7 @@ export function weekGrid(main, acad, today, now, { names, prevItems = [], last =
   p.items = p.items.filter((i) => !(i.type === "post" && i.posted && i.what === "results" && !recent(i)));
   p.lead = lead;
   p.keepFrom = keepFrom;
-  p.items.push(...academyStories(acad, today, { names, mainDays: gameDays }));
+  p.items = mergeStories(p.items, academyStories(acad, today, { names, mainDays: gameDays }));
   for (const i of p.items) i.id = idOf(i);
   if (done?.length) {
     p.done = true;

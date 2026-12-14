@@ -171,6 +171,23 @@ test("Ακαδημίες: χωριστά stories «Σήμερα» και «Απ�
   assert.notEqual(t.cards[0].file, "akadimies-2026-11-21-football");   // όχι ίδιο αρχείο με το post
 });
 
+test("Ακαδημίες: τα stories τους μέσα στα κανονικά", async () => {
+  const { mergeStories } = await import("../social/week.mjs");
+  const items = [
+    { type: "story", what: "today", day: "2026-11-21", time: "09:00", cards: ["a"] },
+    { type: "story", what: "dayResults", day: "2026-11-21", time: "15:00", cards: ["b"], missing: [] },
+  ];
+  const out = mergeStories(items, [
+    { type: "story", what: "academyToday", academy: true, day: "2026-11-21", time: "09:10", cards: ["x", "y"] },
+    { type: "story", what: "academyDayResults", academy: true, day: "2026-11-21", time: "15:30", cards: ["z"], missing: ["Άρης – ΠΑΟΚ"] },
+    { type: "story", what: "academyToday", academy: true, day: "2026-11-25", time: "09:00", cards: ["w"] },
+  ]);
+  assert.equal(out.length, 3);
+  assert.deepEqual(out[0].cards, ["a", "x", "y"]);
+  assert.deepEqual([out[1].cards, out[1].time, out[1].missing], [["b", "z"], "15:30", ["Άρης – ΠΑΟΚ"]]);
+  assert.deepEqual([out[2].what, out[2].title, out[2].cards], ["today", "Σήμερα παίζει", ["w"]]);
+});
+
 test("Σκακιέρα: ακαδημίες μέσα στο carousel, τα αποτελέσματα πριν από δεύτερο πρόγραμμα στη σειρά", async () => {
   const { gridOrder, mergeAcademy } = await import("../social/week.mjs");
   const items = [

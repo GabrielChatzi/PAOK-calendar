@@ -457,7 +457,7 @@
      "start": "2026-12-23T19:00:00+02:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
-     "away": "ΑΕΛ-NOVIBET ΑΕ",
+     "away": "ΑΕΛ",
      "paokHome": true,
      "venue": "Τούμπα",
      "competition": "Κύπελλο Ελλάδας",
@@ -1010,7 +1010,7 @@
       },
       {
        "pos": 12,
-       "team": "ΑΕΛ-NOVIBET ΑΕ",
+       "team": "ΑΕΛ",
        "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/d1958b6eb65b4ef5d9eee7bf509a1ab1.jpg?itok=fnV8wvAM",
        "paok": false,
        "cells": [
@@ -4305,7 +4305,7 @@
      "section": "handball",
      "start": "2026-10-14T18:00:00+03:00",
      "timeKnown": true,
-     "home": "GMC ΔΡΑΜΑ 1986",
+     "home": "ΔΡΑΜΑ 1986",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Handball Premier",
@@ -4339,7 +4339,7 @@
      "start": "2026-10-21T15:00:00+03:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
-     "away": "ΑΡΗΣ ΝΙΚΑΙΑΣ OLYMPIC DIAGNOSTIC",
+     "away": "ΑΡΗΣ ΝΙΚΑΙΑΣ",
      "paokHome": true,
      "competition": "Handball Premier",
      "round": "7η Αγωνιστική",
@@ -4438,7 +4438,7 @@
      "start": "2026-12-02T17:00:00+02:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
-     "away": "ΟΛΥΜΠΙΑΚΟΣ ΟΜΙΛΟΣ ΞΥΝΗ",
+     "away": "ΟΛΥΜΠΙΑΚΟΣ",
      "paokHome": true,
      "competition": "Handball Premier",
      "round": "10η Αγωνιστική",
@@ -4470,7 +4470,7 @@
      "start": "2026-12-12T18:00:00+02:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
-     "away": "ΙΩΝΙΚΟΣ AUTOVALUE",
+     "away": "ΙΩΝΙΚΟΣ",
      "paokHome": true,
      "competition": "Handball Premier",
      "round": "1η Αγωνιστική",
@@ -4485,7 +4485,7 @@
      "section": "handball",
      "start": "2026-12-16T16:00:00+02:00",
      "timeKnown": true,
-     "home": "ΗΡΑΚΛΗΣ Ro Accessories",
+     "home": "ΗΡΑΚΛΗΣ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Κύπελλο Ελλάδας",
@@ -4515,7 +4515,7 @@
      "section": "handball",
      "start": "2027-02-10T18:00:00+02:00",
      "timeKnown": false,
-     "home": "ΙΩΝΙΚΟΣ AUTOVALUE",
+     "home": "ΙΩΝΙΚΟΣ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Handball Premier",
@@ -4576,7 +4576,7 @@
      "start": "2027-03-03T18:00:00+02:00",
      "timeKnown": false,
      "home": "ΠΑΟΚ",
-     "away": "GMC ΔΡΑΜΑ 1986",
+     "away": "ΔΡΑΜΑ 1986",
      "paokHome": true,
      "competition": "Handball Premier",
      "round": "17η Αγωνιστική",
@@ -4590,7 +4590,7 @@
      "section": "handball",
      "start": "2027-03-20T18:00:00+02:00",
      "timeKnown": false,
-     "home": "ΑΡΗΣ ΝΙΚΑΙΑΣ OLYMPIC DIAGNOSTIC",
+     "home": "ΑΡΗΣ ΝΙΚΑΙΑΣ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Handball Premier",
@@ -4635,7 +4635,7 @@
      "section": "handball",
      "start": "2027-04-17T18:00:00+03:00",
      "timeKnown": false,
-     "home": "ΟΛΥΜΠΙΑΚΟΣ ΟΜΙΛΟΣ ΞΥΝΗ",
+     "home": "ΟΛΥΜΠΙΑΚΟΣ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Handball Premier",
@@ -4675,7 +4675,7 @@
      "rows": [
       {
        "pos": 1,
-       "team": "ΟΛΥΜΠΙΑΚΟΣ ΟΜΙΛΟΣ ΞΥΝΗ",
+       "team": "ΟΛΥΜΠΙΑΚΟΣ",
        "logo": "https://www.handball.org.gr/media/yootheme/cache/39/OlympiacosSFP_800-3978538c.png",
        "paok": false,
        "cells": [
@@ -4703,7 +4703,7 @@
       },
       {
        "pos": 3,
-       "team": "ΙΩΝΙΚΟΣ AUTOVALUE",
+       "team": "ΙΩΝΙΚΟΣ",
        "logo": "https://www.handball.org.gr/media/yootheme/cache/5a/ionikos-logo-2026-5a6732d4.jpg",
        "paok": false,
        "cells": [
@@ -4745,7 +4745,7 @@
       },
       {
        "pos": 6,
-       "team": "GMC ΔΡΑΜΑ 1986",
+       "team": "ΔΡΑΜΑ 1986",
        "logo": "https://www.handball.org.gr/media/yootheme/cache/e6/drama-logo-2026-e6ffcb6b.jpg",
        "paok": false,
        "cells": [
@@ -4787,7 +4787,7 @@
       },
       {
        "pos": 9,
-       "team": "ΑΡΗΣ ΝΙΚΑΙΑΣ OLYMPIC DIAG",
+       "team": "ΑΡΗΣ ΝΙΚΑΙΑΣ",
        "logo": "https://www.handball.org.gr/media/yootheme/cache/cb/aris-nikaias-2026-cbde8756.jpg",
        "paok": false,
        "cells": [
@@ -5111,8 +5111,8 @@
       },
       {
        "pos": 5,
-       "team": "ΑSΤΕRΑS AKTOR",
-       "logo": "https://paokalendar.gr/crests/148daeb06fbce7ed.png",
+       "team": "ΑSΤΕRΑS",
+       "logo": "",
        "paok": false,
        "cells": [
         "7",
@@ -5376,7 +5376,7 @@
      "section": "football-women",
      "start": "2026-11-07T15:00:00+02:00",
      "timeKnown": true,
-     "home": "ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ WFC",
+     "home": "ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "venue": "ΔΗΜ.ΜΟΣΧΑΤΟΥ",
@@ -5574,7 +5574,7 @@
      "start": "2027-02-21T15:00:00+02:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
-     "away": "ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ WFC",
+     "away": "ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ",
      "paokHome": true,
      "venue": "Γήπεδο Νέων Επιβατών",
      "competition": "Α' Εθνική Κατηγορία Γυναικών",
@@ -5805,7 +5805,7 @@
       },
       {
        "pos": 10,
-       "team": "ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ WFC",
+       "team": "ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ",
        "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/d073e52756ee5f17232394ecaf0b0ec1.jpg?itok=nBEwX0il",
        "paok": false,
        "cells": [
@@ -6008,7 +6008,7 @@
      "start": "2026-11-29T18:00:00+02:00",
      "timeKnown": false,
      "home": "ΠΑΟΚ",
-     "away": "ΠΥΡΓΟΣ FUTSAL",
+     "away": "ΠΥΡΓΟΣ",
      "paokHome": true,
      "competition": "Futsal Super League",
      "round": "11η αγωνιστική",
@@ -6207,7 +6207,7 @@
      "section": "futsal",
      "start": "2027-02-21T18:00:00+02:00",
      "timeKnown": false,
-     "home": "ΠΥΡΓΟΣ FUTSAL",
+     "home": "ΠΥΡΓΟΣ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Futsal Super League",
@@ -6273,7 +6273,7 @@
       },
       {
        "pos": 4,
-       "team": "ΠΥΡΓΟΣ FUTSAL",
+       "team": "ΠΥΡΓΟΣ",
        "logo": "",
        "paok": false,
        "cells": [
@@ -7448,7 +7448,7 @@
      "section": "waterpolo",
      "start": "2026-09-26T17:00:00+03:00",
      "timeKnown": true,
-     "home": "ΝΟ ΧΙΟΥ ΑΥΡΑ",
+     "home": "ΝΟ ΧΙΟΥ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Water Polo League",
@@ -7715,7 +7715,7 @@
      "start": "2026-12-23T14:00:00+02:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
-     "away": "ΝΟ ΧΙΟΥ ΑΥΡΑ",
+     "away": "ΝΟ ΧΙΟΥ",
      "paokHome": true,
      "competition": "Water Polo League",
      "url": "https://waterpololeague.gr/fixture/paok-domus-ergo-no-xiu-aura-2026-12-23",
@@ -8018,7 +8018,7 @@
       },
       {
        "pos": 9,
-       "team": "ΝΟ ΧΙΟΥ ΑΥΡΑ",
+       "team": "ΝΟ ΧΙΟΥ",
        "logo": "https://koecdn.twic.pics/media/logo-1u6opn9-1757681672-ImWgfrk6.jpg",
        "paok": false,
        "cells": [
@@ -10354,7 +10354,7 @@
      "start": "2026-11-07T11:45:00+02:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
-     "away": "ΑΘΗΝΑΙΚΟΣ QUALCO",
+     "away": "ΑΘΗΝΑΙΚΟΣ",
      "paokHome": true,
      "venue": "PAOK Sports Arena",
      "competition": "Women's Basketball League 1",
@@ -10388,7 +10388,7 @@
      "start": "2026-11-29T13:00:00+02:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
-     "away": "ΠΑΝΣΕΡΡΑΙΚΟΣ FIBRAN",
+     "away": "ΠΑΝΣΕΡΡΑΙΚΟΣ",
      "paokHome": true,
      "venue": "PAOK Sports Arena",
      "competition": "Women's Basketball League 1",
@@ -10534,7 +10534,7 @@
      "section": "basketball-women",
      "start": "2027-01-30T17:00:00+02:00",
      "timeKnown": true,
-     "home": "ΑΘΗΝΑΙΚΟΣ QUALCO",
+     "home": "ΑΘΗΝΑΙΚΟΣ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "venue": "ΚΓ ΔΗΜΗΤΡΙΟΣ ΚΑΛΤΣΑΣ (ΕΡΓΑΝΗΣ)",
@@ -10566,7 +10566,7 @@
      "section": "basketball-women",
      "start": "2027-02-21T17:00:00+02:00",
      "timeKnown": true,
-     "home": "ΠΑΝΣΕΡΡΑΙΚΟΣ FIBRAN",
+     "home": "ΠΑΝΣΕΡΡΑΙΚΟΣ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "venue": "Δ.Α.Κ. ΚΟΙΛΑΔΑΣ",
@@ -10650,7 +10650,7 @@
       },
       {
        "pos": 2,
-       "team": "ΑΘΗΝΑΙΚΟΣ QUALCO",
+       "team": "ΑΘΗΝΑΙΚΟΣ",
        "logo": "https://apps.basket.gr/clubs/51/logo",
        "paok": false,
        "cells": [
@@ -10734,7 +10734,7 @@
       },
       {
        "pos": 9,
-       "team": "ΠΑΝΣΕΡΡΑΙΚΟΣ FIBRAN",
+       "team": "ΠΑΝΣΕΡΡΑΙΚΟΣ",
        "logo": "https://apps.basket.gr/clubs/82/logo",
        "paok": false,
        "cells": [
@@ -16797,7 +16797,7 @@
      "section": "volley",
      "start": "2026-11-09T19:30:00+02:00",
      "timeKnown": true,
-     "home": "Α.Ο.Καλαμάτα 80 Affidea",
+     "home": "Α.Ο.Καλαμάτα 80",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "venue": "Γυμναστήριο Καλαμάτας",
@@ -16867,7 +16867,7 @@
      "start": "2026-11-28T19:00:00+02:00",
      "timeKnown": true,
      "home": "ΠΑΟΚ",
-     "away": "Ολυμπιακός Σ.Φ.Π. ONEX",
+     "away": "Ολυμπιακός Σ.Φ.Π.",
      "paokHome": true,
      "venue": "PAOK Sports Arena",
      "competition": "Volley League",
@@ -16897,7 +16897,7 @@
      "section": "volley",
      "start": "2026-12-05T17:00:00+02:00",
      "timeKnown": true,
-     "home": "Φλοίσβος Members Paron",
+     "home": "Φλοίσβος",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "venue": "Γυμναστήριο «Σοφία Μπεφόν» Παλαιό Φάληρο",
@@ -16978,7 +16978,7 @@
      "section": "volley",
      "start": "2026-12-18T20:00:00+02:00",
      "timeKnown": true,
-     "home": "Πανιώνιος Betsson",
+     "home": "Πανιώνιος",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "venue": "Γυμναστήριο «Ανδρέας Βαρίκας», Νέα Σμύρνη",
@@ -17073,7 +17073,7 @@
      "start": "2027-01-23T18:00:00+02:00",
      "timeKnown": false,
      "home": "ΠΑΟΚ",
-     "away": "Α.Ο.Καλαμάτα 80 Affidea",
+     "away": "Α.Ο.Καλαμάτα 80",
      "paokHome": true,
      "venue": "PAOK Sports Arena",
      "competition": "Volley League",
@@ -17120,7 +17120,7 @@
      "section": "volley",
      "start": "2027-02-13T18:00:00+02:00",
      "timeKnown": false,
-     "home": "Ολυμπιακός Σ.Φ.Π. ONEX",
+     "home": "Ολυμπιακός Σ.Φ.Π.",
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "venue": "Γυμναστήριο «Μελίνα Μερκούρη» Ρέντη",
@@ -17137,7 +17137,7 @@
      "start": "2027-02-20T18:00:00+02:00",
      "timeKnown": false,
      "home": "ΠΑΟΚ",
-     "away": "Φλοίσβος Members Paron",
+     "away": "Φλοίσβος",
      "paokHome": true,
      "venue": "PAOK Sports Arena",
      "competition": "Volley League",
@@ -17169,7 +17169,7 @@
      "start": "2027-03-06T18:00:00+02:00",
      "timeKnown": false,
      "home": "ΠΑΟΚ",
-     "away": "Πανιώνιος Betsson",
+     "away": "Πανιώνιος",
      "paokHome": true,
      "venue": "PAOK Sports Arena",
      "competition": "Volley League",
@@ -17238,7 +17238,7 @@
       },
       {
        "pos": 2,
-       "team": "Ολυμπιακός Σ.Φ.Π. ONEX",
+       "team": "Ολυμπιακός Σ.Φ.Π.",
        "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl166625673654.gif",
        "paok": false,
        "cells": [
@@ -17251,7 +17251,7 @@
       },
       {
        "pos": 3,
-       "team": "Φλοίσβος Members Paron",
+       "team": "Φλοίσβος",
        "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1718776924122.gif",
        "paok": false,
        "cells": [
@@ -17264,7 +17264,7 @@
       },
       {
        "pos": 4,
-       "team": "Πανιώνιος Betsson",
+       "team": "Πανιώνιος",
        "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl17603494571792.gif",
        "paok": false,
        "cells": [
@@ -17342,7 +17342,7 @@
       },
       {
        "pos": 10,
-       "team": "Α.Ο.Καλαμάτα 80 Affidea",
+       "team": "Α.Ο.Καλαμάτα 80",
        "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl16909759871795.gif",
        "paok": false,
        "cells": [
@@ -18371,5 +18371,5 @@
    ]
   }
  },
- "updated": "2026-12-14T12:49+02:00"
+ "updated": "2026-12-14T12:57+02:00"
 }

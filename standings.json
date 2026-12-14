@@ -378,7 +378,7 @@
     },
     {
      "pos": 12,
-     "team": "ΑΕΛ-NOVIBET ΑΕ",
+     "team": "ΑΕΛ",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/d1958b6eb65b4ef5d9eee7bf509a1ab1.jpg?itok=fnV8wvAM",
      "paok": false,
      "cells": [
@@ -590,7 +590,7 @@
     },
     {
      "pos": 10,
-     "team": "ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ WFC",
+     "team": "ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/d073e52756ee5f17232394ecaf0b0ec1.jpg?itok=nBEwX0il",
      "paok": false,
      "cells": [
@@ -948,7 +948,7 @@
     },
     {
      "pos": 2,
-     "team": "ΑΘΗΝΑΙΚΟΣ QUALCO",
+     "team": "ΑΘΗΝΑΙΚΟΣ",
      "logo": "https://apps.basket.gr/clubs/51/logo",
      "paok": false,
      "cells": [
@@ -1032,7 +1032,7 @@
     },
     {
      "pos": 9,
-     "team": "ΠΑΝΣΕΡΡΑΙΚΟΣ FIBRAN",
+     "team": "ΠΑΝΣΕΡΡΑΙΚΟΣ",
      "logo": "https://apps.basket.gr/clubs/82/logo",
      "paok": false,
      "cells": [
@@ -1108,7 +1108,7 @@
     },
     {
      "pos": 2,
-     "team": "Ολυμπιακός Σ.Φ.Π. ONEX",
+     "team": "Ολυμπιακός Σ.Φ.Π.",
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl166625673654.gif",
      "paok": false,
      "cells": [
@@ -1121,7 +1121,7 @@
     },
     {
      "pos": 3,
-     "team": "Φλοίσβος Members Paron",
+     "team": "Φλοίσβος",
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1718776924122.gif",
      "paok": false,
      "cells": [
@@ -1134,7 +1134,7 @@
     },
     {
      "pos": 4,
-     "team": "Πανιώνιος Betsson",
+     "team": "Πανιώνιος",
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl17603494571792.gif",
      "paok": false,
      "cells": [
@@ -1212,7 +1212,7 @@
     },
     {
      "pos": 10,
-     "team": "Α.Ο.Καλαμάτα 80 Affidea",
+     "team": "Α.Ο.Καλαμάτα 80",
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl16909759871795.gif",
      "paok": false,
      "cells": [
@@ -1438,7 +1438,7 @@
    "rows": [
     {
      "pos": 1,
-     "team": "ΟΛΥΜΠΙΑΚΟΣ ΟΜΙΛΟΣ ΞΥΝΗ",
+     "team": "ΟΛΥΜΠΙΑΚΟΣ",
      "logo": "https://www.handball.org.gr/media/yootheme/cache/39/OlympiacosSFP_800-3978538c.png",
      "paok": false,
      "cells": [
@@ -1466,7 +1466,7 @@
     },
     {
      "pos": 3,
-     "team": "ΙΩΝΙΚΟΣ AUTOVALUE",
+     "team": "ΙΩΝΙΚΟΣ",
      "logo": "https://www.handball.org.gr/media/yootheme/cache/5a/ionikos-logo-2026-5a6732d4.jpg",
      "paok": false,
      "cells": [
@@ -1508,7 +1508,7 @@
     },
     {
      "pos": 6,
-     "team": "GMC ΔΡΑΜΑ 1986",
+     "team": "ΔΡΑΜΑ 1986",
      "logo": "https://www.handball.org.gr/media/yootheme/cache/e6/drama-logo-2026-e6ffcb6b.jpg",
      "paok": false,
      "cells": [
@@ -1550,7 +1550,7 @@
     },
     {
      "pos": 9,
-     "team": "ΑΡΗΣ ΝΙΚΑΙΑΣ OLYMPIC DIAG",
+     "team": "ΑΡΗΣ ΝΙΚΑΙΑΣ",
      "logo": "https://www.handball.org.gr/media/yootheme/cache/cb/aris-nikaias-2026-cbde8756.jpg",
      "paok": false,
      "cells": [
@@ -1890,7 +1890,7 @@
     },
     {
      "pos": 9,
-     "team": "ΝΟ ΧΙΟΥ ΑΥΡΑ",
+     "team": "ΝΟ ΧΙΟΥ",
      "logo": "https://koecdn.twic.pics/media/logo-1u6opn9-1757681672-ImWgfrk6.jpg",
      "paok": false,
      "cells": [
@@ -2271,7 +2271,7 @@
     },
     {
      "pos": 4,
-     "team": "ΠΥΡΓΟΣ FUTSAL",
+     "team": "ΠΥΡΓΟΣ",
      "logo": "",
      "paok": false,
      "cells": [
@@ -3133,8 +3133,8 @@
     },
     {
      "pos": 5,
-     "team": "ΑSΤΕRΑS AKTOR",
-     "logo": "https://paokalendar.gr/crests/148daeb06fbce7ed.png",
+     "team": "ΑSΤΕRΑS",
+     "logo": "",
      "paok": false,
      "cells": [
       "7",

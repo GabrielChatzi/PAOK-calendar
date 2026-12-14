@@ -26,73 +26,73 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:volley-2026-27-a3b82a15fd67@paok-calendar
-DTSTAMP:20261209T183112Z
+DTSTAMP:20261214T105300Z
 DTSTART;TZID=Europe/Athens:20261024T170000
 DTEND;TZID=Europe/Athens:20261024T190000
-SUMMARY:🏐 Ο.Φ.Η. 3-0 ΠΑΟΚ
+SUMMARY:🏐 Ο.Φ.Η. 3-0 ΠΑΟΚ MATECO
 LOCATION:Γυμναστήριο Βαρδινογιάννειο Αθλητι
  κό Κέντρο
 DESCRIPTION:Volley League – 1η αγωνιστική\nΤελικό σκο
- ρ: Ο.Φ.Η. 3-0 ΠΑΟΚ
+ ρ: Ο.Φ.Η. 3-0 ΠΑΟΚ MATECO
 URL:https://www.volleyleague.gr/index.php/season/2026-27/regular-season-res
  ults-statistics
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-2026-27-1d3233390ed2@paok-calendar
-DTSTAMP:20261209T183112Z
+DTSTAMP:20261214T105300Z
 DTSTART;TZID=Europe/Athens:20261109T193000
 DTEND;TZID=Europe/Athens:20261109T213000
-SUMMARY:🏐 Α.Ο.Καλαμάτα 80 Affidea 1-3 ΠΑΟΚ
+SUMMARY:🏐 Α.Ο.Καλαμάτα 80 1-3 ΠΑΟΚ MATECO
 LOCATION:Γυμναστήριο Καλαμάτας
 DESCRIPTION:Volley League – 3η αγωνιστική\nΤελικό σκο
- ρ: Α.Ο.Καλαμάτα 80 Affidea 1-3 ΠΑΟΚ
+ ρ: Α.Ο.Καλαμάτα 80 1-3 ΠΑΟΚ MATECO
 URL:https://www.volleyleague.gr/index.php/season/2026-27/regular-season-res
  ults-statistics
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-2026-27-2ba71508738b@paok-calendar
-DTSTAMP:20261209T183112Z
+DTSTAMP:20261214T105300Z
 DTSTART;TZID=Europe/Athens:20261121T160000
 DTEND;TZID=Europe/Athens:20261121T180000
-SUMMARY:🏐 Ν.Ο.Π.Ε. Ρεθύμνου 3-1 ΠΑΟΚ
+SUMMARY:🏐 Ν.Ο.Π.Ε. Ρεθύμνου 3-1 ΠΑΟΚ MATECO
 LOCATION:Γυμναστήριο «Μελίνα Μερκούρη» Ρέθυ
  μνο
 DESCRIPTION:Volley League – 5η αγωνιστική\nΤελικό σκο
- ρ: Ν.Ο.Π.Ε. Ρεθύμνου 3-1 ΠΑΟΚ
+ ρ: Ν.Ο.Π.Ε. Ρεθύμνου 3-1 ΠΑΟΚ MATECO
 URL:https://www.volleyleague.gr/index.php/season/2026-27/regular-season-res
  ults-statistics
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-2026-27-88309016e843@paok-calendar
-DTSTAMP:20261209T183112Z
+DTSTAMP:20261214T105300Z
 DTSTART;TZID=Europe/Athens:20261205T170000
 DTEND;TZID=Europe/Athens:20261205T190000
-SUMMARY:🏐 Φλοίσβος Members Paron 3-1 ΠΑΟΚ
+SUMMARY:🏐 Φλοίσβος 3-1 ΠΑΟΚ MATECO
 LOCATION:Γυμναστήριο «Σοφία Μπεφόν» Παλαιό Φ
  άληρο
 DESCRIPTION:Volley League – 7η αγωνιστική\nΤελικό σκο
- ρ: Φλοίσβος Members Paron 3-1 ΠΑΟΚ
+ ρ: Φλοίσβος 3-1 ΠΑΟΚ MATECO
 URL:https://www.volleyleague.gr/index.php/season/2026-27/regular-season-res
  ults-statistics
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-cev-87546@paok-calendar
-DTSTAMP:20261209T183112Z
+DTSTAMP:20261214T105300Z
 DTSTART;TZID=Europe/Athens:20261209T180000
 DTEND;TZID=Europe/Athens:20261209T200000
-SUMMARY:🏐 C.S. Arcada Galati 3-2 ΠΑΟΚ
+SUMMARY:🏐 C.S. Arcada Galati 3-2 ΠΑΟΚ MATECO
 LOCATION:Sports Hall Galati
 DESCRIPTION:CEV Cup – Φάση των 32\, 1ος αγώνας\nΤελικ
- ό σκορ: C.S. Arcada Galati 3-2 ΠΑΟΚ
+ ό σκορ: C.S. Arcada Galati 3-2 ΠΑΟΚ MATECO
 URL:https://www-old.cev.eu/Competition-Area/MatchPage.aspx?mID=87546&ID=194
  9
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-2026-27-f91eee2b5daf@paok-calendar
-DTSTAMP:20261209T183112Z
+DTSTAMP:20261214T105300Z
 DTSTART;TZID=Europe/Athens:20261218T200000
 DTEND;TZID=Europe/Athens:20261218T220000
-SUMMARY:🏐 Πανιώνιος Betsson – ΠΑΟΚ
+SUMMARY:🏐 Πανιώνιος – ΠΑΟΚ MATECO
 LOCATION:Γυμναστήριο «Ανδρέας Βαρίκας»\, Νέα 
  Σμύρνη
 DESCRIPTION:Volley League – 9η αγωνιστική
@@ -101,10 +101,10 @@ URL:https://www.volleyleague.gr/index.php/season/2026-27/regular-season-res
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-2026-27-0cebb561db2e@paok-calendar
-DTSTAMP:20261209T183112Z
+DTSTAMP:20261214T105300Z
 DTSTART;TZID=Europe/Athens:20261229T170000
 DTEND;TZID=Europe/Athens:20261229T190000
-SUMMARY:🏐 Α.Ο.Ν.Σ Μίλων – ΠΑΟΚ
+SUMMARY:🏐 Α.Ο.Ν.Σ Μίλων – ΠΑΟΚ MATECO
 LOCATION:Γυμναστήριο Μίλωνα «Κροίσος Πέρσης
  »\, Νέα Σμύρνη
 DESCRIPTION:Volley League – 10η αγωνιστική
@@ -113,11 +113,11 @@ URL:https://www.volleyleague.gr/index.php/season/2026-27/regular-season-res
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-2026-27-e4f5936ff170@paok-calendar
-DTSTAMP:20261209T183112Z
+DTSTAMP:20261214T105300Z
 DTSTART;TZID=Europe/Athens:20270117T180000
 DTEND;TZID=Europe/Athens:20270117T200000
-SUMMARY:🏐 Α.Ο.Π.Κηφισιάς – ΠΑΟΚ (ώρα αναμένε
- ται)
+SUMMARY:🏐 Α.Ο.Π.Κηφισιάς – ΠΑΟΚ MATECO (ώρα αναμ
+ ένεται)
 LOCATION:Γυμναστήριο «Ζηρίνειο» Κηφισιάς
 DESCRIPTION:Volley League – 13η αγωνιστική\nΗ ώρα δεν 
  έχει οριστεί ακόμα (προσωρινά 18:00). Θα ενη
@@ -127,10 +127,11 @@ URL:https://www.volleyleague.gr/index.php/season/2026-27/regular-season-res
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-2026-27-7fa852a0a814@paok-calendar
-DTSTAMP:20261209T183112Z
+DTSTAMP:20261214T105300Z
 DTSTART;TZID=Europe/Athens:20270131T180000
 DTEND;TZID=Europe/Athens:20270131T200000
-SUMMARY:🏐 Α.Σ. Άρης – ΠΑΟΚ (ώρα αναμένεται)
+SUMMARY:🏐 Α.Σ. Άρης – ΠΑΟΚ MATECO (ώρα αναμένετα
+ ι)
 LOCATION:Γυμναστήριο Ε.Γ.Μίκρας
 DESCRIPTION:Volley League – 15η αγωνιστική\nΗ ώρα δεν 
  έχει οριστεί ακόμα (προσωρινά 18:00). Θα ενη
@@ -140,11 +141,11 @@ URL:https://www.volleyleague.gr/index.php/season/2026-27/regular-season-res
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-2026-27-2cb890cd3467@paok-calendar
-DTSTAMP:20261209T183112Z
+DTSTAMP:20261214T105300Z
 DTSTART;TZID=Europe/Athens:20270213T180000
 DTEND;TZID=Europe/Athens:20270213T200000
-SUMMARY:🏐 Ολυμπιακός Σ.Φ.Π. ONEX – ΠΑΟΚ (ώρα αν
- αμένεται)
+SUMMARY:🏐 Ολυμπιακός Σ.Φ.Π. – ΠΑΟΚ MATECO (ώρα α
+ ναμένεται)
 LOCATION:Γυμναστήριο «Μελίνα Μερκούρη» Ρέντ
  η
 DESCRIPTION:Volley League – 17η αγωνιστική\nΗ ώρα δεν 
@@ -155,11 +156,11 @@ URL:https://www.volleyleague.gr/index.php/season/2026-27/regular-season-res
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-2026-27-5743f2f35a95@paok-calendar
-DTSTAMP:20261209T183112Z
+DTSTAMP:20261214T105300Z
 DTSTART;TZID=Europe/Athens:20270227T180000
 DTEND;TZID=Europe/Athens:20270227T200000
-SUMMARY:🏐 Παναθηναϊκός Α.Ο. – ΠΑΟΚ (ώρα αναμ
- ένεται)
+SUMMARY:🏐 Παναθηναϊκός Α.Ο. – ΠΑΟΚ MATECO (ώρα α
+ ναμένεται)
 LOCATION:Γυμναστήριο Μετς
 DESCRIPTION:Volley League – 19η αγωνιστική\nΗ ώρα δεν 
  έχει οριστεί ακόμα (προσωρινά 18:00). Θα ενη
@@ -169,11 +170,11 @@ URL:https://www.volleyleague.gr/index.php/season/2026-27/regular-season-res
 END:VEVENT
 BEGIN:VEVENT
 UID:volley-2026-27-f952687f0172@paok-calendar
-DTSTAMP:20261209T183112Z
+DTSTAMP:20261214T105300Z
 DTSTART;TZID=Europe/Athens:20270327T180000
 DTEND;TZID=Europe/Athens:20270327T200000
-SUMMARY:🏐 Α.Ο.Φοίνικας Σύρου – ΠΑΟΚ (ώρα ανα
- μένεται)
+SUMMARY:🏐 Α.Ο.Φοίνικας Σύρου – ΠΑΟΚ MATECO (ώρα 
+ αναμένεται)
 LOCATION:Γυμναστήριο Ερμούπολης Σύρου «Δ.Βικ
  έλας»
 DESCRIPTION:Volley League – 22η αγωνιστική\nΗ ώρα δεν 

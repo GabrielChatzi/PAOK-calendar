@@ -450,6 +450,21 @@ class TV(unittest.TestCase):
         self.assertEqual((e[0]["section"], e[0]["channel"], e[0]["away"]), ("basketball", "Novasports Prime", "Ρόμα"))
 
 
+class SameGame(unittest.TestCase):
+    """Αγώνας που η ΑΣ ΠΑΟΚ έγραψε σε άλλη μέρα από την επίσημη πηγή δεν γίνεται δεύτερος αγώνας."""
+
+    def test_moved(self):
+        import club
+        m = b.Match(section="handball-women", uid="handball-women-oxe-34775", day=dt.date(2026, 12, 21),
+                    time=dt.time(17), home="ΠΑΟΚ", away="Ο.Φ. Ν. ΙΩΝΙΑΣ", paok_home=True,
+                    round="9η Αγωνιστική", competition="Α1 Γυναικών")
+        e = {"kind": "program", "home": "ΠΑΟΚ", "away": "ΟΦΝ Ιωνίας", "round": "9η αγωνιστική", "competition": "Α1"}
+        self.assertTrue(club.same_game(e, m))
+        self.assertFalse(club.same_game(dict(e, competition="Κύπελλο Ελλάδας", round=""), m))
+        self.assertFalse(club.same_game(dict(e, round="10η αγωνιστική"), m))
+        self.assertFalse(club.same_game(dict(e, away="ΑΕΚ"), m))
+
+
 class HandballLogos(unittest.TestCase):
     def test_greek_names_match_latin_slugs(self):
         logos = [(["DRAMA"], "drama.jpg"), (["GAS", "KILKIS"], "kilkis.jpg"), (["XANTH"], "xanth.jpg"),

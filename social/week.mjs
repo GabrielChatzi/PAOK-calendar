@@ -394,12 +394,18 @@ export function mergeStories(items, stories) {
   return out;
 }
 
+// Από αυτή την εβδομάδα οι ακαδημίες μπαίνουν και στο πρόγραμμα/αποτελέσματα της εβδομάδας (όχι μόνο του
+// Σαββατοκύριακου). Όχι νωρίτερα: το πρόγραμμα της 15/12 έχει ήδη ανέβει και νέες γραμμές θα έβγαζαν
+// «Αλλαγή προγράμματος».
+export const ACADEMY_MIDWEEK_FROM = "2026-12-22";
+
 export function academyPlan(matches, today, { names = { teams: {}, venues: {}, tv: {} } } = {}) {
   const from = addDays(today, -2), to = addDays(today, 6);
   const byDay = new Map();
   for (const m of matches) {
     const { day } = local(new Date(m.start));
-    if (blockKey(day).kind !== "weekend") continue;
+    const b = blockKey(day);
+    if (b.kind !== "weekend" && b.key < ACADEMY_MIDWEEK_FROM) continue;
     if (!byDay.has(day)) byDay.set(day, []);
     byDay.get(day).push(m);
   }

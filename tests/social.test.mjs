@@ -327,9 +327,10 @@ test("πανόραμα: 3+ κάρτες → πρώτη κάρτα και λεζ�
   assert.match(big.caption, /📅 Σάββατο 19\.12 · 2 αγώνες · ⚽🏀/);
   assert.doesNotMatch(big.caption, /με το/);
   assert.equal(big.games, undefined);
+  assert.match(big.cards[1].caption ?? "", /^$|⚪️⚫️/);
   const small = { type: "post", what: "schedule", block: "2026-12-18", day: "2026-12-18", cards: [{}], games };
   panorama(small, names);
   assert.equal(small.cards.length, 1);
   assert.match(small.caption, /🏀 Μπάσκετ Ανδρών: Μαρούσι – ΠΑΟΚ, Σάββατο 17:30/);
-  assert.match(small.caption, /👶 Ακαδημίες:\n🏀 Μπάσκετ Παίδες: ΠΑΟΚ – Άρης, Κυριακή 11:00/);
+  assert.match(small.caption, /👶 Υποδομές:\n🏀 Μπάσκετ Παίδες: ΠΑΟΚ – Άρης, Κυριακή 11:00/);
 });

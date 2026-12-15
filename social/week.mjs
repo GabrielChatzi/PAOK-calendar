@@ -331,7 +331,7 @@ function academyCards(kind, days, byDay, pick, names, tag = "") {
     for (let i = 0; i < rows.length; i += MAX_PER_CARD) chunks.push(rows.slice(i, i + MAX_PER_CARD));
     chunks.forEach((ch, i) => {
       const ds = [...new Set(ch.map((x) => x.day))];
-      out.push({ kind, academy: true, kick: kind === "results" ? "ΑΚΑΔΗΜΙΕΣ · ΑΠΟΤΕΛΕΣΜΑΤΑ" : "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ",
+      out.push({ kind, academy: true, sport, kick: kind === "results" ? "ΑΚΑΔΗΜΙΕΣ · ΑΠΟΤΕΛΕΣΜΑΤΑ" : "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ",
         day: SPORT_NAME[sport] || sport, date: span(ds),
         file: `akadimies-${tag}${days[0]}-${sport}${chunks.length > 1 ? `-${i + 1}` : ""}`,
         sections: ds.map((d) => ({ day: DAYS[weekday(d)], date: ddmm(d), matches: ch.filter((x) => x.day === d).map((x) => x.r) })),
@@ -701,6 +701,29 @@ const SPORT_EMOJI = { football: "⚽", basketball: "🏀", volley: "🏐", handb
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const isAcad = (m, names) => !!names.sports?.[m.section];
 
+// Λεζάντα κάθε κάρτας, για το Facebook (εκεί κάθε φωτογραφία ενός post έχει τη δική της περιγραφή· στο
+// Instagram μένει μία λεζάντα για όλο το carousel).
+const LABEL_EMOJI = [[/^Ποδόσφαιρο/, "⚽"], [/^Μπάσκετ/, "🏀"], [/^Βόλεϊ/, "🏐"], [/^Χάντμπολ/, "🤾"], [/^Πόλο/, "🤽"], [/^Φούτσαλ/, "🥅"]];
+function cardCaption(c, results) {
+  const emo = (r) => c.sport ? SPORT_EMOJI[c.sport] || "" : (LABEL_EMOJI.find(([re]) => re.test(r.section)) || [, "▪️"])[1];
+  const line = (r) => {
+    const pair = results ? (r.home ? `ΠΑΟΚ ${r.us}-${r.them} ${r.opponent}` : `${r.opponent} ${r.them}-${r.us} ΠΑΟΚ`)
+      : r.home ? `ΠΑΟΚ – ${r.opponent}` : `${r.opponent} – ΠΑΟΚ`;
+    const mark = results ? ` ${r.us > r.them ? "✅" : r.us < r.them ? "❌" : "➖"}` : "";
+    const more = results ? "" : `${r.time ? `, ${r.time}` : ", ώρα αναμένεται"}${r.venue ? `, ${r.venue}` : ""}${r.tv ? ` (${r.tv})` : ""}`;
+    return `${emo(r)} ${r.section}: ${pair}${more}${mark}`;
+  };
+  const secs = (c.sections || [{ day: c.day, date: c.date, matches: c.matches }]).filter((x) => x.matches?.length);
+  if (!secs.length) return "";
+  const head = c.academy ? `Υποδομές · ${c.day} ${results ? "· αποτελέσματα " : ""}⚪️⚫️` :
+    secs.length > 1 ? `${results ? "Αποτελέσματα " : ""}${secs.map((x) => `${x.day} ${x.date}`).join(" · ")} ⚪️⚫️` :
+      `${results ? "Αποτελέσματα · " : ""}${c.day} ${c.date} ⚪️⚫️`;
+  const body = c.academy || secs.length > 1
+    ? secs.map((x) => [`📅 ${x.day} ${x.date}`, ...x.matches.map(line)].join("\n")).join("\n\n")
+    : secs[0].matches.map(line).join("\n");
+  return `${head}\n\n${body}\n\n${results ? "Όλα τα σκορ" : "Ώρες και ειδοποιήσεις"}: ${SITE}`;
+}
+
 function gameLine(m, names, results) {
   const r = row(m, names), t = local(new Date(m.start));
   const who = isAcad(m, names) ? `${SPORT_NAME[sportOf(m)] || ""} ${teamLabel(m, names)}`.trim() : r.section;
@@ -727,11 +750,11 @@ export function panorama(it, names) {
     `${kind === "weekend" ? "Το Σαββατοκύριακο" : "Η εβδομάδα"} του ΠΑΟΚ σε όλα τα τμήματα ⚪️⚫️`];
   if (results) {
     lines.push(main.length && acad.length
-      ? `Συνολικά ${recordText(tally(sorted, names))}:\n▪️ Ανδρών και Γυναικών: ${recordText(tally(main, names))}\n▪️ Ακαδημίες: ${recordText(tally(acad, names))}`
+      ? `Συνολικά ${recordText(tally(sorted, names))}:\n▪️ Πρώτες ομάδες: ${recordText(tally(main, names))}\n▪️ Υποδομές: ${recordText(tally(acad, names))}`
       : `${recordText(tally(sorted, names))}.`);
   } else if (big) {
     lines.push(`${plural(sorted.length, "αγώνας", "αγώνες")}${main.length && acad.length
-      ? `: ${main.length} Ανδρών και Γυναικών, ${acad.length} των ακαδημιών` : !main.length ? " των ακαδημιών" : ""}.`);
+      ? `: ${main.length} των πρώτων ομάδων, ${acad.length} των υποδομών` : !main.length ? " των υποδομών" : ""}.`);
   }
   lines.push("");
   const per = days.map((d) => ({ d, list: sorted.filter((m) => local(new Date(m.start)).day === d) }));
@@ -740,8 +763,8 @@ export function panorama(it, names) {
   const wl = (l) => { const t = tally(l, names); return `${t.w}-${t.l}${t.d ? `-${t.d}` : ""}`; };
   const splitOf = (list) => {
     const a = list.filter((m) => isAcad(m, names)), t = list.filter((m) => !isAcad(m, names));
-    if (results) return a.length && t.length ? `ομάδες ${wl(t)} · ακαδημίες ${wl(a)}` : a.length ? "ακαδημίες" : "";
-    return a.length && t.length ? `${plural(t.length, "ομάδα", "ομάδες")} · ${plural(a.length, "ακαδημία", "ακαδημίες")}` : a.length ? "ακαδημίες" : "";
+    if (results) return a.length && t.length ? `πρώτες ομάδες ${wl(t)} · υποδομές ${wl(a)}` : a.length ? "υποδομές" : "";
+    return a.length && t.length ? `${t.length} ${t.length === 1 ? "πρώτη ομάδα" : "πρώτες ομάδες"} · ${plural(a.length, "υποδομή", "υποδομές")}` : a.length ? "υποδομές" : "";
   };
   if (big) {
     for (const { d, list } of per) {
@@ -754,16 +777,17 @@ export function panorama(it, names) {
     for (const m of main) lines.push(gameLine(m, names, results));
     if (acad.length) {
       if (main.length) lines.push("");
-      lines.push("👶 Ακαδημίες:", ...acad.map((m) => gameLine(m, names, results)));
+      lines.push("👶 Υποδομές:", ...acad.map((m) => gameLine(m, names, results)));
     }
     lines.push("");
   }
   lines.push(results ? `Όλα τα σκορ και οι βαθμολογίες: ${SITE} (link στο bio)` :
     `Ώρες, κανάλια και ειδοποιήσεις για κάθε αγώνα: ${SITE} (link στο bio)`, "", TAGS);
   it.caption = lines.join("\n");
+  for (const c of it.cards || []) if (c.kind !== "overview") c.caption = cardCaption(c, results);
   if (!big) return;
   const file = `${it.block}-panorama${results ? "-apotelesmata" : ""}`;
-  it.cards.unshift({ kind: "overview", file, spec: {
+  it.cards.unshift({ kind: "overview", file, caption: it.caption, spec: {
     file, dark: !results, kick: results ? "ΑΠΟΤΕΛΕΣΜΑΤΑ" : "ΠΡΟΓΡΑΜΜΑ ΑΓΩΝΩΝ",
     title: kind === "weekend" ? "ΣΑΒΒΑΤΟΚΥΡΙΑΚΟ" : "ΕΒΔΟΜΑΔΑ", date: span(days),
     rows: per.map(({ d, list }) => {
@@ -777,7 +801,7 @@ export function panorama(it, names) {
           { extra: [home && `${home} εντός`, times.length && (times[0] === times.at(-1) ? times[0] : `${times[0]}–${times.at(-1)}`)].filter(Boolean).join(" · ") }) };
     }),
     swipe: `σύρε για ${results ? "όλα τα σκορ" : "όλο το πρόγραμμα"} · ${plural(it.cards.length, "κάρτα", "κάρτες")}`,
-    total: [plural(sorted.length, "αγώνας", "αγώνες"), main.length && acad.length ? `${acad.length} των ακαδημιών` : ""].filter(Boolean).join(" · "),
+    total: [plural(sorted.length, "αγώνας", "αγώνες"), main.length && acad.length ? `${acad.length} των υποδομών` : ""].filter(Boolean).join(" · "),
   } });
 }
 
@@ -832,6 +856,9 @@ export function readme(p) {
     // Το πάτημα ανοίγει σκέτη την εικόνα (raw), όπου στο iPhone κρατάς πατημένο → «Προσθήκη στις Φωτογραφίες».
     if (it.images?.length) lines.push(it.images.map((f) => `<a href="${RAW}/img/${f}"><img src="img/${f}" width="${it.type === "story" ? 160 : 216}"></a>`).join(" "), "");
     if (it.caption) lines.push("```", it.caption, "```", "");
+    // Facebook: κάθε φωτογραφία του post με τη δική της περιγραφή (η πρώτη = η λεζάντα του post).
+    if (it.captions?.some(Boolean)) lines.push("<details><summary>Facebook: περιγραφή ανά φωτογραφία</summary>", "",
+      ...it.captions.flatMap((c, i) => c && i ? [`**${i + 1}.** ${it.images[i]}`, "", "```", c, "```", ""] : []), "</details>", "");
   }
   return lines.join("\n");
 }
@@ -1024,6 +1051,7 @@ async function main() {
   let browser = null;
   for (const it of p.items) {
     it.images = [];
+    if (it.cards.some((c) => c.caption)) it.captions = [];
     for (const c of it.cards) {
       const kind = c.story ? "story" : "post";
       const spec = c.kind === "standings" || c.kind === "tvguide" || c.kind === "overview" ? c.spec : { day: c.day, date: c.date, file: c.file, matches: c.matches, ...(c.sections && { sections: c.sections }),
@@ -1050,6 +1078,7 @@ async function main() {
         if (keep) fs.writeFileSync(`${target}.hash`, hash);
       }
       it.images.push(name);
+      it.captions?.push(c.caption || "");
     }
     delete it.cards;
   }

@@ -10529,7 +10529,7 @@
      "uid": "basketball-women-wbl1-1aded62d3198",
      "nt": "4714450f60",
      "section": "basketball-women",
-     "start": "2026-12-19T12:30:00+02:00",
+     "start": "2026-12-19T16:30:00+02:00",
      "timeKnown": true,
      "home": "ΑΚ ΚΑΒΑΛΑΣ ΟΙ ΠΑΝΘΗΡΕΣ",
      "away": "ΠΑΟΚ",
@@ -15306,28 +15306,32 @@
      "nt": "1ceae980e2",
      "section": "volley-women",
      "start": "2026-12-19T18:00:00+02:00",
-     "timeKnown": false,
+     "timeKnown": true,
      "home": "Α.Σ. Άρης",
      "away": "ΠΑΟΚ",
      "paokHome": false,
+     "venue": "Mikra",
      "competition": "Volley League Γυναικών",
      "round": "11η Αγωνιστική",
-     "url": "https://www.paok24.com/as-paok/631200/to-programma-toy-paok-sti-volley-league-gynaikon/",
-     "homeLogo": "https://www.volleyleague.gr/media/bearleague/logos/bl13607973882903.gif"
+     "url": "https://eope-web.dataproject.com/MatchStatistics.aspx?mID=801&ID=19",
+     "homeLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_114.jpg",
+     "awayLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_118.jpg"
     },
     {
      "uid": "volley-women-manual-188ef4266f4e",
      "nt": "6952d3eff0",
      "section": "volley-women",
-     "start": "2026-12-23T17:30:00+02:00",
+     "start": "2026-12-23T16:45:00+02:00",
      "timeKnown": true,
      "home": "Α.Σ. Ελπίς",
      "away": "ΠΑΟΚ",
      "paokHome": false,
-     "venue": "Ι. Λεμονίδης",
+     "venue": "Ioannis Lemonidis Sports Hall",
      "competition": "Volley League Γυναικών",
      "round": "12η Αγωνιστική",
-     "homeLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_122.jpg"
+     "url": "https://eope-web.dataproject.com/MatchStatistics.aspx?mID=807&ID=19",
+     "homeLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_122.jpg",
+     "awayLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_118.jpg"
     },
     {
      "uid": "volley-women-manual-8bc8d6e028d3",
@@ -18519,5 +18523,5 @@
    ]
   }
  },
- "updated": "2026-12-15T12:05+02:00"
+ "updated": "2026-12-15T13:31+02:00"
 }

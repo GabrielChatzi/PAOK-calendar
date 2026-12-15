@@ -1,4 +1,9 @@
 {
+ "LASK": {
+  "at": "2026-12-15",
+  "source": "facebook",
+  "url": "https://graph.facebook.com/LASKTWE/picture?type=large&width=400&height=400"
+ },
  "_v": 5,
  "Άλιμος": {
   "at": "2026-11-30",

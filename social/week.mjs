@@ -313,7 +313,7 @@ const span = (ds) => ds.length < 2 ? ddmm(ds[0]) : ds[0].slice(5, 7) === ds.at(-
   ? `${ds[0].slice(8, 10)}–${ddmm(ds.at(-1))}` : `${ddmm(ds[0])}–${ddmm(ds.at(-1))}`;
 function teamLabel(m, names) {
   if (m.section === "football-b") return "Β' Ομάδα";
-  return (names.labels?.[m.section] || m.section).replace(/^(Ποδόσφαιρο|Μπάσκετ|Βόλεϊ) /, "");
+  return (names.labels?.[m.section] || m.section).replace(/^(Ποδόσφαιρο|Μπάσκετ|Βόλεϊ|Πόλο|Χάντμπολ) /, "");
 }
 
 // Μία κάρτα ανά άθλημα (ποδόσφαιρο, μπάσκετ, βόλεϊ) και από κάτω οι μέρες, για να μη μοιάζει με το
@@ -698,7 +698,6 @@ function scheduleCaption(b, all, byDay, names) {
 // ξεχωρίζει (15/12/2026). Ομάδες και ακαδημίες μαζί, όπως στο carousel.
 export const PANORAMA_FROM = 3;
 const SPORT_EMOJI = { football: "⚽", basketball: "🏀", volley: "🏐", handball: "🤾", waterpolo: "🤽", futsal: "🥅" };
-const SPORT_WORD = { football: "Ποδόσφαιρο", basketball: "Μπάσκετ", volley: "Βόλεϊ", handball: "Χάντμπολ", waterpolo: "Πόλο", futsal: "Σάλας" };
 const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
 const isAcad = (m, names) => !!names.sports?.[m.section];
 
@@ -737,10 +736,18 @@ export function panorama(it, names) {
   lines.push("");
   const per = days.map((d) => ({ d, list: sorted.filter((m) => local(new Date(m.start)).day === d) }));
   const sportsOf = (list) => [...new Set(list.map(sportOf))].sort((a, b) => (ACAD_SPORT[a] ?? 9) - (ACAD_SPORT[b] ?? 9));
+  // Ομάδες/ακαδημίες της μέρας: «5 ομάδες · 14 ακαδημίες» (πρόγραμμα), «ομάδες 2-1 · ακαδημίες 8-3» (αποτελέσματα).
+  const wl = (l) => { const t = tally(l, names); return `${t.w}-${t.l}${t.d ? `-${t.d}` : ""}`; };
+  const splitOf = (list) => {
+    const a = list.filter((m) => isAcad(m, names)), t = list.filter((m) => !isAcad(m, names));
+    if (results) return a.length && t.length ? `ομάδες ${wl(t)} · ακαδημίες ${wl(a)}` : a.length ? "ακαδημίες" : "";
+    return a.length && t.length ? `${plural(t.length, "ομάδα", "ομάδες")} · ${plural(a.length, "ακαδημία", "ακαδημίες")}` : a.length ? "ακαδημίες" : "";
+  };
   if (big) {
     for (const { d, list } of per) {
       const what = results ? recordText(tally(list, names)) : plural(list.length, "αγώνας", "αγώνες");
-      lines.push(`📅 ${DAYS[weekday(d)]} ${ddmm(d)} · ${what} · ${sportsOf(list).map((x) => SPORT_EMOJI[x] || "").join("")}`);
+      const sp = splitOf(list);
+      lines.push(`📅 ${DAYS[weekday(d)]} ${ddmm(d)} · ${what}${sp && !results ? ` (${sp.replace(" · ", ", ")})` : ""} · ${sportsOf(list).map((x) => SPORT_EMOJI[x] || "").join("")}`);
     }
     lines.push("", results ? "Κάθε μέρα αναλυτικά στο carousel 👉" : "Όλο το πρόγραμμα στο carousel 👉");
   } else {
@@ -759,9 +766,17 @@ export function panorama(it, names) {
   it.cards.unshift({ kind: "overview", file, spec: {
     file, dark: !results, kick: results ? "ΑΠΟΤΕΛΕΣΜΑΤΑ" : "ΠΡΟΓΡΑΜΜΑ ΑΓΩΝΩΝ",
     title: kind === "weekend" ? "ΣΑΒΒΑΤΟΚΥΡΙΑΚΟ" : "ΕΒΔΟΜΑΔΑ", date: span(days),
-    rows: per.map(({ d, list }) => ({ day: DAYS[weekday(d)], date: ddmm(d),
-      main: results ? recordText(tally(list, names)).replace(/ σε \d+ αγών(α|ες)$/, "") : plural(list.length, "αγώνας", "αγώνες"),
-      sub: sportsOf(list).map((x) => SPORT_WORD[x] || x).join(" · ") })),
+    rows: per.map(({ d, list }) => {
+      const times = list.filter((m) => m.timeKnown).map((m) => local(new Date(m.start)).time).sort();
+      const home = list.filter((m) => m.paokHome).length;
+      const res = (m) => { const r = row(m, names); return r.us > r.them ? "W" : r.us < r.them ? "L" : "D"; };
+      return { day: DAYS[weekday(d)], date: ddmm(d), sports: sportsOf(list),
+        main: results ? recordText(tally(list, names)).replace(/ σε \d+ αγών(α|ες)$/, "") : plural(list.length, "αγώνας", "αγώνες"),
+        split: splitOf(list),
+        ...(results ? { dots: list.map(res).join("") } :
+          { extra: [home && `${home} εντός`, times.length && (times[0] === times.at(-1) ? times[0] : `${times[0]}–${times.at(-1)}`)].filter(Boolean).join(" · ") }) };
+    }),
+    swipe: `σύρε για ${results ? "όλα τα σκορ" : "όλο το πρόγραμμα"} · ${plural(it.cards.length, "κάρτα", "κάρτες")}`,
     total: [plural(sorted.length, "αγώνας", "αγώνες"), main.length && acad.length ? `${acad.length} των ακαδημιών` : ""].filter(Boolean).join(" · "),
   } });
 }

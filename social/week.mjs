@@ -334,7 +334,7 @@ function academyCards(kind, days, byDay, pick, names, tag = "") {
     for (let i = 0; i < rows.length; i += per) chunks.push(rows.slice(i, i + per));
     chunks.forEach((ch, i) => {
       const ds = [...new Set(ch.map((x) => x.day))];
-      out.push({ kind, academy: true, sport, kick: kind === "results" ? "ΑΚΑΔΗΜΙΕΣ · ΑΠΟΤΕΛΕΣΜΑΤΑ" : "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ",
+      out.push({ kind, academy: true, sport, kick: kind === "results" ? "ΥΠΟΔΟΜΕΣ · ΑΠΟΤΕΛΕΣΜΑΤΑ" : "ΥΠΟΔΟΜΕΣ · ΠΡΟΓΡΑΜΜΑ",
         day: SPORT_NAME[sport] || sport, date: span(ds),
         file: `akadimies-${tag}${days[0]}-${sport}${chunks.length > 1 ? `-${i + 1}` : ""}`,
         sections: ds.map((d) => ({ day: DAYS[weekday(d)], date: ddmm(d), matches: ch.filter((x) => x.day === d).map((x) => x.r) })),
@@ -362,13 +362,13 @@ export function academyStories(matches, today, { names = { teams: {}, venues: {}
     const starts = list.map((m) => minutes(local(new Date(m.start)).time));
     const base = Math.min(...starts) < 10 * 60 ? "08:00" : "09:00";
     items.push({ type: "story", what: "academyToday", academy: true, day, time: mainDays.has(day) ? hhmm(minutes(base) + 10) : base,
-      title: "Σήμερα παίζουν οι ακαδημίες",
+      title: "Σήμερα παίζουν οι υποδομές",
       cards: academyCards("fixtures", [day], byDay, (l) => l, names, "story-").map((c) => ({ ...c, story: true })),
       note: `Sticker «Σύνδεσμος» → ${SITE}` });
     const end = Math.max(...list.map((m) => minutes(local(new Date(m.start)).time) + (DURATION[sportOf(m)] || 110)));
     const done = list.filter((m) => /^\d+-\d+$/.test(m.score || ""));
     items.push({ type: "story", what: "academyDayResults", academy: true, day, time: hhmm(Math.min(roundUp(end + 20), 23 * 60 + 59)),
-      title: "Αποτελέσματα ημέρας ακαδημιών",
+      title: "Αποτελέσματα ημέρας υποδομών",
       cards: done.length ? academyCards("results", [day], byDay, (l) => l.filter((m) => done.includes(m)), names, "story-")
         .map((c) => ({ ...c, story: true })) : [],
       missing: list.filter((m) => !done.includes(m)).map((m) => `${m.home} – ${m.away}`) });
@@ -435,7 +435,7 @@ export function academyPlan(matches, today, { names = { teams: {}, venues: {}, t
       items.push({ type: "post", what: "academySchedule", block: key, track: `academy-${key}`, day: pday, time: "09:00",
         ...(posted && { posted: true }),
         first: all.map((m) => m.start).sort()[0],
-        title: "Πρόγραμμα ακαδημιών", cards: cards("fixtures", days, (l) => l),
+        title: "Πρόγραμμα υποδομών", cards: cards("fixtures", days, (l) => l),
         until: all.map((m) => m.start).sort().at(-1), lines: all.map((m) => matchLine(m, names)),
         caption: academyCaption("schedule", all), games: all });
     }
@@ -443,7 +443,7 @@ export function academyPlan(matches, today, { names = { teams: {}, venues: {}, t
     const [rday, rtime] = endMin <= RESULTS_SAME_DAY ? [last, hhmm(roundUp(endMin + 30))] : [addDays(last, 1), "08:30"];
     if (rday >= from && rday <= to) {
       const done = all.filter((m) => /^\d+-\d+$/.test(m.score || ""));
-      items.push({ type: "post", what: "academyResults", block: key, day: rday, time: rtime, title: "Αποτελέσματα ακαδημιών",
+      items.push({ type: "post", what: "academyResults", block: key, day: rday, time: rtime, title: "Αποτελέσματα υποδομών",
         ends: `${last}T${hhmm(Math.min(endMin, 23 * 60 + 59))}`,
         cards: cards("results", days, (l) => l.filter((m) => done.includes(m))),
         caption: done.length ? academyCaption("results", done, names) : "", record: tally(done, names), games: done,
@@ -469,7 +469,7 @@ export function mergeAcademy(items, acad) {
     if (what === "schedule") {
       host.lines = [...(host.lines || []), ...a.lines];
       host.until = [host.until, a.until].sort().at(-1);
-      host.caption = host.caption.replace(/\n\n(Ώρες)/, `\nΣτο carousel και οι ${a.lines.length} αγώνες των ακαδημιών 👶⚪️⚫️\n\n$1`);
+      host.caption = host.caption.replace(/\n\n(Ώρες)/, `\nΣτο carousel και οι ${a.lines.length} αγώνες των υποδομών 👶⚪️⚫️\n\n$1`);
     } else {
       host.ends = [host.ends, a.ends].sort().at(-1);
       // Συνολικό απολογισμό (ομάδες + ακαδημίες) και από κάτω χωριστά.
@@ -478,7 +478,7 @@ export function mergeAcademy(items, acad) {
         host.caption = host.caption.replace(/^(.*)\n.*\n\n(Όλα τα σκορ)/,
           `$1\nΣυνολικά ${recordText(sum)}:\n▪️ Ανδρών και Γυναικών: ${recordText(host.record)}\n▪️ Ακαδημίες: ${recordText(a.record)}\n` +
           `Μπράβο σε όλα τα παιδιά! 👏\n\n$2`);
-      } else if (a.cards.length) host.caption = (host.caption || a.caption).replace(/\n\n(Όλα τα σκορ)/, "\nΣτο carousel και τα αποτελέσματα των ακαδημιών 👏\n\n$1");
+      } else if (a.cards.length) host.caption = (host.caption || a.caption).replace(/\n\n(Όλα τα σκορ)/, "\nΣτο carousel και τα αποτελέσματα των υποδομών 👏\n\n$1");
       if (a.missing?.length) host.note = `Ακαδημίες χωρίς σκορ ακόμα: ${a.missing.length}`;
     }
   }
@@ -675,7 +675,7 @@ function academyCaption(what, list, names) {
   }
   const rows = list.map((m) => row(m, names));
   const w = rows.filter((r) => r.us > r.them).length;
-  return `Τα αποτελέσματα των ακαδημιών ⚪️⚫️\n${w} ${w === 1 ? "νίκη" : "νίκες"} σε ${n} ${n === 1 ? "αγώνα" : "αγώνες"}. ` +
+  return `Τα αποτελέσματα των υποδομών ⚪️⚫️\n${w} ${w === 1 ? "νίκη" : "νίκες"} σε ${n} ${n === 1 ? "αγώνα" : "αγώνες"}. ` +
     `Μπράβο σε όλα τα παιδιά! 👏${tail}`;
 }
 

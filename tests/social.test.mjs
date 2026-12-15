@@ -132,7 +132,7 @@ test("Ακαδημίες: πρόγραμμα Σάββατο 09:00, αποτελ�
   assert.equal(s.day, "2026-11-21"); assert.equal(s.time, "09:00");
   // Μία κάρτα ανά άθλημα (ποδόσφαιρο πρώτα), με τις μέρες από κάτω.
   assert.deepEqual(s.cards.map((c) => c.file), ["akadimies-2026-11-21-football", "akadimies-2026-11-21-basketball"]);
-  assert.equal(s.cards[0].kick, "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ");
+  assert.equal(s.cards[0].kick, "ΥΠΟΔΟΜΕΣ · ΠΡΟΓΡΑΜΜΑ");
   assert.equal(s.cards[0].academy, true);
   assert.deepEqual([s.cards[0].day, s.cards[0].date], ["Ποδόσφαιρο", "21–23.11"]);
   assert.deepEqual(s.cards[0].sections.map((x) => [x.day, x.date, x.matches.map((r) => r.section)]),
@@ -162,7 +162,7 @@ test("Ακαδημίες: χωριστά stories «Σήμερα» και «Απ�
   const t = get("academyToday", "2026-11-21");
   assert.equal(t.type, "story"); assert.equal(t.time, "09:10");   // 10' μετά το «Σήμερα παίζει»
   assert.deepEqual(t.cards.map((c) => [c.day, c.date, c.story, c.kick]),
-    [["Ποδόσφαιρο", "21.11", true, "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ"], ["Μπάσκετ", "21.11", true, "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ"]]);
+    [["Ποδόσφαιρο", "21.11", true, "ΥΠΟΔΟΜΕΣ · ΠΡΟΓΡΑΜΜΑ"], ["Μπάσκετ", "21.11", true, "ΥΠΟΔΟΜΕΣ · ΠΡΟΓΡΑΜΜΑ"]]);
   const r = get("academyDayResults", "2026-11-21");
   assert.equal(r.time, "15:30");   // ο τελευταίος (13:00 + 115') + 20', στη μισή ώρα
   assert.deepEqual(r.cards.map((c) => c.day), ["Μπάσκετ"]);   // μόνο όσα έχουν σκορ
@@ -203,7 +203,7 @@ test("Σκακιέρα: ακαδημίες μέσα στο carousel, τα απο
   const [s, r] = out;
   assert.deepEqual(s.cards, [1, 3, 4]);                    // κανονικό εξώφυλλο, μετά οι ακαδημίες
   assert.equal(s.until, "2026-11-23T15:00");
-  assert.match(s.caption, /οι 2 αγώνες των ακαδημιών/);
+  assert.match(s.caption, /οι 2 αγώνες των υποδομών/);
   assert.equal(`${r.day} ${r.time} ${r.grid}`, "2026-11-20 21:00 ⬜");   // αποτελέσματα πρώτα
   assert.equal(`${s.day} ${s.time} ${s.grid}`, "2026-11-20 21:30 ⬛");
   assert.equal(s.after, "2026-11-20-2100-results");

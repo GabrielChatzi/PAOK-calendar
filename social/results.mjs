@@ -101,7 +101,7 @@ ${acad ? `.date{top:${top + 84 + Math.round(Math.min(330, 330 * 7.4 / [...spec.d
 .foot{position:absolute;bottom:${story ? 210 : 44}px;left:0;right:0;text-align:center;font-weight:800;font-size:50px;letter-spacing:-1px;line-height:1}
 .foot em{font-style:normal;color:#77756f}
 </style></head><body><div class="st"></div><div class="glow"></div>
-${acad ? `<div class="frame"></div><div class="head"><div class="kick ak"><span class="pill">ΑΚΑΔΗΜΙΕΣ</span>${String(spec.kick || "").replace(/^ΑΚΑΔΗΜΙΕΣ\s*·\s*/, "")}</div><div class="day">${UP(spec.day)}</div><div class="date">${spec.date}</div></div>
+${acad ? `<div class="frame"></div><div class="head"><div class="kick ak"><span class="pill">ΥΠΟΔΟΜΕΣ</span>${String(spec.kick || "").replace(/^(ΑΚΑΔΗΜΙΕΣ|ΥΠΟΔΟΜΕΣ)\s*·\s*/, "")}</div><div class="day">${UP(spec.day)}</div><div class="date">${spec.date}</div></div>
 <div class="mid"><div class="list">${spec.sections.map((x, i) => `<div class="dh"><i></i><span><b>${UP(x.day)}</b> ${x.date}</span><i></i></div>` + rows[i].join("")).join("")}</div></div>` :
 secs ? `<div class="ktop kick">${spec.kick || "ΑΠΟΤΕΛΕΣΜΑΤΑ"}</div><div class="secs">${secs.map((x, i) => `<div class="sec"><div class="head"><div class="day">${UP(x.day)}</div><div class="date">${x.date}</div></div>` +
   `<div class="list">${rows[i].join("")}</div></div>`).join("")}</div>` :

@@ -1,7 +1,7 @@
 // Οι κανόνες του πλάνου social (social/week.mjs), χωρίς εικόνες.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blockKey, cleanTeam, plan, row, savedCrests, weekGrid } from "../social/week.mjs";
+import { blockKey, cleanTeam, panorama, plan, row, savedCrests, weekGrid } from "../social/week.mjs";
 
 const NAMES = { teams: { "football:Ολυμπιακός": { name: "Ολυμπιακός", logo: "olympiakos.png" } }, venues: {}, tv: { "ΣΚΑΪ / SPORT FM TV 1": "ΣΚΑΪ" } };
 const M = (section, start, home, away, extra = {}) => ({
@@ -132,7 +132,7 @@ test("Ακαδημίες: πρόγραμμα Σάββατο 09:00, αποτελ�
   assert.equal(s.day, "2026-11-21"); assert.equal(s.time, "09:00");
   // Μία κάρτα ανά άθλημα (ποδόσφαιρο πρώτα), με τις μέρες από κάτω.
   assert.deepEqual(s.cards.map((c) => c.file), ["akadimies-2026-11-21-football", "akadimies-2026-11-21-basketball"]);
-  assert.equal(s.cards[0].kick, "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ");
+  assert.equal(s.cards[0].kick, "ΥΠΟΔΟΜΕΣ · ΠΡΟΓΡΑΜΜΑ");
   assert.equal(s.cards[0].academy, true);
   assert.deepEqual([s.cards[0].day, s.cards[0].date], ["Ποδόσφαιρο", "21–23.11"]);
   assert.deepEqual(s.cards[0].sections.map((x) => [x.day, x.date, x.matches.map((r) => r.section)]),
@@ -162,7 +162,7 @@ test("Ακαδημίες: χωριστά stories «Σήμερα» και «Απ�
   const t = get("academyToday", "2026-11-21");
   assert.equal(t.type, "story"); assert.equal(t.time, "09:10");   // 10' μετά το «Σήμερα παίζει»
   assert.deepEqual(t.cards.map((c) => [c.day, c.date, c.story, c.kick]),
-    [["Ποδόσφαιρο", "21.11", true, "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ"], ["Μπάσκετ", "21.11", true, "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ"]]);
+    [["Ποδόσφαιρο", "21.11", true, "ΥΠΟΔΟΜΕΣ · ΠΡΟΓΡΑΜΜΑ"], ["Μπάσκετ", "21.11", true, "ΥΠΟΔΟΜΕΣ · ΠΡΟΓΡΑΜΜΑ"]]);
   const r = get("academyDayResults", "2026-11-21");
   assert.equal(r.time, "15:30");   // ο τελευταίος (13:00 + 115') + 20', στη μισή ώρα
   assert.deepEqual(r.cards.map((c) => c.day), ["Μπάσκετ"]);   // μόνο όσα έχουν σκορ
@@ -203,7 +203,7 @@ test("Σκακιέρα: ακαδημίες μέσα στο carousel, τα απο
   const [s, r] = out;
   assert.deepEqual(s.cards, [1, 3, 4]);                    // κανονικό εξώφυλλο, μετά οι ακαδημίες
   assert.equal(s.until, "2026-11-23T15:00");
-  assert.match(s.caption, /οι 2 αγώνες των ακαδημιών/);
+  assert.match(s.caption, /οι 2 αγώνες των υποδομών/);
   assert.equal(`${r.day} ${r.time} ${r.grid}`, "2026-11-20 21:00 ⬜");   // αποτελέσματα πρώτα
   assert.equal(`${s.day} ${s.time} ${s.grid}`, "2026-11-20 21:30 ⬛");
   assert.equal(s.after, "2026-11-20-2100-results");
@@ -310,4 +310,27 @@ test("ακαδημίες: τα σήματα του διαχειριστή (#/aca
   // Άλλο άθλημα ή άγνωστη ομάδα: το σήμα της πηγής.
   assert.equal(row({ ...away, home: "ΠΡΩΤΕΑΣ (1)" }, names).logo, "https://x/y.png");
   assert.equal(row({ ...away, section: "football" }, NAMES).logo, "https://x/y.png");
+});
+
+test("πανόραμα: 3+ κάρτες → πρώτη κάρτα και λεζάντα ανά μέρα, αλλιώς κάθε αγώνας χωριστά, χωρίς να ξεχωρίζει κανείς", () => {
+  const names = { ...NAMES, sports: { "basketball-u16": "Μπάσκετ" }, labels: { "basketball-u16": "Μπάσκετ Παίδες" } };
+  const games = [
+    M("basketball", "2026-12-19T15:30:00Z", "Μαρούσι", "ΠΑΟΚ"),
+    M("football", "2026-12-19T17:30:00Z", "Αστέρας Τρίπολης", "ΠΑΟΚ"),
+    M("basketball-u16", "2026-12-20T09:00:00Z", "ΠΑΟΚ", "Άρης"),
+  ];
+  const big = { type: "post", what: "schedule", block: "2026-12-18", day: "2026-12-18", cards: [{}, {}, {}], games };
+  panorama(big, names);
+  assert.equal(big.cards.length, 4);
+  assert.equal(big.cards[0].kind, "overview");
+  assert.deepEqual(big.cards[0].spec.rows.map((r) => r.main), ["2 αγώνες", "1 αγώνας"]);
+  assert.match(big.caption, /📅 Σάββατο 19\.12 · 2 αγώνες · ⚽🏀/);
+  assert.doesNotMatch(big.caption, /με το/);
+  assert.equal(big.games, undefined);
+  assert.match(big.cards[1].caption ?? "", /^$|⚪️⚫️/);
+  const small = { type: "post", what: "schedule", block: "2026-12-18", day: "2026-12-18", cards: [{}], games };
+  panorama(small, names);
+  assert.equal(small.cards.length, 1);
+  assert.match(small.caption, /🏀 Μπάσκετ Ανδρών: Μαρούσι – ΠΑΟΚ, Σάββατο 17:30/);
+  assert.match(small.caption, /👶 Υποδομές:\n🏀 Μπάσκετ Παίδες: ΠΑΟΚ – Άρης, Κυριακή 11:00/);
 });

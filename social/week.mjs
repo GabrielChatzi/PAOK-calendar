@@ -27,6 +27,7 @@ import { chromium, render as renderFixtures } from "./fixtures.mjs";
 import { render as renderResults } from "./results.mjs";
 import { render as renderStandings } from "./standings.mjs";
 import { render as renderTvguide } from "./tvguide.mjs";
+import { render as renderOverview } from "./overview.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TZ = "Europe/Athens";
@@ -267,7 +268,7 @@ export function plan(matches, today, { names = { teams: {}, venues: {}, tv: {} }
         time: ptime,
         title: `Πρόγραμμα ${label}`, cards: blockCards("fixtures", b, (l) => l),
         until: all.at(-1).start, lines: all.map((m) => matchLine(m, names)),
-        caption: scheduleCaption(b, all, byDay, names) });
+        caption: scheduleCaption(b, all, byDay, names), games: all });
     }
     const [rday, rtime] = resultsAt(b);
     if (rday >= from && rday <= to) {
@@ -276,7 +277,7 @@ export function plan(matches, today, { names = { teams: {}, venues: {}, tv: {} }
       items.push({ type: "post", what: "results", block: b.key, day: rday, time: rtime, title: `Αποτελέσματα ${label}`,
         ends: `${last}T${hhmm(Math.min(dayEnd(last), 23 * 60 + 59))}`,
         cards: blockCards("results", b, (l) => l.filter((m) => done.includes(m))),
-        caption: done.length ? resultsCaption(b, done, names) : "", record: tally(done, names),
+        caption: done.length ? resultsCaption(b, done, names) : "", record: tally(done, names), games: done,
         missing: missing.map((m) => `${m.home} – ${m.away}`) });
     }
   }
@@ -433,7 +434,7 @@ export function academyPlan(matches, today, { names = { teams: {}, venues: {}, t
         first: all.map((m) => m.start).sort()[0],
         title: "Πρόγραμμα ακαδημιών", cards: cards("fixtures", days, (l) => l),
         until: all.map((m) => m.start).sort().at(-1), lines: all.map((m) => matchLine(m, names)),
-        caption: academyCaption("schedule", all) });
+        caption: academyCaption("schedule", all), games: all });
     }
     const endMin = Math.max(...byDay.get(last).map((m) => minutes(local(new Date(m.start)).time) + (DURATION[m.section.split("-")[0]] || 110)));
     const [rday, rtime] = endMin <= RESULTS_SAME_DAY ? [last, hhmm(roundUp(endMin + 30))] : [addDays(last, 1), "08:30"];
@@ -442,7 +443,7 @@ export function academyPlan(matches, today, { names = { teams: {}, venues: {}, t
       items.push({ type: "post", what: "academyResults", block: key, day: rday, time: rtime, title: "Αποτελέσματα ακαδημιών",
         ends: `${last}T${hhmm(Math.min(endMin, 23 * 60 + 59))}`,
         cards: cards("results", days, (l) => l.filter((m) => done.includes(m))),
-        caption: done.length ? academyCaption("results", done, names) : "", record: tally(done, names),
+        caption: done.length ? academyCaption("results", done, names) : "", record: tally(done, names), games: done,
         missing: all.filter((m) => !done.includes(m)).map((m) => `${m.home} – ${m.away}`) });
     }
   }
@@ -460,6 +461,7 @@ export function mergeAcademy(items, acad) {
     const host = out.find((i) => i.type === "post" && i.what === what && i.block === a.block);
     if (!host) { out.push({ ...a, what, academy: true }); continue; }
     host.cards = [...host.cards, ...a.cards];
+    host.games = [...(host.games || []), ...(a.games || [])];
     host.academyCards = a.cards.length;
     if (what === "schedule") {
       host.lines = [...(host.lines || []), ...a.lines];
@@ -690,6 +692,80 @@ function scheduleCaption(b, all, byDay, names) {
   return `${head}\n${line}.\n\nΏρες, κανάλια και ειδοποιήσεις για κάθε αγώνα: ${SITE} (link στο bio)\n\n${TAGS}`;
 }
 
+// ---------------------------------------------------------------- πανόραμα και λεζάντες
+// Πρόγραμμα/αποτελέσματα με 3+ κάρτες: πρώτη κάρτα το πανόραμα (όλες οι μέρες, μία γραμμή η καθεμία) και
+// λεζάντα ανά μέρα. Με 1–2 κάρτες: χωρίς πανόραμα, η λεζάντα γράφει κάθε αγώνα. Κανένας αγώνας δεν
+// ξεχωρίζει (15/12/2026). Ομάδες και ακαδημίες μαζί, όπως στο carousel.
+export const PANORAMA_FROM = 3;
+const SPORT_EMOJI = { football: "⚽", basketball: "🏀", volley: "🏐", handball: "🤾", waterpolo: "🤽", futsal: "🥅" };
+const SPORT_WORD = { football: "Ποδόσφαιρο", basketball: "Μπάσκετ", volley: "Βόλεϊ", handball: "Χάντμπολ", waterpolo: "Πόλο", futsal: "Σάλας" };
+const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
+const isAcad = (m, names) => !!names.sports?.[m.section];
+
+function gameLine(m, names, results) {
+  const r = row(m, names), t = local(new Date(m.start));
+  const who = isAcad(m, names) ? `${SPORT_NAME[sportOf(m)] || ""} ${teamLabel(m, names)}`.trim() : r.section;
+  const pair = results ? (r.home ? `ΠΑΟΚ ${r.us}-${r.them} ${r.opponent}` : `${r.opponent} ${r.them}-${r.us} ΠΑΟΚ`)
+    : r.home ? `ΠΑΟΚ – ${r.opponent}` : `${r.opponent} – ΠΑΟΚ`;
+  const mark = results ? ` ${r.us > r.them ? "✅" : r.us < r.them ? "❌" : "➖"}` : "";
+  const when = results ? "" : `, ${DAYS[weekday(t.day)]}${m.timeKnown ? ` ${t.time}` : ""}${r.venue ? `, ${r.venue}` : ""}${r.tv ? ` (${r.tv})` : ""}`;
+  return `${SPORT_EMOJI[sportOf(m)] || "▪️"} ${who}: ${pair}${when}${mark}`;
+}
+
+export function panorama(it, names) {
+  const games = it.games;
+  delete it.games;
+  if (!games || it.type !== "post" || it.extra || (it.what !== "schedule" && it.what !== "results")) return;
+  const results = it.what === "results";
+  if (!games.length) return;
+  const sorted = [...games].sort((a, b) => a.start.localeCompare(b.start));
+  const kind = blockKey(local(new Date(sorted[0].start)).day).kind;
+  const label = kind === "weekend" ? "του Σαββατοκύριακου" : "της εβδομάδας";
+  const main = sorted.filter((m) => !isAcad(m, names)), acad = sorted.filter((m) => isAcad(m, names));
+  const days = [...new Set(sorted.map((m) => local(new Date(m.start)).day))].sort();
+  const big = (it.cards?.length || 0) >= PANORAMA_FROM;
+  const lines = [results ? `Τα αποτελέσματα ${label} ⚪️⚫️` :
+    `${kind === "weekend" ? "Το Σαββατοκύριακο" : "Η εβδομάδα"} του ΠΑΟΚ σε όλα τα τμήματα ⚪️⚫️`];
+  if (results) {
+    lines.push(main.length && acad.length
+      ? `Συνολικά ${recordText(tally(sorted, names))}:\n▪️ Ανδρών και Γυναικών: ${recordText(tally(main, names))}\n▪️ Ακαδημίες: ${recordText(tally(acad, names))}`
+      : `${recordText(tally(sorted, names))}.`);
+  } else if (big) {
+    lines.push(`${plural(sorted.length, "αγώνας", "αγώνες")}${main.length && acad.length
+      ? `: ${main.length} Ανδρών και Γυναικών, ${acad.length} των ακαδημιών` : !main.length ? " των ακαδημιών" : ""}.`);
+  }
+  lines.push("");
+  const per = days.map((d) => ({ d, list: sorted.filter((m) => local(new Date(m.start)).day === d) }));
+  const sportsOf = (list) => [...new Set(list.map(sportOf))].sort((a, b) => (ACAD_SPORT[a] ?? 9) - (ACAD_SPORT[b] ?? 9));
+  if (big) {
+    for (const { d, list } of per) {
+      const what = results ? recordText(tally(list, names)) : plural(list.length, "αγώνας", "αγώνες");
+      lines.push(`📅 ${DAYS[weekday(d)]} ${ddmm(d)} · ${what} · ${sportsOf(list).map((x) => SPORT_EMOJI[x] || "").join("")}`);
+    }
+    lines.push("", results ? "Κάθε μέρα αναλυτικά στο carousel 👉" : "Όλο το πρόγραμμα στο carousel 👉");
+  } else {
+    for (const m of main) lines.push(gameLine(m, names, results));
+    if (acad.length) {
+      if (main.length) lines.push("");
+      lines.push("👶 Ακαδημίες:", ...acad.map((m) => gameLine(m, names, results)));
+    }
+    lines.push("");
+  }
+  lines.push(results ? `Όλα τα σκορ και οι βαθμολογίες: ${SITE} (link στο bio)` :
+    `Ώρες, κανάλια και ειδοποιήσεις για κάθε αγώνα: ${SITE} (link στο bio)`, "", TAGS);
+  it.caption = lines.join("\n");
+  if (!big) return;
+  const file = `${it.block}-panorama${results ? "-apotelesmata" : ""}`;
+  it.cards.unshift({ kind: "overview", file, spec: {
+    file, dark: !results, kick: results ? "ΑΠΟΤΕΛΕΣΜΑΤΑ" : "ΠΡΟΓΡΑΜΜΑ ΑΓΩΝΩΝ",
+    title: kind === "weekend" ? "ΣΑΒΒΑΤΟΚΥΡΙΑΚΟ" : "ΕΒΔΟΜΑΔΑ", date: span(days),
+    rows: per.map(({ d, list }) => ({ day: DAYS[weekday(d)], date: ddmm(d),
+      main: results ? recordText(tally(list, names)).replace(/ σε \d+ αγών(α|ες)$/, "") : plural(list.length, "αγώνας", "αγώνες"),
+      sub: sportsOf(list).map((x) => SPORT_WORD[x] || x).join(" · ") })),
+    total: [plural(sorted.length, "αγώνας", "αγώνες"), main.length && acad.length ? `${acad.length} των ακαδημιών` : ""].filter(Boolean).join(" · "),
+  } });
+}
+
 function tally(done, names) {
   const rows = done.map((m) => row(m, names));
   const w = rows.filter((r) => r.us > r.them).length, l = rows.filter((r) => r.us < r.them).length;
@@ -829,6 +905,7 @@ export function weekGrid(main, acad, today, now, { names, prevItems = [], last =
   p.lead = lead;
   p.keepFrom = keepFrom;
   p.items = mergeStories(p.items, academyStories(acad, today, { names, mainDays: gameDays }));
+  for (const i of p.items) panorama(i, names);
   for (const i of p.items) i.id = idOf(i);
   if (done?.length) {
     p.done = true;
@@ -934,7 +1011,7 @@ async function main() {
     it.images = [];
     for (const c of it.cards) {
       const kind = c.story ? "story" : "post";
-      const spec = c.kind === "standings" || c.kind === "tvguide" ? c.spec : { day: c.day, date: c.date, file: c.file, matches: c.matches, ...(c.sections && { sections: c.sections }),
+      const spec = c.kind === "standings" || c.kind === "tvguide" || c.kind === "overview" ? c.spec : { day: c.day, date: c.date, file: c.file, matches: c.matches, ...(c.sections && { sections: c.sections }),
         ...(c.academy && { academy: true }), ...(c.tv && { tv: true }),
         ...(c.kick && { kick: c.kick }) };
       const name = `${c.file}-${c.kind === "results" ? "apotelesmata-" : ""}${kind}.png`;
@@ -948,7 +1025,8 @@ async function main() {
           fs.copyFileSync(old, target);
         } else {
           browser ||= await (await chromium()).launch();
-          const r = c.kind === "results" ? renderResults : c.kind === "standings" ? renderStandings : c.kind === "tvguide" ? renderTvguide : renderFixtures;
+          const r = c.kind === "results" ? renderResults : c.kind === "standings" ? renderStandings : c.kind === "tvguide" ? renderTvguide :
+            c.kind === "overview" ? renderOverview : renderFixtures;
           const made = await r(spec, path.join(out, "img"), { browser, kinds: [kind] });
           // Χωρίς κάποιο σήμα (η πηγή δεν απάντησε με εικόνα): χωρίς .hash, για να ξαναβγεί στο επόμενο τρέξιμο
           // αντί να μείνει έτσι όσο δεν αλλάζουν τα δεδομένα.

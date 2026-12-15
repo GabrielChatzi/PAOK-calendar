@@ -1,7 +1,7 @@
 // Οι κανόνες του πλάνου social (social/week.mjs), χωρίς εικόνες.
 import test from "node:test";
 import assert from "node:assert/strict";
-import { blockKey, cleanTeam, plan, row, savedCrests, weekGrid } from "../social/week.mjs";
+import { blockKey, cleanTeam, panorama, plan, row, savedCrests, weekGrid } from "../social/week.mjs";
 
 const NAMES = { teams: { "football:Ολυμπιακός": { name: "Ολυμπιακός", logo: "olympiakos.png" } }, venues: {}, tv: { "ΣΚΑΪ / SPORT FM TV 1": "ΣΚΑΪ" } };
 const M = (section, start, home, away, extra = {}) => ({
@@ -310,4 +310,26 @@ test("ακαδημίες: τα σήματα του διαχειριστή (#/aca
   // Άλλο άθλημα ή άγνωστη ομάδα: το σήμα της πηγής.
   assert.equal(row({ ...away, home: "ΠΡΩΤΕΑΣ (1)" }, names).logo, "https://x/y.png");
   assert.equal(row({ ...away, section: "football" }, NAMES).logo, "https://x/y.png");
+});
+
+test("πανόραμα: 3+ κάρτες → πρώτη κάρτα και λεζάντα ανά μέρα, αλλιώς κάθε αγώνας χωριστά, χωρίς να ξεχωρίζει κανείς", () => {
+  const names = { ...NAMES, sports: { "basketball-u16": "Μπάσκετ" }, labels: { "basketball-u16": "Μπάσκετ Παίδες" } };
+  const games = [
+    M("basketball", "2026-12-19T15:30:00Z", "Μαρούσι", "ΠΑΟΚ"),
+    M("football", "2026-12-19T17:30:00Z", "Αστέρας Τρίπολης", "ΠΑΟΚ"),
+    M("basketball-u16", "2026-12-20T09:00:00Z", "ΠΑΟΚ", "Άρης"),
+  ];
+  const big = { type: "post", what: "schedule", block: "2026-12-18", day: "2026-12-18", cards: [{}, {}, {}], games };
+  panorama(big, names);
+  assert.equal(big.cards.length, 4);
+  assert.equal(big.cards[0].kind, "overview");
+  assert.deepEqual(big.cards[0].spec.rows.map((r) => r.main), ["2 αγώνες", "1 αγώνας"]);
+  assert.match(big.caption, /📅 Σάββατο 19\.12 · 2 αγώνες · ⚽🏀/);
+  assert.doesNotMatch(big.caption, /με το/);
+  assert.equal(big.games, undefined);
+  const small = { type: "post", what: "schedule", block: "2026-12-18", day: "2026-12-18", cards: [{}], games };
+  panorama(small, names);
+  assert.equal(small.cards.length, 1);
+  assert.match(small.caption, /🏀 Μπάσκετ Ανδρών: Μαρούσι – ΠΑΟΚ, Σάββατο 17:30/);
+  assert.match(small.caption, /👶 Ακαδημίες:\n🏀 Μπάσκετ Παίδες: ΠΑΟΚ – Άρης, Κυριακή 11:00/);
 });

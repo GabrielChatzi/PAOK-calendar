@@ -214,8 +214,9 @@ export function plan(matches, today, { names = { teams: {}, venues: {}, tv: {} }
   const items = [];
   const card = (kind, day, list) => {
     const rows = list.map((m) => row(m, names));
+    const per = Math.ceil(rows.length / Math.ceil(rows.length / MAX_PER_CARD));
     const chunks = [];
-    for (let i = 0; i < rows.length; i += MAX_PER_CARD) chunks.push(rows.slice(i, i + MAX_PER_CARD));
+    for (let i = 0; i < rows.length; i += per) chunks.push(rows.slice(i, i + per));
     return chunks.map((matches, i) => ({ kind, day: DAYS[weekday(day)], date: ddmm(day),
       file: `${day}${chunks.length > 1 ? `-${i + 1}` : ""}`, matches }));
   };
@@ -327,8 +328,10 @@ function academyCards(kind, days, byDay, pick, names, tag = "") {
   for (const sport of sports) {
     const rows = days.flatMap((day) => pick(byDay.get(day)).filter((m) => sportOf(m) === sport)
       .map((m) => ({ day, r: { ...row(m, names), section: teamLabel(m, names) } })));
+    // Ισομοιρασμένα (13 αγώνες → 5+4+4, όχι 6+6+1), για να μη μένει κάρτα με έναν αγώνα.
+    const per = Math.ceil(rows.length / Math.ceil(rows.length / MAX_PER_CARD));
     const chunks = [];
-    for (let i = 0; i < rows.length; i += MAX_PER_CARD) chunks.push(rows.slice(i, i + MAX_PER_CARD));
+    for (let i = 0; i < rows.length; i += per) chunks.push(rows.slice(i, i + per));
     chunks.forEach((ch, i) => {
       const ds = [...new Set(ch.map((x) => x.day))];
       out.push({ kind, academy: true, sport, kick: kind === "results" ? "ΑΚΑΔΗΜΙΕΣ · ΑΠΟΤΕΛΕΣΜΑΤΑ" : "ΑΚΑΔΗΜΙΕΣ · ΠΡΟΓΡΑΜΜΑ",

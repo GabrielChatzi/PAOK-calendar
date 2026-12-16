@@ -26,7 +26,7 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:football-u15-2026-0367d6934fba@paok-calendar
-DTSTAMP:20261129T180105Z
+DTSTAMP:20261216T160127Z
 DTSTART;TZID=Europe/Athens:20260919T110000
 DTEND;TZID=Europe/Athens:20260919T130000
 SUMMARY:⚽ ΠΑΟΚ 5-0 Παναιτωλικός
@@ -36,7 +36,7 @@ URL:https://www.paokfc.gr/matches/k15-paok-panetolikos-slgr-27/
 END:VEVENT
 BEGIN:VEVENT
 UID:football-u15-2026-cb206f5067f6@paok-calendar
-DTSTAMP:20261129T180105Z
+DTSTAMP:20261216T160127Z
 DTSTART;TZID=Europe/Athens:20260927T114500
 DTEND;TZID=Europe/Athens:20260927T134500
 SUMMARY:⚽ ΠΑΟΚ 4-0 Ατρόμητος
@@ -46,7 +46,7 @@ URL:https://www.paokfc.gr/matches/k15-paok-atromitos-slgr-27/
 END:VEVENT
 BEGIN:VEVENT
 UID:football-u15-2026-2606b2b19ba5@paok-calendar
-DTSTAMP:20261129T180105Z
+DTSTAMP:20261216T160127Z
 DTSTART;TZID=Europe/Athens:20261003T120000
 DTEND;TZID=Europe/Athens:20261003T140000
 SUMMARY:⚽ ΠΑΟΚ 1-1 Παναθηναϊκός
@@ -56,7 +56,7 @@ URL:https://www.paokfc.gr/matches/k15-paok-panathinaikos-slgr-27/
 END:VEVENT
 BEGIN:VEVENT
 UID:football-u15-2026-a78215c9d8a8@paok-calendar
-DTSTAMP:20261129T180105Z
+DTSTAMP:20261216T160127Z
 DTSTART;TZID=Europe/Athens:20261024T170000
 DTEND;TZID=Europe/Athens:20261024T190000
 SUMMARY:⚽ ΠΑΟΚ 2-0 ΟΦΗ
@@ -65,7 +65,7 @@ URL:https://www.paokfc.gr/matches/k15-paok-ofi-slgr-27/
 END:VEVENT
 BEGIN:VEVENT
 UID:football-u15-2026-ce941233ab20@paok-calendar
-DTSTAMP:20261129T180105Z
+DTSTAMP:20261216T160127Z
 DTSTART;TZID=Europe/Athens:20261108T110000
 DTEND;TZID=Europe/Athens:20261108T130000
 SUMMARY:⚽ ΠΑΟΚ 0-0 Ολυμπιακός
@@ -75,11 +75,62 @@ URL:https://www.paokfc.gr/matches/k15-paok-olympiakos-slgr-27/
 END:VEVENT
 BEGIN:VEVENT
 UID:football-u15-2026-41960181b51a@paok-calendar
-DTSTAMP:20261129T180105Z
+DTSTAMP:20261216T160127Z
 DTSTART;TZID=Europe/Athens:20261129T120000
 DTEND;TZID=Europe/Athens:20261129T140000
 SUMMARY:⚽ ΠΑΟΚ 1-2 ΑΕΚ
 DESCRIPTION:Super League Κ15\nΤελικό σκορ: ΠΑΟΚ 1-2 ΑΕΚ
 URL:https://www.paokfc.gr/matches/k15-paok-aek-slgr-27/
+END:VEVENT
+BEGIN:VEVENT
+UID:football-u15-2026-505aed54a6e6@paok-calendar
+DTSTAMP:20261216T160127Z
+DTSTART;TZID=Europe/Athens:20270123T180000
+DTEND;TZID=Europe/Athens:20270123T200000
+SUMMARY:⚽ ΠΑΟΚ – Ηρακλής (ώρα αναμένεται)
+DESCRIPTION:Super League Κ15\nΗ ώρα δεν έχει οριστεί α
+ κόμα (προσωρινά 18:00). Θα ενημερωθεί αυτόμ
+ ατα όταν ανακοινωθεί.
+END:VEVENT
+BEGIN:VEVENT
+UID:football-u15-2026-3d6e008c9399@paok-calendar
+DTSTAMP:20261216T160127Z
+DTSTART;TZID=Europe/Athens:20270206T180000
+DTEND;TZID=Europe/Athens:20270206T200000
+SUMMARY:⚽ ΠΑΟΚ – Καλαμάτα (ώρα αναμένεται)
+DESCRIPTION:Super League Κ15\nΗ ώρα δεν έχει οριστεί α
+ κόμα (προσωρινά 18:00). Θα ενημερωθεί αυτόμ
+ ατα όταν ανακοινωθεί.
+END:VEVENT
+BEGIN:VEVENT
+UID:football-u15-2026-4b4b1a69b3c6@paok-calendar
+DTSTAMP:20261216T160127Z
+DTSTART;TZID=Europe/Athens:20270220T180000
+DTEND;TZID=Europe/Athens:20270220T200000
+SUMMARY:⚽ ΠΑΟΚ – Κηφισιά (ώρα αναμένεται)
+DESCRIPTION:Super League Κ15\nΗ ώρα δεν έχει οριστεί α
+ κόμα (προσωρινά 18:00). Θα ενημερωθεί αυτόμ
+ ατα όταν ανακοινωθεί.
+END:VEVENT
+BEGIN:VEVENT
+UID:football-u15-2026-275a3faee0c3@paok-calendar
+DTSTAMP:20261216T160127Z
+DTSTART;TZID=Europe/Athens:20270306T180000
+DTEND;TZID=Europe/Athens:20270306T200000
+SUMMARY:⚽ ΠΑΟΚ – Βόλος (ώρα αναμένεται)
+DESCRIPTION:Super League Κ15\nΗ ώρα δεν έχει οριστεί α
+ κόμα (προσωρινά 18:00). Θα ενημερωθεί αυτόμ
+ ατα όταν ανακοινωθεί.
+END:VEVENT
+BEGIN:VEVENT
+UID:football-u15-2026-472709fff59f@paok-calendar
+DTSTAMP:20261216T160127Z
+DTSTART;TZID=Europe/Athens:20270320T180000
+DTEND;TZID=Europe/Athens:20270320T200000
+SUMMARY:⚽ ΠΑΟΚ – Λεβαδειακός (ώρα αναμένετα
+ ι)
+DESCRIPTION:Super League Κ15\nΗ ώρα δεν έχει οριστεί α
+ κόμα (προσωρινά 18:00). Θα ενημερωθεί αυτόμ
+ ατα όταν ανακοινωθεί.
 END:VEVENT
 END:VCALENDAR

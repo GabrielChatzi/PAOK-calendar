@@ -8420,7 +8420,7 @@
         "8",
         "0",
         "4",
-        "177-136",
+        "178-137",
         "24"
        ]
       },
@@ -8448,7 +8448,7 @@
         "7",
         "0",
         "5",
-        "138-127",
+        "139-128",
         "21"
        ]
       },
@@ -9413,6 +9413,7 @@
      "venue": "PAOK Sports Arena",
      "competition": "EuroCup",
      "round": "Round 10",
+     "score": "88-78",
      "url": "https://www.eurocupbasketball.com/",
      "homeLogo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/0506e7c4-ec4b-460a-bc59-b033ad9e336c.png",
      "awayLogo": "https://media-cdn.cortextech.io/ffcb6e37-31f4-48f6-91c2-a8c9a6f791a9.png"
@@ -9947,10 +9948,10 @@
        "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/0506e7c4-ec4b-460a-bc59-b033ad9e336c.png",
        "paok": true,
        "cells": [
-        "9",
-        "7",
+        "10",
+        "8",
         "2",
-        "+69"
+        "+79"
        ]
       },
       {
@@ -9979,18 +9980,6 @@
       },
       {
        "pos": 5,
-       "team": "Lietkabelis",
-       "logo": "https://media-cdn.cortextech.io/ffcb6e37-31f4-48f6-91c2-a8c9a6f791a9.png",
-       "paok": false,
-       "cells": [
-        "9",
-        "4",
-        "5",
-        "-54"
-       ]
-      },
-      {
-       "pos": 6,
        "team": "Roma",
        "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS1/1e9e0379-db30-4234-89b0-19576709c285.png",
        "paok": false,
@@ -9999,6 +9988,18 @@
         "4",
         "6",
         "-34"
+       ]
+      },
+      {
+       "pos": 6,
+       "team": "Lietkabelis",
+       "logo": "https://media-cdn.cortextech.io/ffcb6e37-31f4-48f6-91c2-a8c9a6f791a9.png",
+       "paok": false,
+       "cells": [
+        "10",
+        "4",
+        "6",
+        "-64"
        ]
       },
       {
@@ -18898,5 +18899,5 @@
    ]
   }
  },
- "updated": "2026-12-16T22:07+02:00"
+ "updated": "2026-12-16T22:13+02:00"
 }

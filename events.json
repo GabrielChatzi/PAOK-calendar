@@ -564,6 +564,30 @@
    "athletes": "Open Ανδρών – Γυναικών και Νέων Ανδρών – Νέων Γυναικών (Κ19/23), κολυμβητήριο 50μ. Αγώνες πρόκρισης για Παγκόσμια & Ευρωπαϊκά 2027.",
    "results": "",
    "edited": true
+  },
+  {
+   "id": "c6934a91e6ef",
+   "sport": "swimming",
+   "title": "Με πολυπληθή αποστολή στο Πανελλήνιο Χειμερινό Κύπελλο Κολύμβησης ο ΠΑΟΚ Infotrust",
+   "start": "2026-12-18",
+   "end": "2026-12-20",
+   "time": "",
+   "venue": "",
+   "athletes": "",
+   "results": "",
+   "para": false,
+   "url": "https://acpaok.gr/%ce%bc%ce%b5-%cf%80%ce%bf%ce%bb%cf%85%cf%80%ce%bb%ce%b7%ce%b8%ce%ae-%ce%b1%cf%80%ce%bf%cf%83%cf%84%ce%bf%ce%bb%ce%ae-%cf%83%cf%84%ce%bf-%cf%80%ce%b1%ce%bd%ce%b5%ce%bb%ce%bb%ce%ae%ce%bd%ce%b9%ce%bf/",
+   "posts": [
+    {
+     "title": "Με πολυπληθή αποστολή στο Πανελλήνιο Χειμερινό Κύπελλο Κολύμβησης ο ΠΑΟΚ Infotrust!",
+     "url": "https://acpaok.gr/%ce%bc%ce%b5-%cf%80%ce%bf%ce%bb%cf%85%cf%80%ce%bb%ce%b7%ce%b8%ce%ae-%ce%b1%cf%80%ce%bf%cf%83%cf%84%ce%bf%ce%bb%ce%ae-%cf%83%cf%84%ce%bf-%cf%80%ce%b1%ce%bd%ce%b5%ce%bb%ce%bb%ce%ae%ce%bd%ce%b9%ce%bf/",
+     "date": "2026-12-16"
+    }
+   ],
+   "source": "acpaok",
+   "medals": [],
+   "team": [],
+   "medalsV": 2
   }
  ],
  "notices": [
@@ -731,6 +755,9 @@
    "pre": "2026-12-02"
   },
   "c0e202612180": {
+   "time": "2026-12-18-2026-12-20"
+  },
+  "c6934a91e6ef": {
    "time": "2026-12-18-2026-12-20"
   }
  }

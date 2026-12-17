@@ -71,6 +71,7 @@ const EMOJI = {
   "basketball-u18": "🏀", "basketball-u16": "🏀", "basketball-u16b": "🏀", "basketball-women-u18": "🏀", "basketball-women-u16": "🏀", "basketball-women-u16b": "🏀",
   "basketball-amea": "🏀",
   "waterpolo-u18": "🤽", "waterpolo-u16": "🤽", "waterpolo-women-u20": "🤽",
+  "handball-u12": "🤾", "handball-women-u12": "🤾",
 };
 const KEEP_DAYS = 4;
 

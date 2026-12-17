@@ -158,6 +158,12 @@ ACADEMY = {
     "waterpolo-women-u20": {"emoji": "🤽", "name": "Νέες Γυναίκες Κ20", "sport": "Πόλο", "women": True, "academy": True,
                             "short": "Νέες Κ20", "group": "Πόλο Κοριτσιών", "table": False,
                             "league": "Πανελλήνιο Πρωτάθλημα Νέων Γυναικών Κ20"},
+    # Χάντμπολ υποδομής: δεν υπάρχει πηγή που διαβάζεται (ανακοινώσεις στο Facebook «Ακαδημία Handball ΠΑΟΚ»):
+    # μόνο το manual.json και η φόρμα «Νέος αγώνας».
+    "handball-u12": {"emoji": "🤾", "name": "Παμπαίδες Κ12", "sport": "Χάντμπολ", "women": False, "academy": True,
+                     "short": "Παμπαίδες Κ12", "group": "Χάντμπολ Αγοριών", "table": False},
+    "handball-women-u12": {"emoji": "🤾", "name": "Παγκορασίδες Κ12", "sport": "Χάντμπολ", "women": True, "academy": True,
+                           "short": "Παγκορασίδες Κ12", "group": "Χάντμπολ Κοριτσιών", "table": False},
 }
 SECTIONS.update(ACADEMY)
 # Τμήματα με πηγές που μπλοκάρουν κατά διαστήματα (paokfc.gr, sl2.gr): αποτυχία = προηγούμενα δεδομένα, όχι σφάλμα.
@@ -3081,6 +3087,8 @@ SOURCES: dict[str, list[tuple[str, Callable[[], list[Match]]]]] = {
     **{key: [] for key in AMEA},
     # Πόλο υποδομής: οι ειδικές προκηρύξεις της ΚΟΕ (μαζί με τη φόρμα και το manual.json).
     **{key: [("koe.org.gr", lambda key=key: koe_matches(key))] for key in KOE_TEAMS},
+    # Χάντμπολ υποδομής: μόνο η φόρμα και το manual.json.
+    "handball-u12": [], "handball-women-u12": [],
 }
 
 

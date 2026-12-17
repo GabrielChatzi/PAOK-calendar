@@ -6545,7 +6545,6 @@
      "home": "ΑΕΚ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
-     "venue": "Κ.Γ. Ολυμπιακού Χωριού",
      "competition": "Futsal Super League",
      "round": "13η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24087/",
@@ -8151,7 +8150,6 @@
      "home": "ΓΣ ΠΕΡΙΣΤΕΡΙΟΥ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
-     "venue": "Κολυμβητήριο Περιστερίου",
      "competition": "Water Polo League",
      "url": "https://waterpololeague.gr/fixture/gs-peristeriu-paok-domus-ergo-2026-12-19",
      "homeLogo": "https://koecdn.twic.pics/media/peristeri3-1771358253-dRhtXJk1.png",
@@ -8741,7 +8739,6 @@
      "home": "ΠΑΟΚ",
      "away": "Ο.Φ. Ν. ΙΩΝΙΑΣ",
      "paokHome": true,
-     "venue": "Σπίτι του Χάντμπολ, Μίκρα 3",
      "competition": "Α1 Γυναικών",
      "round": "9η Αγωνιστική",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
@@ -18898,5 +18895,5 @@
    ]
   }
  },
- "updated": "2026-12-17T02:06+02:00"
+ "updated": "2026-12-17T02:17+02:00"
 }

@@ -4768,6 +4768,19 @@
     },
     {
      "pos": 7,
+     "team": "ΗΡΑΚΛΗΣ ΝΓΣΘ 1908",
+     "logo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "3",
+      "6",
+      "-121",
+      "12"
+     ]
+    },
+    {
+     "pos": 8,
      "team": "ΑΝΑΓΕΝΝΗΣΗ Ν.ΡΥΣΙΟΥ ΑΜΣ",
      "logo": "https://paokalendar.gr/crests/c8bdd46ed9f6061c.png",
      "paok": false,
@@ -4780,20 +4793,20 @@
      ]
     },
     {
-     "pos": 8,
-     "team": "ΗΡΑΚΛΗΣ ΝΓΣΘ 1908",
-     "logo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
+     "pos": 9,
+     "team": "ΠΡΩΤΕΥΣ ΘΕΣΣΑΛΟΝΙΚΗΣ ΑΣ",
+     "logo": "https://paokalendar.gr/crests/08671264f06a8f49.png",
      "paok": false,
      "cells": [
-      "8",
-      "2",
+      "7",
+      "1",
       "6",
-      "-136",
-      "10"
+      "-228",
+      "8"
      ]
     },
     {
-     "pos": 9,
+     "pos": 10,
      "team": "Μ.Ε.Ν. ΤΟΥΜΠΑΣ",
      "logo": "https://paokalendar.gr/crests/cd081952bbf0f43b.png",
      "paok": false,
@@ -4806,7 +4819,7 @@
      ]
     },
     {
-     "pos": 10,
+     "pos": 11,
      "team": "ΔΗΜΟΚΡΙΤΟΣ ΑΜΠΕΛ. ΜΑΟ",
      "logo": "https://paokalendar.gr/crests/4090eabe33363d9c.png",
      "paok": false,
@@ -4816,19 +4829,6 @@
       "8",
       "-364",
       "8"
-     ]
-    },
-    {
-     "pos": 11,
-     "team": "ΠΡΩΤΕΥΣ ΘΕΣΣΑΛΟΝΙΚΗΣ ΑΣ",
-     "logo": "https://paokalendar.gr/crests/08671264f06a8f49.png",
-     "paok": false,
-     "cells": [
-      "6",
-      "1",
-      "5",
-      "-213",
-      "7"
      ]
     }
    ]

@@ -18897,7 +18897,69 @@
      "homeLogo": "https://paokalendar.gr/crests/4edc97109d1de250.jpg"
     }
    ]
+  },
+  "handball-women-u12": {
+   "matches": [
+    {
+     "uid": "handball-women-u12-manual-501e0522ed7d",
+     "nt": "79f6269768",
+     "section": "handball-women-u12",
+     "start": "2026-12-19T08:50:00+02:00",
+     "timeKnown": true,
+     "home": "Πανελλήνιος",
+     "away": "ΠΑΟΚ",
+     "paokHome": false,
+     "venue": "ΔΑΚ Συκεών",
+     "competition": "Handball Clima Cup XIII",
+     "round": "1η ημέρα",
+     "homeLogo": "https://paokalendar.gr/crests/671a667a21ed9b09.jpg"
+    },
+    {
+     "uid": "handball-women-u12-manual-a52a3c0313ea",
+     "nt": "092cb0e863",
+     "section": "handball-women-u12",
+     "start": "2026-12-19T20:30:00+02:00",
+     "timeKnown": true,
+     "home": "ΠΑΟΚ",
+     "away": "Παν. Λευκωσίας",
+     "paokHome": true,
+     "venue": "ΔΑΚ Συκεών",
+     "competition": "Handball Clima Cup XIII",
+     "round": "1η ημέρα"
+    }
+   ]
+  },
+  "handball-u12": {
+   "matches": [
+    {
+     "uid": "handball-u12-manual-beec717b1558",
+     "nt": "56aa4f38ff",
+     "section": "handball-u12",
+     "start": "2026-12-19T10:30:00+02:00",
+     "timeKnown": true,
+     "home": "ΠΑΟΚ",
+     "away": "Αερωπός",
+     "paokHome": true,
+     "venue": "ΔΑΚ Συκεών",
+     "competition": "Handball Clima Cup XIII",
+     "round": "1η ημέρα"
+    },
+    {
+     "uid": "handball-u12-manual-3717bb6d200e",
+     "nt": "eeb8cf2e59",
+     "section": "handball-u12",
+     "start": "2026-12-19T17:10:00+02:00",
+     "timeKnown": true,
+     "home": "Αθηναϊκός",
+     "away": "ΠΑΟΚ",
+     "paokHome": false,
+     "venue": "ΔΑΚ Συκεών",
+     "competition": "Handball Clima Cup XIII",
+     "round": "1η ημέρα",
+     "homeLogo": "https://paokalendar.gr/crests/ece09b6a7e48f7b3.png"
+    }
+   ]
   }
  },
- "updated": "2026-12-17T08:03+02:00"
+ "updated": "2026-12-17T08:12+02:00"
 }

@@ -398,8 +398,8 @@ export function mergeStories(items, stories) {
   return out;
 }
 
-// Από αυτή την εβδομάδα οι ακαδημίες μπαίνουν και στο πρόγραμμα/αποτελέσματα της εβδομάδας (όχι μόνο του
-// Σαββατοκύριακου). Όχι νωρίτερα: το πρόγραμμα της 15/12 έχει ήδη ανέβει και νέες γραμμές θα έβγαζαν
+// Από αυτή την εβδομάδα οι ακαδημίες μπαίνουν και στο πρόγραμμα της εβδομάδας (όχι μόνο του Σαββατοκύριακου)·
+// στα αποτελέσματα μπαίνουν πάντα. Όχι νωρίτερα: το πρόγραμμα της 15/12 έχει ήδη ανέβει και νέες γραμμές θα έβγαζαν
 // «Αλλαγή προγράμματος».
 export const ACADEMY_MIDWEEK_FROM = "2026-12-22";
 
@@ -409,7 +409,6 @@ export function academyPlan(matches, today, { names = { teams: {}, venues: {}, t
   for (const m of matches) {
     const { day } = local(new Date(m.start));
     const b = blockKey(day);
-    if (b.kind !== "weekend" && b.key < ACADEMY_MIDWEEK_FROM) continue;
     if (!byDay.has(day)) byDay.set(day, []);
     byDay.get(day).push(m);
   }
@@ -431,7 +430,8 @@ export function academyPlan(matches, today, { names = { teams: {}, venues: {}, t
     // Όπως το κανονικό πρόγραμμα: 09:00 της πρώτης μέρας (μέσα στο carousel του κανονικού, όταν υπάρχει).
     const pday = first;
     const posted = pday < from && last >= today;   // όπως στο plan(): ανέβηκε, παρακολουθούμε τις αλλαγές
-    if ((pday >= from && pday <= to) || posted) {
+    const midweekOld = blockKey(first).kind !== "weekend" && key < ACADEMY_MIDWEEK_FROM;
+    if (!midweekOld && ((pday >= from && pday <= to) || posted)) {
       items.push({ type: "post", what: "academySchedule", block: key, track: `academy-${key}`, day: pday, time: "09:00",
         ...(posted && { posted: true }),
         first: all.map((m) => m.start).sort()[0],
@@ -476,7 +476,7 @@ export function mergeAcademy(items, acad) {
       if (a.cards.length && host.record?.n) {
         const sum = { w: host.record.w + a.record.w, l: host.record.l + a.record.l, d: host.record.d + a.record.d, n: host.record.n + a.record.n };
         host.caption = host.caption.replace(/^(.*)\n.*\n\n(Όλα τα σκορ)/,
-          `$1\nΣυνολικά ${recordText(sum)}:\n▪️ Ανδρών και Γυναικών: ${recordText(host.record)}\n▪️ Ακαδημίες: ${recordText(a.record)}\n` +
+          `$1\nΣυνολικά ${recordText(sum)}:\n▪️ Πρώτες ομάδες: ${recordText(host.record)}\n▪️ Υποδομές: ${recordText(a.record)}\n` +
           `Μπράβο σε όλα τα παιδιά! 👏\n\n$2`);
       } else if (a.cards.length) host.caption = (host.caption || a.caption).replace(/\n\n(Όλα τα σκορ)/, "\nΣτο carousel και τα αποτελέσματα των υποδομών 👏\n\n$1");
       if (a.missing?.length) host.note = `Ακαδημίες χωρίς σκορ ακόμα: ${a.missing.length}`;

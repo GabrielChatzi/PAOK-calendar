@@ -334,3 +334,13 @@ test("πανόραμα: 3+ κάρτες → πρώτη κάρτα και λεζ�
   assert.match(small.caption, /🏀 Μπάσκετ Ανδρών: Μαρούσι – ΠΑΟΚ, Σάββατο 17:30/);
   assert.match(small.caption, /👶 Υποδομές:\n🏀 Μπάσκετ Παίδες: ΠΑΟΚ – Άρης, Κυριακή 11:00/);
 });
+
+test("Υποδομές: τα αποτελέσματα της εβδομάδας τις έχουν και πριν από το ACADEMY_MIDWEEK_FROM, το πρόγραμμα όχι", async () => {
+  const { academyPlan } = await import("../social/week.mjs");
+  const ms = [{ section: "basketball-u16", uid: "x", start: "2026-12-16T21:30:00+02:00", timeKnown: true, home: "Μαχητές",
+    away: "ΠΑΟΚ", paokHome: false, score: "69-82", venue: "", tv: "", competition: "Παίδων" }];
+  const names = { teams: {}, venues: {}, tv: {}, crests: {}, labels: { "basketball-u16": "Μπάσκετ Παίδες" }, sports: { "basketball-u16": "Μπάσκετ" } };
+  const items = academyPlan(ms, "2026-12-17", { names });
+  assert.deepEqual(items.map((i) => i.what), ["academyResults"]);
+  assert.equal(items[0].record.w, 1);
+});

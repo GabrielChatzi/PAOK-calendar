@@ -28,6 +28,7 @@ import { render as renderResults } from "./results.mjs";
 import { render as renderStandings } from "./standings.mjs";
 import { render as renderTvguide } from "./tvguide.mjs";
 import { render as renderOverview } from "./overview.mjs";
+import { render as renderEvents } from "./events.mjs";
 import { nice } from "./greek.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -35,6 +36,7 @@ const TZ = "Europe/Athens";
 const RAW = "https://raw.githubusercontent.com/GabrielChatzi/PAOK-calendar/social";
 const DATA_URL = "https://raw.githubusercontent.com/GabrielChatzi/PAOK-calendar/data/matches.json";
 const STANDINGS_URL = "https://raw.githubusercontent.com/GabrielChatzi/PAOK-calendar/data/standings.json";
+const EVENTS_URL = "https://raw.githubusercontent.com/GabrielChatzi/PAOK-calendar/data/events.json";
 
 export const LABEL = {
   football: "Ποδόσφαιρο Ανδρών", "football-women": "Ποδόσφαιρο Γυναικών", "football-b": "Ποδόσφαιρο ΠΑΟΚ Β",
@@ -836,6 +838,174 @@ function resultsCaption(b, done, names) {
     `Όλα τα σκορ και οι βαθμολογίες: ${SITE} (link στο bio)\n\n${TAGS}`;
 }
 
+// ---------------------------------------------------------------- ατομικά αθλήματα
+// Οι διοργανώσεις των ατομικών αθλημάτων (events.json: κολύμβηση, στίβος, πάλη…) μπαίνουν ως επιπλέον κάρτες
+// «ΑΤΟΜΙΚΑ» στο post του μπλοκ (πρόγραμμα ⬛ / αποτελέσματα ⬜) και στα stories των ημερών τους, ώστε να μην αλλάζει
+// η σκακιέρα. Αποτελέσματα: οι γραμμές «Αποτελέσματα» της διοργάνωσης, μία ανά αθλητή:
+//   📅 Παρασκευή 18.12                      (προαιρετικά: από εδώ και κάτω η μέρα)
+//   🥇 Δημήτρης Μάρκος – 1500μ. ελεύθερο ανδρών
+//   6η Μαριλίτα Παπαδάκη – 50μ. πεταλούδα γυναικών
+//   1ος Χρήστος Δημανόπουλος – 50μ. πεταλούδα ανδρών (Β' τελικός)
+// Ό,τι δεν ταιριάζει (π.χ. «🏅 44 μετάλλια συνολικά») μπαίνει στη λεζάντα, όχι στην κάρτα.
+const EVENT_SPORTS = { athletics: ["Στίβος", "🏃"], swimming: ["Κολύμβηση", "🏊"], finswimming: ["Τεχνική Κολύμβηση", "🤿"],
+  weightlifting: ["Άρση Βαρών", "🏋️"], wrestling: ["Πάλη", "🤼"], boxing: ["Πυγμαχία", "🥊"], judo: ["Τζούντο", "🥋"],
+  taekwondo: ["Ταεκβοντό", "🥋"], kickboxing: ["Kick Boxing", "🥊"], sambo: ["Σάμπο", "🤼"], cycling: ["Ποδηλασία", "🚴"], chess: ["Σκάκι", "♟️"] };
+const EV_ROWS = 8;
+const evName = (e) => EVENT_SPORTS[e.sport]?.[0] || e.sport;
+const evEmoji = (e) => EVENT_SPORTS[e.sport]?.[1] || "🏅";
+const evDays = (e) => { const out = []; for (let d = e.start; d <= (e.end || e.start) && out.length < 31; d = addDays(d, 1)) out.push(d); return out; };
+const shortDay = (d) => `${DAYS[weekday(d)].slice(0, 3)} ${d.slice(8, 10)}`;
+const evWhen = (e) => { const ds = evDays(e); return ds.length < 2 ? `${DAYS[weekday(ds[0])]} ${ddmm(ds[0])}` : `${shortDay(ds[0])} – ${shortDay(ds.at(-1))}.${ds.at(-1).slice(5, 7)}`; };
+// Τίτλος για την κάρτα: χωρίς σεζόν («2026-27») και χωρίς το άθλημα όταν φαίνεται ήδη από πάνω.
+const evTitle = (e) => e.title.replace(/\s*\d{4}\s*[-–]\s*\d{2,4}\s*$/, "").trim();
+
+// Οι διοργανώσεις που πέφτουν μέσα σε [from, to], χωρίς κρυμμένες και διπλές (η αυτόματη από το άρθρο της ΑΣ
+// ΠΑΟΚ και αυτή του διαχειριστή για τις ίδιες μέρες: κρατάμε του διαχειριστή ή αυτή με αποτελέσματα).
+export function liveEvents(events = [], from, to) {
+  const list = events.filter((e) => !e.hidden && e.start && e.start <= to && (e.end || e.start) >= from);
+  const score = (e) => (e.source === "admin" || e.edited ? 2 : 0) + (String(e.results || "").trim() ? 1 : 0);
+  const out = [];
+  for (const e of list.sort((a, b) => score(b) - score(a))) {
+    if (out.some((o) => o.sport === e.sport && o.start === e.start && (o.end || o.start) === (e.end || e.start))) continue;
+    out.push(e);
+  }
+  return out.sort((a, b) => a.start.localeCompare(b.start) || a.sport.localeCompare(b.sport));
+}
+
+const PLACE_RE = /^((?:🥇|🥈|🥉)+|\d{1,2}\s*(?:η|ος|ο|ης)?)\s+(.+?)\s+[–—-]\s+(.+?)(?:\s*\(([^)]*)\))?\s*$/u;
+export function eventRows(e) {
+  const year = e.start.slice(0, 4);
+  let day = "";
+  const rows = [], extra = [];
+  for (const raw of String(e.results || "").split("\n")) {
+    const t = raw.trim();
+    if (!t) continue;
+    const h = /^📅.*?(\d{1,2})[./](\d{1,2})/u.exec(t);
+    if (h) { day = `${year}-${h[2].padStart(2, "0")}-${h[1].padStart(2, "0")}`; continue; }
+    const m = PLACE_RE.exec(t);
+    if (!m) { extra.push(t); continue; }
+    const place = /^[🥇🥈🥉]/u.test(m[1]) ? [...m[1]][0] : m[1].replace(/\s+/g, "");
+    rows.push({ day, place, name: m[2], what: m[3], sub: m[4] || "" });
+  }
+  return { rows, extra };
+}
+
+function eventScheduleCards(evs, { story = false, tag = "" } = {}) {
+  const bySport = new Map();
+  for (const e of evs) { if (!bySport.has(e.sport)) bySport.set(e.sport, []); bySport.get(e.sport).push(e); }
+  return [...bySport].map(([sport, list]) => {
+    const days = [...new Set(list.flatMap(evDays))].sort();
+    const file = tag ? `atomika-${tag}${sport}` : `atomika-${days[0]}-${sport}`;
+    return { kind: "events", file, story, spec: { file, sport: evName(list[0]), date: span(days),
+      events: list.map((e) => ({ title: evTitle(e), when: evWhen(e), venue: e.venue || "" })) }, events: list };
+  });
+}
+
+// Κάρτες αποτελεσμάτων μιας διοργάνωσης: πρώτα οι τελικοί / τα μετάλλια, μετά όσα έχουν σημείωση (Β' τελικός).
+// days: μόνο οι γραμμές αυτών των ημερών (stories)· γραμμές χωρίς μέρα μετρούν στην τελευταία μέρα.
+function eventResultCards(e, { days = null, story = false, tag = "" } = {}) {
+  const { rows } = eventRows(e);
+  const last = e.end || e.start;
+  const pick = days ? rows.filter((r) => days.includes(r.day || last)) : rows;
+  if (!pick.length) return [];
+  const ord = (p) => p === "🥇" ? 1 : p === "🥈" ? 2 : p === "🥉" ? 3 : parseInt(p, 10) || 99;
+  const main = pick.filter((r) => !r.sub), more = pick.filter((r) => r.sub);
+  const sorted = [...main.sort((a, b) => ord(a.place) - ord(b.place)), ...more.sort((a, b) => ord(a.place) - ord(b.place))];
+  const n = Math.ceil(sorted.length / EV_ROWS), per = Math.ceil(sorted.length / n);
+  const ds = [...new Set(pick.map((r) => r.day || last))].sort();
+  const out = [];
+  for (let i = 0; i < sorted.length; i += per) {
+    const file = `atomika-${tag}${ds[0]}-${e.sport}-apotelesmata${n > 1 ? `-${i / per + 1}` : ""}`;
+    const part = sorted.slice(i, i + per).map(({ place, name, what, sub }) => ({ place, name, what, sub }));
+    // Όλες με την ίδια σημείωση (π.χ. «Β' τελικός»): μία φορά στον τίτλο, όχι σε κάθε γραμμή.
+    const group = part.every((r) => r.sub && r.sub === part[0].sub) ? part[0].sub : "";
+    out.push({ kind: "events", results: true, file, story, events: [e], spec: { results: true, file, sport: evName(e), date: span(ds),
+      title: evTitle(e), ...(group && { group: group.replace(/τελικός$/i, "τελικοί") }),
+      rows: group ? part.map((r) => ({ ...r, sub: "" })) : part }, rows: part });
+  }
+  return out;
+}
+
+const medalCount = (rows) => {
+  const c = { "🥇": 0, "🥈": 0, "🥉": 0 };
+  for (const r of rows) if (c[r.place] !== undefined) c[r.place]++;
+  return Object.entries(c).filter(([, n]) => n).map(([k, n]) => `${k} ${n}`).join(" · ");
+};
+function eventCaption(cards, results) {
+  const lines = [];
+  for (const c of cards) for (const e of c.events) {
+    if (lines.some((l) => l.includes(evTitle(e)))) continue;
+    if (!results) { lines.push(`${evEmoji(e)} ${evName(e)}: ${evTitle(e)}, ${evWhen(e)}${e.venue ? `, ${e.venue}` : ""}`); continue; }
+    const rows = cards.filter((x) => x.events.includes(e)).flatMap((x) => x.rows);
+    const m = medalCount(rows), fin = rows.filter((r) => !r.sub).length;
+    lines.push(`${evEmoji(e)} ${evName(e)} · ${evTitle(e)}: ${[m, fin && `${plural(fin, "θέση", "θέσεις")} σε τελικούς`].filter(Boolean).join(", ")}`);
+  }
+  return lines.length ? `🏅 Ατομικά αθλήματα:\n${lines.join("\n")}` : "";
+}
+function eventCardCaption(c) {
+  const e = c.events[0];
+  if (!c.results) return `${evEmoji(e)} ${c.spec.sport} · πρόγραμμα ⚪️⚫️\n\n` +
+    c.events.map((x) => `${evTitle(x)}\n📅 ${evWhen(x)}${x.venue ? `\n📍 ${x.venue}` : ""}`).join("\n\n") + `\n\nΌλες οι διοργανώσεις: ${SITE}`;
+  const place = (p) => /^[🥇🥈🥉]/u.test(p) ? p : `${p}`;
+  return `${evEmoji(e)} ${c.spec.sport} · ${evTitle(e)} · αποτελέσματα ⚪️⚫️\n\n` +
+    c.rows.map((r) => `${place(r.place)} ${r.name} – ${r.what}${r.sub ? ` (${r.sub})` : ""}`).join("\n") + `\n\nΌλα τα αποτελέσματα: ${SITE}`;
+}
+// Η λεζάντα του post: οι διοργανώσεις πριν από τη γραμμή με το paokalendar.gr.
+const withEvents = (caption, text) => !text ? caption : !caption ? `${text}\n\n${TAGS}` :
+  /\n\n[^\n]*paokalendar\.gr[^\n]*\n\n#/.test(caption)
+    ? caption.replace(/\n\n([^\n]*paokalendar\.gr[^\n]*\n\n#)/, `\n\n${text}\n\n$1`) : `${caption}\n\n${text}`;
+
+const blockDays = (key) => { const out = []; for (let d = key; out.length < 6 && blockKey(d).key === key; d = addDays(d, 1)) out.push(d); return out; };
+
+// Βάζει τις κάρτες των ατομικών στα post (πρόγραμμα / αποτελέσματα του μπλοκ) και στα stories (μέρα προς μέρα).
+// Μέρα με ατομικά αλλά χωρίς αγώνα: δικό του story. Τρέχει μετά το panorama (οι λεζάντες είναι έτοιμες).
+export function addEvents(items, events, { from, to } = {}) {
+  const evs = liveEvents(events, addDays(from, -7), addDays(to, 7));
+  if (!evs.length) return items;
+  for (const it of items) {
+    if (it.type !== "post" || it.extra || !it.block || (it.what !== "schedule" && it.what !== "results")) continue;
+    const ds = blockDays(it.block);
+    if (it.what === "schedule") {
+      const here = evs.filter((e) => e.start <= ds.at(-1) && (e.end || e.start) >= ds[0]);
+      const cards = eventScheduleCards(here);
+      if (!cards.length) continue;
+      for (const c of cards) c.caption = eventCardCaption(c);
+      it.cards = [...(it.cards || []), ...cards];
+      it.eventCards = cards.length;
+      it.caption = withEvents(it.caption, eventCaption(cards, false));
+    } else {
+      // Αποτελέσματα: οι διοργανώσεις που τελείωσαν μέσα στο μπλοκ (όλες οι μέρες τους).
+      const here = evs.filter((e) => (e.end || e.start) >= ds[0] && (e.end || e.start) <= ds.at(-1));
+      const cards = here.flatMap((e) => eventResultCards(e));
+      const waiting = here.filter((e) => !eventRows(e).rows.length);
+      if (waiting.length) it.note = [it.note, `Ατομικά χωρίς αποτελέσματα ακόμα: ${waiting.map((e) => `${evName(e)} – ${evTitle(e)}`).join(", ")} (πέρασέ τα στη διοργάνωση, μία γραμμή ανά αθλητή)`].filter(Boolean).join(" · ");
+      if (!cards.length) continue;
+      for (const c of cards) c.caption = eventCardCaption(c);
+      it.cards = [...(it.cards || []), ...cards];
+      it.eventCards = cards.length;
+      it.caption = withEvents(it.caption, eventCaption(cards, true));
+    }
+  }
+  for (let day = from; day <= to; day = addDays(day, 1)) {
+    const today = evs.filter((e) => e.start <= day && (e.end || e.start) >= day);
+    if (!today.length) continue;
+    const sched = eventScheduleCards(today, { story: true, tag: `story-${day}-` });
+    let host = items.find((i) => i.type === "story" && i.what === "today" && i.day === day);
+    if (!host) items.push(host = { type: "story", what: "today", day, time: "09:00", title: "Σήμερα παίζει", cards: [],
+      note: `Sticker «Σύνδεσμος» → ${SITE}` });
+    host.cards = [...host.cards, ...sched];
+    const res = today.flatMap((e) => eventResultCards(e, { days: [day], story: true, tag: "story-" }));
+    let rh = items.find((i) => i.type === "story" && i.what === "dayResults" && i.day === day);
+    if (!rh && res.length) items.push(rh = { type: "story", what: "dayResults", day, time: "21:00", title: "Αποτελέσματα ημέρας", cards: [] });
+    if (rh) {
+      rh.cards = [...rh.cards, ...res];
+      const none = today.filter((e) => !eventRows(e).rows.some((r) => (r.day || e.end || e.start) === day));
+      if (none.length) rh.note = [rh.note, `Ατομικά χωρίς αποτελέσματα ημέρας: ${none.map((e) => evName(e)).join(", ")}`].filter(Boolean).join(" · ");
+    }
+  }
+  return items;
+}
+
 // ---------------------------------------------------------------- εικόνες και README
 
 const TYPE = { post: "📸 Post", story: "⭕ Story", reel: "🎬 Reel" };
@@ -889,7 +1059,7 @@ export function idOf(i) {
   return `${i.what}-${i.day}-${(i.time || "").replace(":", "")}`;
 }
 
-export function weekGrid(main, acad, today, now, { names, prevItems = [], last = null, moves = {}, manual = [], done = null } = {}) {
+export function weekGrid(main, acad, today, now, { names, prevItems = [], last = null, moves = {}, manual = [], done = null, events = [] } = {}) {
   const gameDays = new Set(main.map((m) => local(new Date(m.start)).day));
   const p = plan(main, today, { names });
   // social/grid.json «moves»: post που ανεβαίνει σε άλλη ώρα από το πλάνο, π.χ.
@@ -962,6 +1132,7 @@ export function weekGrid(main, acad, today, now, { names, prevItems = [], last =
   p.keepFrom = keepFrom;
   p.items = mergeStories(p.items, academyStories(acad, today, { names, mainDays: gameDays }));
   for (const i of p.items) panorama(i, names);
+  addEvents(p.items, events, { from: p.from, to: p.to });
   for (const i of p.items) i.id = idOf(i);
   if (done?.length) {
     p.done = true;
@@ -1022,7 +1193,10 @@ async function main() {
     try { const r = await fetch(args.done || "https://paokalendar.gr/api/admin?social=1"); return r.ok ? (await r.json()).done : null; }
     catch { return null; }
   })();
-  const p = weekGrid(main, acad, today, now, { names, prevItems, last, moves: conf.moves || {}, manual: conf.posts || [], done });
+  // Τα ατομικά αθλήματα (events.py): κάρτες «ΑΤΟΜΙΚΑ» στο πρόγραμμα, στα αποτελέσματα και στα stories.
+  const evSrc = args.events || EVENTS_URL;
+  const events = await (async () => { try { const d = /^https?:/.test(evSrc) ? await (await fetch(evSrc)).json() : JSON.parse(fs.readFileSync(evSrc, "utf8")); return d.events || []; } catch { return []; } })();
+  const p = weekGrid(main, acad, today, now, { names, prevItems, last, moves: conf.moves || {}, manual: conf.posts || [], done, events });
   const stSrc = args.standings || STANDINGS_URL;
   const st = await (async () => { try { return /^https?:/.test(stSrc) ? await (await fetch(stSrc)).json() : JSON.parse(fs.readFileSync(stSrc, "utf8")); } catch { return null; } })();
   // «Πού θα τους δεις» (⬜): τα κανάλια των αγώνων του επόμενου Σαββατοκύριακου, στο ανοιχτό σχέδιο των
@@ -1068,7 +1242,7 @@ async function main() {
     if (it.cards.some((c) => c.caption)) it.captions = [];
     for (const c of it.cards) {
       const kind = c.story ? "story" : "post";
-      const spec = c.kind === "standings" || c.kind === "tvguide" || c.kind === "overview" ? c.spec : { day: c.day, date: c.date, file: c.file, matches: c.matches, ...(c.sections && { sections: c.sections }),
+      const spec = c.kind === "standings" || c.kind === "tvguide" || c.kind === "overview" || c.kind === "events" ? c.spec : { day: c.day, date: c.date, file: c.file, matches: c.matches, ...(c.sections && { sections: c.sections }),
         ...(c.academy && { academy: true }), ...(c.tv && { tv: true }),
         ...(c.kick && { kick: c.kick }) };
       const name = `${c.file}-${c.kind === "results" ? "apotelesmata-" : ""}${kind}.png`;
@@ -1083,7 +1257,7 @@ async function main() {
         } else {
           browser ||= await (await chromium()).launch();
           const r = c.kind === "results" ? renderResults : c.kind === "standings" ? renderStandings : c.kind === "tvguide" ? renderTvguide :
-            c.kind === "overview" ? renderOverview : renderFixtures;
+            c.kind === "overview" ? renderOverview : c.kind === "events" ? renderEvents : renderFixtures;
           const made = await r(spec, path.join(out, "img"), { browser, kinds: [kind] });
           // Χωρίς κάποιο σήμα (η πηγή δεν απάντησε με εικόνα): χωρίς .hash, για να ξαναβγεί στο επόμενο τρέξιμο
           // αντί να μείνει έτσι όσο δεν αλλάζουν τα δεδομένα.

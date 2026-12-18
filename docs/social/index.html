@@ -29,6 +29,8 @@
   .imgs img { display: block; height: 260px; width: auto; border-radius: 8px; border: 1px solid var(--line); background: #ddd; }
   .cap { white-space: pre-wrap; background: var(--bg); border-radius: 10px; padding: 10px 12px; margin-top: 12px; font-size: 15px; }
   .note { font-size: 14px; margin-top: 10px; }
+  details.per { margin-top: 12px; } details.per summary { cursor: pointer; font-weight: 600; font-size: 15px; }
+  .perh { margin: 14px 0 0; font-size: 13px; opacity: .7; }
   .actions { display: flex; gap: 8px; margin-top: 10px; flex-wrap: wrap; }
   button, .btn { appearance: none; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); border-radius: 10px;
                  padding: 9px 14px; font: inherit; font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; }
@@ -158,6 +160,15 @@
       } else if (it.images.length && navigator.canShare) {
         html += '<div class="actions"><button type="button" class="btn alt" data-share="' + i + '">Κοινοποίηση εικόνων</button></div>';
       }
+      // Carousel: η περιγραφή κάθε φωτογραφίας (Facebook), από τη 2η και μετά· η 1η = η λεζάντα του post.
+      var per = (it.captions || []).map(function (c, n) { return { c: c, n: n }; }).filter(function (x) { return x.c && x.n; });
+      if (per.length) {
+        html += '<details class="per"><summary>Κείμενα για κάθε φωτογραφία (Facebook) · ' + per.length + "</summary>" +
+          per.map(function (x) {
+            return '<p class="perh">' + (x.n + 1) + ". φωτογραφία</p>" + '<div class="cap">' + esc(x.c) + "</div>" +
+              '<div class="actions"><button type="button" class="btn alt" data-pcopy="' + i + ":" + x.n + '">Αντιγραφή</button></div>';
+          }).join("") + "</details>";
+      }
       html += '<div class="actions"><button type="button" class="done" data-done="' + i + '">✓ Ανέβηκε</button></div>';
       html += "</div>";
     });
@@ -178,6 +189,13 @@
       }
       if (b.dataset.undo) {
         try { await mark(items[+b.dataset.undo], false); location.reload(); } catch (err) { alert(err.message); }
+        return;
+      }
+      if (b.dataset.pcopy) {
+        var pc = b.dataset.pcopy.split(":");
+        try { await navigator.clipboard.writeText(items[+pc[0]].captions[+pc[1]]); b.textContent = "Αντιγράφηκε ✓"; }
+        catch (err) { b.textContent = "Δεν έγινε αντιγραφή"; }
+        setTimeout(function () { b.textContent = "Αντιγραφή"; }, 2000);
         return;
       }
       if (b.dataset.copy) {

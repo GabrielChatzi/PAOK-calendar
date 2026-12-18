@@ -30,7 +30,7 @@ const FIX = { "αλιμου": "Αλίμου", "συκεων": "Συκεών", "�
 function word(w, first) {
   if (!/^\p{Lu}+$/u.test(w) || !/\p{Script=Greek}/u.test(w)) return w;
   if (!first && SMALL.has(base(w))) return base(w).replace(/σ$/, "ς");
-  if (w.length <= 2 || !/[ΑΕΗΙΟΥΩ]/.test(w)) return w;
+  if (w.length <= 3 || !/[ΑΕΗΙΟΥΩ]/.test(w)) return w;  // ΑΕΚ, ΡΕΑ, ΧΑΝΘ: αρκτικόλεξα
   const hit = FIX[base(w)] || dict().get(base(w));
   if (!hit) return w;
   return hit[0].toUpperCase() + hit.slice(1);

@@ -28,6 +28,7 @@ import { render as renderResults } from "./results.mjs";
 import { render as renderStandings } from "./standings.mjs";
 import { render as renderTvguide } from "./tvguide.mjs";
 import { render as renderOverview } from "./overview.mjs";
+import { nice } from "./greek.mjs";
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const TZ = "Europe/Athens";
@@ -90,6 +91,9 @@ const roundUp = (m) => Math.ceil(m / 30) * 30;
 
 // Λέξεις που δεν χρειάζονται στην εικόνα (νομική μορφή, χορηγοί). Ό,τι θέλει κι άλλη διόρθωση
 // (π.χ. γενική «ΝΟ ΧΑΝΙΩΝ» → «ΝΟ Χανίων») μπαίνει στο names.json.
+// Λεζάντες: ονόματα και γήπεδα με πεζά και τόνους (οι εικόνες τα γράφουν έτσι κι αλλιώς με κεφαλαία).
+const niceRow = (r) => ({ ...r, opponent: nice(r.opponent), venue: nice(r.venue) });
+
 const NOISE = new Set(["ΑΟ", "ΑΣ", "ΓΣ", "ΠΑΕ", "ΚΑΕ", "ΤΑΑ", "ΣΦΠ", "ΑΟΔ", "ΑΣΕ", "ΝΑΣ", "ΑΕΟ", "ΑΕΠ", "ΓΑΣ", "ΑΝΟ", "ΟΦΠΦ",
   "WFC", "FC", "BC", "VC", "QUALCO", "AFFIDEA"]);
 export function cleanTeam(raw) {
@@ -104,7 +108,13 @@ function cleanVenue(raw, names) {
     .replace(/["«»].*$/u, "").replace(/\s+/g, " ").trim();
   // «Κλειστό «Κατσιμήδειο» Τρικάλων» → «Κατσιμήδειο Τρικάλων» (όχι σκέτο «Κλειστό»).
   const q = /[«"]([^»"]+)[»"]\s*(.*)$/u.exec(raw);
-  if (q && /^(?:Κλειστό|Γήπεδο|Στάδιο|Γυμναστήριο|Κολυμβητήριο)?$/iu.test(v)) return `${q[1]} ${q[2]}`.trim().slice(0, 24);
+  if (q && /^(?:Κλειστό|Γήπεδο|Στάδιο|Γυμναστήριο|Κολυμβητήριο)?$/iu.test(v)) {
+    // «Γυμναστήριο «Ανδρέας Βαρίκας», Νέα Σμύρνη» → «Ανδρέας Βαρίκας, Νέα Σμύρνη»· αν δεν χωράει, μόνο το όνομα
+    // (όχι κομμένη λέξη).
+    const place = q[2].trim();
+    const full = place ? `${q[1]}${place.startsWith(",") ? "" : " "}${place}` : q[1];
+    return full.length <= 28 ? full : q[1].length <= 28 ? q[1] : "";
+  }
   return v.length <= 24 ? v : "";
 }
 function cleanTv(raw, names) {
@@ -688,7 +698,7 @@ function scheduleCaption(b, all, byDay, names) {
   const big = all.find((m) => m.section === "football") || all.find((m) => m.section === "basketball");
   if (big && n > 1) {
     const d = local(new Date(big.start));
-    const r = row(big, names);
+    const r = niceRow(row(big, names));
     const pair = big.paokHome ? `ΠΑΟΚ–${r.opponent}` : `${r.opponent}–ΠΑΟΚ`;
     line += `, με το ${pair} ${DAYS_ACC[weekday(d.day)]}${big.timeKnown ? ` στις ${d.time}` : ""}`;
   }
@@ -709,7 +719,8 @@ const isAcad = (m, names) => !!names.sports?.[m.section];
 const LABEL_EMOJI = [[/^Ποδόσφαιρο/, "⚽"], [/^Μπάσκετ/, "🏀"], [/^Βόλεϊ/, "🏐"], [/^Χάντμπολ/, "🤾"], [/^Πόλο/, "🤽"], [/^Φούτσαλ/, "🥅"]];
 function cardCaption(c, results) {
   const emo = (r) => c.sport ? SPORT_EMOJI[c.sport] || "" : (LABEL_EMOJI.find(([re]) => re.test(r.section)) || [, "▪️"])[1];
-  const line = (r) => {
+  const line = (r0) => {
+    const r = niceRow(r0);
     const pair = results ? (r.home ? `ΠΑΟΚ ${r.us}-${r.them} ${r.opponent}` : `${r.opponent} ${r.them}-${r.us} ΠΑΟΚ`)
       : r.home ? `ΠΑΟΚ – ${r.opponent}` : `${r.opponent} – ΠΑΟΚ`;
     const mark = results ? ` ${r.us > r.them ? "✅" : r.us < r.them ? "❌" : "➖"}` : "";
@@ -728,7 +739,7 @@ function cardCaption(c, results) {
 }
 
 function gameLine(m, names, results) {
-  const r = row(m, names), t = local(new Date(m.start));
+  const r = niceRow(row(m, names)), t = local(new Date(m.start));
   const who = isAcad(m, names) ? `${SPORT_NAME[sportOf(m)] || ""} ${teamLabel(m, names)}`.trim() : r.section;
   const pair = results ? (r.home ? `ΠΑΟΚ ${r.us}-${r.them} ${r.opponent}` : `${r.opponent} ${r.them}-${r.us} ΠΑΟΚ`)
     : r.home ? `ΠΑΟΚ – ${r.opponent}` : `${r.opponent} – ΠΑΟΚ`;

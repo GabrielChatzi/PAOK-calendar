@@ -344,3 +344,13 @@ test("Υποδομές: τα αποτελέσματα της εβδομάδας 
   assert.deepEqual(items.map((i) => i.what), ["academyResults"]);
   assert.equal(items[0].record.w, 1);
 });
+
+test("Λεζάντες: ονόματα με κεφαλαία γίνονται πεζά με τόνους, αρκτικόλεξα μένουν", async () => {
+  const { nice } = await import("../social/greek.mjs");
+  assert.equal(nice("ΑΚ ΚΑΒΑΛΑΣ ΟΙ ΠΑΝΘΗΡΕΣ"), "ΑΚ Καβάλας οι Πάνθηρες");
+  assert.equal(nice("ΤΡΑΧΩΝΕΣ ΑΛΙΜΟΥ"), "Τράχωνες Αλίμου");
+  assert.equal(nice("ΘΕΣΣ/ΝΙΚΗ Ο ΑΡΗΣ"), "Θεσσαλονίκη ο Άρης");
+  assert.equal(nice("ΧΑΝΘ"), "ΧΑΝΘ");
+  assert.equal(nice("Αστέρας Τρίπολης"), "Αστέρας Τρίπολης");
+  assert.equal(nice("AIRDOME SKG BASKETBALL"), "AIRDOME SKG BASKETBALL");
+});

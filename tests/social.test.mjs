@@ -354,3 +354,31 @@ test("Λεζάντες: ονόματα με κεφαλαία γίνονται π
   assert.equal(nice("Αστέρας Τρίπολης"), "Αστέρας Τρίπολης");
   assert.equal(nice("AIRDOME SKG BASKETBALL"), "AIRDOME SKG BASKETBALL");
 });
+
+test("Ατομικά: γραμμές αποτελεσμάτων, διπλές διοργανώσεις, κάρτες στο post και στα stories", async () => {
+  const { eventRows, liveEvents, addEvents } = await import("../social/week.mjs");
+  const ev = { id: "a", sport: "swimming", source: "admin", title: "Πανελλήνιο Χειμερινό Κύπελλο Κολύμβησης 2026-27",
+    start: "2026-12-18", end: "2026-12-20", venue: "Ποσειδώνιο",
+    results: "📅 Παρασκευή 18.12\n🥇 Δημήτρης Μάρκος – 1500μ. ελεύθερο ανδρών\n6η Μαριλίτα Παπαδάκη – 50μ. πεταλούδα γυναικών\n" +
+      "1ος Χρήστος Δημανόπουλος – 50μ. πεταλούδα ανδρών (Β' τελικός)\n🏅 3 μετάλλια συνολικά" };
+  const { rows, extra } = eventRows(ev);
+  assert.equal(rows.length, 3);
+  assert.deepEqual(rows[0], { day: "2026-12-18", place: "🥇", name: "Δημήτρης Μάρκος", what: "1500μ. ελεύθερο ανδρών", sub: "" });
+  assert.equal(rows[2].sub, "Β' τελικός");
+  assert.deepEqual(extra, ["🏅 3 μετάλλια συνολικά"]);
+  // Η αυτόματη από το άρθρο, ίδιες μέρες: φεύγει (μένει του διαχειριστή).
+  const auto = { id: "b", sport: "swimming", source: "acpaok", title: "Με πολυπληθή αποστολή…", start: "2026-12-18", end: "2026-12-20", results: "" };
+  assert.deepEqual(liveEvents([auto, ev], "2026-12-15", "2026-12-25").map((e) => e.id), ["a"]);
+  const items = [
+    { type: "post", what: "schedule", block: "2026-12-18", day: "2026-12-18", time: "09:00", cards: [], caption: "x\n\nΏρες: paokalendar.gr (link στο bio)\n\n#ΠΑΟΚ" },
+    { type: "post", what: "results", block: "2026-12-18", day: "2026-12-21", time: "19:30", cards: [], caption: "" },
+  ];
+  addEvents(items, [auto, ev], { from: "2026-12-17", to: "2026-12-22" });
+  assert.equal(items[0].cards.length, 1);
+  assert.match(items[0].caption, /🏊 Κολύμβηση: Πανελλήνιο Χειμερινό Κύπελλο Κολύμβησης, Παρ 18 – Κυρ 20\.12, Ποσειδώνιο\n\nΏρες/);
+  assert.equal(items[1].cards.length, 1);
+  assert.match(items[1].caption, /🥇 1, 2 θέσεις σε τελικούς/);
+  // Stories: «Σήμερα» κάθε μέρα της διοργάνωσης, «Αποτελέσματα ημέρας» μόνο όπου υπάρχουν γραμμές.
+  assert.equal(items.filter((i) => i.what === "today").length, 3);
+  assert.deepEqual(items.filter((i) => i.what === "dayResults").map((i) => i.day), ["2026-12-18"]);
+});

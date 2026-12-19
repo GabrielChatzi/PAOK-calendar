@@ -8157,6 +8157,25 @@
      "away": "ΠΑΟΚ",
      "paokHome": false,
      "competition": "Water Polo League",
+     "score": "12-12",
+     "periods": [
+      [
+       2,
+       3
+      ],
+      [
+       3,
+       0
+      ],
+      [
+       4,
+       5
+      ],
+      [
+       3,
+       4
+      ]
+     ],
      "url": "https://waterpololeague.gr/fixture/gs-peristeriu-paok-domus-ergo-2026-12-19",
      "homeLogo": "https://koecdn.twic.pics/media/peristeri3-1771358253-dRhtXJk1.png",
      "awayLogo": "https://koecdn.twic.pics/media/paok-1757496942-PvyEbv6R.png"
@@ -14919,6 +14938,20 @@
       },
       {
        "pos": 11,
+       "team": "ΖΗΤΑ ΕΠΤΑ (1)",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "8",
+        "6",
+        "0",
+        "2",
+        "35-16",
+        "18"
+       ]
+      },
+      {
+       "pos": 12,
        "team": "ΑΕ ΝΕΩΝ ΣΙΝΔΟΥ",
        "logo": "",
        "paok": false,
@@ -14932,7 +14965,7 @@
        ]
       },
       {
-       "pos": 12,
+       "pos": 13,
        "team": "ΟΛΥΜΠΙΑΚΟΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
        "logo": "https://paokalendar.gr/crests/175edf6005c951b2.png",
        "paok": false,
@@ -14946,7 +14979,7 @@
        ]
       },
       {
-       "pos": 13,
+       "pos": 14,
        "team": "ΑΚΑΔ. Γ. ΚΟΥΔΑΣ",
        "logo": "",
        "paok": false,
@@ -14960,7 +14993,7 @@
        ]
       },
       {
-       "pos": 14,
+       "pos": 15,
        "team": "ΜΠΕΜΠΗΔΕΣ 2000 (1)",
        "logo": "",
        "paok": false,
@@ -14974,7 +15007,7 @@
        ]
       },
       {
-       "pos": 15,
+       "pos": 16,
        "team": "ΚΑΜΠΑΝΙΑΚΟΣ",
        "logo": "https://paokalendar.gr/crests/d7ad81ac6dc3c37f.png",
        "paok": false,
@@ -14984,20 +15017,6 @@
         "0",
         "2",
         "39-20",
-        "15"
-       ]
-      },
-      {
-       "pos": 16,
-       "team": "ΖΗΤΑ ΕΠΤΑ (1)",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "7",
-        "5",
-        "0",
-        "2",
-        "29-14",
         "15"
        ]
       },
@@ -15385,11 +15404,11 @@
        "logo": "",
        "paok": false,
        "cells": [
-        "6",
+        "7",
         "1",
         "0",
-        "5",
-        "11-24",
+        "6",
+        "13-30",
         "3"
        ]
       },
@@ -18990,5 +19009,5 @@
    ]
   }
  },
- "updated": "2026-12-19T18:06+02:00"
+ "updated": "2026-12-19T18:20+02:00"
 }

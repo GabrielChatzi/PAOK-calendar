@@ -14704,7 +14704,8 @@
      "paokHome": false,
      "competition": "Κ14 League 1 (ΕΠΣΜ)",
      "round": "10η αγωνιστική",
-     "url": "https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LEAGUE+1"
+     "url": "https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LEAGUE+1",
+     "homeLogo": "https://paokalendar.gr/crests/217de571443cb8c2.gif"
     },
     {
      "uid": "football-u13-epsm-6b9ff11ae168",
@@ -18845,22 +18846,23 @@
      "url": "https://koe.org.gr/article/i-klirosi-tis-a-fasis-tou-protathlimatos-paidon-k16-se-oles-tis-katigories"
     },
     {
-     "uid": "waterpolo-u16-manual-49ca4b4b8040",
-     "nt": "fb83dd0ef3",
+     "uid": "waterpolo-u16-manual-b45c54b0d5a8",
+     "nt": "60029574a8",
      "section": "waterpolo-u16",
-     "start": "2027-01-16T18:00:00+02:00",
-     "timeKnown": true,
+     "start": "2027-01-15T18:00:00+02:00",
+     "timeKnown": false,
      "home": "ΝΟ Πατρών",
      "away": "ΠΑΟΚ",
      "paokHome": false,
-     "venue": "ΚΟΛΥΜΒΗΤΗΡΙΟ ΠΕΠΑΝΟΣ",
+     "venue": "Πάτρα",
      "competition": "Πανελλήνιο Πρωτάθλημα Παίδων Κ16",
-     "round": "Α' φάση, 2ος όμιλος, 1η αγωνιστική",
-     "url": "https://koe.org.gr/page/eidiki-prokirixi-idatosfairisis-protathlima-paidon-k16-a-fasi"
+     "round": "Α' φάση, 2ος όμιλος (15–17/1)",
+     "url": "https://koe.org.gr/article/i-klirosi-tis-a-fasis-tou-protathlimatos-paidon-k16-se-oles-tis-katigories",
+     "homeLogo": "https://paokalendar.gr/crests/4edc97109d1de250.jpg"
     },
     {
-     "uid": "waterpolo-u16-manual-b45c54b0d5a8",
-     "nt": "60029574a8",
+     "uid": "waterpolo-u16-manual-49ca4b4b8040",
+     "nt": "fb83dd0ef3",
      "section": "waterpolo-u16",
      "start": "2027-01-16T18:00:00+02:00",
      "timeKnown": true,
@@ -19013,5 +19015,5 @@
    ]
   }
  },
- "updated": "2026-12-19T19:50+02:00"
+ "updated": "2026-12-19T20:16+02:00"
 }

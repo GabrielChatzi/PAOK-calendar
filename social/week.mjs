@@ -950,10 +950,17 @@ function eventCardCaption(c) {
   return `${evEmoji(e)} ${c.spec.sport} · ${evTitle(e)} · αποτελέσματα ⚪️⚫️\n\n` +
     c.rows.map((r) => `${place(r.place)} ${r.name} – ${r.what}${r.sub ? ` (${r.sub})` : ""}`).join("\n") + `\n\nΌλα τα αποτελέσματα: ${SITE}`;
 }
-// Η λεζάντα του post: οι διοργανώσεις πριν από τη γραμμή με το paokalendar.gr.
-const withEvents = (caption, text) => !text ? caption : !caption ? `${text}\n\n${TAGS}` :
-  /\n\n[^\n]*paokalendar\.gr[^\n]*\n\n#/.test(caption)
-    ? caption.replace(/\n\n([^\n]*paokalendar\.gr[^\n]*\n\n#)/, `\n\n${text}\n\n$1`) : `${caption}\n\n${text}`;
+// Η λεζάντα του post: οι διοργανώσεις πριν από την τελευταία παράγραφο πριν από τα hashtags (εκεί που είναι το
+// «Όλο το πρόγραμμα στο carousel 👉 / Ώρες…: paokalendar.gr»).
+const withEvents = (caption, text) => {
+  if (!text) return caption;
+  if (!caption) return `${text}\n\n${TAGS}`;
+  const tags = caption.lastIndexOf("\n\n#");
+  if (tags < 0) return `${caption}\n\n${text}`;
+  const para = caption.lastIndexOf("\n\n", tags - 1);
+  const at = para < 0 ? tags : para;
+  return `${caption.slice(0, at)}\n\n${text}${caption.slice(at)}`;
+};
 
 const blockDays = (key) => { const out = []; for (let d = key; out.length < 6 && blockKey(d).key === key; d = addDays(d, 1)) out.push(d); return out; };
 

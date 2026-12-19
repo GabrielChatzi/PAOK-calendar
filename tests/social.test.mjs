@@ -370,12 +370,12 @@ test("Ατομικά: γραμμές αποτελεσμάτων, διπλές δ
   const auto = { id: "b", sport: "swimming", source: "acpaok", title: "Με πολυπληθή αποστολή…", start: "2026-12-18", end: "2026-12-20", results: "" };
   assert.deepEqual(liveEvents([auto, ev], "2026-12-15", "2026-12-25").map((e) => e.id), ["a"]);
   const items = [
-    { type: "post", what: "schedule", block: "2026-12-18", day: "2026-12-18", time: "09:00", cards: [], caption: "x\n\nΏρες: paokalendar.gr (link στο bio)\n\n#ΠΑΟΚ" },
+    { type: "post", what: "schedule", block: "2026-12-18", day: "2026-12-18", time: "09:00", cards: [], caption: "x\n\nΌλο το πρόγραμμα στο carousel 👉\nΏρες: paokalendar.gr (link στο bio)\n\n#ΠΑΟΚ" },
     { type: "post", what: "results", block: "2026-12-18", day: "2026-12-21", time: "19:30", cards: [], caption: "" },
   ];
   addEvents(items, [auto, ev], { from: "2026-12-17", to: "2026-12-22" });
   assert.equal(items[0].cards.length, 1);
-  assert.match(items[0].caption, /🏊 Κολύμβηση: Πανελλήνιο Χειμερινό Κύπελλο Κολύμβησης, Παρ 18 – Κυρ 20\.12, Ποσειδώνιο\n\nΏρες/);
+  assert.match(items[0].caption, /🏊 Κολύμβηση: Πανελλήνιο Χειμερινό Κύπελλο Κολύμβησης, Παρ 18 – Κυρ 20\.12, Ποσειδώνιο\n\nΌλο το πρόγραμμα στο carousel 👉\nΏρες: paokalendar\.gr \(link στο bio\)\n\n#ΠΑΟΚ$/);
   assert.equal(items[1].cards.length, 1);
   assert.match(items[1].caption, /🥇 1, 2 θέσεις σε τελικούς/);
   // Stories: «Σήμερα» κάθε μέρα της διοργάνωσης, «Αποτελέσματα ημέρας» μόνο όπου υπάρχουν γραμμές.

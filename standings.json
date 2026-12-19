@@ -646,13 +646,13 @@
    "rows": [
     {
      "pos": 1,
-     "team": "Παναθηναϊκός",
-     "logo": "https://www.esake.gr/dat/esaketeam/00000001/photo_new_160CD854.png",
+     "team": "Άρης",
+     "logo": "https://www.esake.gr/dat/esaketeam/00000005/photo_new_6A11CE7A.png",
      "paok": false,
      "cells": [
-      "10",
-      "9-1",
-      "129",
+      "11",
+      "8-3",
+      "120",
       "19"
      ]
     },
@@ -670,6 +670,18 @@
     },
     {
      "pos": 3,
+     "team": "Παναθηναϊκός",
+     "logo": "https://www.esake.gr/dat/esaketeam/00000001/photo_new_160CD854.png",
+     "paok": false,
+     "cells": [
+      "10",
+      "9-1",
+      "129",
+      "19"
+     ]
+    },
+    {
+     "pos": 4,
      "team": "Ολυμπιακός",
      "logo": "https://www.esake.gr/dat/esaketeam/00000002/photo_new_7F6C9D90.png",
      "paok": false,
@@ -677,18 +689,6 @@
       "10",
       "9-1",
       "126",
-      "17"
-     ]
-    },
-    {
-     "pos": 4,
-     "team": "Άρης",
-     "logo": "https://www.esake.gr/dat/esaketeam/00000005/photo_new_6A11CE7A.png",
-     "paok": false,
-     "cells": [
-      "10",
-      "7-3",
-      "92",
       "17"
      ]
     },
@@ -806,10 +806,10 @@
      "logo": "https://www.esake.gr/dat/esaketeam/2A25C696/photo_new_4BF0C19C.png",
      "paok": false,
      "cells": [
-      "10",
-      "1-9",
-      "-195",
-      "11"
+      "11",
+      "1-10",
+      "-223",
+      "12"
      ]
     }
    ]
@@ -1782,12 +1782,12 @@
      "logo": "https://koecdn.twic.pics/media/olimpiakos-1757496846-Q42PoPie.png",
      "paok": false,
      "cells": [
-      "12",
-      "12",
+      "13",
+      "13",
       "0",
       "0",
-      "254-98",
-      "36"
+      "278-107",
+      "39"
      ]
     },
     {
@@ -1806,6 +1806,20 @@
     },
     {
      "pos": 3,
+     "team": "ΝΟ ΒΟΥΛΙΑΓΜΕΝΗΣ",
+     "logo": "https://koecdn.twic.pics/media/nov-logo-gr-1758965899-UA7wQDNs.png",
+     "paok": false,
+     "cells": [
+      "13",
+      "9",
+      "1",
+      "3",
+      "216-153",
+      "28"
+     ]
+    },
+    {
+     "pos": 4,
      "team": "ΓΣ ΑΠΟΛΛΩΝ ΣΜ.",
      "logo": "https://koecdn.twic.pics/media/apollon-1757488473-Yl0JuEC9.jpg",
      "paok": false,
@@ -1819,31 +1833,17 @@
      ]
     },
     {
-     "pos": 4,
-     "team": "ΝΟ ΒΟΥΛΙΑΓΜΕΝΗΣ",
-     "logo": "https://koecdn.twic.pics/media/nov-logo-gr-1758965899-UA7wQDNs.png",
-     "paok": false,
-     "cells": [
-      "12",
-      "8",
-      "1",
-      "3",
-      "193-147",
-      "25"
-     ]
-    },
-    {
      "pos": 5,
      "team": "ΠΑΝΙΩΝΙΟΣ ΓΣΣ",
      "logo": "https://koecdn.twic.pics/media/panionios-1757496931-xkJBSsvo.png",
      "paok": false,
      "cells": [
-      "12",
-      "8",
+      "13",
+      "9",
       "0",
       "4",
-      "180-137",
-      "24"
+      "193-144",
+      "27"
      ]
     },
     {
@@ -1908,11 +1908,11 @@
      "logo": "https://koecdn.twic.pics/media/shma-ethniku-ofpf-1758038638-0PxACujw.png",
      "paok": false,
      "cells": [
-      "12",
+      "13",
       "4",
       "0",
-      "8",
-      "130-157",
+      "9",
+      "137-170",
       "12"
      ]
     },
@@ -1922,11 +1922,11 @@
      "logo": "https://koecdn.twic.pics/media/faliro-1757496864-n863Il8C.jpg",
      "paok": false,
      "cells": [
-      "12",
+      "13",
       "3",
       "1",
-      "8",
-      "130-197",
+      "9",
+      "136-220",
       "10"
      ]
     },
@@ -1936,11 +1936,11 @@
      "logo": "https://koecdn.twic.pics/media/xanion-1757572705-KVq2UMey.jpg",
      "paok": false,
      "cells": [
-      "12",
+      "13",
       "2",
       "1",
-      "9",
-      "126-197",
+      "10",
+      "135-221",
       "7"
      ]
     },

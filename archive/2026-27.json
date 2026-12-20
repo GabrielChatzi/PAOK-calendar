@@ -3376,6 +3376,7 @@
      "venue": "PROMITHEAS PARK",
      "competition": "Rising Stars U18",
      "round": "5η αγωνιστική",
+     "score": "84-72",
      "url": "https://risingstars.basket.gr/u18/schedule/",
      "homeLogo": "https://paokalendar.gr/crests/f32e1ca752d01cad.png",
      "awayLogo": "https://paokalendar.gr/crests/01c3c026c4326586.png"
@@ -4780,7 +4781,7 @@
      "round": "16",
      "score": "29-34",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
+     "homeLogo": "https://ekasth.gr/champs/matchcenter8/bgapi.php?action=img&t=GOQlp8ODfFZbgosGRLglPv8KADfswAJTkstwM1Rcoqnx6PVWzyTOkiu4ZyqbhFX_",
      "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
     },
     {
@@ -7015,6 +7016,7 @@
      "venue": "AIRDOME SKG BASKETBALL",
      "competition": "Κορασίδων (ΕΚΑΣΘ)",
      "round": "11η αγωνιστική",
+     "score": "82-26",
      "url": "https://ekasth.gr/champs/matchcenter8/game.html?id=8W5sVZvUsv5vMRrz9wxKkA",
      "awayLogo": "https://paokalendar.gr/crests/75b973c541f921a8.png"
     },
@@ -7093,41 +7095,41 @@
      "rows": [
       {
        "pos": 1,
-       "team": "ΣΥΚΕΩΝ ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ 2",
-       "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
-       "paok": false,
-       "cells": [
-        "9",
-        "6",
-        "3",
-        "+19",
-        "15"
-       ]
-      },
-      {
-       "pos": 2,
        "team": "ΠΑΟΚ",
        "logo": "",
        "paok": true,
        "cells": [
-        "7",
-        "7",
+        "8",
+        "8",
         "0",
-        "+435",
-        "14"
+        "+491",
+        "16"
        ]
       },
       {
-       "pos": 3,
+       "pos": 2,
        "team": "ΜΓΣ ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ",
        "logo": "https://paokalendar.gr/crests/4f5350a97f9a34ed.png",
        "paok": false,
        "cells": [
-        "8",
-        "6",
+        "9",
+        "7",
         "2",
-        "+82",
-        "14"
+        "+114",
+        "16"
+       ]
+      },
+      {
+       "pos": 3,
+       "team": "ΣΥΚΕΩΝ ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ 2",
+       "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
+       "paok": false,
+       "cells": [
+        "10",
+        "6",
+        "4",
+        "-37",
+        "16"
        ]
       },
       {
@@ -7136,11 +7138,11 @@
        "logo": "https://paokalendar.gr/crests/c8bdd46ed9f6061c.png",
        "paok": false,
        "cells": [
-        "8",
+        "9",
+        "5",
         "4",
-        "4",
-        "+30",
-        "12"
+        "+76",
+        "14"
        ]
       },
       {
@@ -7162,11 +7164,11 @@
        "logo": "https://paokalendar.gr/crests/098b3594f31398ad.png",
        "paok": false,
        "cells": [
-        "8",
+        "9",
         "1",
-        "7",
-        "-244",
-        "9"
+        "8",
+        "-290",
+        "10"
        ]
       },
       {
@@ -7175,11 +7177,11 @@
        "logo": "https://paokalendar.gr/crests/2200b2a00577dd9a.png",
        "paok": false,
        "cells": [
-        "8",
+        "9",
         "0",
-        "8",
-        "-297",
-        "8"
+        "9",
+        "-329",
+        "9"
        ]
       }
      ]
@@ -10214,6 +10216,7 @@
      "venue": "Δ.Α.Κ. ΕΠΤΑΠΥΡΓΙΟΥ",
      "competition": "Κορασίδων (ΕΚΑΣΘ)",
      "round": "11η αγωνιστική",
+     "score": "84-27",
      "url": "https://ekasth.gr/champs/matchcenter8/game.html?id=xIUXtyA0gkVwm-PY2PXxQw",
      "homeLogo": "https://paokalendar.gr/crests/75b973c541f921a8.png"
     },
@@ -10266,37 +10269,37 @@
        "logo": "https://paokalendar.gr/crests/e27a2e131bfbde8d.png",
        "paok": false,
        "cells": [
+        "10",
         "9",
-        "8",
         "1",
-        "+391",
-        "17"
+        "+449",
+        "19"
        ]
       },
       {
        "pos": 2,
-       "team": "ΠΑΟΚ",
-       "logo": "",
-       "paok": true,
-       "cells": [
-        "9",
-        "6",
-        "3",
-        "+184",
-        "15"
-       ]
-      },
-      {
-       "pos": 3,
        "team": "ΣΥΚΕΩΝ ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ 1",
        "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
        "paok": false,
        "cells": [
-        "7",
-        "7",
+        "8",
+        "8",
         "0",
-        "+457",
-        "14"
+        "+514",
+        "16"
+       ]
+      },
+      {
+       "pos": 3,
+       "team": "ΠΑΟΚ",
+       "logo": "",
+       "paok": true,
+       "cells": [
+        "10",
+        "6",
+        "4",
+        "+127",
+        "16"
        ]
       },
       {
@@ -10318,11 +10321,11 @@
        "logo": "https://paokalendar.gr/crests/d4601a50f18689f5.png",
        "paok": false,
        "cells": [
-        "8",
+        "9",
         "2",
-        "6",
-        "-288",
-        "10"
+        "7",
+        "-346",
+        "11"
        ]
       },
       {
@@ -11631,6 +11634,19 @@
       },
       {
        "pos": 3,
+       "team": "Α.Σ. ΑΡΗΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
+       "logo": "https://paokalendar.gr/crests/2200b2a00577dd9a.png",
+       "paok": false,
+       "cells": [
+        "9",
+        "7",
+        "2",
+        "+163",
+        "16"
+       ]
+      },
+      {
+       "pos": 4,
        "team": "ΜΓΣ ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ",
        "logo": "https://paokalendar.gr/crests/4f5350a97f9a34ed.png",
        "paok": false,
@@ -11643,7 +11659,7 @@
        ]
       },
       {
-       "pos": 4,
+       "pos": 5,
        "team": "ΝΕΑΠΟΛΗ ΑΚΠΚ",
        "logo": "https://paokalendar.gr/crests/73f92b95a4cc80c0.png",
        "paok": false,
@@ -11653,19 +11669,6 @@
         "3",
         "-63",
         "15"
-       ]
-      },
-      {
-       "pos": 5,
-       "team": "Α.Σ. ΑΡΗΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
-       "logo": "https://paokalendar.gr/crests/2200b2a00577dd9a.png",
-       "paok": false,
-       "cells": [
-        "8",
-        "6",
-        "2",
-        "+120",
-        "14"
        ]
       },
       {
@@ -11713,11 +11716,11 @@
        "logo": "https://paokalendar.gr/crests/08671264f06a8f49.png",
        "paok": false,
        "cells": [
-        "7",
+        "8",
         "1",
-        "6",
-        "-228",
-        "8"
+        "7",
+        "-271",
+        "9"
        ]
       },
       {
@@ -19016,5 +19019,5 @@
    ]
   }
  },
- "updated": "2026-12-20T04:05+02:00"
+ "updated": "2026-12-20T06:06+02:00"
 }

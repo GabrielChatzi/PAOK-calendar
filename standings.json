@@ -4716,6 +4716,19 @@
     },
     {
      "pos": 3,
+     "team": "Α.Σ. ΑΡΗΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
+     "logo": "https://paokalendar.gr/crests/2200b2a00577dd9a.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "7",
+      "2",
+      "+163",
+      "16"
+     ]
+    },
+    {
+     "pos": 4,
      "team": "ΜΓΣ ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ",
      "logo": "https://paokalendar.gr/crests/4f5350a97f9a34ed.png",
      "paok": false,
@@ -4728,7 +4741,7 @@
      ]
     },
     {
-     "pos": 4,
+     "pos": 5,
      "team": "ΝΕΑΠΟΛΗ ΑΚΠΚ",
      "logo": "https://paokalendar.gr/crests/73f92b95a4cc80c0.png",
      "paok": false,
@@ -4738,19 +4751,6 @@
       "3",
       "-63",
       "15"
-     ]
-    },
-    {
-     "pos": 5,
-     "team": "Α.Σ. ΑΡΗΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
-     "logo": "https://paokalendar.gr/crests/2200b2a00577dd9a.png",
-     "paok": false,
-     "cells": [
-      "8",
-      "6",
-      "2",
-      "+120",
-      "14"
      ]
     },
     {
@@ -4798,11 +4798,11 @@
      "logo": "https://paokalendar.gr/crests/08671264f06a8f49.png",
      "paok": false,
      "cells": [
-      "7",
+      "8",
       "1",
-      "6",
-      "-228",
-      "8"
+      "7",
+      "-271",
+      "9"
      ]
     },
     {
@@ -4848,41 +4848,41 @@
    "rows": [
     {
      "pos": 1,
-     "team": "ΣΥΚΕΩΝ ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ 2",
-     "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
-     "paok": false,
-     "cells": [
-      "9",
-      "6",
-      "3",
-      "+19",
-      "15"
-     ]
-    },
-    {
-     "pos": 2,
      "team": "ΠΑΟΚ",
      "logo": "",
      "paok": true,
      "cells": [
-      "7",
-      "7",
+      "8",
+      "8",
       "0",
-      "+435",
-      "14"
+      "+491",
+      "16"
      ]
     },
     {
-     "pos": 3,
+     "pos": 2,
      "team": "ΜΓΣ ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ",
      "logo": "https://paokalendar.gr/crests/4f5350a97f9a34ed.png",
      "paok": false,
      "cells": [
-      "8",
-      "6",
+      "9",
+      "7",
       "2",
-      "+82",
-      "14"
+      "+114",
+      "16"
+     ]
+    },
+    {
+     "pos": 3,
+     "team": "ΣΥΚΕΩΝ ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ 2",
+     "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
+     "paok": false,
+     "cells": [
+      "10",
+      "6",
+      "4",
+      "-37",
+      "16"
      ]
     },
     {
@@ -4891,11 +4891,11 @@
      "logo": "https://paokalendar.gr/crests/c8bdd46ed9f6061c.png",
      "paok": false,
      "cells": [
-      "8",
+      "9",
+      "5",
       "4",
-      "4",
-      "+30",
-      "12"
+      "+76",
+      "14"
      ]
     },
     {
@@ -4917,11 +4917,11 @@
      "logo": "https://paokalendar.gr/crests/098b3594f31398ad.png",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "1",
-      "7",
-      "-244",
-      "9"
+      "8",
+      "-290",
+      "10"
      ]
     },
     {
@@ -4930,11 +4930,11 @@
      "logo": "https://paokalendar.gr/crests/2200b2a00577dd9a.png",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "0",
-      "8",
-      "-297",
-      "8"
+      "9",
+      "-329",
+      "9"
      ]
     }
    ]
@@ -5010,37 +5010,37 @@
      "logo": "https://paokalendar.gr/crests/e27a2e131bfbde8d.png",
      "paok": false,
      "cells": [
+      "10",
       "9",
-      "8",
       "1",
-      "+391",
-      "17"
+      "+449",
+      "19"
      ]
     },
     {
      "pos": 2,
-     "team": "ΠΑΟΚ",
-     "logo": "",
-     "paok": true,
-     "cells": [
-      "9",
-      "6",
-      "3",
-      "+184",
-      "15"
-     ]
-    },
-    {
-     "pos": 3,
      "team": "ΣΥΚΕΩΝ ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ 1",
      "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
      "paok": false,
      "cells": [
-      "7",
-      "7",
+      "8",
+      "8",
       "0",
-      "+457",
-      "14"
+      "+514",
+      "16"
+     ]
+    },
+    {
+     "pos": 3,
+     "team": "ΠΑΟΚ",
+     "logo": "",
+     "paok": true,
+     "cells": [
+      "10",
+      "6",
+      "4",
+      "+127",
+      "16"
      ]
     },
     {
@@ -5062,11 +5062,11 @@
      "logo": "https://paokalendar.gr/crests/d4601a50f18689f5.png",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "2",
-      "6",
-      "-288",
-      "10"
+      "7",
+      "-346",
+      "11"
      ]
     },
     {

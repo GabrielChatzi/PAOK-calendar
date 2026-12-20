@@ -909,20 +909,25 @@ function eventResultCards(e, { days = null, story = false, tag = "" } = {}) {
   const pick = days ? rows.filter((r) => days.includes(r.day || last)) : rows;
   if (!pick.length) return [];
   const ord = (p) => p === "🥇" ? 1 : p === "🥈" ? 2 : p === "🥉" ? 3 : parseInt(p, 10) || 99;
-  const main = pick.filter((r) => !r.sub), more = pick.filter((r) => r.sub);
-  const sorted = [...main.sort((a, b) => ord(a.place) - ord(b.place)), ...more.sort((a, b) => ord(a.place) - ord(b.place))];
-  const n = Math.ceil(sorted.length / EV_ROWS), per = Math.ceil(sorted.length / n);
+  // Ομάδες ανά σημείωση (χωρίς σημείωση πρώτα, μετά «Β' τελικός», «Κ19-23»…): κάθε ομάδα στις δικές της κάρτες,
+  // ως EV_ROWS γραμμές η καθεμία, ώστε η σημείωση να γράφεται μία φορά στον τίτλο.
+  const subs = [...new Set(pick.map((r) => r.sub))].sort((a, b) => (a ? 1 : 0) - (b ? 1 : 0));
+  const chunks = [];
+  for (const sub of subs) {
+    const g = pick.filter((r) => r.sub === sub).sort((a, b) => ord(a.place) - ord(b.place));
+    const n = Math.ceil(g.length / EV_ROWS), per = Math.ceil(g.length / n);
+    for (let i = 0; i < g.length; i += per) chunks.push(g.slice(i, i + per));
+  }
   const ds = [...new Set(pick.map((r) => r.day || last))].sort();
   const out = [];
-  for (let i = 0; i < sorted.length; i += per) {
-    const file = `atomika-${tag}${ds[0]}-${e.sport}-apotelesmata${n > 1 ? `-${i / per + 1}` : ""}`;
-    const part = sorted.slice(i, i + per).map(({ place, name, what, sub }) => ({ place, name, what, sub }));
-    // Όλες με την ίδια σημείωση (π.χ. «Β' τελικός»): μία φορά στον τίτλο, όχι σε κάθε γραμμή.
-    const group = part.every((r) => r.sub && r.sub === part[0].sub) ? part[0].sub : "";
+  chunks.forEach((chunk, k) => {
+    const file = `atomika-${tag}${ds[0]}-${e.sport}-apotelesmata${chunks.length > 1 ? `-${k + 1}` : ""}`;
+    const part = chunk.map(({ place, name, what, sub }) => ({ place, name, what, sub }));
+    const group = part[0].sub;
     out.push({ kind: "events", results: true, file, story, events: [e], spec: { results: true, file, sport: evName(e), date: span(ds),
       title: evTitle(e), ...(group && { group: group.replace(/τελικός$/i, "τελικοί") }),
       rows: group ? part.map((r) => ({ ...r, sub: "" })) : part }, rows: part });
-  }
+  });
   return out;
 }
 
@@ -937,8 +942,10 @@ function eventCaption(cards, results) {
     if (lines.some((l) => l.includes(evTitle(e)))) continue;
     if (!results) { lines.push(`${evEmoji(e)} ${evName(e)}: ${evTitle(e)}, ${evWhen(e)}${e.venue ? `, ${e.venue}` : ""}`); continue; }
     const rows = cards.filter((x) => x.events.includes(e)).flatMap((x) => x.rows);
-    const m = medalCount(rows), fin = rows.filter((r) => !r.sub).length;
-    lines.push(`${evEmoji(e)} ${evName(e)} · ${evTitle(e)}: ${[m, fin && `${plural(fin, "θέση", "θέσεις")} σε τελικούς`].filter(Boolean).join(", ")}`);
+    // Μετάλλια χωριστά ανά κατηγορία (π.χ. Open και Κ19-23), για να μη μετρούν δύο φορές.
+    const main = rows.filter((r) => !r.sub), m = medalCount(main), fin = main.length;
+    const cats = [...new Set(rows.map((r) => r.sub).filter(Boolean))].map((sub) => [sub, medalCount(rows.filter((r) => r.sub === sub))]).filter(([, x]) => x);
+    lines.push(`${evEmoji(e)} ${evName(e)} · ${evTitle(e)}: ${[m, fin && `${plural(fin, "θέση", "θέσεις")} σε τελικούς`, ...cats.map(([sub, x]) => `${sub}: ${x}`)].filter(Boolean).join(", ")}`);
   }
   return lines.length ? `🏅 Ατομικά αθλήματα:\n${lines.join("\n")}` : "";
 }

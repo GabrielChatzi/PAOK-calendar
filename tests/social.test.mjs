@@ -376,7 +376,8 @@ test("Ατομικά: γραμμές αποτελεσμάτων, διπλές δ
   addEvents(items, [auto, ev], { from: "2026-12-17", to: "2026-12-22" });
   assert.equal(items[0].cards.length, 1);
   assert.match(items[0].caption, /🏊 Κολύμβηση: Πανελλήνιο Χειμερινό Κύπελλο Κολύμβησης, Παρ 18 – Κυρ 20\.12, Ποσειδώνιο\n\nΌλο το πρόγραμμα στο carousel 👉\nΏρες: paokalendar\.gr \(link στο bio\)\n\n#ΠΑΟΚ$/);
-  assert.equal(items[1].cards.length, 1);
+  // Μία κάρτα για τους τελικούς και μία για τους Β' τελικούς (η σημείωση στον τίτλο).
+  assert.deepEqual(items[1].cards.map((c) => c.spec.group || ""), ["", "Β' τελικοί"]);
   assert.match(items[1].caption, /🥇 1, 2 θέσεις σε τελικούς/);
   // Stories: «Σήμερα» κάθε μέρα της διοργάνωσης, «Αποτελέσματα ημέρας» μόνο όπου υπάρχουν γραμμές.
   assert.equal(items.filter((i) => i.what === "today").length, 3);

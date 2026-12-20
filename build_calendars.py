@@ -2890,6 +2890,17 @@ def carry_scores(section: str, previous: list[dict], current: list[Match], now: 
             m.note = m.note or p.get("note", "")
 
 
+def carry_tv(previous: list[dict], current: list[Match]) -> None:
+    """Η μετάδοση που βρέθηκε μία φορά δεν χάνεται: οι πηγές (ανακοινώσεις της ΑΣ ΠΑΟΚ, προγράμματα
+    μεταδόσεων) δεν τη δείχνουν σε κάθε ενημέρωση και τη σβήνουν μετά τον αγώνα. Κρατιέται από την
+    προηγούμενη ενημέρωση, όσο η τωρινή δεν δίνει κανάλι (ο διαχειριστής μετρά πάνω από αυτήν)."""
+    before = {p["uid"]: p for p in previous}
+    for m in current:
+        p = before.get(m.uid)
+        if p and not m.tv and not m.tv_url and (p.get("tv") or p.get("tvUrl")):
+            m.tv, m.tv_url = p.get("tv", ""), p.get("tvUrl", "")
+
+
 def keep_stats(previous: list[dict], current: list[Match]) -> None:
     """Τα στατιστικά μένουν στη σελίδα αγώνα και μετά το τέλος: όταν το live σβήσει (σκορ από την επίσημη
     σελίδα ή τον διαχειριστή), κρατάμε από πού έρχονταν, από αυτή ή την προηγούμενη ενημέρωση."""
@@ -3174,6 +3185,7 @@ def main(only: list[str] | None = None) -> int:
             tvguide.tv(key, unique, academy=key in SOFT)
         except Exception as e:
             print(f"  ! τηλεοπτικά / {key}: {e}", file=sys.stderr)
+        carry_tv(prev_by_section[key], unique)
         # Ό,τι έγραψε ο διαχειριστής μετρά τελευταίο, πάνω από όλα.
         apply_live_finals(key, unique)
         apply_admin(key, unique)

@@ -197,6 +197,22 @@ class Results(unittest.TestCase):
         self.assertEqual(ms[0].score, "")
 
 
+class CarryTv(unittest.TestCase):
+    def m(self, **kw):
+        return b.Match(section="handball", uid="handball-1", day=dt.date(2026, 12, 19), time=dt.time(18, 0),
+                       home="ΠΑΟΚ", away="Χ", paok_home=True, **kw)
+
+    def test_kept_when_source_drops_it(self):
+        cur = [self.m(score="30-25")]
+        b.carry_tv([{"uid": "handball-1", "tv": "AC PAOK TV", "tvUrl": "https://y/1"}], cur)
+        self.assertEqual((cur[0].tv, cur[0].tv_url), ("AC PAOK TV", "https://y/1"))
+
+    def test_new_channel_wins(self):
+        cur = [self.m(tv="ΕΡΤ2")]
+        b.carry_tv([{"uid": "handball-1", "tv": "AC PAOK TV", "tvUrl": ""}], cur)
+        self.assertEqual(cur[0].tv, "ΕΡΤ2")
+
+
 class KeepStats(unittest.TestCase):
     def match(self, **kw):
         return b.Match(section="basketball", uid="basketball-esake-1", day=dt.date(2026, 11, 21), time=dt.time(18, 0),

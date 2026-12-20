@@ -4781,7 +4781,7 @@
      "round": "16",
      "score": "29-34",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
+     "homeLogo": "https://ekasth.gr/champs/matchcenter8/bgapi.php?action=img&t=GOQlp8ODfFZbgosGRLglPv8KADfswAJTkstwM1Rcoqnx6PVWzyTOkiu4ZyqbhFX_",
      "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
     },
     {
@@ -13857,20 +13857,34 @@
       },
       {
        "pos": 10,
-       "team": "ΓΕΡΜΑΝΙΚΗ ΑΚΑΔΗΜΙΑ",
+       "team": "ΑΝΑΓΕΝΝΗΣΗ ΑΓ. ΙΩΑΝΝΗ",
        "logo": "",
        "paok": false,
        "cells": [
-        "8",
-        "6",
-        "1",
-        "1",
-        "24-9",
-        "19"
+        "9",
+        "7",
+        "0",
+        "2",
+        "30-12",
+        "21"
        ]
       },
       {
        "pos": 11,
+       "team": "ΓΕΡΜΑΝΙΚΗ ΑΚΑΔΗΜΙΑ",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "9",
+        "6",
+        "1",
+        "2",
+        "25-12",
+        "19"
+       ]
+      },
+      {
+       "pos": 12,
        "team": "ΠΑΝΑΘΗΝΑΪΚΟΣ ΘΕΣΣΑΛΟΝΙΚΗΣ (1)",
        "logo": "",
        "paok": false,
@@ -13880,20 +13894,6 @@
         "3",
         "1",
         "29-13",
-        "18"
-       ]
-      },
-      {
-       "pos": 12,
-       "team": "ΑΝΑΓΕΝΝΗΣΗ ΑΓ. ΙΩΑΝΝΗ",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "8",
-        "6",
-        "0",
-        "2",
-        "27-11",
         "18"
        ]
       },
@@ -19019,5 +19019,5 @@
    ]
   }
  },
- "updated": "2026-12-20T09:43+02:00"
+ "updated": "2026-12-20T09:53+02:00"
 }

@@ -4781,7 +4781,7 @@
      "round": "16",
      "score": "29-34",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://ekasth.gr/champs/matchcenter8/bgapi.php?action=img&t=GOQlp8ODfFZbgosGRLglPv8KADfswAJTkstwM1Rcoqnx6PVWzyTOkiu4ZyqbhFX_",
+     "homeLogo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
      "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
     },
     {
@@ -13759,6 +13759,20 @@
       },
       {
        "pos": 3,
+       "team": "ΑΣΤΕΡΙΑ",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "9",
+        "8",
+        "0",
+        "1",
+        "32-15",
+        "24"
+       ]
+      },
+      {
+       "pos": 4,
        "team": "ΑΚΑΔ. ΠΟΔ. ΘΕΣΣΑΛΟΝΙΚΗΣ 2020 (1)",
        "logo": "",
        "paok": false,
@@ -13772,7 +13786,7 @@
        ]
       },
       {
-       "pos": 4,
+       "pos": 5,
        "team": "ΜΑΡΑΘΩΝΑΣ",
        "logo": "",
        "paok": false,
@@ -13786,21 +13800,21 @@
        ]
       },
       {
-       "pos": 5,
+       "pos": 6,
        "team": "ΑΧΙΛΛΕΑΣ ΤΡΙΑΝΔΡΙΑΣ",
        "logo": "https://paokalendar.gr/crests/0ef2961e8391d905.gif",
        "paok": false,
        "cells": [
-        "8",
+        "9",
         "7",
         "1",
-        "0",
-        "38-6",
+        "1",
+        "39-9",
         "22"
        ]
       },
       {
-       "pos": 6,
+       "pos": 7,
        "team": "ΜΠΕΜΠΗΔΕΣ 2000",
        "logo": "",
        "paok": false,
@@ -13814,7 +13828,7 @@
        ]
       },
       {
-       "pos": 7,
+       "pos": 8,
        "team": "ΠΑΝΣΕΡΡΑΪΚΟΣ",
        "logo": "https://paokalendar.gr/crests/cb6f27cd2b720060.png",
        "paok": false,
@@ -13828,7 +13842,7 @@
        ]
       },
       {
-       "pos": 8,
+       "pos": 9,
        "team": "ΧΑΝΘ",
        "logo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png",
        "paok": false,
@@ -13838,20 +13852,6 @@
         "0",
         "2",
         "35-17",
-        "21"
-       ]
-      },
-      {
-       "pos": 9,
-       "team": "ΑΣΤΕΡΙΑ",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "8",
-        "7",
-        "0",
-        "1",
-        "29-14",
         "21"
        ]
       },
@@ -19019,5 +19019,5 @@
    ]
   }
  },
- "updated": "2026-12-20T08:07+02:00"
+ "updated": "2026-12-20T09:43+02:00"
 }

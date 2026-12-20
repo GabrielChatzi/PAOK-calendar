@@ -5154,6 +5154,20 @@
     },
     {
      "pos": 3,
+     "team": "ΑΣΤΕΡΙΑ",
+     "logo": "",
+     "paok": false,
+     "cells": [
+      "9",
+      "8",
+      "0",
+      "1",
+      "32-15",
+      "24"
+     ]
+    },
+    {
+     "pos": 4,
      "team": "ΑΚΑΔ. ΠΟΔ. ΘΕΣΣΑΛΟΝΙΚΗΣ 2020 (1)",
      "logo": "",
      "paok": false,
@@ -5167,7 +5181,7 @@
      ]
     },
     {
-     "pos": 4,
+     "pos": 5,
      "team": "ΜΑΡΑΘΩΝΑΣ",
      "logo": "",
      "paok": false,
@@ -5181,21 +5195,21 @@
      ]
     },
     {
-     "pos": 5,
+     "pos": 6,
      "team": "ΑΧΙΛΛΕΑΣ ΤΡΙΑΝΔΡΙΑΣ",
      "logo": "https://paokalendar.gr/crests/0ef2961e8391d905.gif",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "7",
       "1",
-      "0",
-      "38-6",
+      "1",
+      "39-9",
       "22"
      ]
     },
     {
-     "pos": 6,
+     "pos": 7,
      "team": "ΜΠΕΜΠΗΔΕΣ 2000",
      "logo": "",
      "paok": false,
@@ -5209,7 +5223,7 @@
      ]
     },
     {
-     "pos": 7,
+     "pos": 8,
      "team": "ΠΑΝΣΕΡΡΑΪΚΟΣ",
      "logo": "https://paokalendar.gr/crests/cb6f27cd2b720060.png",
      "paok": false,
@@ -5223,7 +5237,7 @@
      ]
     },
     {
-     "pos": 8,
+     "pos": 9,
      "team": "ΧΑΝΘ",
      "logo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png",
      "paok": false,
@@ -5233,20 +5247,6 @@
       "0",
       "2",
       "35-17",
-      "21"
-     ]
-    },
-    {
-     "pos": 9,
-     "team": "ΑΣΤΕΡΙΑ",
-     "logo": "",
-     "paok": false,
-     "cells": [
-      "8",
-      "7",
-      "0",
-      "1",
-      "29-14",
       "21"
      ]
     },

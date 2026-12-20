@@ -520,6 +520,20 @@
     },
     {
      "pos": 5,
+     "team": "ΠΑΣ ΠΥΡΓΟΣ",
+     "logo": "https://www.epo.gr/modules/custom/competitions/images/blank-club-profile.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "4",
+      "0",
+      "5",
+      "11-18",
+      "12"
+     ]
+    },
+    {
+     "pos": 6,
      "team": "ΒΟΛΟΣ ΝΠΣ",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/19d71df6850c19084f7494c63a2cab42.jpg?itok=GD7IlB_0",
      "paok": false,
@@ -533,7 +547,7 @@
      ]
     },
     {
-     "pos": 6,
+     "pos": 7,
      "team": "ΑΟ ΡΕΑ",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/37d919ce977355c09f73baf583cac5a1.jpg?itok=JTQx6kLi",
      "paok": false,
@@ -547,21 +561,21 @@
      ]
     },
     {
-     "pos": 7,
+     "pos": 8,
      "team": "ΣΕΙΡΗΝΕΣ ΓΡΕΒΕΝΩΝ",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/fb84f8acc0b35a20cf5eddd3d801eaf8.jpg?itok=DIJr-APp",
      "paok": false,
      "cells": [
-      "9",
+      "10",
       "3",
       "2",
-      "4",
-      "7-15",
+      "5",
+      "7-19",
       "11"
      ]
     },
     {
-     "pos": 8,
+     "pos": 9,
      "team": "ΑΟ ΑΓ.ΠΑΡΑΣΚΕΥΗΣ",
      "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/3dba66ead9b4b634ee1c60c4c6be0fca.jpg?itok=nLd-y_95",
      "paok": false,
@@ -572,20 +586,6 @@
       "5",
       "10-12",
       "10"
-     ]
-    },
-    {
-     "pos": 9,
-     "team": "ΠΑΣ ΠΥΡΓΟΣ",
-     "logo": "https://www.epo.gr/modules/custom/competitions/images/blank-club-profile.png",
-     "paok": false,
-     "cells": [
-      "8",
-      "3",
-      "0",
-      "5",
-      "7-18",
-      "9"
      ]
     },
     {

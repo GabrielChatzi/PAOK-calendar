@@ -38,17 +38,22 @@ function html(spec, story) {
   const H = story ? 1920 : 1350, top = story ? 250 : 60;
   const fg = dark ? "#fff" : "#0b0b0b", bg = dark ? "#0b0b0b" : "#f3f2ee", mute = dark ? "#999" : "#77756f";
   const line = dark ? "255,255,255" : "0,0,0";
-  const n = spec.results ? spec.rows.length : spec.events.length * 2.2;
+  // Κάρτα με περισσότερες ομάδες (sections: [{head, rows}]): κάθε ομάδα με μικρό τίτλο από πάνω.
+  const secs = spec.results ? (spec.sections || [{ head: "", rows: spec.rows }]) : [];
+  const n = spec.results ? secs.reduce((a, x) => a + x.rows.length + (x.head ? 0.6 : 0), 0) : spec.events.length * 2.2;
   // Όσο λιγότερες γραμμές, τόσο μεγαλύτερα (περίπου 112px ανά γραμμή στα 780px του post).
-  const room = story ? 1150 : 760;
+  // Πυκνή κάρτα (πάνω από 9 γραμμές): μικρότερος τίτλος αθλήματος, για να μείνει χώρος στις γραμμές.
+  const dense = n > 9;
+  const room = (story ? 1150 : 760) + (dense ? (story ? 120 : 130) : 0);
   const k = Math.max(0.62, Math.min(story ? 1.3 : 1.15, room / (n * 112)));
-  const dayPx = Math.min(330, Math.round(330 * 7.4 / [...spec.sport].length));
-  const rows = spec.results ? spec.rows.map((r) => {
+  const dayPx = Math.round(Math.min(330, 330 * 7.4 / [...spec.sport].length) * (dense ? 0.62 : 1));
+  const rowHtml = (r) => {
     const p = placeOf(r.place);
     return `<div class="r"><div class="pl ${p.medal}"><b>${p.n}</b>${p.medal ? "" : `<sup>${p.suf}</sup>`}</div><div class="tx">
       <div class="nm">${esc(UP(r.name))}</div>
       <div class="info">${[r.what, r.sub].filter(Boolean).map((x) => `<span>${esc(UP(x))}</span>`).join("<s></s>")}</div></div></div>`;
-  }) : spec.events.map((e) => `<div class="ev"><div class="nm">${esc(UP(e.title))}</div>
+  };
+  const rows = spec.results ? secs.flatMap((x) => [x.head ? `<div class="sh"><span>${esc(UP(x.head))}</span></div>` : "", ...x.rows.map(rowHtml)]) : spec.events.map((e) => `<div class="ev"><div class="nm">${esc(UP(e.title))}</div>
       <div class="info">${[e.when && `<b>${esc(UP(e.when))}</b>`, e.venue && esc(UP(e.venue))].filter(Boolean).map((x) => `<span>${x}</span>`).join("<s></s>")}</div>
       ${e.note ? `<div class="nt">${esc(UP(e.note))}</div>` : ""}</div>`);
   return `<!doctype html><html><head><meta charset=utf-8><style>${FONTS}
@@ -61,7 +66,7 @@ body{width:1080px;height:${H}px;color:${fg};font-family:F;overflow:hidden;positi
 .kick{display:flex;align-items:center;justify-content:center;gap:24px;line-height:1;font-weight:700;font-size:24px;letter-spacing:10px;color:${dark ? "#bbb" : "#555"}}
 .pill{font-family:S;font-weight:900;font-size:50px;letter-spacing:9px;padding:8px 18px 6px 27px;background:${fg};color:${bg};line-height:1}
 .day{font-family:S;font-weight:900;font-size:${dayPx}px;line-height:.78;letter-spacing:-6px;transform:scaleX(.68);margin-top:24px;color:transparent;background:linear-gradient(${fg} 35%,rgba(${line},.12) 78%);-webkit-background-clip:text;background-clip:text;white-space:nowrap}
-.date{position:absolute;left:0;right:0;top:${top + 84 + Math.round(dayPx * 0.5)}px;font-family:GV;font-size:150px;line-height:1;color:${fg};text-shadow:0 6px 24px ${dark ? "rgba(0,0,0,.9)" : "rgba(243,242,238,.95)"},0 0 40px ${dark ? "rgba(0,0,0,.8)" : "rgba(243,242,238,.95)"}}
+.date{position:absolute;left:0;right:0;top:${top + 84 + Math.round(dayPx * 0.5)}px;font-family:GV;font-size:${dense ? 110 : 150}px;line-height:1;color:${fg};text-shadow:0 6px 24px ${dark ? "rgba(0,0,0,.9)" : "rgba(243,242,238,.95)"},0 0 40px ${dark ? "rgba(0,0,0,.8)" : "rgba(243,242,238,.95)"}}
 .ttl{text-align:center;font-weight:800;font-size:26px;letter-spacing:6px;color:${mute};margin-bottom:${14 * k}px;text-wrap:balance}.ttl b{color:${fg};font-weight:800}
 .mid{position:absolute;z-index:2;left:0;right:0;top:${top + 84 + dayPx + 70}px;bottom:${(story ? 210 : 44) + 80}px;display:flex;align-items:center;justify-content:center}
 .list{width:880px;display:flex;flex-direction:column;gap:${(story ? 30 : 18) * k}px}
@@ -73,9 +78,11 @@ body{width:1080px;height:${H}px;color:${fg};font-family:F;overflow:hidden;positi
 .nm{font-family:S;font-weight:900;font-size:${66 * k}px;line-height:.92;text-wrap:balance}
 .ev .nm{font-size:${Math.min(96, 84 * k)}px;text-align:center}
 .ev{text-align:center}.ev .info{justify-content:center}
-.info{font-weight:700;font-size:${23 * k}px;letter-spacing:4px;margin-top:${6 * k}px;display:flex;align-items:center;gap:12px;color:${dark ? "#ddd" : "#333"};flex-wrap:wrap;row-gap:${6 * k}px}
+.info{font-weight:700;font-size:${Math.max(18, 23 * k)}px;letter-spacing:4px;margin-top:${6 * k}px;display:flex;align-items:center;gap:12px;color:${dark ? "#ddd" : "#333"};flex-wrap:wrap;row-gap:${6 * k}px}
 .info>span{white-space:nowrap}.info b{font-weight:800;color:${fg}}
 .info s{flex:none;display:inline-block;width:2px;height:${22 * k}px;background:${dark ? "#888" : "#999"};text-decoration:none}
+.sh{display:flex;align-items:center;gap:18px;font-family:S;font-weight:900;font-size:${34 * k}px;letter-spacing:6px;margin-top:${8 * k}px}
+.sh:first-child{margin-top:0}.sh:before,.sh:after{content:'';flex:1;height:2px;background:rgba(${line},.25)}
 .nt{font-weight:700;font-size:${21 * k}px;letter-spacing:4px;color:${mute};margin-top:${10 * k}px}
 .foot{position:absolute;z-index:2;bottom:${story ? 210 : 44}px;left:0;right:0;text-align:center;font-weight:800;font-size:50px;letter-spacing:-1px;line-height:1}
 .foot em{font-style:normal;color:${dark ? "#8a8a84" : "#77756f"}}

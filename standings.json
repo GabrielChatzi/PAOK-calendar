@@ -1099,11 +1099,11 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14110420042832.gif",
      "paok": false,
      "cells": [
-      "8",
-      "8",
+      "9",
+      "9",
       "0",
-      "24-6",
-      "21"
+      "27-6",
+      "24"
      ]
     },
     {
@@ -1112,37 +1112,37 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl166625673654.gif",
      "paok": false,
      "cells": [
-      "8",
-      "6",
+      "9",
+      "7",
       "2",
-      "20-6",
-      "19"
+      "23-6",
+      "22"
      ]
     },
     {
      "pos": 3,
-     "team": "Φλοίσβος",
-     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1718776924122.gif",
-     "paok": false,
-     "cells": [
-      "8",
-      "6",
-      "2",
-      "21-10",
-      "19"
-     ]
-    },
-    {
-     "pos": 4,
      "team": "Πανιώνιος",
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl17603494571792.gif",
      "paok": false,
      "cells": [
-      "8",
-      "6",
+      "9",
+      "7",
       "2",
-      "20-10",
-      "18"
+      "23-12",
+      "20"
+     ]
+    },
+    {
+     "pos": 4,
+     "team": "Φλοίσβος",
+     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1718776924122.gif",
+     "paok": false,
+     "cells": [
+      "9",
+      "6",
+      "3",
+      "22-13",
+      "19"
      ]
     },
     {
@@ -1151,50 +1151,50 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1568216313930.gif",
      "paok": false,
      "cells": [
-      "8",
+      "9",
+      "5",
       "4",
-      "4",
-      "15-12",
-      "13"
+      "18-13",
+      "16"
      ]
     },
     {
      "pos": 6,
-     "team": "Α.Ο.Φοίνικας Σύρου",
-     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl151506935980.gif",
+     "team": "Α.Ο.Καλαμάτα 80",
+     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl16909759871795.gif",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "4",
-      "4",
-      "16-16",
+      "5",
+      "16-18",
       "12"
      ]
     },
     {
      "pos": 7,
-     "team": "Α.Ο.Π.Κηφισιάς",
-     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14424751662839.gif",
+     "team": "Α.Ο.Φοίνικας Σύρου",
+     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl151506935980.gif",
      "paok": false,
      "cells": [
-      "8",
-      "3",
+      "9",
+      "4",
       "5",
-      "14-17",
-      "11"
+      "16-19",
+      "12"
      ]
     },
     {
      "pos": 8,
-     "team": "Α.Ο.Καλαμάτα 80",
-     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl16909759871795.gif",
+     "team": "Α.Ο.Π.Κηφισιάς",
+     "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14424751662839.gif",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "3",
-      "5",
-      "13-16",
-      "10"
+      "6",
+      "14-20",
+      "11"
      ]
     },
     {
@@ -1203,11 +1203,11 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl14724677852741.gif",
      "paok": true,
      "cells": [
-      "8",
+      "9",
       "3",
-      "5",
-      "11-18",
-      "9"
+      "6",
+      "13-21",
+      "10"
      ]
     },
     {
@@ -1216,11 +1216,11 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl17901894601105.gif",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "3",
-      "5",
-      "11-20",
-      "7"
+      "6",
+      "13-23",
+      "8"
      ]
     },
     {
@@ -1229,11 +1229,11 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl1599421873423.gif",
      "paok": false,
      "cells": [
-      "8",
-      "2",
+      "9",
+      "3",
       "6",
-      "9-22",
-      "4"
+      "12-22",
+      "7"
      ]
     },
     {
@@ -1242,10 +1242,10 @@
      "logo": "https://www.volleyleague.gr/media/bearleague/logos/bl13607973882903.gif",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "0",
-      "8",
-      "3-24",
+      "9",
+      "3-27",
       "1"
      ]
     }
@@ -2275,12 +2275,12 @@
      "logo": "",
      "paok": false,
      "cells": [
-      "12",
-      "7",
+      "13",
+      "8",
       "2",
       "3",
-      "73-44",
-      "23"
+      "79-47",
+      "26"
      ]
     },
     {
@@ -2299,6 +2299,20 @@
     },
     {
      "pos": 6,
+     "team": "ΑΕΛ",
+     "logo": "",
+     "paok": false,
+     "cells": [
+      "13",
+      "5",
+      "1",
+      "7",
+      "46-74",
+      "16"
+     ]
+    },
+    {
+     "pos": 7,
      "team": "ΑΘΗΝΑ ’90 ΣΑΛΑΣ",
      "logo": "",
      "paok": false,
@@ -2312,31 +2326,17 @@
      ]
     },
     {
-     "pos": 7,
-     "team": "ΑΕΛ",
-     "logo": "",
-     "paok": false,
-     "cells": [
-      "12",
-      "4",
-      "1",
-      "7",
-      "41-70",
-      "13"
-     ]
-    },
-    {
      "pos": 8,
      "team": "ΜΙΝΩΤΑΥΡΟΣ",
      "logo": "",
      "paok": false,
      "cells": [
-      "12",
+      "13",
       "3",
-      "3",
+      "4",
       "6",
-      "43-60",
-      "12"
+      "48-65",
+      "13"
      ]
     },
     {
@@ -2359,11 +2359,11 @@
      "logo": "",
      "paok": false,
      "cells": [
-      "12",
+      "13",
       "3",
       "1",
-      "8",
-      "49-83",
+      "9",
+      "52-89",
       "10"
      ]
     },
@@ -2373,11 +2373,11 @@
      "logo": "",
      "paok": false,
      "cells": [
-      "12",
+      "13",
       "3",
       "0",
-      "9",
-      "35-72",
+      "10",
+      "39-77",
       "9"
      ]
     },
@@ -2387,12 +2387,12 @@
      "logo": "",
      "paok": false,
      "cells": [
-      "12",
+      "13",
       "1",
-      "3",
+      "4",
       "8",
-      "27-55",
-      "6"
+      "32-60",
+      "7"
      ]
     }
    ]

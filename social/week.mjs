@@ -857,7 +857,7 @@ const evDays = (e) => { const out = []; for (let d = e.start; d <= (e.end || e.s
 const shortDay = (d) => `${DAYS[weekday(d)].slice(0, 3)} ${d.slice(8, 10)}`;
 const evWhen = (e) => { const ds = evDays(e); return ds.length < 2 ? `${DAYS[weekday(ds[0])]} ${ddmm(ds[0])}` : `${shortDay(ds[0])} – ${shortDay(ds.at(-1))}.${ds.at(-1).slice(5, 7)}`; };
 // Τίτλος για την κάρτα: χωρίς σεζόν («2026-27») και χωρίς το άθλημα όταν φαίνεται ήδη από πάνω.
-const evTitle = (e) => e.title.replace(/\s*\d{4}\s*[-–]\s*\d{2,4}\s*$/, "").trim();
+const evTitle = (e) => e.title.replace(/\s*\d{4}(?:\s*[-–]\s*\d{2,4})?\s*$/, "").trim();
 
 // Οι διοργανώσεις που πέφτουν μέσα σε [from, to], χωρίς κρυμμένες και διπλές (η αυτόματη από το άρθρο της ΑΣ
 // ΠΑΟΚ και αυτή του διαχειριστή για τις ίδιες μέρες: κρατάμε του διαχειριστή ή αυτή με αποτελέσματα).
@@ -911,7 +911,9 @@ function eventResultCards(e, { days = null, story = false, tag = "" } = {}) {
   const ord = (p) => p === "🥇" ? 1 : p === "🥈" ? 2 : p === "🥉" ? 3 : parseInt(p, 10) || 99;
   // Ομάδες ανά σημείωση (χωρίς σημείωση πρώτα, μετά «Β' τελικός», «Κ19-23»…): κάθε ομάδα στις δικές της κάρτες,
   // ως EV_ROWS γραμμές η καθεμία, ώστε η σημείωση να γράφεται μία φορά στον τίτλο.
-  const subs = [...new Set(pick.map((r) => r.sub))].sort((a, b) => (a ? 1 : 0) - (b ? 1 : 0));
+  // Η βαθμολογία συλλόγων πρώτη (η μεγάλη διάκριση), μετά χωρίς σημείωση, μετά οι υπόλοιπες.
+  const rank = (x) => /^βαθμολογία/i.test(x) ? 0 : x ? 2 : 1;
+  const subs = [...new Set(pick.map((r) => r.sub))].sort((a, b) => rank(a) - rank(b));
   const chunks = [];
   for (const sub of subs) {
     const g = pick.filter((r) => r.sub === sub).sort((a, b) => ord(a.place) - ord(b.place));
@@ -945,7 +947,9 @@ function eventCaption(cards, results) {
     // Μετάλλια χωριστά ανά κατηγορία (π.χ. Open και Κ19-23), για να μη μετρούν δύο φορές.
     const main = rows.filter((r) => !r.sub), m = medalCount(main), fin = main.length;
     const cats = [...new Set(rows.map((r) => r.sub).filter(Boolean))].map((sub) => [sub, medalCount(rows.filter((r) => r.sub === sub))]).filter(([, x]) => x);
-    lines.push(`${evEmoji(e)} ${evName(e)} · ${evTitle(e)}: ${[m, fin && `${plural(fin, "θέση", "θέσεις")} σε τελικούς`, ...cats.map(([sub, x]) => `${sub}: ${x}`)].filter(Boolean).join(", ")}`);
+    // «θέσεις σε τελικούς» μόνο όταν υπάρχουν και θέσεις χωρίς μετάλλιο (όχι π.χ. στην πυγμαχία).
+    const medals = main.filter((r) => /^[🥇🥈🥉]/u.test(r.place)).length;
+    lines.push(`${evEmoji(e)} ${evName(e)} · ${evTitle(e)}: ${[m, fin > medals && `${plural(fin, "θέση", "θέσεις")} σε τελικούς`, ...cats.map(([sub, x]) => `${sub}: ${x}`)].filter(Boolean).join(", ")}`);
   }
   return lines.length ? `🏅 Ατομικά αθλήματα:\n${lines.join("\n")}` : "";
 }

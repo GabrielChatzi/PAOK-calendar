@@ -26,21 +26,19 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:waterpolo-u16-manual-b45c54b0d5a8@paok-calendar
-DTSTAMP:20261221T152059Z
-DTSTART;TZID=Europe/Athens:20270115T180000
-DTEND;TZID=Europe/Athens:20270115T200000
-SUMMARY:🤽 ΝΟ Πατρών – ΠΑΟΚ (ώρα αναμένεται)
-LOCATION:Πάτρα
+DTSTAMP:20261221T160130Z
+DTSTART;TZID=Europe/Athens:20270116T180000
+DTEND;TZID=Europe/Athens:20270116T200000
+SUMMARY:🤽 ΝΟ Πατρών – ΠΑΟΚ
+LOCATION:ΚΟΛΥΜΒΗΤΗΡΙΟ ΠΕΠΑΝΟΣ
 DESCRIPTION:Πανελλήνιο Πρωτάθλημα Παίδων Κ16 –
-  Α' φάση\, 2ος όμιλος (15–17/1)\nΗ ώρα δεν έχει 
- οριστεί ακόμα (προσωρινά 18:00). Θα ενημερω
- θεί αυτόματα όταν ανακοινωθεί.
-URL:https://koe.org.gr/article/i-klirosi-tis-a-fasis-tou-protathlimatos-pai
- don-k16-se-oles-tis-katigories
+  Α' φάση\, 2ος όμιλος\, 1η αγωνιστική
+URL:https://koe.org.gr/page/eidiki-prokirixi-idatosfairisis-protathlima-pai
+ don-k16-a-fasi
 END:VEVENT
 BEGIN:VEVENT
 UID:waterpolo-u16-koe-3c9fce933463@paok-calendar
-DTSTAMP:20261221T152059Z
+DTSTAMP:20261221T160130Z
 DTSTART;TZID=Europe/Athens:20270117T101500
 DTEND;TZID=Europe/Athens:20270117T121500
 SUMMARY:🤽 ΝΕ Πατρών – ΠΑΟΚ

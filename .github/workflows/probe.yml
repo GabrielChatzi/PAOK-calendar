@@ -23,8 +23,13 @@ jobs:
               t = re.sub(r"<br\s*/?>|</p>|</div>|</li>|</tr>", "\n", t)
               return re.sub(r"[ \t]+", " ", html.unescape(re.sub(r"<[^>]+>", " ", t)))
           out = open("probe/result.txt", "w")
-          pages = ["https://koe.org.gr/sports/water-polo", "https://koe.org.gr/article/i-klirosi-tis-a-fasis-tou-protathlimatos-neanidon-k18", "https://koe.org.gr/article/i-klirosi-tis-a-fasis-tou-protathlimatos-paidon-k16-se-oles-tis-katigories"]
+          pages = ["https://koe.org.gr/sports/water-polo", "https://koe.org.gr/article/i-klirosi-tis-a-fasis-tou-protathlimatos-neanidon-k18", "https://koe.org.gr/page/eidiki-prokirixi-idatosfairisis-protathlima-paidon-k16-a-fasi", "https://koe.org.gr/page/eidiki-prokirixi-agonon-idatosfairisis-neon-ginaikon-k20-a-fasi-2027", "https://koe.org.gr/page/efivon-k18-protathlima-2025-26"]
           pdfs = set()
+          try:
+              s0 = get(pages[0]).decode("utf-8", "replace")
+              pages += sorted({u for u in re.findall(r'href="(https://koe\.org\.gr/(?:article|page)/[^"#?]+)"', s0) if re.search("neanid|koras|prokir|k14|k15|k16|k18|klirosi", u)} - set(pages))
+          except Exception as e:
+              out.write(f"ERR0 {e}\n")
           for p in pages:
               try:
                   b = get(p)
@@ -35,7 +40,7 @@ jobs:
                   i = t.find("ΥΔΑΤΟΣΦΑΙΡΙΣΗ") if "article" in p else 0
                   out.write("TEXT:\n" + re.sub(r"\n\s*\n+", "\n", t[max(0,i-200):i+15000]) + "\n")
                   for l in links:
-                      if l.lower().endswith(".pdf") and ("neanid" in l.lower() or "%CE%BD%CE%B5%CE%B1%CE%BD" in l or "κορασ" in l.lower() or "korasid" in l.lower()):
+                      if l.lower().endswith(".pdf") and "/page/" in p:
                           l = urllib.parse.quote(html.unescape(l), safe=":/"); pdfs.add(l if l.startswith("http") else "https://koe.org.gr" + l)
               except Exception as e:
                   out.write(f"===== {p} ERR {e}\n")

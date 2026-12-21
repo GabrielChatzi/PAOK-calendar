@@ -590,29 +590,29 @@
     },
     {
      "pos": 10,
-     "team": "ΚΗΦΙΣΙΑ",
-     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/f43120ba1ac31aa09a5c4afec55ab75e.jpg?itok=SNdaav55",
+     "team": "ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ",
+     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/d073e52756ee5f17232394ecaf0b0ec1.jpg?itok=nBEwX0il",
      "paok": false,
      "cells": [
       "10",
       "2",
       "2",
       "6",
-      "6-26",
+      "5-18",
       "8"
      ]
     },
     {
      "pos": 11,
-     "team": "ΟΔΥΣΣΕΑΣ ΜΟΣΧΑΤΟΥ",
-     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/d073e52756ee5f17232394ecaf0b0ec1.jpg?itok=nBEwX0il",
+     "team": "ΚΗΦΙΣΙΑ",
+     "logo": "https://www.epo.gr/sites/default/files/styles/standings_club_logo/public/externals/f43120ba1ac31aa09a5c4afec55ab75e.jpg?itok=SNdaav55",
      "paok": false,
      "cells": [
       "10",
       "1",
       "2",
       "7",
-      "4-19",
+      "5-27",
       "5"
      ]
     },
@@ -5280,6 +5280,20 @@
     },
     {
      "pos": 12,
+     "team": "ΑΕ ΝΕΩΝ ΣΙΝΔΟΥ",
+     "logo": "",
+     "paok": false,
+     "cells": [
+      "8",
+      "6",
+      "1",
+      "1",
+      "33-8",
+      "19"
+     ]
+    },
+    {
+     "pos": 13,
      "team": "ΓΕΡΜΑΝΙΚΗ ΑΚΑΔΗΜΙΑ",
      "logo": "",
      "paok": false,
@@ -5293,7 +5307,7 @@
      ]
     },
     {
-     "pos": 13,
+     "pos": 14,
      "team": "ΠΑΝΑΘΗΝΑΪΚΟΣ ΘΕΣΣΑΛΟΝΙΚΗΣ (1)",
      "logo": "",
      "paok": false,
@@ -5307,7 +5321,7 @@
      ]
     },
     {
-     "pos": 14,
+     "pos": 15,
      "team": "ΕΛΠΙΔΑ ΤΟΥΜΠΑΣ",
      "logo": "",
      "paok": false,
@@ -5318,20 +5332,6 @@
       "3",
       "22-19",
       "18"
-     ]
-    },
-    {
-     "pos": 15,
-     "team": "ΑΕ ΝΕΩΝ ΣΙΝΔΟΥ",
-     "logo": "",
-     "paok": false,
-     "cells": [
-      "7",
-      "5",
-      "1",
-      "1",
-      "32-8",
-      "16"
      ]
     },
     {
@@ -5578,11 +5578,11 @@
      "logo": "",
      "paok": false,
      "cells": [
-      "6",
+      "7",
       "3",
       "2",
-      "1",
-      "22-11",
+      "2",
+      "22-12",
       "11"
      ]
     },

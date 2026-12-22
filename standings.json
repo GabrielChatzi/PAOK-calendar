@@ -4235,11 +4235,11 @@
      "logo": "https://paokalendar.gr/crests/c35ea78a2c95ae69.png",
      "paok": false,
      "cells": [
-      "8",
-      "8",
+      "9",
+      "9",
       "0",
-      "+211",
-      "16"
+      "+231",
+      "18"
      ]
     },
     {
@@ -4248,11 +4248,11 @@
      "logo": "",
      "paok": true,
      "cells": [
-      "9",
-      "6",
+      "10",
+      "7",
       "3",
-      "+195",
-      "15"
+      "+215",
+      "17"
      ]
     },
     {
@@ -4261,11 +4261,11 @@
      "logo": "https://paokalendar.gr/crests/de353a346501536f.png",
      "paok": false,
      "cells": [
-      "9",
-      "4",
+      "10",
       "5",
-      "-6",
-      "13"
+      "5",
+      "+14",
+      "15"
      ]
     },
     {
@@ -4274,11 +4274,11 @@
      "logo": "https://paokalendar.gr/crests/eaed84f681c3fdd7.png",
      "paok": false,
      "cells": [
-      "9",
+      "10",
       "4",
-      "5",
-      "-57",
-      "13"
+      "6",
+      "-77",
+      "14"
      ]
     },
     {
@@ -4287,11 +4287,11 @@
      "logo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png",
      "paok": false,
      "cells": [
-      "6",
-      "6",
+      "7",
+      "7",
       "0",
-      "+153",
-      "12"
+      "+173",
+      "14"
      ]
     },
     {
@@ -4300,15 +4300,28 @@
      "logo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
      "paok": false,
      "cells": [
-      "7",
-      "5",
+      "8",
+      "6",
       "2",
-      "+11",
-      "12"
+      "+31",
+      "14"
      ]
     },
     {
      "pos": 7,
+     "team": "ΕΛΛΗΝΙΚΗ ΑΚΑΔΗΜΙΑ ΚΑΛΑΘΟΣΦΑΙΡΙΣΗΣ",
+     "logo": "https://paokalendar.gr/crests/a8cf966a51a9fe2c.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "3",
+      "6",
+      "-91",
+      "12"
+     ]
+    },
+    {
+     "pos": 8,
      "team": "ΑΣ ΑΣΤΕΡΑΣ ΠΛΑΓΙΑΡΙΟΥ",
      "logo": "https://paokalendar.gr/crests/bd6151cb0b9a8f72.png",
      "paok": false,
@@ -4321,28 +4334,15 @@
      ]
     },
     {
-     "pos": 8,
-     "team": "ΕΛΛΗΝΙΚΗ ΑΚΑΔΗΜΙΑ ΚΑΛΑΘΟΣΦΑΙΡΙΣΗΣ",
-     "logo": "https://paokalendar.gr/crests/a8cf966a51a9fe2c.png",
-     "paok": false,
-     "cells": [
-      "8",
-      "2",
-      "6",
-      "-111",
-      "10"
-     ]
-    },
-    {
      "pos": 9,
      "team": "ΠΑΝΑΘΛΗΤΙΚΟΣ ΑΕ ΣΥΚΕΩΝ",
      "logo": "https://paokalendar.gr/crests/75b973c541f921a8.png",
      "paok": false,
      "cells": [
-      "9",
+      "16",
       "0",
-      "9",
-      "-249",
+      "16",
+      "-349",
       "9"
      ]
     },

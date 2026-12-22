@@ -3683,11 +3683,11 @@
      "logo": "https://paokalendar.gr/crests/130b4d39e358485d.gif",
      "paok": false,
      "cells": [
-      "7",
-      "7",
+      "8",
+      "8",
       "0",
-      "21-0",
-      "14"
+      "24-0",
+      "16"
      ]
     },
     {
@@ -3696,15 +3696,28 @@
      "logo": "",
      "paok": true,
      "cells": [
-      "8",
-      "6",
+      "9",
+      "7",
       "2",
-      "18-8",
-      "14"
+      "21-9",
+      "16"
      ]
     },
     {
      "pos": 3,
+     "team": "ΜΑΚΕΔΟΝΙΚΟΣ",
+     "logo": "https://paokalendar.gr/crests/efadf5b8da59bd89.jpg",
+     "paok": false,
+     "cells": [
+      "9",
+      "5",
+      "4",
+      "17-16",
+      "14"
+     ]
+    },
+    {
+     "pos": 4,
      "team": "ΔΕΚΑ",
      "logo": "https://paokalendar.gr/crests/cd37e2be09885246.jpg",
      "paok": false,
@@ -3717,42 +3730,29 @@
      ]
     },
     {
-     "pos": 4,
-     "team": "ΜΑΚΕΔΟΝΙΚΟΣ",
-     "logo": "https://paokalendar.gr/crests/efadf5b8da59bd89.jpg",
-     "paok": false,
-     "cells": [
-      "8",
-      "5",
-      "3",
-      "16-13",
-      "13"
-     ]
-    },
-    {
      "pos": 5,
-     "team": "ΧΑΝΘ",
-     "logo": "https://paokalendar.gr/crests/ea7f77b7613d9057.gif",
-     "paok": false,
-     "cells": [
-      "8",
-      "2",
-      "6",
-      "11-21",
-      "10"
-     ]
-    },
-    {
-     "pos": 6,
      "team": "ΗΡΑΚΛΗΣ",
      "logo": "https://paokalendar.gr/crests/dfe52c5f35b6e400.jpg",
      "paok": false,
      "cells": [
-      "7",
-      "2",
+      "8",
+      "3",
       "5",
-      "7-17",
-      "9"
+      "10-18",
+      "11"
+     ]
+    },
+    {
+     "pos": 6,
+     "team": "ΧΑΝΘ",
+     "logo": "https://paokalendar.gr/crests/ea7f77b7613d9057.gif",
+     "paok": false,
+     "cells": [
+      "9",
+      "2",
+      "7",
+      "11-24",
+      "11"
      ]
     },
     {
@@ -3761,11 +3761,11 @@
      "logo": "https://paokalendar.gr/crests/7cbdd29c28a19fa5.jpg",
      "paok": false,
      "cells": [
-      "8",
+      "9",
       "0",
-      "8",
-      "4-24",
-      "8"
+      "9",
+      "5-27",
+      "9"
      ]
     }
    ]

@@ -4759,11 +4759,11 @@
      "logo": "https://paokalendar.gr/crests/44e72a40b38b3daf.png",
      "paok": false,
      "cells": [
-      "9",
+      "10",
       "4",
-      "5",
-      "-162",
-      "13"
+      "6",
+      "-173",
+      "14"
      ]
     },
     {
@@ -4781,6 +4781,19 @@
     },
     {
      "pos": 8,
+     "team": "ΑΝΑΓΕΝΝΗΣΗ Ν.ΡΥΣΙΟΥ ΑΜΣ",
+     "logo": "https://paokalendar.gr/crests/c8bdd46ed9f6061c.png",
+     "paok": false,
+     "cells": [
+      "9",
+      "4",
+      "5",
+      "-64",
+      "12"
+     ]
+    },
+    {
+     "pos": 9,
      "team": "ΔΗΜΟΚΡΙΤΟΣ ΑΜΠΕΛ. ΜΑΟ",
      "logo": "https://paokalendar.gr/crests/4090eabe33363d9c.png",
      "paok": false,
@@ -4789,19 +4802,6 @@
       "1",
       "8",
       "-357",
-      "10"
-     ]
-    },
-    {
-     "pos": 9,
-     "team": "ΑΝΑΓΕΝΝΗΣΗ Ν.ΡΥΣΙΟΥ ΑΜΣ",
-     "logo": "https://paokalendar.gr/crests/c8bdd46ed9f6061c.png",
-     "paok": false,
-     "cells": [
-      "8",
-      "3",
-      "5",
-      "-75",
       "10"
      ]
     },

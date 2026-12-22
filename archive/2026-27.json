@@ -6590,7 +6590,6 @@
      "home": "ΑΕΚ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
-     "venue": "Κ.Γ. Ολυμπιακού Χωριού",
      "competition": "Futsal Super League",
      "round": "13η αγωνιστική",
      "url": "https://epssalas.gr/sport-event/24087/",
@@ -8230,7 +8229,6 @@
      "home": "ΠΑΟΚ",
      "away": "ΝΟ ΧΙΟΥ",
      "paokHome": true,
-     "venue": "Ποσειδώνιο Κολυμβητήριο",
      "competition": "Water Polo League",
      "url": "https://waterpololeague.gr/fixture/paok-domus-ergo-no-xiu-aura-2026-12-23",
      "homeLogo": "https://koecdn.twic.pics/media/paok-1757496942-PvyEbv6R.png",
@@ -19076,5 +19074,5 @@
    ]
   }
  },
- "updated": "2026-12-22T06:06+02:00"
+ "updated": "2026-12-22T08:12+02:00"
 }

@@ -8307,7 +8307,7 @@
    "start": "2026-12-16T16:00:00+02:00",
    "timeKnown": true,
    "paokHome": false,
-   "homeLogo": "https://ekasth.gr/champs/matchcenter8/bgapi.php?action=img&t=GOQlp8ODfFZbgosGRLglPv8KADfswAJTkstwM1Rcoqnx6PVWzyTOkiu4ZyqbhFX_",
+   "homeLogo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
    "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
    "tvUrl": "",
    "nt": "b7285dddfb"
@@ -9253,10 +9253,10 @@
    "venue": "",
    "competition": "Water Polo League",
    "round": "",
-   "score": "",
+   "score": "21-15",
    "tv": "KOE TV",
    "url": "https://waterpololeague.gr/fixture/paok-domus-ergo-no-xiu-aura-2026-12-23",
-   "live": {
+   "stats": {
     "cat": "ASM",
     "gara": "65",
     "tur": "A01",
@@ -9289,7 +9289,7 @@
    "paokHome": false,
    "homeLogo": "https://apps.basket.gr/clubs/659/logo",
    "awayLogo": "",
-   "tvUrl": "",
+   "tvUrl": "https://www.youtube.com/watch?v=HqDiFMHtARA",
    "nt": "ed6c088c5d"
   },
   {
@@ -9308,7 +9308,7 @@
    "paokHome": false,
    "homeLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_122.jpg",
    "awayLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_118.jpg",
-   "tvUrl": "",
+   "tvUrl": "https://www.youtube.com/watch?v=SZw6KG0_YWc",
    "nt": "6952d3eff0"
   },
   {
@@ -10666,30 +10666,6 @@
    "nt": "d534d6d458"
   },
   {
-   "section": "football",
-   "uid": "football-espn-401896694",
-   "home": "ΠΑΟΚ",
-   "away": "Ολυμπιακός",
-   "venue": "Τούμπα",
-   "competition": "Super League",
-   "round": "",
-   "score": "",
-   "tv": "",
-   "url": "https://www.espn.com/soccer/match/_/gameId/401896694",
-   "live": {
-    "src": "espn",
-    "league": "gre.1",
-    "id": "401896694"
-   },
-   "start": "2027-01-16T18:00:00+02:00",
-   "timeKnown": false,
-   "paokHome": true,
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
-   "tvUrl": "",
-   "nt": "a4e84f37a6"
-  },
-  {
    "section": "football-u12",
    "uid": "football-u12-epsm-4907089d8c3f",
    "home": "ΠΑΟΚ",
@@ -11089,6 +11065,30 @@
    "nt": "db80bc6290"
   },
   {
+   "section": "football",
+   "uid": "football-espn-401896694",
+   "home": "ΠΑΟΚ",
+   "away": "Ολυμπιακός",
+   "venue": "Τούμπα",
+   "competition": "Super League",
+   "round": "",
+   "score": "",
+   "tv": "",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401896694",
+   "live": {
+    "src": "espn",
+    "league": "gre.1",
+    "id": "401896694"
+   },
+   "start": "2027-01-17T19:00:00+02:00",
+   "timeKnown": true,
+   "paokHome": true,
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/435.png",
+   "tvUrl": "",
+   "nt": "a4e84f37a6"
+  },
+  {
    "section": "volley-women-u20",
    "uid": "volley-women-u20-2026-f725e46d1159",
    "home": "ΠΑΟΚ",
@@ -11276,7 +11276,7 @@
     "id": "401896795"
    },
    "start": "2027-01-23T18:00:00+02:00",
-   "timeKnown": false,
+   "timeKnown": true,
    "paokHome": false,
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/2575.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
@@ -11835,30 +11835,6 @@
    "nt": "69c0073c32"
   },
   {
-   "section": "football",
-   "uid": "football-espn-401896684",
-   "home": "ΠΑΟΚ",
-   "away": "Παναιτωλικός",
-   "venue": "Τούμπα",
-   "competition": "Super League",
-   "round": "",
-   "score": "",
-   "tv": "",
-   "url": "https://www.espn.com/soccer/match/_/gameId/401896684",
-   "live": {
-    "src": "espn",
-    "league": "gre.1",
-    "id": "401896684"
-   },
-   "start": "2027-01-30T18:00:00+02:00",
-   "timeKnown": false,
-   "paokHome": true,
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11431.png",
-   "tvUrl": "",
-   "nt": "681684b6ca"
-  },
-  {
    "section": "football-u13",
    "uid": "football-u13-epsm-d6f8dd6e0845",
    "home": "ΑΚΑΔ. ΠΟΔ. ΘΕΣΣΑΛΟΝΙΚΗΣ 2020 (1)",
@@ -12123,6 +12099,30 @@
    "awayLogo": "",
    "tvUrl": "",
    "nt": "deb63bb09f"
+  },
+  {
+   "section": "football",
+   "uid": "football-espn-401896684",
+   "home": "ΠΑΟΚ",
+   "away": "Παναιτωλικός",
+   "venue": "Τούμπα",
+   "competition": "Super League",
+   "round": "",
+   "score": "",
+   "tv": "",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401896684",
+   "live": {
+    "src": "espn",
+    "league": "gre.1",
+    "id": "401896684"
+   },
+   "start": "2027-01-31T18:00:00+02:00",
+   "timeKnown": true,
+   "paokHome": true,
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/11431.png",
+   "tvUrl": "",
+   "nt": "681684b6ca"
   },
   {
    "section": "football-u13b",
@@ -12391,30 +12391,6 @@
    "nt": "52d4182256"
   },
   {
-   "section": "football",
-   "uid": "football-espn-401896792",
-   "home": "Καλαμάτα",
-   "away": "ΠΑΟΚ",
-   "venue": "",
-   "competition": "Super League",
-   "round": "",
-   "score": "",
-   "tv": "",
-   "url": "https://www.espn.com/soccer/match/_/gameId/401896792",
-   "live": {
-    "src": "espn",
-    "league": "gre.1",
-    "id": "401896792"
-   },
-   "start": "2027-02-06T18:00:00+02:00",
-   "timeKnown": false,
-   "paokHome": false,
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132429.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
-   "tvUrl": "",
-   "nt": "ba64ab54de"
-  },
-  {
    "section": "football-u13",
    "uid": "football-u13-epsm-e8336b9586e4",
    "home": "ΠΑΟΚ",
@@ -12662,6 +12638,30 @@
    "nt": "6571b3d2cc"
   },
   {
+   "section": "football",
+   "uid": "football-espn-401896792",
+   "home": "Καλαμάτα",
+   "away": "ΠΑΟΚ",
+   "venue": "",
+   "competition": "Super League",
+   "round": "",
+   "score": "",
+   "tv": "",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401896792",
+   "live": {
+    "src": "espn",
+    "league": "gre.1",
+    "id": "401896792"
+   },
+   "start": "2027-02-07T18:00:00+02:00",
+   "timeKnown": true,
+   "paokHome": false,
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132429.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
+   "tvUrl": "",
+   "nt": "ba64ab54de"
+  },
+  {
    "section": "football-u13b",
    "uid": "football-u13b-epsm-c66448155aac",
    "home": "ΑΚΡΙΤΕΣ ΣΥΚΕΩΝ (2)",
@@ -12869,30 +12869,6 @@
    "awayLogo": "https://koecdn.twic.pics/media/paok-1757496942-PvyEbv6R.png",
    "tvUrl": "",
    "nt": "9df31b7dcd"
-  },
-  {
-   "section": "football",
-   "uid": "football-espn-401896674",
-   "home": "ΠΑΟΚ",
-   "away": "ΑΕΚ",
-   "venue": "Τούμπα",
-   "competition": "Super League",
-   "round": "",
-   "score": "",
-   "tv": "",
-   "url": "https://www.espn.com/soccer/match/_/gameId/401896674",
-   "live": {
-    "src": "espn",
-    "league": "gre.1",
-    "id": "401896674"
-   },
-   "start": "2027-02-13T18:00:00+02:00",
-   "timeKnown": false,
-   "paokHome": true,
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
-   "tvUrl": "",
-   "nt": "989c43d859"
   },
   {
    "section": "football-u13",
@@ -13180,6 +13156,30 @@
    "nt": "4e72a831b0"
   },
   {
+   "section": "football",
+   "uid": "football-espn-401896674",
+   "home": "ΠΑΟΚ",
+   "away": "ΑΕΚ",
+   "venue": "Τούμπα",
+   "competition": "Super League",
+   "round": "",
+   "score": "",
+   "tv": "",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401896674",
+   "live": {
+    "src": "espn",
+    "league": "gre.1",
+    "id": "401896674"
+   },
+   "start": "2027-02-14T19:00:00+02:00",
+   "timeKnown": true,
+   "paokHome": true,
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/887.png",
+   "tvUrl": "",
+   "nt": "989c43d859"
+  },
+  {
    "section": "basketball-women-u18",
    "uid": "basketball-women-u18-ek-GmnerH_vcUe0p5s2ggco4g",
    "home": "ΠΑΟΚ",
@@ -13235,30 +13235,6 @@
    "awayLogo": "",
    "tvUrl": "",
    "nt": "e9d1a1ddef"
-  },
-  {
-   "section": "football",
-   "uid": "football-espn-401896670",
-   "home": "Κηφισιά",
-   "away": "ΠΑΟΚ",
-   "venue": "Apostolos Nikolaidis",
-   "competition": "Super League",
-   "round": "",
-   "score": "",
-   "tv": "",
-   "url": "https://www.espn.com/soccer/match/_/gameId/401896670",
-   "live": {
-    "src": "espn",
-    "league": "gre.1",
-    "id": "401896670"
-   },
-   "start": "2027-02-20T18:00:00+02:00",
-   "timeKnown": false,
-   "paokHome": false,
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21969.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
-   "tvUrl": "",
-   "nt": "0dcdac16fc"
   },
   {
    "section": "football-u14",
@@ -13373,6 +13349,30 @@
    "awayLogo": "https://paokalendar.gr/crests/217de571443cb8c2.gif",
    "tvUrl": "",
    "nt": "a1d85efac4"
+  },
+  {
+   "section": "football",
+   "uid": "football-espn-401896670",
+   "home": "Κηφισιά",
+   "away": "ΠΑΟΚ",
+   "venue": "Apostolos Nikolaidis",
+   "competition": "Super League",
+   "round": "",
+   "score": "",
+   "tv": "",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401896670",
+   "live": {
+    "src": "espn",
+    "league": "gre.1",
+    "id": "401896670"
+   },
+   "start": "2027-02-20T19:30:00+02:00",
+   "timeKnown": true,
+   "paokHome": false,
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/21969.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
+   "tvUrl": "",
+   "nt": "0dcdac16fc"
   },
   {
    "section": "basketball-u16b",
@@ -13622,30 +13622,6 @@
    "nt": "d0ea8f618f"
   },
   {
-   "section": "football",
-   "uid": "football-espn-401896664",
-   "home": "ΠΑΟΚ",
-   "away": "Ατρόμητος",
-   "venue": "Τούμπα",
-   "competition": "Super League",
-   "round": "",
-   "score": "",
-   "tv": "",
-   "url": "https://www.espn.com/soccer/match/_/gameId/401896664",
-   "live": {
-    "src": "espn",
-    "league": "gre.1",
-    "id": "401896664"
-   },
-   "start": "2027-02-27T18:00:00+02:00",
-   "timeKnown": false,
-   "paokHome": true,
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png",
-   "tvUrl": "",
-   "nt": "241688b9b3"
-  },
-  {
    "section": "football-u14",
    "uid": "football-u14-epsm-1c9014c37eed",
    "home": "ΠΑΟΚ",
@@ -13779,6 +13755,30 @@
    "nt": "d1462c2ce3"
   },
   {
+   "section": "football",
+   "uid": "football-espn-401896664",
+   "home": "ΠΑΟΚ",
+   "away": "Ατρόμητος",
+   "venue": "Τούμπα",
+   "competition": "Super League",
+   "round": "",
+   "score": "",
+   "tv": "",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401896664",
+   "live": {
+    "src": "espn",
+    "league": "gre.1",
+    "id": "401896664"
+   },
+   "start": "2027-02-27T18:30:00+02:00",
+   "timeKnown": true,
+   "paokHome": true,
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/6790.png",
+   "tvUrl": "",
+   "nt": "241688b9b3"
+  },
+  {
    "section": "volley-u21",
    "uid": "volley-u21-2026-711f7e5733fb",
    "home": "ΠΑΟΚ",
@@ -13874,6 +13874,30 @@
    "nt": "7f23f3f6c6"
   },
   {
+   "section": "football",
+   "uid": "football-espn-401896660",
+   "home": "Βόλος",
+   "away": "ΠΑΟΚ",
+   "venue": "Panthessaliko Stadium",
+   "competition": "Super League",
+   "round": "",
+   "score": "",
+   "tv": "",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401896660",
+   "live": {
+    "src": "espn",
+    "league": "gre.1",
+    "id": "401896660"
+   },
+   "start": "2027-03-06T17:00:00+02:00",
+   "timeKnown": true,
+   "paokHome": false,
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20043.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
+   "tvUrl": "",
+   "nt": "3dc502d90d"
+  },
+  {
    "section": "basketball",
    "uid": "basketball-esake-DD256472",
    "home": "ΠΑΟΚ",
@@ -13891,30 +13915,6 @@
    "awayLogo": "https://www.esake.gr/dat/esaketeam/00000011/photo_new_212846DF.png",
    "tvUrl": "",
    "nt": "6585599b6f"
-  },
-  {
-   "section": "football",
-   "uid": "football-espn-401896660",
-   "home": "Βόλος",
-   "away": "ΠΑΟΚ",
-   "venue": "Panthessaliko Stadium",
-   "competition": "Super League",
-   "round": "",
-   "score": "",
-   "tv": "",
-   "url": "https://www.espn.com/soccer/match/_/gameId/401896660",
-   "live": {
-    "src": "espn",
-    "league": "gre.1",
-    "id": "401896660"
-   },
-   "start": "2027-03-06T18:00:00+02:00",
-   "timeKnown": false,
-   "paokHome": false,
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/20043.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
-   "tvUrl": "",
-   "nt": "3dc502d90d"
   },
   {
    "section": "football-u15",
@@ -14199,7 +14199,7 @@
     "id": "401896653"
    },
    "start": "2027-03-13T18:00:00+02:00",
-   "timeKnown": false,
+   "timeKnown": true,
    "paokHome": true,
    "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
    "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/1010.png",
@@ -14397,30 +14397,6 @@
    "nt": "1faa3e9509"
   },
   {
-   "section": "football",
-   "uid": "football-espn-401896629",
-   "home": "Λεβαδειακός",
-   "away": "ΠΑΟΚ",
-   "venue": "Levadia Municipal Stadium",
-   "competition": "Super League",
-   "round": "",
-   "score": "",
-   "tv": "",
-   "url": "https://www.espn.com/soccer/match/_/gameId/401896629",
-   "live": {
-    "src": "espn",
-    "league": "gre.1",
-    "id": "401896629"
-   },
-   "start": "2027-03-20T18:00:00+02:00",
-   "timeKnown": false,
-   "paokHome": false,
-   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5276.png",
-   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
-   "tvUrl": "",
-   "nt": "46d38302c4"
-  },
-  {
    "section": "football-u15",
    "uid": "football-u15-2026-472709fff59f",
    "home": "ΠΑΟΚ",
@@ -14552,6 +14528,30 @@
    "awayLogo": "",
    "tvUrl": "",
    "nt": "582ba308a9"
+  },
+  {
+   "section": "football",
+   "uid": "football-espn-401896629",
+   "home": "Λεβαδειακός",
+   "away": "ΠΑΟΚ",
+   "venue": "Levadia Municipal Stadium",
+   "competition": "Super League",
+   "round": "",
+   "score": "",
+   "tv": "",
+   "url": "https://www.espn.com/soccer/match/_/gameId/401896629",
+   "live": {
+    "src": "espn",
+    "league": "gre.1",
+    "id": "401896629"
+   },
+   "start": "2027-03-21T18:00:00+02:00",
+   "timeKnown": true,
+   "paokHome": false,
+   "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/5276.png",
+   "awayLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/605.png",
+   "tvUrl": "",
+   "nt": "46d38302c4"
   },
   {
    "section": "football-u16",
@@ -15087,48 +15087,48 @@
   }
  ],
  "updated": {
-  "football": "2026-12-23T14:01+02:00",
-  "football-women": "2026-12-23T14:01+02:00",
-  "basketball": "2026-12-23T14:01+02:00",
-  "basketball-women": "2026-12-23T14:01+02:00",
+  "football": "2026-12-23T15:15+02:00",
+  "football-women": "2026-12-23T15:16+02:00",
+  "basketball": "2026-12-23T15:16+02:00",
+  "basketball-women": "2026-12-23T15:16+02:00",
   "volley": "2026-12-23T10:02+02:00",
-  "volley-women": "2026-12-23T14:03+02:00",
-  "handball": "2026-12-23T14:03+02:00",
-  "handball-women": "2026-12-23T14:03+02:00",
-  "waterpolo": "2026-12-23T14:04+02:00",
-  "waterpolo-women": "2026-12-23T14:04+02:00",
-  "futsal": "2026-12-23T14:04+02:00",
-  "football-b": "2026-12-23T14:04+02:00",
-  "football-u19": "2026-12-23T14:04+02:00",
-  "football-u17": "2026-12-23T14:04+02:00",
-  "football-u15": "2026-12-23T14:04+02:00",
-  "football-u16": "2026-12-23T14:04+02:00",
-  "volley-u21": "2026-12-23T14:04+02:00",
-  "volley-u18": "2026-12-23T14:04+02:00",
-  "volley-women-u20": "2026-12-23T14:04+02:00",
-  "volley-women-u18": "2026-12-23T14:04+02:00",
-  "volley-women-u18es1": "2026-12-23T14:04+02:00",
-  "volley-women-u18es2": "2026-12-23T14:04+02:00",
-  "basketball-u18": "2026-12-23T14:04+02:00",
-  "basketball-u16": "2026-12-23T14:05+02:00",
-  "basketball-u16b": "2026-12-23T14:05+02:00",
-  "basketball-women-u18": "2026-12-23T14:05+02:00",
-  "basketball-women-u16": "2026-12-23T14:05+02:00",
-  "basketball-women-u16b": "2026-12-23T14:05+02:00",
-  "football-u14": "2026-12-23T14:05+02:00",
-  "football-u13": "2026-12-23T14:05+02:00",
-  "football-u13b": "2026-12-23T14:05+02:00",
-  "football-u12": "2026-12-23T14:05+02:00",
-  "football-women-u15": "2026-12-23T14:05+02:00",
-  "football-women-u15b": "2026-12-23T14:05+02:00",
-  "football-women-u12": "2026-12-23T14:05+02:00",
-  "football-women-u17": "2026-12-23T14:05+02:00",
-  "basketball-amea": "2026-12-23T14:05+02:00",
-  "waterpolo-u18": "2026-12-23T14:05+02:00",
-  "waterpolo-u16": "2026-12-23T14:05+02:00",
-  "waterpolo-women-u20": "2026-12-23T14:05+02:00",
-  "handball-u12": "2026-12-23T14:05+02:00",
-  "handball-women-u12": "2026-12-23T14:05+02:00"
+  "volley-women": "2026-12-23T15:16+02:00",
+  "handball": "2026-12-23T15:17+02:00",
+  "handball-women": "2026-12-23T15:17+02:00",
+  "waterpolo": "2026-12-23T15:17+02:00",
+  "waterpolo-women": "2026-12-23T15:18+02:00",
+  "futsal": "2026-12-23T15:17+02:00",
+  "football-b": "2026-12-23T15:18+02:00",
+  "football-u19": "2026-12-23T15:18+02:00",
+  "football-u17": "2026-12-23T15:18+02:00",
+  "football-u15": "2026-12-23T15:18+02:00",
+  "football-u16": "2026-12-23T15:18+02:00",
+  "volley-u21": "2026-12-23T15:18+02:00",
+  "volley-u18": "2026-12-23T15:18+02:00",
+  "volley-women-u20": "2026-12-23T15:18+02:00",
+  "volley-women-u18": "2026-12-23T15:18+02:00",
+  "volley-women-u18es1": "2026-12-23T15:18+02:00",
+  "volley-women-u18es2": "2026-12-23T15:18+02:00",
+  "basketball-u18": "2026-12-23T15:18+02:00",
+  "basketball-u16": "2026-12-23T15:18+02:00",
+  "basketball-u16b": "2026-12-23T15:18+02:00",
+  "basketball-women-u18": "2026-12-23T15:18+02:00",
+  "basketball-women-u16": "2026-12-23T15:18+02:00",
+  "basketball-women-u16b": "2026-12-23T15:18+02:00",
+  "football-u14": "2026-12-23T15:18+02:00",
+  "football-u13": "2026-12-23T15:18+02:00",
+  "football-u13b": "2026-12-23T15:18+02:00",
+  "football-u12": "2026-12-23T15:18+02:00",
+  "football-women-u15": "2026-12-23T15:18+02:00",
+  "football-women-u15b": "2026-12-23T15:18+02:00",
+  "football-women-u12": "2026-12-23T15:18+02:00",
+  "football-women-u17": "2026-12-23T15:18+02:00",
+  "basketball-amea": "2026-12-23T15:18+02:00",
+  "waterpolo-u18": "2026-12-23T15:18+02:00",
+  "waterpolo-u16": "2026-12-23T15:18+02:00",
+  "waterpolo-women-u20": "2026-12-23T15:18+02:00",
+  "handball-u12": "2026-12-23T15:18+02:00",
+  "handball-women-u12": "2026-12-23T15:18+02:00"
  },
  "failures": [
   "volley / CEV: HTTP Error 503: Service Unavailable"

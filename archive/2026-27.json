@@ -4784,7 +4784,7 @@
      "round": "16",
      "score": "29-34",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
+     "homeLogo": "https://ekasth.gr/champs/matchcenter8/bgapi.php?action=img&t=GOQlp8ODfFZbgosGRLglPv8KADfswAJTkstwM1Rcoqnx6PVWzyTOkiu4ZyqbhFX_",
      "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
     },
     {
@@ -8443,12 +8443,12 @@
        "logo": "https://koecdn.twic.pics/media/olimpiakos-1757496846-Q42PoPie.png",
        "paok": false,
        "cells": [
-        "13",
-        "13",
+        "14",
+        "14",
         "0",
         "0",
-        "278-107",
-        "39"
+        "303-114",
+        "42"
        ]
       },
       {
@@ -8611,11 +8611,11 @@
        "logo": "https://koecdn.twic.pics/media/glyfada-1757496556-dcU9OmwO.jpg",
        "paok": false,
        "cells": [
-        "13",
+        "14",
         "0",
         "3",
-        "10",
-        "106-221",
+        "11",
+        "113-246",
         "3"
        ]
       },
@@ -19092,5 +19092,5 @@
    ]
   }
  },
- "updated": "2026-12-23T15:25+02:00"
+ "updated": "2026-12-23T16:05+02:00"
 }

@@ -3404,7 +3404,7 @@
      "uid": "basketball-u18-ek-qyiG1xAE-7i7dejxGxB0Pw",
      "nt": "7e09a8bd6f",
      "section": "basketball-u18",
-     "start": "2026-12-29T21:00:00+02:00",
+     "start": "2026-12-30T20:00:00+02:00",
      "timeKnown": true,
      "home": "ΗΡΑΚΛΗΣ 1",
      "away": "ΠΑΟΚ",
@@ -6534,6 +6534,7 @@
      "paokHome": false,
      "competition": "Futsal Super League",
      "round": "13η αγωνιστική",
+     "score": "11-6",
      "url": "https://epssalas.gr/sport-event/24087/",
      "homeLogo": "https://epssalas.gr/wp-content/uploads/2022/09/PNG-ΑΕΚ-1.png"
     },
@@ -6742,12 +6743,12 @@
        "logo": "",
        "paok": false,
        "cells": [
-        "12",
-        "10",
+        "13",
+        "11",
         "0",
         "2",
-        "82-30",
-        "30"
+        "93-36",
+        "33"
        ]
       },
       {
@@ -6756,11 +6757,11 @@
        "logo": "",
        "paok": true,
        "cells": [
-        "12",
+        "13",
         "9",
         "0",
-        "3",
-        "67-45",
+        "4",
+        "73-56",
         "27"
        ]
       },
@@ -19072,5 +19073,5 @@
    ]
   }
  },
- "updated": "2026-12-23T08:07+02:00"
+ "updated": "2026-12-23T10:06+02:00"
 }

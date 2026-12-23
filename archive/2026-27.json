@@ -4784,7 +4784,7 @@
      "round": "16",
      "score": "29-34",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
+     "homeLogo": "https://ekasth.gr/champs/matchcenter8/bgapi.php?action=img&t=GOQlp8ODfFZbgosGRLglPv8KADfswAJTkstwM1Rcoqnx6PVWzyTOkiu4ZyqbhFX_",
      "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
     },
     {
@@ -7061,8 +7061,8 @@
      "uid": "basketball-women-u16-ek-TsCB_uN3479XxQeIkCON-A",
      "nt": "bb99347409",
      "section": "basketball-women-u16",
-     "start": "2027-01-05T18:00:00+02:00",
-     "timeKnown": false,
+     "start": "2027-01-05T21:30:00+02:00",
+     "timeKnown": true,
      "home": "ΧΑΝΘ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
@@ -15846,11 +15846,11 @@
        "logo": "",
        "paok": false,
        "cells": [
+        "12",
         "11",
-        "11",
-        "0",
-        "33-8",
-        "22"
+        "1",
+        "33-11",
+        "23"
        ]
       },
       {
@@ -15881,6 +15881,32 @@
       },
       {
        "pos": 4,
+       "team": "Α.Ε.Κ.",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "12",
+        "8",
+        "4",
+        "26-15",
+        "20"
+       ]
+      },
+      {
+       "pos": 5,
+       "team": "Ολυμπιακός Σ.Φ.Π.",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "12",
+        "7",
+        "5",
+        "28-22",
+        "19"
+       ]
+      },
+      {
+       "pos": 6,
        "team": "Ζ.Α.Ο.Ν.",
        "logo": "",
        "paok": false,
@@ -15893,33 +15919,20 @@
        ]
       },
       {
-       "pos": 5,
-       "team": "Α.Ε.Κ.",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "11",
-        "7",
-        "4",
-        "23-15",
-        "18"
-       ]
-      },
-      {
-       "pos": 6,
-       "team": "Ολυμπιακός Σ.Φ.Π.",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "11",
-        "7",
-        "4",
-        "26-19",
-        "18"
-       ]
-      },
-      {
        "pos": 7,
+       "team": "Α.Ο. Θήρας",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "12",
+        "5",
+        "7",
+        "20-27",
+        "17"
+       ]
+      },
+      {
+       "pos": 8,
        "team": "Α.Σ.Π. Θέτις",
        "logo": "",
        "paok": false,
@@ -15928,19 +15941,6 @@
         "4",
         "7",
         "16-24",
-        "15"
-       ]
-      },
-      {
-       "pos": 8,
-       "team": "Α.Ο. Θήρας",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "11",
-        "4",
-        "7",
-        "17-25",
         "15"
        ]
       },
@@ -19092,5 +19092,5 @@
    ]
   }
  },
- "updated": "2026-12-23T17:36+02:00"
+ "updated": "2026-12-23T17:50+02:00"
 }

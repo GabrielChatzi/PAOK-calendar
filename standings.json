@@ -862,18 +862,30 @@
     },
     {
      "pos": 4,
-     "team": "Manresa",
-     "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCpC/06792bed-0383-4de2-80b9-95ecca3fd973.png",
+     "team": "Roma",
+     "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS1/1e9e0379-db30-4234-89b0-19576709c285.png",
      "paok": false,
      "cells": [
-      "10",
+      "11",
       "5",
-      "5",
-      "-4"
+      "6",
+      "-17"
      ]
     },
     {
      "pos": 5,
+     "team": "Manresa",
+     "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCpC/06792bed-0383-4de2-80b9-95ecca3fd973.png",
+     "paok": false,
+     "cells": [
+      "11",
+      "5",
+      "6",
+      "-21"
+     ]
+    },
+    {
+     "pos": 6,
      "team": "Lietkabelis",
      "logo": "https://media-cdn.cortextech.io/ffcb6e37-31f4-48f6-91c2-a8c9a6f791a9.png",
      "paok": false,
@@ -882,18 +894,6 @@
       "5",
       "6",
       "-62"
-     ]
-    },
-    {
-     "pos": 6,
-     "team": "Roma",
-     "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS1/1e9e0379-db30-4234-89b0-19576709c285.png",
-     "paok": false,
-     "cells": [
-      "10",
-      "4",
-      "6",
-      "-34"
      ]
     },
     {

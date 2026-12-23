@@ -4784,7 +4784,7 @@
      "round": "16",
      "score": "29-34",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://ekasth.gr/champs/matchcenter8/bgapi.php?action=img&t=GOQlp8ODfFZbgosGRLglPv8KADfswAJTkstwM1Rcoqnx6PVWzyTOkiu4ZyqbhFX_",
+     "homeLogo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
      "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
     },
     {
@@ -6590,7 +6590,6 @@
      "home": "ΑΕΚ",
      "away": "ΠΑΟΚ",
      "paokHome": false,
-     "venue": "Κ.Γ. Ολυμπιακού Χωριού",
      "competition": "Futsal Super League",
      "round": "13η αγωνιστική",
      "score": "11-6",
@@ -10032,18 +10031,30 @@
       },
       {
        "pos": 4,
-       "team": "Manresa",
-       "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCpC/06792bed-0383-4de2-80b9-95ecca3fd973.png",
+       "team": "Roma",
+       "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS1/1e9e0379-db30-4234-89b0-19576709c285.png",
        "paok": false,
        "cells": [
-        "10",
+        "11",
         "5",
-        "5",
-        "-4"
+        "6",
+        "-17"
        ]
       },
       {
        "pos": 5,
+       "team": "Manresa",
+       "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCpC/06792bed-0383-4de2-80b9-95ecca3fd973.png",
+       "paok": false,
+       "cells": [
+        "11",
+        "5",
+        "6",
+        "-21"
+       ]
+      },
+      {
+       "pos": 6,
        "team": "Lietkabelis",
        "logo": "https://media-cdn.cortextech.io/ffcb6e37-31f4-48f6-91c2-a8c9a6f791a9.png",
        "paok": false,
@@ -10052,18 +10063,6 @@
         "5",
         "6",
         "-62"
-       ]
-      },
-      {
-       "pos": 6,
-       "team": "Roma",
-       "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS1/1e9e0379-db30-4234-89b0-19576709c285.png",
-       "paok": false,
-       "cells": [
-        "10",
-        "4",
-        "6",
-        "-34"
        ]
       },
       {
@@ -19073,5 +19072,5 @@
    ]
   }
  },
- "updated": "2026-12-23T00:06+02:00"
+ "updated": "2026-12-23T02:05+02:00"
 }

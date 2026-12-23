@@ -15810,6 +15810,7 @@
      "venue": "Ioannis Lemonidis Sports Hall",
      "competition": "Volley League Γυναικών",
      "round": "12η Αγωνιστική",
+     "score": "0-3",
      "url": "https://eope-web.dataproject.com/MatchStatistics.aspx?mID=807&ID=19",
      "homeLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_122.jpg",
      "awayLogo": "https://images.dataproject.com/eope/TeamLogo/40/30/TeamLogo_118.jpg"
@@ -15859,11 +15860,11 @@
        "logo": "https://images.dataproject.com/eope/TeamLogo/100/40/TeamLogo_118.jpg",
        "paok": true,
        "cells": [
+        "12",
         "11",
-        "10",
         "1",
-        "30-10",
-        "21"
+        "33-10",
+        "23"
        ]
       },
       {
@@ -15989,11 +15990,11 @@
        "logo": "",
        "paok": false,
        "cells": [
-        "11",
+        "12",
         "0",
-        "11",
-        "12-33",
-        "11"
+        "12",
+        "12-36",
+        "12"
        ]
       }
      ]
@@ -19092,5 +19093,5 @@
    ]
   }
  },
- "updated": "2026-12-23T17:50+02:00"
+ "updated": "2026-12-23T18:07+02:00"
 }

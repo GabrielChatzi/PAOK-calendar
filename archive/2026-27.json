@@ -2686,6 +2686,7 @@
      "venue": "PAOK Sports Arena",
      "competition": "Παίδων (ΕΚΑΣΘ)",
      "round": "11η αγωνιστική",
+     "score": "20-0",
      "url": "https://ekasth.gr/champs/matchcenter8/game.html?id=WIzifF1bHGfA24ANe356Eg",
      "awayLogo": "https://paokalendar.gr/crests/75b973c541f921a8.png"
     },
@@ -2813,11 +2814,11 @@
        "logo": "https://paokalendar.gr/crests/c35ea78a2c95ae69.png",
        "paok": false,
        "cells": [
-        "9",
-        "9",
+        "10",
+        "10",
         "0",
-        "+231",
-        "18"
+        "+265",
+        "20"
        ]
       },
       {
@@ -2839,15 +2840,28 @@
        "logo": "https://paokalendar.gr/crests/de353a346501536f.png",
        "paok": false,
        "cells": [
-        "10",
+        "11",
+        "6",
         "5",
-        "5",
-        "+14",
-        "15"
+        "+18",
+        "17"
        ]
       },
       {
        "pos": 4,
+       "team": "ΧΑΝΘ",
+       "logo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png",
+       "paok": false,
+       "cells": [
+        "8",
+        "7",
+        "1",
+        "+169",
+        "15"
+       ]
+      },
+      {
+       "pos": 5,
        "team": "ΒΟΡΕΙΟΣ ΑΣΤΕΡΑΣ",
        "logo": "https://paokalendar.gr/crests/eaed84f681c3fdd7.png",
        "paok": false,
@@ -2856,19 +2870,6 @@
         "4",
         "6",
         "-77",
-        "14"
-       ]
-      },
-      {
-       "pos": 5,
-       "team": "ΧΑΝΘ",
-       "logo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png",
-       "paok": false,
-       "cells": [
-        "7",
-        "7",
-        "0",
-        "+173",
         "14"
        ]
       },
@@ -2891,11 +2892,11 @@
        "logo": "https://paokalendar.gr/crests/a8cf966a51a9fe2c.png",
        "paok": false,
        "cells": [
-        "9",
+        "10",
         "3",
-        "6",
-        "-91",
-        "12"
+        "7",
+        "-125",
+        "13"
        ]
       },
       {
@@ -4787,7 +4788,7 @@
      "round": "16",
      "score": "29-34",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
+     "homeLogo": "https://ekasth.gr/champs/matchcenter8/bgapi.php?action=img&t=GOQlp8ODfFZbgosGRLglPv8KADfswAJTkstwM1Rcoqnx6PVWzyTOkiu4ZyqbhFX_",
      "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
     },
     {
@@ -19099,5 +19100,5 @@
    ]
   }
  },
- "updated": "2026-12-23T23:29+02:00"
+ "updated": "2026-12-24T00:06+02:00"
 }

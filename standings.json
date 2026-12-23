@@ -4235,11 +4235,11 @@
      "logo": "https://paokalendar.gr/crests/c35ea78a2c95ae69.png",
      "paok": false,
      "cells": [
-      "9",
-      "9",
+      "10",
+      "10",
       "0",
-      "+231",
-      "18"
+      "+265",
+      "20"
      ]
     },
     {
@@ -4261,15 +4261,28 @@
      "logo": "https://paokalendar.gr/crests/de353a346501536f.png",
      "paok": false,
      "cells": [
-      "10",
+      "11",
+      "6",
       "5",
-      "5",
-      "+14",
-      "15"
+      "+18",
+      "17"
      ]
     },
     {
      "pos": 4,
+     "team": "ΧΑΝΘ",
+     "logo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png",
+     "paok": false,
+     "cells": [
+      "8",
+      "7",
+      "1",
+      "+169",
+      "15"
+     ]
+    },
+    {
+     "pos": 5,
      "team": "ΒΟΡΕΙΟΣ ΑΣΤΕΡΑΣ",
      "logo": "https://paokalendar.gr/crests/eaed84f681c3fdd7.png",
      "paok": false,
@@ -4278,19 +4291,6 @@
       "4",
       "6",
       "-77",
-      "14"
-     ]
-    },
-    {
-     "pos": 5,
-     "team": "ΧΑΝΘ",
-     "logo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png",
-     "paok": false,
-     "cells": [
-      "7",
-      "7",
-      "0",
-      "+173",
       "14"
      ]
     },
@@ -4313,11 +4313,11 @@
      "logo": "https://paokalendar.gr/crests/a8cf966a51a9fe2c.png",
      "paok": false,
      "cells": [
-      "9",
+      "10",
       "3",
-      "6",
-      "-91",
-      "12"
+      "7",
+      "-125",
+      "13"
      ]
     },
     {

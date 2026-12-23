@@ -463,6 +463,7 @@
      "venue": "Τούμπα",
      "competition": "Κύπελλο Ελλάδας",
      "round": "Play offs",
+     "score": "4-0",
      "url": "https://www.epo.gr/el/competition/5/matches",
      "homeLogo": "https://www.epo.gr/sites/default/files/styles/matches_club_logo/public/externals/dd68ef4637f836824756daa4d317879a.jpg?itok=N0R87cN-",
      "awayLogo": "https://www.epo.gr/sites/default/files/styles/matches_club_logo/public/externals/d1958b6eb65b4ef5d9eee7bf509a1ab1.jpg?itok=NZmz-ixP"
@@ -8829,6 +8830,7 @@
      "paokHome": true,
      "competition": "Α1 Γυναικών",
      "round": "9η Αγωνιστική",
+     "score": "25-20",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
      "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
      "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/66/ofni-668f8f8c.jpg"
@@ -19097,5 +19099,5 @@
    ]
   }
  },
- "updated": "2026-12-23T23:20+02:00"
+ "updated": "2026-12-23T23:29+02:00"
 }

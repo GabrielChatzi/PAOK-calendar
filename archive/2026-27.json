@@ -8233,6 +8233,24 @@
      "paokHome": true,
      "competition": "Water Polo League",
      "score": "21-15",
+     "periods": [
+      [
+       7,
+       4
+      ],
+      [
+       4,
+       3
+      ],
+      [
+       3,
+       3
+      ],
+      [
+       7,
+       5
+      ]
+     ],
      "url": "https://waterpololeague.gr/fixture/paok-domus-ergo-no-xiu-aura-2026-12-23",
      "homeLogo": "https://koecdn.twic.pics/media/paok-1757496942-PvyEbv6R.png",
      "awayLogo": "https://koecdn.twic.pics/media/logo-1u6opn9-1757681672-ImWgfrk6.jpg"
@@ -19074,5 +19092,5 @@
    ]
   }
  },
- "updated": "2026-12-23T15:19+02:00"
+ "updated": "2026-12-23T15:25+02:00"
 }

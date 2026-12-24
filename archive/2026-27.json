@@ -4770,7 +4770,7 @@
      "round": "16",
      "score": "29-34",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://ekasth.gr/champs/matchcenter8/bgapi.php?action=img&t=GOQlp8ODfFZbgosGRLglPv8KADfswAJTkstwM1Rcoqnx6PVWzyTOkiu4ZyqbhFX_"
+     "homeLogo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png"
     },
     {
      "uid": "handball-acpaok-067b4807b0cc",
@@ -14240,6 +14240,20 @@
       },
       {
        "pos": 37,
+       "team": "ΟΛΥΜΠΙΑΚΟΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
+       "logo": "https://paokalendar.gr/crests/175edf6005c951b2.png",
+       "paok": false,
+       "cells": [
+        "9",
+        "3",
+        "1",
+        "5",
+        "15-28",
+        "10"
+       ]
+      },
+      {
+       "pos": 38,
        "team": "ΦΟΙΝΙΚΑΣ ΠΟΛΙΧΝΗΣ",
        "logo": "https://paokalendar.gr/crests/ab51bab042c507d3.jpg",
        "paok": false,
@@ -14253,7 +14267,7 @@
        ]
       },
       {
-       "pos": 38,
+       "pos": 39,
        "team": "ΑΘΛΗΤΙΚΗ ΑΚΑΔΗΜΙΑ ΓΙΑΝΝΙΤΣΩΝ",
        "logo": "",
        "paok": false,
@@ -14267,7 +14281,7 @@
        ]
       },
       {
-       "pos": 39,
+       "pos": 40,
        "team": "ΠΟΤ ΗΡΑΚΛΗΣ (1)",
        "logo": "https://paokalendar.gr/crests/2f67e87e9b46c1cd.png",
        "paok": false,
@@ -14281,7 +14295,7 @@
        ]
       },
       {
-       "pos": 40,
+       "pos": 41,
        "team": "ΔΙΑΠΛΑΣΙΣ",
        "logo": "",
        "paok": false,
@@ -14295,7 +14309,7 @@
        ]
       },
       {
-       "pos": 41,
+       "pos": 42,
        "team": "ΟΔΥΣΣΕΑΣ ΚΟΡΔΕΛΙΟΥ",
        "logo": "https://paokalendar.gr/crests/dd9fe0b8c0a3b8e5.png",
        "paok": false,
@@ -14309,30 +14323,16 @@
        ]
       },
       {
-       "pos": 42,
-       "team": "ΟΛΥΜΠΙΑΚΟΣ ΘΕΣΣΑΛΟΝΙΚΗΣ",
-       "logo": "https://paokalendar.gr/crests/175edf6005c951b2.png",
-       "paok": false,
-       "cells": [
-        "8",
-        "2",
-        "1",
-        "5",
-        "13-28",
-        "7"
-       ]
-      },
-      {
        "pos": 43,
        "team": "ΑΠΟΛΛΩΝ ΚΑΛΑΜΑΡΙΑΣ (1)",
        "logo": "https://paokalendar.gr/crests/5aaf016514977c07.png",
        "paok": false,
        "cells": [
-        "8",
+        "9",
         "1",
         "3",
-        "4",
-        "12-23",
+        "5",
+        "12-25",
         "6"
        ]
       },
@@ -19026,5 +19026,5 @@
    ]
   }
  },
- "updated": "2026-12-24T10:07+02:00"
+ "updated": "2026-12-24T10:55+02:00"
 }

@@ -537,6 +537,7 @@
      "home": "Καλαμάτα",
      "away": "ΠΑΟΚ",
      "paokHome": false,
+     "venue": "Dimotiko Stadio Kalamatas",
      "competition": "Super League",
      "url": "https://www.espn.com/soccer/match/_/gameId/401896792",
      "homeLogo": "https://a.espncdn.com/i/teamlogos/soccer/500/132429.png",
@@ -1656,7 +1657,7 @@
    ],
    "standings": [
     {
-     "title": "Super League Κ19",
+     "title": "Super League Κ19 (ενημέρωση 2026-11-17)",
      "url": "https://www.paokfc.gr/programma-kai-apotelesmata/2026-2027/k20-nchc/vathmologia-u20/",
      "columns": [
       "Αγ",
@@ -1669,72 +1670,72 @@
      "rows": [
       {
        "pos": 1,
-       "team": "ΑΕΚ",
-       "logo": "https://paokalendar.gr/crests/6e396cb6df92a9bf.png",
+       "team": "Παναθηναϊκός",
+       "logo": "https://paokalendar.gr/crests/e43a14b59afb6504.png",
        "paok": false,
        "cells": [
-        "12",
-        "10",
+        "9",
+        "8",
+        "0",
         "1",
-        "1",
-        "38-6",
-        "31"
+        "29-6",
+        "24"
        ]
       },
       {
        "pos": 2,
-       "team": "Παναθηναϊκός",
-       "logo": "https://paokalendar.gr/crests/2ab072c44000dfaf.png",
+       "team": "ΑΕΚ",
+       "logo": "https://paokalendar.gr/crests/6e396cb6df92a9bf.png",
        "paok": false,
        "cells": [
-        "11",
-        "9",
+        "8",
+        "7",
         "0",
-        "2",
-        "30-7",
-        "27"
+        "1",
+        "26-4",
+        "21"
        ]
       },
       {
        "pos": 3,
-       "team": "ΠΑΟΚ",
-       "logo": "",
-       "paok": true,
+       "team": "Βόλος",
+       "logo": "https://paokalendar.gr/crests/f10aab31ee2cf288.png",
+       "paok": false,
        "cells": [
-        "11",
-        "8",
+        "9",
+        "6",
         "1",
         "2",
-        "24-10",
-        "25"
+        "17-5",
+        "19"
        ]
       },
       {
        "pos": 4,
        "team": "Ολυμπιακός",
-       "logo": "https://paokalendar.gr/crests/eef3b46039a9b613.png",
+       "logo": "https://paokalendar.gr/crests/3336d8d5b5f80ac9.png",
        "paok": false,
        "cells": [
-        "12",
         "8",
-        "1",
-        "3",
-        "27-14",
-        "25"
+        "6",
+        "0",
+        "2",
+        "21-9",
+        "18"
        ]
       },
       {
        "pos": 5,
-       "team": "Βόλος",
-       "logo": "https://paokalendar.gr/crests/f10aab31ee2cf288.png",
-       "paok": false,
+       "team": "ΠΑΟΚ",
+       "logo": "",
+       "paok": true,
        "cells": [
-        "12",
-        "6",
+        "8",
+        "5",
+        "1",
         "2",
-        "4",
-        "19-10",
-        "20"
+        "19-9",
+        "16"
        ]
       },
       {
@@ -1743,12 +1744,12 @@
        "logo": "https://paokalendar.gr/crests/a0fe6c71e098e046.png",
        "paok": false,
        "cells": [
-        "12",
-        "5",
+        "8",
         "4",
-        "3",
-        "17-11",
-        "19"
+        "4",
+        "0",
+        "10-4",
+        "16"
        ]
       },
       {
@@ -1757,96 +1758,96 @@
        "logo": "https://paokalendar.gr/crests/ec280d3a8cac721a.png",
        "paok": false,
        "cells": [
-        "11",
-        "5",
-        "2",
+        "9",
         "4",
-        "24-20",
-        "17"
+        "1",
+        "4",
+        "17-17",
+        "13"
        ]
       },
       {
        "pos": 8,
-       "team": "ΟΦΗ",
-       "logo": "https://paokalendar.gr/crests/7fb776a421e17cb0.png",
+       "team": "Ηρακλής",
+       "logo": "https://paokalendar.gr/crests/c2c8e8e821dbe01b.png",
        "paok": false,
        "cells": [
-        "13",
-        "5",
+        "9",
+        "3",
         "2",
-        "6",
-        "13-18",
-        "17"
+        "4",
+        "12-26",
+        "11"
        ]
       },
       {
        "pos": 9,
        "team": "Κηφισιά",
-       "logo": "https://paokalendar.gr/crests/70df0998acfccb64.png",
+       "logo": "https://paokalendar.gr/crests/720e661ff65a6ac8.png",
        "paok": false,
        "cells": [
-        "13",
-        "5",
+        "9",
+        "3",
         "1",
-        "7",
-        "14-17",
-        "16"
+        "5",
+        "10-15",
+        "10"
        ]
       },
       {
        "pos": 10,
-       "team": "Ηρακλής",
-       "logo": "https://paokalendar.gr/crests/c2c8e8e821dbe01b.png",
+       "team": "ΟΦΗ",
+       "logo": "https://paokalendar.gr/crests/7fb776a421e17cb0.png",
        "paok": false,
        "cells": [
-        "13",
-        "4",
+        "9",
         "3",
-        "6",
-        "15-33",
-        "15"
+        "1",
+        "5",
+        "8-15",
+        "10"
        ]
       },
       {
        "pos": 11,
-       "team": "Παναιτωλικός",
-       "logo": "https://paokalendar.gr/crests/d66e60116a4b532f.png",
-       "paok": false,
-       "cells": [
-        "13",
-        "3",
-        "3",
-        "7",
-        "14-21",
-        "12"
-       ]
-      },
-      {
-       "pos": 12,
        "team": "Αστέρας Τρίπολης",
        "logo": "https://paokalendar.gr/crests/574d5b94c9c8bf8e.png",
        "paok": false,
        "cells": [
-        "13",
+        "9",
         "2",
-        "4",
+        "1",
+        "6",
+        "10-15",
+        "7"
+       ]
+      },
+      {
+       "pos": 12,
+       "team": "Λεβαδειακός",
+       "logo": "https://paokalendar.gr/crests/47cd4cfe33120758.png",
+       "paok": false,
+       "cells": [
+        "9",
+        "2",
+        "0",
         "7",
-        "12-20",
-        "10"
+        "8-30",
+        "6"
        ]
       },
       {
        "pos": 13,
-       "team": "Λεβαδειακός",
-       "logo": "https://paokalendar.gr/crests/f4772de737cbed84.png",
+       "team": "Παναιτωλικός",
+       "logo": "https://paokalendar.gr/crests/d66e60116a4b532f.png",
        "paok": false,
        "cells": [
-        "13",
-        "3",
-        "1",
         "9",
-        "13-39",
-        "10"
+        "1",
+        "1",
+        "7",
+        "10-19",
+        "4"
        ]
       },
       {
@@ -1855,11 +1856,11 @@
        "logo": "https://paokalendar.gr/crests/6da2a2199d43d351.png",
        "paok": false,
        "cells": [
-        "13",
+        "9",
         "0",
         "1",
-        "12",
-        "5-39",
+        "8",
+        "3-26",
         "1"
        ]
       }
@@ -2185,7 +2186,7 @@
    ],
    "standings": [
     {
-     "title": "Super League Κ17",
+     "title": "Super League Κ17 (ενημέρωση 2026-11-17)",
      "url": "https://www.paokfc.gr/programma-kai-apotelesmata/2026-2027/k17-nchc/vathmologia-u17/",
      "columns": [
       "Αγ",
@@ -2199,7 +2200,7 @@
       {
        "pos": 1,
        "team": "Ολυμπιακός",
-       "logo": "https://paokalendar.gr/crests/eef3b46039a9b613.png",
+       "logo": "https://paokalendar.gr/crests/3336d8d5b5f80ac9.png",
        "paok": false,
        "cells": [
         "7",
@@ -2297,7 +2298,7 @@
       {
        "pos": 8,
        "team": "Παναθηναϊκός",
-       "logo": "https://paokalendar.gr/crests/2ab072c44000dfaf.png",
+       "logo": "https://paokalendar.gr/crests/e43a14b59afb6504.png",
        "paok": false,
        "cells": [
         "7",
@@ -2353,7 +2354,7 @@
       {
        "pos": 12,
        "team": "Λεβαδειακός",
-       "logo": "https://paokalendar.gr/crests/f4772de737cbed84.png",
+       "logo": "https://paokalendar.gr/crests/47cd4cfe33120758.png",
        "paok": false,
        "cells": [
         "7",
@@ -2367,7 +2368,7 @@
       {
        "pos": 13,
        "team": "Κηφισιά",
-       "logo": "https://paokalendar.gr/crests/b26dc10b7c38707d.png",
+       "logo": "https://paokalendar.gr/crests/720e661ff65a6ac8.png",
        "paok": false,
        "cells": [
         "6",
@@ -4544,8 +4545,7 @@
      "round": "2η Αγωνιστική",
      "score": "28-24",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/8c/aek-2025-8c1dd556.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "homeLogo": "https://paokalendar.gr/crests/6e396cb6df92a9bf.png"
     },
     {
      "uid": "handball-oxe-34615",
@@ -4559,9 +4559,7 @@
      "competition": "Handball Premier",
      "round": "3η Αγωνιστική",
      "score": "42-19",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/7e/xanth-logo-2026-7e1830b5.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-oxe-34623",
@@ -4575,9 +4573,7 @@
      "competition": "Handball Premier",
      "round": "4η Αγωνιστική",
      "score": "31-27",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/55/doukas-logo-01-2026-557a8e2a.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-oxe-34626",
@@ -4591,9 +4587,7 @@
      "competition": "Handball Premier",
      "round": "5η Αγωνιστική",
      "score": "29-13",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/99/zafeirakis-9957f5d2.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-oxe-34636",
@@ -4607,9 +4601,7 @@
      "competition": "Handball Premier",
      "round": "6η Αγωνιστική",
      "score": "21-30",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/e6/drama-logo-2026-e6ffcb6b.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-ehf-202711020702027",
@@ -4640,9 +4632,7 @@
      "competition": "Handball Premier",
      "round": "7η Αγωνιστική",
      "score": "24-20",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/cb/aris-nikaias-2026-cbde8756.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-ehf-202711020702028",
@@ -4673,9 +4663,7 @@
      "competition": "Handball Premier",
      "round": "8η Αγωνιστική",
      "score": "31-24",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/d9/diomidis-01-d9660914.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-oxe-34650",
@@ -4689,9 +4677,7 @@
      "competition": "Handball Premier",
      "round": "9η Αγωνιστική",
      "score": "18-38",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/73/athinaikos-732c45d8.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-ehf-202711020703021",
@@ -4740,8 +4726,7 @@
      "round": "10η Αγωνιστική",
      "score": "32-32",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/39/OlympiacosSFP_800-3978538c.png"
+     "awayLogo": "https://www.esake.gr/dat/esaketeam/00000002/photo_new_7F6C9D90.png"
     },
     {
      "uid": "handball-oxe-34663",
@@ -4755,9 +4740,7 @@
      "competition": "Handball Premier",
      "round": "11η Αγωνιστική",
      "score": "28-30",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/1d/kilkis_logo-1d38b7c5.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-oxe-34604",
@@ -4772,8 +4755,7 @@
      "round": "1η Αγωνιστική",
      "score": "26-20",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/5a/ionikos-logo-2026-5a6732d4.jpg"
+     "awayLogo": "https://epesth.gr/wp-content/uploads/2021/10/L-IonikosIon.jpg"
     },
     {
      "uid": "handball-oxe-35310",
@@ -4788,8 +4770,7 @@
      "round": "16",
      "score": "29-34",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://ekasth.gr/champs/matchcenter8/bgapi.php?action=img&t=GOQlp8ODfFZbgosGRLglPv8KADfswAJTkstwM1Rcoqnx6PVWzyTOkiu4ZyqbhFX_",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "homeLogo": "https://ekasth.gr/champs/matchcenter8/bgapi.php?action=img&t=GOQlp8ODfFZbgosGRLglPv8KADfswAJTkstwM1Rcoqnx6PVWzyTOkiu4ZyqbhFX_"
     },
     {
      "uid": "handball-acpaok-067b4807b0cc",
@@ -4803,9 +4784,7 @@
      "competition": "Κύπελλο Ελλάδας",
      "round": "8",
      "score": "34-15",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/cb/aris-nikaias-2026-cbde8756.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-oxe-34676",
@@ -4819,8 +4798,7 @@
      "competition": "Handball Premier",
      "round": "13η Αγωνιστική",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/8c/aek-2025-8c1dd556.jpg"
+     "awayLogo": "https://paokalendar.gr/crests/6e396cb6df92a9bf.png"
     },
     {
      "uid": "handball-oxe-34670",
@@ -4834,8 +4812,7 @@
      "competition": "Handball Premier",
      "round": "12η Αγωνιστική",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/5a/ionikos-logo-2026-5a6732d4.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "homeLogo": "https://epesth.gr/wp-content/uploads/2021/10/L-IonikosIon.jpg"
     },
     {
      "uid": "handball-oxe-34681",
@@ -4848,9 +4825,7 @@
      "paokHome": false,
      "competition": "Handball Premier",
      "round": "14η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/7e/xanth-logo-2026-7e1830b5.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-oxe-34689",
@@ -4863,9 +4838,7 @@
      "paokHome": true,
      "competition": "Handball Premier",
      "round": "15η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/55/doukas-logo-01-2026-557a8e2a.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-oxe-34692",
@@ -4878,9 +4851,7 @@
      "paokHome": false,
      "competition": "Handball Premier",
      "round": "16η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/99/zafeirakis-9957f5d2.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-oxe-34702",
@@ -4893,9 +4864,7 @@
      "paokHome": true,
      "competition": "Handball Premier",
      "round": "17η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/e6/drama-logo-2026-e6ffcb6b.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-oxe-34709",
@@ -4908,9 +4877,7 @@
      "paokHome": false,
      "competition": "Handball Premier",
      "round": "18η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/cb/aris-nikaias-2026-cbde8756.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-oxe-34714",
@@ -4923,9 +4890,7 @@
      "paokHome": false,
      "competition": "Handball Premier",
      "round": "19η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/d9/diomidis-01-d9660914.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-oxe-34716",
@@ -4938,9 +4903,7 @@
      "paokHome": true,
      "competition": "Handball Premier",
      "round": "20η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/73/athinaikos-732c45d8.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-oxe-34725",
@@ -4954,8 +4917,7 @@
      "competition": "Handball Premier",
      "round": "21η Αγωνιστική",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/39/OlympiacosSFP_800-3978538c.png",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "homeLogo": "https://www.esake.gr/dat/esaketeam/00000002/photo_new_7F6C9D90.png"
     },
     {
      "uid": "handball-oxe-34729",
@@ -4968,9 +4930,7 @@
      "paokHome": true,
      "competition": "Handball Premier",
      "round": "22η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/1d/kilkis_logo-1d38b7c5.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     }
    ],
    "standings": [
@@ -4989,7 +4949,7 @@
       {
        "pos": 1,
        "team": "ΟΛΥΜΠΙΑΚΟΣ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/39/OlympiacosSFP_800-3978538c.png",
+       "logo": "",
        "paok": false,
        "cells": [
         "12",
@@ -5003,7 +4963,7 @@
       {
        "pos": 2,
        "team": "Α.Ε.Κ.",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/8c/aek-2025-8c1dd556.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "12",
@@ -5017,7 +4977,7 @@
       {
        "pos": 3,
        "team": "ΠΑΟΚ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
+       "logo": "",
        "paok": true,
        "cells": [
         "11",
@@ -5031,7 +4991,7 @@
       {
        "pos": 4,
        "team": "ΙΩΝΙΚΟΣ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/5a/ionikos-logo-2026-5a6732d4.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "11",
@@ -5045,7 +5005,7 @@
       {
        "pos": 5,
        "team": "ΔΙΟΜΗΔΗΣ ΑΡΓΟΥΣ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/d9/diomidis-01-d9660914.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "12",
@@ -5059,7 +5019,7 @@
       {
        "pos": 6,
        "team": "ΔΡΑΜΑ 1986",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/e6/drama-logo-2026-e6ffcb6b.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "12",
@@ -5073,7 +5033,7 @@
       {
        "pos": 7,
        "team": "Α.Σ.Ε ΔΟΥΚΑ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/55/doukas-logo-01-2026-557a8e2a.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "12",
@@ -5087,7 +5047,7 @@
       {
        "pos": 8,
        "team": "Ε.Γ.Σ.Ν ΖΑΦΕΙΡΑΚΗΣ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/99/zafeirakis-9957f5d2.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "12",
@@ -5101,7 +5061,7 @@
       {
        "pos": 9,
        "team": "ΑΡΗΣ ΝΙΚΑΙΑΣ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/cb/aris-nikaias-2026-cbde8756.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "12",
@@ -5115,7 +5075,7 @@
       {
        "pos": 10,
        "team": "Γ.Α.Σ ΚΙΛΚΙΣ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/1d/kilkis_logo-1d38b7c5.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "12",
@@ -5129,7 +5089,7 @@
       {
        "pos": 11,
        "team": "ΑΘΗΝΑΙΚΟΣ Α.Σ.Β.",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/73/athinaikos-732c45d8.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "12",
@@ -5143,7 +5103,7 @@
       {
        "pos": 12,
        "team": "Χ.Α.Ν.Θ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/7e/xanth-logo-2026-7e1830b5.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "12",
@@ -5475,7 +5435,7 @@
    ],
    "standings": [
     {
-     "title": "Super League Κ15",
+     "title": "Super League Κ15 (ενημέρωση 2026-11-17)",
      "url": "https://www.paokfc.gr/programma-kai-apotelesmata/2026-2027/k15-nchc/vathmologia-u15/",
      "columns": [
       "Αγ",
@@ -5488,58 +5448,58 @@
      "rows": [
       {
        "pos": 1,
-       "team": "ΑΕΚ",
-       "logo": "https://paokalendar.gr/crests/6e396cb6df92a9bf.png",
+       "team": "Ολυμπιακός",
+       "logo": "https://paokalendar.gr/crests/3336d8d5b5f80ac9.png",
        "paok": false,
        "cells": [
-        "12",
-        "9",
-        "3",
+        "7",
+        "7",
         "0",
-        "27-6",
-        "30"
+        "0",
+        "28-1",
+        "21"
        ]
       },
       {
        "pos": 2,
-       "team": "Ολυμπιακός",
-       "logo": "https://paokalendar.gr/crests/eef3b46039a9b613.png",
+       "team": "ΑΕΚ",
+       "logo": "https://paokalendar.gr/crests/6e396cb6df92a9bf.png",
        "paok": false,
        "cells": [
-        "11",
-        "9",
-        "2",
+        "7",
+        "6",
+        "1",
         "0",
-        "35-4",
-        "29"
+        "27-6",
+        "19"
        ]
       },
       {
        "pos": 3,
-       "team": "Παναθηναϊκός",
-       "logo": "https://paokalendar.gr/crests/2ab072c44000dfaf.png",
-       "paok": false,
-       "cells": [
-        "12",
-        "8",
-        "3",
-        "1",
-        "16-4",
-        "27"
-       ]
-      },
-      {
-       "pos": 4,
        "team": "ΠΑΟΚ",
        "logo": "",
        "paok": true,
        "cells": [
-        "11",
         "7",
-        "3",
+        "6",
         "1",
+        "0",
         "21-1",
-        "24"
+        "19"
+       ]
+      },
+      {
+       "pos": 4,
+       "team": "Παναθηναϊκός",
+       "logo": "https://paokalendar.gr/crests/e43a14b59afb6504.png",
+       "paok": false,
+       "cells": [
+        "7",
+        "5",
+        "1",
+        "1",
+        "16-4",
+        "16"
        ]
       },
       {
@@ -5548,124 +5508,124 @@
        "logo": "",
        "paok": false,
        "cells": [
-        "11",
         "7",
-        "1",
+        "4",
+        "0",
         "3",
-        "25-11",
-        "22"
+        "16-10",
+        "12"
        ]
       },
       {
        "pos": 6,
-       "team": "ΟΦΗ",
-       "logo": "https://paokalendar.gr/crests/c07859b7a83b8a9a.png",
+       "team": "Άρης",
+       "logo": "https://paokalendar.gr/crests/ec280d3a8cac721a.png",
        "paok": false,
        "cells": [
-        "12",
-        "5",
+        "7",
         "3",
-        "4",
-        "14-15",
-        "18"
+        "2",
+        "2",
+        "7-11",
+        "11"
        ]
       },
       {
        "pos": 7,
-       "team": "Ηρακλής",
-       "logo": "https://paokalendar.gr/crests/c2c8e8e821dbe01b.png",
+       "team": "ΟΦΗ",
+       "logo": "https://paokalendar.gr/crests/7fb776a421e17cb0.png",
        "paok": false,
        "cells": [
-        "12",
-        "4",
-        "3",
-        "5",
-        "13-12",
-        "15"
+        "7",
+        "2",
+        "2",
+        "2",
+        "8-9",
+        "8"
        ]
       },
       {
        "pos": 8,
        "team": "Κηφισιά",
-       "logo": "https://paokalendar.gr/crests/70df0998acfccb64.png",
+       "logo": "https://paokalendar.gr/crests/720e661ff65a6ac8.png",
        "paok": false,
        "cells": [
-        "11",
-        "4",
-        "3",
-        "4",
-        "15-12",
-        "15"
-       ]
-      },
-      {
-       "pos": 9,
-       "team": "Άρης",
-       "logo": "https://paokalendar.gr/crests/ec280d3a8cac721a.png",
-       "paok": false,
-       "cells": [
-        "12",
-        "4",
-        "2",
         "6",
-        "10-21",
-        "14"
-       ]
-      },
-      {
-       "pos": 10,
-       "team": "ΑΤΡΟΜΗΤΟΣ ΑΘ.",
-       "logo": "",
-       "paok": false,
-       "cells": [
-        "12",
-        "4",
-        "2",
-        "6",
-        "15-23",
-        "14"
-       ]
-      },
-      {
-       "pos": 11,
-       "team": "Παναιτωλικός",
-       "logo": "https://paokalendar.gr/crests/d66e60116a4b532f.png",
-       "paok": false,
-       "cells": [
-        "12",
-        "3",
-        "3",
-        "6",
-        "11-24",
-        "10"
-       ]
-      },
-      {
-       "pos": 12,
-       "team": "Λεβαδειακός",
-       "logo": "https://paokalendar.gr/crests/f4772de737cbed84.png",
-       "paok": false,
-       "cells": [
-        "12",
-        "2",
         "1",
-        "9",
-        "8-32",
+        "1",
+        "4",
+        "10-10",
         "7"
        ]
       },
       {
-       "pos": 13,
+       "pos": 9,
+       "team": "ΑΤΡΟΜΗΤΟΣ ΑΘ.",
+       "logo": "",
+       "paok": false,
+       "cells": [
+        "7",
+        "2",
+        "1",
+        "4",
+        "8-16",
+        "7"
+       ]
+      },
+      {
+       "pos": 10,
+       "team": "Παναιτωλικός",
+       "logo": "https://paokalendar.gr/crests/d66e60116a4b532f.png",
+       "paok": false,
+       "cells": [
+        "7",
+        "2",
+        "0",
+        "5",
+        "6-18",
+        "6"
+       ]
+      },
+      {
+       "pos": 11,
+       "team": "Ηρακλής",
+       "logo": "https://paokalendar.gr/crests/c2c8e8e821dbe01b.png",
+       "paok": false,
+       "cells": [
+        "6",
+        "4",
+        "2",
+        "3",
+        "5-7",
+        "5"
+       ]
+      },
+      {
+       "pos": 12,
        "team": "ΒΟΛΟΣ ΝΠΣ",
        "logo": "https://paokalendar.gr/crests/683d3f5c9faf3bb6.png",
        "paok": false,
        "cells": [
-        "12",
+        "7",
         "1",
-        "2",
-        "9",
-        "5-21",
-        "5"
+        "1",
+        "5",
+        "5-14",
+        "4"
+       ]
+      },
+      {
+       "pos": 13,
+       "team": "Λεβαδειακός",
+       "logo": "https://paokalendar.gr/crests/47cd4cfe33120758.png",
+       "paok": false,
+       "cells": [
+        "7",
+        "1",
+        "0",
+        "6",
+        "2-32",
+        "3"
        ]
       },
       {
@@ -5674,12 +5634,12 @@
        "logo": "https://paokalendar.gr/crests/6da2a2199d43d351.png",
        "paok": false,
        "cells": [
-        "12",
+        "7",
         "0",
-        "1",
-        "11",
-        "3-35",
-        "1"
+        "0",
+        "7",
+        "2-17",
+        "0"
        ]
       }
      ]
@@ -8655,9 +8615,7 @@
      "competition": "Α1 Γυναικών",
      "round": "1η Αγωνιστική",
      "score": "24-39",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/21/Anagennisi_artas-new-21615fd1.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-oxe-34739",
@@ -8671,9 +8629,7 @@
      "competition": "Α1 Γυναικών",
      "round": "2η Αγωνιστική",
      "score": "42-13",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/b3/aop-logo-b3377348.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-ehf-202712020902011",
@@ -8704,9 +8660,7 @@
      "competition": "Α1 Γυναικών",
      "round": "3η Αγωνιστική",
      "score": "10-33",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/8b/agioi-anargyroi-logo-8b3031f9.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-ehf-202712020902012",
@@ -8738,8 +8692,7 @@
      "round": "4η Αγωνιστική",
      "score": "27-27",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/64/aek-gynaikes-64628104.png",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "homeLogo": "https://paokalendar.gr/crests/6e396cb6df92a9bf.png"
     },
     {
      "uid": "handball-women-oxe-34757",
@@ -8753,9 +8706,7 @@
      "competition": "Α1 Γυναικών",
      "round": "5η Αγωνιστική",
      "score": "35-22",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/c0/athinaikos-logo-c0953da2.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-oxe-34759",
@@ -8769,9 +8720,7 @@
      "competition": "Α1 Γυναικών",
      "round": "6η Αγωνιστική",
      "score": "21-34",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/84/panorama-new-84c6b388.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-oxe-34766",
@@ -8785,9 +8734,7 @@
      "competition": "Α1 Γυναικών",
      "round": "7η Αγωνιστική",
      "score": "34-22",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/a5/kamatero-new-a54e5da0.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-oxe-34770",
@@ -8801,9 +8748,7 @@
      "competition": "Α1 Γυναικών",
      "round": "8η Αγωνιστική",
      "score": "19-36",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/05/pylaia-05554759.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-acpaok-2f3bd01fc200",
@@ -8832,9 +8777,7 @@
      "competition": "Α1 Γυναικών",
      "round": "9η Αγωνιστική",
      "score": "25-20",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/66/ofni-668f8f8c.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-oxe-34781",
@@ -8847,9 +8790,7 @@
      "paokHome": true,
      "competition": "Α1 Γυναικών",
      "round": "10η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/21/Anagennisi_artas-new-21615fd1.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-oxe-34784",
@@ -8862,9 +8803,7 @@
      "paokHome": false,
      "competition": "Α1 Γυναικών",
      "round": "11η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/b3/aop-logo-b3377348.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-oxe-34792",
@@ -8877,9 +8816,7 @@
      "paokHome": true,
      "competition": "Α1 Γυναικών",
      "round": "12η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/8b/agioi-anargyroi-logo-8b3031f9.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-oxe-34798",
@@ -8893,8 +8830,7 @@
      "competition": "Α1 Γυναικών",
      "round": "13η Αγωνιστική",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/64/aek-gynaikes-64628104.png"
+     "awayLogo": "https://paokalendar.gr/crests/6e396cb6df92a9bf.png"
     },
     {
      "uid": "handball-women-oxe-34802",
@@ -8907,9 +8843,7 @@
      "paokHome": false,
      "competition": "Α1 Γυναικών",
      "round": "14η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/c0/athinaikos-logo-c0953da2.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-oxe-34804",
@@ -8922,9 +8856,7 @@
      "paokHome": true,
      "competition": "Α1 Γυναικών",
      "round": "15η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/84/panorama-new-84c6b388.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-oxe-34811",
@@ -8937,9 +8869,7 @@
      "paokHome": false,
      "competition": "Α1 Γυναικών",
      "round": "16η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/a5/kamatero-new-a54e5da0.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-oxe-34815",
@@ -8952,9 +8882,7 @@
      "paokHome": true,
      "competition": "Α1 Γυναικών",
      "round": "17η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/05/pylaia-05554759.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     },
     {
      "uid": "handball-women-oxe-34820",
@@ -8967,9 +8895,7 @@
      "paokHome": false,
      "competition": "Α1 Γυναικών",
      "round": "18η Αγωνιστική",
-     "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://www.handball.org.gr/media/yootheme/cache/66/ofni-668f8f8c.jpg",
-     "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
+     "url": "http://statistics.handball.org.gr/gr/sportevents.asp"
     }
    ],
    "standings": [
@@ -8988,7 +8914,7 @@
       {
        "pos": 1,
        "team": "Ο.Φ. Ν. ΙΩΝΙΑΣ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/66/ofni-668f8f8c.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "8",
@@ -9002,7 +8928,7 @@
       {
        "pos": 2,
        "team": "ΠΑΟΚ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg",
+       "logo": "",
        "paok": true,
        "cells": [
         "8",
@@ -9016,7 +8942,7 @@
       {
        "pos": 3,
        "team": "Α.Ε.Κ.",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/64/aek-gynaikes-64628104.png",
+       "logo": "",
        "paok": false,
        "cells": [
         "8",
@@ -9030,7 +8956,7 @@
       {
        "pos": 4,
        "team": "ΑΝΑΓΕΝΝΗΣΗ ΑΡΤΑΣ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/21/Anagennisi_artas-new-21615fd1.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "8",
@@ -9044,7 +8970,7 @@
       {
        "pos": 5,
        "team": "Α.Ε.Π. ΠΑΝΟΡΑΜΑ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/84/panorama-new-84c6b388.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "8",
@@ -9058,7 +8984,7 @@
       {
        "pos": 6,
        "team": "Γ.Α.Σ ΚΑΜΑΤΕΡΟΥ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/a5/kamatero-new-a54e5da0.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "7",
@@ -9072,7 +8998,7 @@
       {
        "pos": 7,
        "team": "ΑΘΗΝΑΙΚΟΣ Α.Σ.Β.",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/c0/athinaikos-logo-c0953da2.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "7",
@@ -9086,7 +9012,7 @@
       {
        "pos": 8,
        "team": "Α.Ε.Σ.Χ. ΠΥΛΑΙΑΣ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/05/pylaia-05554759.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "8",
@@ -9100,7 +9026,7 @@
       {
        "pos": 9,
        "team": "ΠΡΟΣΟΤΣΑΝΗ ΔΡΑΜΑΣ",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/b3/aop-logo-b3377348.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "8",
@@ -9114,7 +9040,7 @@
       {
        "pos": 10,
        "team": "ΛΕΩΝΙΔΑΣ ΑΓ.ΑΝΑΡΓ.",
-       "logo": "https://www.handball.org.gr/media/yootheme/cache/8b/agioi-anargyroi-logo-8b3031f9.jpg",
+       "logo": "",
        "paok": false,
        "cells": [
         "8",
@@ -19100,5 +19026,5 @@
    ]
   }
  },
- "updated": "2026-12-24T08:14+02:00"
+ "updated": "2026-12-24T10:07+02:00"
 }

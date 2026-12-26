@@ -21,7 +21,8 @@
 //   POST {password, action: "tx-code", nick}        κωδικός σύνδεσης (48 ώρες) για χρήστη των μεταβιβάσεων που
 //                                                   έχασε τη συσκευή του· μπαίνει με «Έχω ήδη ψευδώνυμο»
 //   POST {password, action: "tx-act", op, …}        ενέργειες: unlock-pin {nick}, block {nick, on}, claim-cancel {claimId},
-//                                                   offer-withdraw {offerId}, offer-next {offerId} (βλ. adminOp στο api/tx.js)
+//                                                   offer-withdraw {offerId}, offer-next {offerId},
+//                                                   offer-received {offerId, nick} (βλ. adminOp στο api/tx.js)
 //   POST {password, action: "tx-user", nick}         όλο το ιστορικό ενός χρήστη (λίστες, θέσεις, και ακυρωμένα)
 //   POST {password, action: "tx-merge", from, to}  μεταφορά θέσεων/λιστών/συσκευών από το ψευδώνυμο «from» στο «to»·
 //                                                   το «from» σβήνεται (π.χ. διπλός λογαριασμός σε άλλη συσκευή)

@@ -83,3 +83,60 @@ test("pickClaim: πρώτα όσοι έχουν ΑΦΜ, με τον διακόπ
   assert.equal(pickClaim([{ userId: "a" }, { userId: "d" }], new Set(["d"])).userId, "d");
   assert.equal(pickClaim([]), null);
 });
+
+// Μικρή βάση στη μνήμη: όσα χρειάζεται το adminReceived (ισότητα, $in, $set, $unset).
+function memDb(rows) {
+  const hit = (d, q) => Object.entries(q).every(([k, v]) => (v && v.$in ? v.$in.includes(d[k]) : v === null ? d[k] == null : d[k] === v));
+  const col = (list = []) => {
+    const upd = (d, u) => { Object.assign(d, u.$set || {}); for (const k of Object.keys(u.$unset || {})) delete d[k]; };
+    const cur = (r) => ({ sort: () => cur(r), limit: () => cur(r), toArray: async () => r.map((d) => ({ ...d })) });
+    return {
+      list,
+      find: (q) => cur(list.filter((d) => hit(d, q))),
+      findOne: async (q) => { const d = list.find((x) => hit(x, q)); return d ? { ...d } : null; },
+      updateOne: async (q, u) => { const d = list.find((x) => hit(x, q)); if (d) upd(d, u); return { modifiedCount: d ? 1 : 0 }; },
+      findOneAndUpdate: async (q, u) => { const d = list.find((x) => hit(x, q)); if (d) upd(d, u); return d ? { ...d } : null; },
+    };
+  };
+  return { users: col(rows.users), offers: col(rows.offers), claims: col(rows.claims), push: col(), flags: col() };
+}
+const seatDb = (offer, claims) => memDb({
+  users: [{ _id: "own", nick: "owner" }, { _id: "g", nick: "giorgos" }, { _id: "n", nick: "next" }],
+  offers: [{ _id: "o1", matchId: "m1", ownerId: "own", gate: "4", gateKey: "4", ...offer }], claims,
+});
+const G = { _id: "g", nick: "giorgos" };
+
+test("«Το έχει στο Wallet»: ελεύθερη ή αποσυρμένη θέση κλείνει ως παραδομένη", async () => {
+  for (const status of ["open", "withdrawn"]) {
+    const c = seatDb({ status }, [{ _id: "g:m1", userId: "g", matchId: "m1", status: "timedout" }]);
+    await tx.adminReceived(c, await c.offers.findOne({ _id: "o1" }), G);
+    assert.equal(c.offers.list[0].status, "received");
+    assert.equal(c.offers.list[0].recipientId, "g");
+    assert.equal(c.claims.list[0].status, "done");
+    assert.equal(c.claims.list[0].offerId, "o1");
+  }
+});
+
+test("«Το έχει στο Wallet»: όποιος την είχε πάρει στο μεταξύ μπαίνει πρώτος, και ο ΑΦΜ του σβήνεται", async () => {
+  const c = seatDb({ status: "assigned", step: "transfer", afm: "123456783", recipientId: "n", claimId: "n:m1" }, [
+    { _id: "g:m1", userId: "g", matchId: "m1", status: "timedout" },
+    { _id: "n:m1", userId: "n", matchId: "m1", status: "assigned", offerId: "o1" },
+  ]);
+  const text = await tx.adminReceived(c, await c.offers.findOne({ _id: "o1" }), G);
+  assert.match(text, /@next μπήκε πρώτος/);
+  const [o] = c.offers.list, [g, n] = c.claims.list;
+  assert.deepEqual([o.status, o.recipientId, o.claimId, o.afm, o.step], ["received", "g", "g:m1", undefined, undefined]);
+  assert.equal(g.status, "done");
+  assert.deepEqual([n.status, n.rescued, n.offerId], ["waiting", true, undefined]);
+});
+
+test("«Το έχει στο Wallet»: όχι σε όποιον έχει άλλη θέση, στον κάτοχο ή αν η θέση άλλαξε χέρια", async () => {
+  const claim = { _id: "g:m1", userId: "g", matchId: "m1", status: "timedout" };
+  let c = seatDb({ status: "open" }, [{ ...claim, status: "done", offerId: "o9" }]);
+  await assert.rejects(tx.adminReceived(c, c.offers.list[0], G), /άλλη θέση/);
+  await assert.rejects(tx.adminReceived(c, c.offers.list[0], { _id: "own", nick: "owner" }), /κάτοχος/);
+  c = seatDb({ status: "assigned", recipientId: "n", claimId: "n:m1" }, [claim]);
+  await assert.rejects(tx.adminReceived(c, { ...c.offers.list[0], claimId: "x:m1" }, G), /στο μεταξύ/);
+  assert.equal(c.claims.list[0].status, "timedout");
+  await assert.rejects(tx.adminReceived(c, { ...c.offers.list[0], status: "expired" }, G), /παραδομένη/);
+});

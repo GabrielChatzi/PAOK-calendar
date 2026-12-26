@@ -6239,6 +6239,11 @@
     if (d.on) body.on = d.on === "1";
     var q = d.op === "block" && !body.on ? "" : TXA_CONFIRM[d.op];
     if (q && !confirm(q)) return;
+    if (d.op === "offer-received") {
+      var who = prompt("Ποιος έχει το εισιτήριο στο Wallet του; Η θέση θα κλείσει ως παραδομένη σε αυτόν και θα ειδοποιηθεί. Αν έχει πάει σε άλλον, εκείνος μπαίνει πρώτος στη λίστα.", d.guess || "");
+      if (!who || !who.trim()) return;
+      body.nick = who.trim();
+    }
     b.disabled = true;
     adminPost(body).then(function (x) {
       toast(x.r.ok ? (x.d.text || "Έγινε.") : ((x.d && x.d.error) || "Δεν έγινε."));
@@ -6370,6 +6375,11 @@
           : (o.status === "assigned" || o.status === "transferred") && /afm|transfer|accept/.test(o.step || "") ? txaBtn("Υπενθύμιση", { op: "remind", offer: o.id }) +
             (o.status === "assigned" ? txaBtn("Στον επόμενο", { op: "offer-next", offer: o.id }) : "")
           : o.status === "assigned" ? txaBtn("Στον επόμενο", { op: "offer-next", offer: o.id }) : "";
+        // Το εισιτήριο έφτασε, αλλά η εφαρμογή δεν το ξέρει. Πρόταση: ο παραλήπτης, ή ο μόνος που «δεν απάντησε».
+        if (!past && /^(open|assigned|transferred|withdrawn)$/.test(o.status)) {
+          var out = x.claims.filter(function (c) { return c.status === "timedout"; });
+          acts += txaBtn("Το έχει στο Wallet", { op: "offer-received", offer: o.id, guess: out.length === 1 ? out[0].nick : o.status === "transferred" ? o.recipient : "" });
+        }
         var seat = ["Θύρα " + (o.gate || "—"), o.block ? "Τμ. " + o.block : "", o.row ? "Σ. " + o.row : "", o.seat ? "Θ. " + o.seat : ""].filter(Boolean).join(" · ");
         var mute = ' <span class="chip warn" title="Χωρίς ειδοποιήσεις">🔕</span>';
         return '<li class="txa-row ' + (o.late ? "warn" : "") + '"><p><b>@' + esc(o.owner) + "</b>" + (o.ownerPush ? "" : mute) + " → " +

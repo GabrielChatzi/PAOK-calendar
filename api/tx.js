@@ -566,6 +566,40 @@ async function adminNext(c, o, why) {
   await notify(c, [o.ownerId], { title: "Ψάχνουμε άλλον παραλήπτη", body: `Η θέση σου (${seatLine(o)}) πάει στον επόμενο της λίστας για ${titleOf(m)}.`, tag: `seat-${o._id}` });
   await allocate(c, o.matchId);
 }
+// Ο παραλήπτης έχει το εισιτήριο στο Wallet, αλλά η εφαρμογή δεν το ξέρει (π.χ. ο κάτοχος πάτησε «Δεν το
+// αποδέχτηκε»): η θέση κλείνει ως παραδομένη σε αυτόν και δεν ξαναδίνεται. Αν είχε ήδη πάει σε άλλον, εκείνος
+// μπαίνει πρώτος στη λίστα.
+const RECEIVABLE = ["open", "assigned", "transferred", "withdrawn"];
+export async function adminReceived(c, o, u) {
+  if (!o || !RECEIVABLE.includes(o.status)) fail(409, "Η θέση δεν μπορεί να κλείσει ως παραδομένη.");
+  if (o.ownerId === u._id) fail(400, "Ο κάτοχος δεν μπορεί να είναι και παραλήπτης.");
+  const cl = await c.claims.findOne({ _id: `${u._id}:${o.matchId}` });
+  if (!cl) fail(404, `Ο @${u.nick} δεν έχει μπει στη λίστα για αυτόν τον αγώνα.`);
+  if (["assigned", "done"].includes(cl.status) && cl.offerId !== o._id) fail(409, `Ο @${u.nick} έχει ήδη άλλη θέση για αυτόν τον αγώνα.`);
+  const now = new Date();
+  // Το φίλτρο κρατά και τον τωρινό παραλήπτη: αν η θέση άλλαξε χέρια στο μεταξύ, δεν γίνεται τίποτα.
+  const r = await c.offers.updateOne({ _id: o._id, status: o.status, claimId: o.claimId ?? null },
+    { $set: { status: "received", recipientId: u._id, claimId: cl._id, updated: now }, $unset: { afm: "", step: "", due: "", late: "", rescued: "" } });
+  if (!r.modifiedCount) fail(409, "Η θέση άλλαξε στο μεταξύ. Δοκίμασε ξανά.");
+  await c.claims.updateOne({ _id: cl._id }, { $set: { status: "done", offerId: o._id, rescued: false, updated: now }, $unset: { lateOfferId: "" } });
+  if (cl.lateOfferId && cl.lateOfferId !== o._id) await releaseLate(c, cl.lateOfferId, cl._id);
+  const title = titleOf((await matches()).get(o.matchId));
+  await notify(c, [u._id], { title: "Όλα εντάξει με τη θέση σου", body: `Το εισιτήριο για ${title} γράφτηκε ως παραδομένο σε εσένα. Δεν χρειάζεται να κάνεις κάτι.`, tag: `seat-${o._id}` });
+  await notify(c, [o.ownerId], { title: `Ο @${u.nick} έχει το εισιτήριο`, body: `Η θέση σου (${seatLine(o)}) για ${title} ολοκληρώθηκε. Μην κάνεις άλλη μεταβίβαση.`, tag: `seat-${o._id}` });
+  // Όποιος είχε πάρει τη θέση στο μεταξύ, αν δεν έχει βρει άλλη.
+  let displaced = "";
+  if (o.claimId && o.claimId !== cl._id) {
+    const other = await c.claims.findOne({ _id: o.claimId });
+    if (other && (other.offerId === o._id || other.lateOfferId === o._id)) {
+      await rescue(c, other._id);
+      await c.claims.updateOne({ _id: other._id }, { $unset: { lateOfferId: "" } });
+      displaced = await nickOf(c, other.userId);
+      await notify(c, [other.userId], { title: "Σου ψάχνουμε άλλη θέση", body: `Η θέση που σου είχε βρεθεί για ${title} είχε ήδη δοθεί. Είσαι πρώτος στη λίστα για την επόμενη.`, tag: `seat-${o._id}` });
+      await allocate(c, o.matchId);
+    }
+  }
+  return `Η θέση έκλεισε ως παραδομένη στον @${u.nick}.${displaced ? ` Ο @${displaced} μπήκε πρώτος στη λίστα.` : ""}`;
+}
 export async function adminOp(op, a = {}) {
   const c = await cols();
   const now = new Date();
@@ -655,6 +689,10 @@ export async function adminOp(op, a = {}) {
     return { ok: true, ...counts, text: a.on
       ? `${counts.title}: πρώτοι όσοι έχουν ειδοποιήσεις (${counts.waitingPush} από ${counts.waiting} στη λίστα).${given ? ` Δόθηκαν τώρα ${given} θέσεις.` : ""}`
       : `${counts.title}: κανονική σειρά λίστας.` };
+  }
+  if (op === "offer-received") {
+    const u = await adminFind(c, a.nick);
+    return { ok: true, text: await adminReceived(c, await c.offers.findOne({ _id: String(a.offerId || "") }), u) };
   }
   if (op === "offer-next") {
     const o = await c.offers.findOne({ _id: String(a.offerId || ""), status: "assigned" });

@@ -646,6 +646,18 @@
    "rows": [
     {
      "pos": 1,
+     "team": "Παναθηναϊκός",
+     "logo": "https://www.esake.gr/dat/esaketeam/00000001/photo_new_160CD854.png",
+     "paok": false,
+     "cells": [
+      "12",
+      "11-1",
+      "148",
+      "23"
+     ]
+    },
+    {
+     "pos": 2,
      "team": "Ολυμπιακός",
      "logo": "https://www.esake.gr/dat/esaketeam/00000002/photo_new_7F6C9D90.png",
      "paok": false,
@@ -657,19 +669,19 @@
      ]
     },
     {
-     "pos": 2,
-     "team": "Παναθηναϊκός",
-     "logo": "https://www.esake.gr/dat/esaketeam/00000001/photo_new_160CD854.png",
-     "paok": false,
+     "pos": 3,
+     "team": "ΠΑΟΚ",
+     "logo": "https://www.esake.gr/dat/esaketeam/0000000C/photo_new_13BEDD3A.png",
+     "paok": true,
      "cells": [
-      "11",
-      "10-1",
-      "147",
+      "12",
+      "9-3",
+      "96",
       "21"
      ]
     },
     {
-     "pos": 3,
+     "pos": 4,
      "team": "Περιστέρι",
      "logo": "https://www.esake.gr/dat/esaketeam/0000000D/photo_new_30338F54.png",
      "paok": false,
@@ -678,18 +690,6 @@
       "9-3",
       "19",
       "21"
-     ]
-    },
-    {
-     "pos": 4,
-     "team": "ΠΑΟΚ",
-     "logo": "https://www.esake.gr/dat/esaketeam/0000000C/photo_new_13BEDD3A.png",
-     "paok": true,
-     "cells": [
-      "11",
-      "9-2",
-      "97",
-      "20"
      ]
     },
     {

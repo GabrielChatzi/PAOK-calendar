@@ -26,10 +26,10 @@ END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
 UID:waterpolo-u16-koe-a6c794943760@paok-calendar
-DTSTAMP:20261214T140056Z
+DTSTAMP:20261228T075017Z
 DTSTART;TZID=Europe/Athens:20270117T163000
 DTEND;TZID=Europe/Athens:20270117T183000
-SUMMARY:🤽 ΠΑΟΚ – ΝΟ ΛΑΡΙΣΑΣ
+SUMMARY:🤽 ΠΑΟΚ – ΝΟ Λάρισας
 LOCATION:ΚΟΛΥΜΒΗΤΗΡΙΟ ΠΕΠΑΝΟΣ
 DESCRIPTION:Πανελλήνιο Πρωτάθλημα Παίδων Κ16 –
   Α' φάση\, 2ος όμιλος\, 3η αγωνιστική

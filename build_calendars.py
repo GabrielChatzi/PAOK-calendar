@@ -158,6 +158,10 @@ ACADEMY = {
     "waterpolo-women-u20": {"emoji": "🤽", "name": "Νέες Γυναίκες Κ20", "sport": "Πόλο", "women": True, "academy": True,
                             "short": "Νέες Κ20", "group": "Πόλο Κοριτσιών", "table": False,
                             "league": "Πανελλήνιο Πρωτάθλημα Νέων Γυναικών Κ20"},
+    # Νεανίδες Κ18: Α' φάση 22-24/1/2027, ο ΠΑΟΚ στον 2ο όμιλο στην Πάτρα (προκήρυξη 21/12).
+    "waterpolo-women-u18": {"emoji": "🤽", "name": "Νεανίδες", "sport": "Πόλο", "women": True, "academy": True,
+                            "short": "Νεανίδες Κ18", "group": "Πόλο Κοριτσιών", "table": False,
+                            "league": "Πανελλήνιο Πρωτάθλημα Νεανίδων Κ18"},
     # Χάντμπολ υποδομής: δεν υπάρχει πηγή που διαβάζεται (ανακοινώσεις στο Facebook «Ακαδημία Handball ΠΑΟΚ»):
     # μόνο το manual.json και η φόρμα «Νέος αγώνας».
     "handball-u12": {"emoji": "🤾", "name": "Παμπαίδες Κ12", "sport": "Χάντμπολ", "women": False, "academy": True,
@@ -2142,6 +2146,7 @@ KOE_TEAMS = {
     "waterpolo-women-u20": re.compile(r"(?=.*(?:K|Κ)20)(?=.*(?:GINAIK|GUNAIK|ΓΥΝΑΙΚ))"),
     "waterpolo-u18": re.compile(r"(?=.*(?:K|Κ)18)(?=.*(?:EFIV|EFIB|ΕΦΗΒ))"),
     "waterpolo-u16": re.compile(r"(?=.*(?:K|Κ)16)(?=.*(?:PAID|ΠΑΙΔ))"),
+    "waterpolo-women-u18": re.compile(r"(?=.*(?:K|Κ)18)(?=.*(?:NEANID|ΝΕΑΝΙΔ))"),
 }
 # Τα ονόματα της ΚΟΕ είναι κεφαλαία με τα αρχικά του σωματείου· όπως στα υπόλοιπα τμήματα πόλο.
 KOE_NAMES = {
@@ -2153,9 +2158,12 @@ KOE_NAMES = {
     "ΠΑΟ": "Παναθηναϊκός", "Π. ΦΑΛΗΡΟ": "Παλαιό Φάληρο", "ΑΟ Π. ΦΑΛΗΡΟΥ": "Παλαιό Φάληρο", "ΟΦΘ": "ΟΦ Θεσσαλονίκης",
     "Ο. Φ. ΘΑΛΑΣΣΗΣ": "ΟΦ Θεσσαλονίκης", "ΟΥΚ ΒΟΛΟΥ": "ΟΥΚ Βόλου", "ΟΥΚ": "ΟΥΚ Βόλου",
     "ΑΡΗΣ ΘΕΣ.": "Άρης", "ΑΡΗΣ ΘΕΣ/ΚΗΣ": "Άρης", "ΝΟΠ": "ΝΟ Πατρών", "ΝΕΠ": "ΝΕ Πατρών", "ΑΝΟΓ": "Γλυφάδα",
-    "ΝΟΒ": "Βουλιαγμένη", "ΠΕΡΙΣΤΕΡΙ": "Περιστέρι",
+    "ΝΟΒ": "Βουλιαγμένη", "ΠΕΡΙΣΤΕΡΙ": "Περιστέρι", "ΝΟ ΛΑΡΙΣΑΣ": "ΝΟ Λάρισας", "ΚΑ ΩΡΑΙΟΚΑΣΤΡΟΥ": "Ωραιόκαστρο",
+    "ΝΟ ΑΛΕΞ/ΛΗΣ": "ΝΟ Αλεξανδρούπολης",
 }
-KOE_GROUP = re.compile(r"^\s*(\d+)\s*ΟΣ\s+ΟΜΙΛΟΣ\s*/\s*([^:]+?)\s*:?\s*$")
+# «2ος ΟΜΙΛΟΣ / ΠΑΤΡΑΣ:», «1ος ΟΜΙΛΟΣ / : ΑΤΤΙΚΗΣ» ή (Νεανίδες Κ18, 21/12/2026) «2ος (ΠΑΤΡΑ) / : ΠΕΠΑΝΟΣ»,
+# όπου μετά την πόλη είναι το κολυμβητήριο.
+KOE_GROUP = re.compile(r"^\s*(\d+)\s*ΟΣ\s+(?:ΟΜΙΛΟΣ\s*/\s*:?\s*([^:]*?)|\(([^)]*)\)\s*/?\s*:?\s*([^:]*?))\s*:?\s*$")
 KOE_ROW = re.compile(r"^\s*(\d+)\s+(\d+)\s*η\s+\S+\s+(\d{1,2})/(\d{1,2})\s+(\d{1,2})[:.](\d{2})\s+(.+?)\s{2,}(.+?)\s*$")
 
 
@@ -2185,11 +2193,14 @@ def koe_pdf_fixtures(text: str, today: dt.date | None = None) -> list[dict]:
     for line in text[i:].splitlines():
         g = KOE_GROUP.match(plain(line))
         if g:
-            group, city, venue = f"{g.group(1)}ος όμιλος", g.group(2).strip(), ""
+            group, city = f"{g.group(1)}ος όμιλος", (g.group(2) or g.group(3) or "").strip()
+            pool = re.sub(r"\s+", " ", g.group(4) or "").strip()
+            venue = (pool if pool.startswith("ΚΟΛΥΜΒΗΤΗΡΙΟ") else f"ΚΟΛΥΜΒΗΤΗΡΙΟ {pool}") if pool else ""
             continue
         m = KOE_ROW.match(line)
         if not m:
-            if group and not venue and plain(line).strip().startswith("ΚΟΛΥΜΒΗΤΗΡΙΟ"):
+            # Ο όμιλος μπορεί να παίζει σε δύο κολυμβητήρια: μετρά το τελευταίο πριν από τον αγώνα.
+            if group and plain(line).strip().startswith("ΚΟΛΥΜΒΗΤΗΡΙΟ"):
                 venue = re.sub(r"\s+", " ", line).strip()
             continue
         _, rnd, d, mo, hh, mm, home, away = m.groups()

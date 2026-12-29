@@ -10044,10 +10044,10 @@
        "logo": "https://media-cdn.incrowdsports.com/1d3274d8-da86-4d21-9e97-6810ab88babe.png",
        "paok": false,
        "cells": [
-        "11",
-        "9",
+        "12",
+        "10",
         "2",
-        "+182"
+        "+193"
        ]
       },
       {
@@ -10056,10 +10056,10 @@
        "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjChWbHH/0506e7c4-ec4b-460a-bc59-b033ad9e336c.png",
        "paok": true,
        "cells": [
-        "11",
+        "12",
         "9",
-        "2",
-        "+83"
+        "3",
+        "+72"
        ]
       },
       {
@@ -19194,5 +19194,5 @@
    ]
   }
  },
- "updated": "2026-12-29T22:34+02:00"
+ "updated": "2026-12-29T23:18+02:00"
 }

@@ -17660,6 +17660,29 @@
      "venue": "Γυμναστήριο Μίλωνα «Κροίσος Πέρσης», Νέα Σμύρνη",
      "competition": "Volley League",
      "round": "10η αγωνιστική",
+     "score": "3-2",
+     "periods": [
+      [
+       25,
+       22
+      ],
+      [
+       20,
+       25
+      ],
+      [
+       20,
+       25
+      ],
+      [
+       30,
+       28
+      ],
+      [
+       15,
+       12
+      ]
+     ],
      "url": "https://www.volleyleague.gr/index.php/season/2026-27/regular-season-results-statistics",
      "homeLogo": "https://www.volleyleague.gr/media/bearleague/logos/bl1599421873423.gif",
      "awayLogo": "https://www.volleyleague.gr/media/bearleague/logos/bl14724677852741.gif"
@@ -19170,5 +19193,5 @@
    ]
   }
  },
- "updated": "2026-12-29T20:05+02:00"
+ "updated": "2026-12-29T20:21+02:00"
 }

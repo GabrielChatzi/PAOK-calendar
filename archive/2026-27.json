@@ -3433,6 +3433,7 @@
      "venue": "ΙΒΑΝΩΦΕΙΟ",
      "competition": "Εφήβων (ΕΚΑΣΘ)",
      "round": "9η αγωνιστική",
+     "score": "63-77",
      "url": "https://ekasth.gr/champs/matchcenter8/game.html?id=qyiG1xAE-7i7dejxGxB0Pw",
      "homeLogo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png"
     },
@@ -3584,6 +3585,19 @@
       },
       {
        "pos": 2,
+       "team": "ΠΑΟΚ",
+       "logo": "",
+       "paok": true,
+       "cells": [
+        "8",
+        "7",
+        "1",
+        "+219",
+        "15"
+       ]
+      },
+      {
+       "pos": 3,
        "team": "ΒΟΡΕΙΟΣ ΑΣΤΕΡΑΣ",
        "logo": "https://paokalendar.gr/crests/eaed84f681c3fdd7.png",
        "paok": false,
@@ -3596,7 +3610,7 @@
        ]
       },
       {
-       "pos": 3,
+       "pos": 4,
        "team": "ΑΘΛΗΤΙΚΗ ΕΝΩΣΗ ΠΕΥΚΩΝ ΣΥΚΕΩΝ ΜΑΧΗΤΕΣ ΠΕΙΡΑΜΑΤΙΚΟ",
        "logo": "https://paokalendar.gr/crests/de353a346501536f.png",
        "paok": false,
@@ -3609,7 +3623,7 @@
        ]
       },
       {
-       "pos": 4,
+       "pos": 5,
        "team": "ΧΑΝΘ",
        "logo": "https://paokalendar.gr/crests/d5a870f94b302f6e.png",
        "paok": false,
@@ -3618,19 +3632,6 @@
         "5",
         "3",
         "+53",
-        "13"
-       ]
-      },
-      {
-       "pos": 5,
-       "team": "ΠΑΟΚ",
-       "logo": "",
-       "paok": true,
-       "cells": [
-        "7",
-        "6",
-        "1",
-        "+205",
         "13"
        ]
       },
@@ -3653,11 +3654,11 @@
        "logo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
        "paok": false,
        "cells": [
-        "7",
+        "8",
         "5",
-        "2",
-        "+23",
-        "12"
+        "3",
+        "+9",
+        "13"
        ]
       },
       {
@@ -4805,7 +4806,7 @@
      "round": "16",
      "score": "29-34",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
+     "homeLogo": "https://ekasth.gr/champs/matchcenter8/bgapi.php?action=img&t=GOQlp8ODfFZbgosGRLglPv8KADfswAJTkstwM1Rcoqnx6PVWzyTOkiu4ZyqbhFX_",
      "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
     },
     {
@@ -10064,6 +10065,18 @@
       },
       {
        "pos": 3,
+       "team": "Ulm",
+       "logo": "https://media-cdn.cortextech.io/5750bc8b-dd63-48e4-8586-10d4e5e2b4e2.png",
+       "paok": false,
+       "cells": [
+        "12",
+        "6",
+        "6",
+        "+25"
+       ]
+      },
+      {
+       "pos": 4,
        "team": "Manresa",
        "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCgOCpC/06792bed-0383-4de2-80b9-95ecca3fd973.png",
        "paok": false,
@@ -10075,27 +10088,15 @@
        ]
       },
       {
-       "pos": 4,
-       "team": "Ulm",
-       "logo": "https://media-cdn.cortextech.io/5750bc8b-dd63-48e4-8586-10d4e5e2b4e2.png",
-       "paok": false,
-       "cells": [
-        "11",
-        "5",
-        "6",
-        "+14"
-       ]
-      },
-      {
        "pos": 5,
        "team": "Roma",
        "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOS1/1e9e0379-db30-4234-89b0-19576709c285.png",
        "paok": false,
        "cells": [
-        "11",
-        "5",
+        "12",
         "6",
-        "-17"
+        "6",
+        "-16"
        ]
       },
       {
@@ -10104,10 +10105,10 @@
        "logo": "https://media-cdn.cortextech.io/ffcb6e37-31f4-48f6-91c2-a8c9a6f791a9.png",
        "paok": false,
        "cells": [
-        "11",
+        "12",
         "5",
-        "6",
-        "-62"
+        "7",
+        "-73"
        ]
       },
       {
@@ -10116,10 +10117,10 @@
        "logo": "https://media-cdn.cortextech.io/1dU3kpCqReRp93/1BSdBWIjCjnOJl/0024f0d4-55d9-4ed0-be41-68c0e90c41d5.png",
        "paok": false,
        "cells": [
-        "11",
+        "12",
         "4",
-        "7",
-        "-33"
+        "8",
+        "-34"
        ]
       },
       {
@@ -19194,5 +19195,5 @@
    ]
   }
  },
- "updated": "2026-12-30T22:08+02:00"
+ "updated": "2026-12-31T00:06+02:00"
 }

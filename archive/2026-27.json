@@ -14811,7 +14811,8 @@
      "paokHome": false,
      "competition": "Κ14 League 1 (ΕΠΣΜ)",
      "round": "10η αγωνιστική",
-     "url": "https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LEAGUE+1"
+     "url": "https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LEAGUE+1",
+     "homeLogo": "https://paokalendar.gr/crests/217de571443cb8c2.gif"
     },
     {
      "uid": "football-u13-epsm-6b9ff11ae168",
@@ -19195,5 +19196,5 @@
    ]
   }
  },
- "updated": "2026-12-31T04:07+02:00"
+ "updated": "2026-12-31T06:11+02:00"
 }

@@ -4806,7 +4806,7 @@
      "round": "16",
      "score": "29-34",
      "url": "http://statistics.handball.org.gr/gr/sportevents.asp",
-     "homeLogo": "https://ekasth.gr/champs/matchcenter8/bgapi.php?action=img&t=GOQlp8ODfFZbgosGRLglPv8KADfswAJTkstwM1Rcoqnx6PVWzyTOkiu4ZyqbhFX_",
+     "homeLogo": "https://paokalendar.gr/crests/ef09db47680f1bdf.png",
      "awayLogo": "https://www.handball.org.gr/media/yootheme/cache/2a/PAOK-01-2a789158.jpg"
     },
     {
@@ -14811,8 +14811,7 @@
      "paokHome": false,
      "competition": "Κ14 League 1 (ΕΠΣΜ)",
      "round": "10η αγωνιστική",
-     "url": "https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LEAGUE+1",
-     "homeLogo": "https://paokalendar.gr/crests/217de571443cb8c2.gif"
+     "url": "https://www.epsm.gr/table_ypodomon_analytika.asp?diorganosi=%CE%9A14+LEAGUE+1"
     },
     {
      "uid": "football-u13-epsm-6b9ff11ae168",
@@ -19196,5 +19195,5 @@
    ]
   }
  },
- "updated": "2026-12-31T10:11+02:00"
+ "updated": "2026-12-31T11:30+02:00"
 }
